@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Online mit Freunden spielen – Dions Spiele</title>
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#2f6df6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Orbitron:wght@600;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2f6df6;--panel:#fff;--soft:#eef2ff;--ink:#14204a;--sun:#ffcc1f;--pink:#ff4f8b;--mint:#2fd6a3;--orange:#ff7a1a;--violet:#9b6bff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 "Baloo 2",system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:680px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 14px 40px}
+.top{display:flex;align-items:center;gap:10px;color:#fff}
+.back{display:grid;place-items:center;min-width:46px;height:46px;border-radius:16px;background:rgba(255,255,255,.18);text-decoration:none;font-size:20px}
+h1{margin:0;font-size:clamp(28px,8vw,42px);line-height:1.05;text-shadow:0 3px 0 rgba(0,0,0,.18)}
+.lead{color:#fff;font-weight:700;margin:8px 2px 16px;font-size:19px}
+.card{background:var(--panel);border-radius:24px;padding:16px 18px;margin:0 0 14px;box-shadow:0 6px 0 rgba(0,0,0,.16);animation:in .4s backwards}
+.card:nth-child(2){animation-delay:.05s}.card:nth-child(3){animation-delay:.1s}.card:nth-child(4){animation-delay:.15s}
+@keyframes in{from{transform:translateY(14px);opacity:0}}
+h2{margin:0 0 8px;font-size:24px;line-height:1.15;display:flex;align-items:center;gap:10px}
+.n{flex:none;width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:var(--sun);color:var(--ink);font-weight:900;font-size:22px;box-shadow:0 3px 0 #d99a00}
+.n.p{background:var(--pink);color:#fff;box-shadow:0 3px 0 #c2185b}.n.m{background:var(--mint);box-shadow:0 3px 0 #1a9c78}.n.v{background:var(--violet);color:#fff;box-shadow:0 3px 0 #6b3fd0}
+p{margin:6px 0}
+ol,ul{margin:6px 0;padding-left:22px}li{margin:4px 0}
+.k{display:inline-block;background:var(--soft);border-radius:10px;padding:0 8px;font-weight:800;white-space:nowrap}
+.games{display:grid;gap:8px;margin-top:8px}
+.g{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:16px;padding:8px 12px;text-decoration:none;font-weight:800;min-height:54px}
+.g:active{transform:scale(.98)}
+.g i{font-style:normal;font-size:26px}
+.g small{display:block;font-weight:600;opacity:.75;line-height:1.2}
+.g span{flex:1}
+.g b{font-size:22px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips a{background:var(--soft);border-radius:12px;padding:4px 10px;font-weight:800;text-decoration:none;font-size:16px}
+.tip{background:var(--soft);border-radius:16px;padding:10px 12px;margin-top:8px;font-weight:700}
+.foot{color:#fff;text-align:center;font-weight:700;opacity:.9;margin-top:18px}
+html.cyber{--bg:#050607;--panel:#0d0f12;--soft:#14171b;--ink:#e8ecef;--sun:#00f0ff;--pink:#ff2bd6;--mint:#39ff88}
+html.cyber body{font-family:Rajdhani,sans-serif;background:repeating-linear-gradient(0deg,transparent 0 39px,#ffffff08 39px 40px),repeating-linear-gradient(90deg,transparent 0 39px,#ffffff08 39px 40px),#050607}
+html.cyber h1{font-family:Orbitron,sans-serif;text-transform:uppercase;font-size:clamp(20px,6vw,34px);text-shadow:2px 0 var(--pink),-2px 0 var(--sun)}
+html.cyber .card{border-radius:0;box-shadow:0 0 0 2px #2c3138;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
+html.cyber h2{font-family:Orbitron,sans-serif;font-size:18px;color:var(--sun);text-transform:uppercase}
+html.cyber .n{border-radius:0;color:#000;box-shadow:none}
+html.cyber .g,html.cyber .k,html.cyber .tip,html.cyber .chips a,html.cyber .back{border-radius:0}
+html.cyber .lead,html.cyber .foot{color:var(--sun)}
+@media (prefers-reduced-motion:reduce){.card{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="./" aria-label="Zurück zu allen Spielen">🏠</a><h1>Online mit Freunden</h1></div>
+  <p class="lead">Jeder spielt auf seinem eigenen Handy, egal wo er gerade ist. Du brauchst nur diese Website und einen Link. 🚀</p>
+
+  <section class="card">
+    <h2><span class="n">1</span> Welche Spiele gehen online?</h2>
+    <div class="games">
+      <a class="g" href="games/slfo/"><i>🔤</i><span>Stadt Land Fluss Online<small>Bis 8 Leute. Alle schreiben gleichzeitig, dann prüft ihr zusammen.</small></span><b>›</b></a>
+    </div>
+    <p style="margin-top:12px"><b>🏁 Online-Duell</b> – alle spielen gleichzeitig, eine Live-Rangliste zeigt, wer vorne ist:</p>
+    <div class="chips"><a href="games/runner/">🐹 Hamster-Flitzer</a><a href="games/gflip/">🔄 Gravity-Flip</a><a href="games/bridge/">🌉 Brücken-Bauer</a><a href="games/wire/">⚡ Heißer Draht</a><a href="games/freekick/">⚽ Freistoß</a><a href="games/drift/">🏎️ Neon-Drift</a><a href="games/tower/">🧱 Wackelturm</a><a href="games/lab/">🧪 Spielwerkstatt</a><a href="games/hrace/">🏁 Hamster-Rennen</a></div>
+    <p style="margin-top:12px"><b>⚔️ Zu zweit gegeneinander</b> – jeder auf seinem Gerät, Zug um Zug:</p>
+    <div class="chips"><a href="games/ttt/">❌⭕ Tic-Tac-Toe</a><a href="games/chess/">♟️ Schach</a></div>
+    <p class="tip">Online-Spiele erkennst du am <span class="k">🌐</span> auf der Startseite und oben im Spiel.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="n p">2</span> Raum aufmachen</h2>
+    <ol>
+      <li>Öffne das Spiel und tippe oben auf <span class="k">🌐</span>.<br><small>(Bei Stadt Land Fluss Online geht es sofort los.)</small></li>
+      <li>Tipp deinen Namen ein, damit alle wissen, wer du bist.</li>
+      <li>Tippe auf <span class="k">✨ Neuen Raum aufmachen</span>.</li>
+      <li>Du bekommst einen <b>Code aus 4 Buchstaben</b>, zum Beispiel <span class="k">KLMX</span>. Du bist jetzt der Raum-Chef <span class="k">👑</span>.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2><span class="n m">3</span> Freunde einladen</h2>
+    <ul>
+      <li><span class="k">📤 Link schicken</span>: per WhatsApp, Signal oder SMS.</li>
+      <li><span class="k">▦ QR-Code</span>: Freunde neben dir scannen ihn mit der Handy-Kamera.</li>
+      <li>Oder sag einfach den Code. Deine Freunde öffnen dasselbe Spiel, tippen auf <span class="k">🌐</span> und geben den Code ein.</li>
+    </ul>
+    <p>Deine Freunde tippen ihren Namen ein und dann <span class="k">🚪 Beitreten</span>. Sie erscheinen sofort in deiner Liste.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="n v">4</span> Los geht's!</h2>
+    <p>Wenn alle da sind, tippst du <span class="k">🚀 Los geht's!</span>.</p>
+    <ul>
+      <li><b>Stadt Land Fluss:</b> Wer dran ist, dreht den Buchstaben. Wer zuerst alles ausgefüllt hat, ruft <span class="k">✋ STOPP!</span>. Bei der Auswertung tippt ihr auf Antworten, die nicht gelten: <span class="k">👎</span>.</li>
+      <li><b>Online-Duell:</b> Spielt so oft ihr wollt. Euer bestes Ergebnis kommt in die Rangliste. Der Chef startet mit <span class="k">🔁 Neue Runde</span> von vorn.</li>
+      <li><b>Tic-Tac-Toe und Schach:</b> Oben steht, wer dran ist. Nach dem Spiel startet <span class="k">Nochmal spielen</span> eine neue Partie, dann wird getauscht.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">💡</span> Gut zu wissen</h2>
+    <ul>
+      <li>Rausgeflogen? Einfach den Link nochmal öffnen, dann bist du wieder drin.</li>
+      <li>Ist der Chef weg, wird automatisch jemand anderes Chef.</li>
+      <li>Ein Raum gilt nur für ein Spiel. Für ein anderes Spiel macht ihr einen neuen Raum auf.</li>
+      <li>Lade nur Leute ein, die du kennst, und poste den Link nicht öffentlich.</li>
+      <li>Deine Rekorde bleiben auf deinem Handy gespeichert.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="n m">📱</span> Als App aufs Handy</h2>
+    <p><b>iPhone:</b> In Safari unten auf Teilen, dann „Zum Home-Bildschirm“.<br><b>Android:</b> In Chrome oben auf ⋮, dann „Zum Startbildschirm hinzufügen“.</p>
+  </section>
+  <p class="foot">Viel Spaß! 🎮</p>
+</div>
+<script>try{if(JSON.parse(localStorage.getItem('ng-style'))==='cyber')document.documentElement.classList.add('cyber')}catch(e){}</script>
+</body>
+</html>
