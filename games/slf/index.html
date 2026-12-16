@@ -210,6 +210,11 @@ html.cyber .rndbox #rndN button{background:#0d0f12}
 html.cyber .rndbox #rndN button.on{background:var(--sun);color:#000}
 html.cyber #catList.pool .chip.lock{background:var(--pink);color:#000}
 #catList.pool{max-height:max(170px,calc(86vh - 470px))}
+.squit{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));z-index:20;min-height:40px;padding:6px 14px;font-size:14px;font-weight:800;border-radius:14px;background:rgba(10,15,40,.55);color:#fff;backdrop-filter:blur(4px);box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.squit[hidden]{display:none}
+.squit.arm{background:#e5484d;animation:spop .25s}
+html.cyber .squit{border-radius:0;background:#0d0f12cc;box-shadow:inset 0 0 0 2px var(--pink);color:var(--pink);font-family:Orbitron,sans-serif;font-size:12px}
+html.cyber .squit.arm{background:var(--pink);color:#000}
 
 </style>
 </head>
@@ -246,6 +251,7 @@ html.cyber #catList.pool .chip.lock{background:var(--pink);color:#000}
   <div class="row" style="margin-top:10px"><input type="text" id="catTxt" maxlength="16" placeholder="Eigene, z. B. Fußballer"><button class="go" id="catAdd">Dazu</button></div>
   <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="go" id="catOk">Fertig</button></div>
 </div></div>
+<button class="squit" id="sQuit" hidden>✕ Beenden</button>
 
 </main>
 
@@ -606,6 +612,18 @@ const GAME={start(){
   gen++;clearInterval(timer);round=1;rounds=G.opt('rounds');used=[];ans=[{},{}];total=[0,0];rCats=playCats();
   G.setTurn(0);viewStart();
 }};
+/* ---------- Spiel abbrechen (✕ Beenden, zweimal tippen) ---------- */
+let sqT=0;
+function sqArm(on){clearTimeout(sqT);const q=$('sQuit');q.classList.toggle('arm',on);q.textContent=on?'Wirklich beenden?':'✕ Beenden';if(on)sqT=setTimeout(()=>sqArm(false),3500)}
+setInterval(()=>{const q=$('sQuit'),show=!!round&&phase!=='over'&&phase!=='quit'&&!(phase==='start'&&round===1);if(q.hidden===show){q.hidden=!show;if(!show)sqArm(false)}},300);
+$('sQuit').onclick=()=>{
+  if(!$('sQuit').classList.contains('arm')){sqArm(true);G.beep(420,.06,'triangle');G.vibe(10);return}
+  sqArm(false);gen++;clearInterval(timer);phase='quit';$('sQuit').hidden=true;
+  for(const d of document.querySelectorAll('.dlg.show,.hand.show'))d.classList.remove('show');
+  const P=G.players,sc=P===2?`${esc(G.name(0))} ${total[0]} : ${total[1]} ${esc(G.name(1))}`:`${total[0]} Punkte`;
+  el.innerHTML=`<div class="card fin"><div class="trophy">🏁</div><h3>Spiel beendet</h3><p>Zwischenstand nach Runde ${Math.max(1,round)}: <b>${sc}</b></p><p class="odim">Abgebrochene Spiele kommen nicht in die Bestenliste.</p><button class="go" id="sqNew">🎲 Neues Spiel</button></div>`;
+  $('sqNew').onclick=()=>$('newBtn').click();G.status('Spiel beendet.');G.beep(300,.12,'triangle');
+};
 
 drawWho();applyLook();newGame();
 }

@@ -65,11 +65,12 @@ html.cyber .addr,html.cyber .btn,html.cyber .nerd,html.cyber .new{border-radius:
 html.cyber .btn{box-shadow:none}
 html.cyber .nerd,html.cyber details{border-color:#2c3138}
 @media (prefers-reduced-motion:reduce){.card{animation:none}}
+.lsw{display:flex;gap:2px;padding:3px;border-radius:16px;background:rgba(255,255,255,.18);flex:none}.lsw button{border:0;background:transparent;font-size:20px;line-height:1;min-width:40px;min-height:38px;border-radius:13px;cursor:pointer;opacity:.45;filter:grayscale(.6);transition:.15s;padding:0}.lsw button.on{background:#fff;opacity:1;filter:none;box-shadow:0 2px 0 rgba(0,0,0,.15)}html.cyber .lsw,html.cyber .lsw button{border-radius:0}html.cyber .lsw{background:#14171b;box-shadow:inset 0 0 0 2px #2c3138}html.cyber .lsw button.on{background:#00f0ff}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><a class="back" href="./" aria-label="Zurück zu allen Spielen">🏠</a><h1>Online mit Freunden</h1><button class="back lang" id="langBtn" data-notr type="button" style="margin-left:auto;border:0;color:#fff;font:800 15px inherit;padding:0 12px;cursor:pointer"></button></div>
+  <div class="top"><a class="back" href="./" aria-label="Zurück zu allen Spielen">🏠</a><h1>Online mit Freunden</h1><div class="lsw" style="margin-left:auto" id="langSw" data-notr role="group" aria-label="Sprache · Language"><button data-l="de" aria-label="Deutsch">🇩🇪</button><button data-l="en" aria-label="English">🇬🇧</button></div></div>
   <p class="lead">Jeder spielt auf seinem eigenen Handy, egal ob er neben dir sitzt oder zu Hause ist. Kein Konto, kein Anmelden: Website auf, Raum aufmachen, Link schicken, fertig. 🚀</p>
 
   <section class="card">
@@ -189,7 +190,7 @@ html.cyber .nerd,html.cyber details{border-color:#2c3138}
   <p class="foot">Viel Spaß beim Zocken! 🎮</p>
 </div>
 <template id="enWrap"><div class="wrap" data-notr>
-  <div class="top"><a class="back" href="./" aria-label="Back to all games">🏠</a><h1>Play online with friends</h1><button class="back lang" id="langBtn" data-notr type="button" style="margin-left:auto;border:0;color:#fff;font:800 15px inherit;padding:0 12px;cursor:pointer"></button></div>
+  <div class="top"><a class="back" href="./" aria-label="Back to all games">🏠</a><h1>Play online with friends</h1><div class="lsw" style="margin-left:auto" id="langSw" data-notr role="group" aria-label="Sprache · Language"><button data-l="de" aria-label="Deutsch">🇩🇪</button><button data-l="en" aria-label="English">🇬🇧</button></div></div>
   <p class="lead">Everyone plays on their own phone, whether they're sitting next to you or at home. No account, no sign-in: open the website, open a room, send the link, done. 🚀</p>
 
   <section class="card">
@@ -311,6 +312,6 @@ html.cyber .nerd,html.cyber details{border-color:#2c3138}
 <script>if(window.I18N&&I18N.lang==='en'){const w=document.querySelector('.wrap'),t=document.getElementById('enWrap');w.replaceWith(t.content.cloneNode(true));document.title='Play online with friends – Dion\'s Games'}</script>
 <script>document.getElementById('cp').onclick=e=>{const t='https://dion-games.github.io';(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{e.target.textContent='✅'},()=>{prompt('Adresse kopieren:',t)});setTimeout(()=>e.target.textContent='📋',2000)};
 try{if(JSON.parse(localStorage.getItem('ng-style'))==='cyber')document.documentElement.classList.add('cyber')}catch(e){}</script>
-<script>(()=>{const b=document.getElementById('langBtn');b.textContent=I18N.lang==='en'?'🇩🇪 DE':'🇬🇧 EN';b.onclick=()=>I18N.set(I18N.lang==='en'?'de':'en')})()</script>
+<script>(()=>{const w=document.getElementById('langSw');for(const b of w.children){b.classList.toggle('on',b.dataset.l===I18N.lang);b.setAttribute('aria-pressed',b.dataset.l===I18N.lang)}w.onclick=e=>{const b=e.target.closest('[data-l]');if(b&&b.dataset.l!==I18N.lang)I18N.set(b.dataset.l)}})()</script>
 </body>
 </html>

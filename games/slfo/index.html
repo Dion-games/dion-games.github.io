@@ -210,6 +210,11 @@ html.cyber .rndbox #rndN button{background:#0d0f12}
 html.cyber .rndbox #rndN button.on{background:var(--sun);color:#000}
 html.cyber #catList.pool .chip.lock{background:var(--pink);color:#000}
 #catList.pool{max-height:max(170px,calc(86vh - 470px))}
+.squit{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));z-index:20;min-height:40px;padding:6px 14px;font-size:14px;font-weight:800;border-radius:14px;background:rgba(10,15,40,.55);color:#fff;backdrop-filter:blur(4px);box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.squit[hidden]{display:none}
+.squit.arm{background:#e5484d;animation:spop .25s}
+html.cyber .squit{border-radius:0;background:#0d0f12cc;box-shadow:inset 0 0 0 2px var(--pink);color:var(--pink);font-family:Orbitron,sans-serif;font-size:12px}
+html.cyber .squit.arm{background:var(--pink);color:#000}
 
 /* ===== Online-Kern ===== */
 [hidden]{display:none!important}
@@ -366,6 +371,7 @@ html.cyber .oans.iv{background:#2a0f22}
   <div class="row" style="margin-top:10px"><input type="text" id="catTxt" maxlength="16" placeholder="Eigene, z. B. Fußballer"><button class="go" id="catAdd">Dazu</button></div>
   <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="go" id="catOk">Fertig</button></div>
 </div></div>
+<button class="squit" id="sQuit" hidden>✕ Beenden</button>
 
 </main>
 
@@ -978,17 +984,17 @@ function viewOver(room){
   const ids2=ids.length?ids:Object.keys(tot).sort((a,b)=>tot[b]-tot[a]);const top=ids2.length?tot[ids2[0]]:0,wins=ids2.filter(id=>tot[id]===top);
   const med=['🥇','🥈','🥉'],me=ME();let place=0;
   el.innerHTML=`${ON.strip()}<div class="card fin">
-    <div class="trophy">🏆</div><h3>${wins.length>1?'Unentschieden! 🤝':esc(ON.nameOf(wins[0]))+' gewinnt!'}</h3>
+    <div class="trophy">${s.ab?'🏁':'🏆'}</div>${s.ab?`<h3>Spiel beendet</h3><p class="odim">Zwischenstand · zählt nicht für die Bestenliste</p>`:''}${!ids2.length?'':`<h3>${wins.length>1?'Unentschieden! 🤝':esc(ON.nameOf(wins[0]))+' '+(s.ab?'liegt vorne!':'gewinnt!')}</h3>`}
     <ol class="opod">${ids2.map((id,i)=>{if(i===0||tot[id]<tot[ids2[i-1]])place=i;return`<li class="${id===me?'me':''}"><span class="m">${med[place]||(place+1)+'.'}</span>${ON.av(id)}<b>${esc(ON.nameOf(id))}</b><span class="s">${tot[id]} P.</span></li>`}).join('')}</ol>
-    <p>Buchstaben: ${esc([...(s.used||'')].join(' · '))}</p>
+    ${s.used?`<p>Buchstaben: ${esc([...s.used].join(' · '))}</p>`:''}
     ${ON.isHost()?'<button class="go" id="oAgain">🔁 Nochmal mit allen</button>':`<p class="odim">${esc(ON.nameOf(ON.hostId()))} 👑 kann eine neue Runde starten.</p>`}
     <button class="chip oleave" id="onLeave">🚪 Raum verlassen</button></div>`;
   const gk=String(s.g)+'@'+ON.code();
   if(boomG!=='over'+gk){boomG='over'+gk;G.confetti();G.fanfare();G.vibe([60,40,60]);
     G.status(wins.includes(me)?'Du hast gewonnen! 🎉':'Gut gespielt! 👏');
-    if(recG!==gk&&tot[me]!=null){recG=gk;save('recg',gk);G.record(tot[me])}}
+    if(!s.ab&&recG!==gk&&tot[me]!=null){recG=gk;save('recg',gk);G.record(tot[me])}}
 }
-async function again(){if(!ON.isHost())return;try{await ON.fb().update(ON.R(''),{st:Object.assign({},ST(),{ph:'lobby',r:0,L:'',used:''},curSettings()),g:null})}catch(e){G.status('⚠️ '+ON.errText(e))}}
+async function again(){if(!ON.isHost())return;try{await ON.fb().update(ON.R(''),{st:Object.assign({},ST(),{ph:'lobby',r:0,L:'',used:'',ab:null,abPh:null},curSettings()),g:null})}catch(e){G.status('⚠️ '+ON.errText(e))}}
 /* ---------- Klicks ---------- */
 function click(e,t){
   if(t.id==='oSpin')return doSpin();
@@ -1006,11 +1012,22 @@ function click(e,t){
 }
 $('catOk').onclick=()=>{$('catDlg').classList.remove('show');pushSettings();ON.draw()};
 const GAME={start(){
-  if(ON.code()){pushSettings();ON.draw();return}
+  if(ON.code()){const ph=ST()&&ST().ph;if(ph&&ph!=='lobby'&&ph!=='over'){sqGo(true);return}pushSettings();ON.draw();return}
   vkey='';ON.init({game:'slf',title:'Stadt Land Fluss',el,max:8,offline:'../slf/',initSt:curSettings,lobbyInfo,startSt,view,tick,click,
     canStart:room=>(room.st.cats||[]).length<2?'Mindestens 2 Kategorien wählen.':'',onLeave(){vkey='';G.status('Raum aufmachen oder beitreten!')}});
   G.status('Raum aufmachen oder beitreten!');
 }};
+/* ---------- Beenden: Raum-Chef bricht die Partie ab, Mitspieler verlassen den Raum ---------- */
+let sqT=0;
+function sqArm(on){clearTimeout(sqT);const q=$('sQuit');q.classList.toggle('arm',on);q.textContent=on?(ON.isHost()?'Wirklich beenden?':'Raum verlassen?'):(ON.isHost()?'✕ Beenden':'🚪 Verlassen');if(on)sqT=setTimeout(()=>sqArm(false),3500)}
+function sqGo(fromNew){const q=$('sQuit');if(q.hidden)return;
+  if(!q.classList.contains('arm')){sqArm(true);G.beep(420,.06,'triangle');G.vibe(10);if(fromNew)G.status(ON.isHost()?'Partie beenden? Tipp nochmal auf ✕ Beenden.':'Raum verlassen? Tipp nochmal auf 🚪 Verlassen.');return}
+  sqArm(false);
+  if(ON.isHost()){const s=ST();ON.fb().update(ON.R('st'),{ph:'over',ab:true,abPh:s.ph}).catch(e=>G.status('⚠️ '+ON.errText(e)));G.beep(300,.12,'triangle')}
+  else ON.leave()}
+setInterval(()=>{const q=$('sQuit'),r=ON.room&&ON.room(),ph=r&&r.st&&r.st.ph,show=!!(ON.code()&&ph&&ph!=='lobby'&&ph!=='over');
+  if(q.hidden===show){q.hidden=!show;sqArm(false)}},300);
+$('sQuit').onclick=()=>sqGo(false);
 
 drawWho();applyLook();newGame();
 }
