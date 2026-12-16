@@ -117,6 +117,17 @@ html.cyber small{color:var(--dim)}
 html.cyber .hand{background:#050607}
 html.cyber .hand h2{font-family:Orbitron,sans-serif;color:var(--sun);text-transform:uppercase}
 @keyframes glitch{0%,92%,100%{transform:none}93%{transform:translate(2px,-1px) skewX(-6deg)}95%{transform:translate(-3px,1px)}97%{transform:translate(1px,0) skewX(4deg)}}
+/* Querformat-Vollbild (Seb 2026-12-16): Spiel mit CFG.lfull füllt beim Spielen quer den ganzen Bildschirm, Kopfzeile ausgeblendet, Umschalter ⛶/🗗 (Key <key>-nofull) */
+#lfBtn{position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));z-index:30;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;background:rgba(20,32,74,.5);color:#fff;font-size:20px;line-height:1;display:none;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+body.lfok #lfBtn{display:grid}
+html.cyber #lfBtn{border-radius:3px;background:rgba(0,0,0,.6);box-shadow:0 0 0 1px #00f0ff88,0 0 12px #00f0ff44}
+body.lfull{overflow:hidden}
+body.lfull header{position:fixed;left:0;right:0;top:auto;bottom:max(8px,env(safe-area-inset-bottom));z-index:20;pointer-events:none;padding:0;margin:0;max-width:none;width:auto}
+body.lfull header .top,body.lfull header .who,body.lfull header .score{display:none!important}
+body.lfull .status{font-size:15px!important;min-height:0;margin:0 auto;padding:2px 12px;width:max-content;max-width:56vw;border-radius:12px;background:rgba(20,32,74,.5);text-shadow:0 1px 2px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.lfull .status:empty{display:none}
+html.cyber body.lfull .status{border-radius:2px;background:rgba(0,0,0,.6);font-size:13px!important}
+body.lfull main{position:fixed;inset:0;max-width:none;width:auto;margin:0;padding:0;display:block}
 main{justify-content:flex-start;padding-top:2px}
 .duel{position:relative;display:grid;grid-template-rows:1fr auto 1fr;gap:6px;width:min(100%,520px);height:max(380px,calc(100svh - 200px))}
 .half{position:relative;border-radius:24px;display:grid;place-items:center;padding:10px;touch-action:none;user-select:none;-webkit-user-select:none;transition:background .12s,transform .08s;overflow:hidden;background:var(--panel);color:var(--ink);box-shadow:0 5px 0 rgba(0,0,0,.2)}
@@ -192,6 +203,8 @@ html.cyber .ov{border-radius:0;background:rgba(0,0,0,.6)}
 </div></div>
 
 </main>
+
+<button id="lfBtn" aria-label="Vollbild umschalten" title="Vollbild">⛶</button>
 
 <div class="dlg" id="setDlg"><div class="box">
   <h2>Einstellungen</h2>
@@ -341,6 +354,16 @@ $('again').onclick=()=>{$('winDlg').classList.remove('show');newGame()};
 $('winClose').onclick=()=>{$('winDlg').classList.remove('show');G.beep(500,.06,'triangle');CFG.onClose&&CFG.onClose()};
 $('newBtn').onclick=()=>newGame();
 addEventListener('keydown',e=>{if(e.key==='Escape')for(const d of ['setDlg','nameDlg','lbDlg'])$(d).classList.remove('show')});
+/* Querformat-Vollbild: Spiel ruft G.play(true) beim Spielen, G.play(false) im Menü (oder CFG.lfull='always') */
+const lfMQ=matchMedia('(orientation:landscape) and (max-height:560px)');let lfPlay=false;
+G.lfull=()=>document.body.classList.contains('lfull');
+function lfUpd(){if(!CFG.lfull)return;const b=document.body,ok=lfMQ.matches&&(CFG.lfull==='always'||lfPlay),on=ok&&!load('nofull',false),was=b.classList.contains('lfull');
+  b.classList.toggle('lfok',ok);b.classList.toggle('lfull',on);const x=$('lfBtn');x.textContent=on?'🗗':'⛶';x.title=on?'Normale Ansicht':'Vollbild';
+  if(was!==on){dispatchEvent(new Event('resize'));CFG.onFull&&CFG.onFull(on)}}
+function lfFs(){try{const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen&&lfMQ.matches)d.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}catch(e){}}
+G.play=v=>{v=!!v;if(v===lfPlay)return;lfPlay=v;if(v&&lfMQ.matches&&!load('nofull',false))lfFs();lfUpd()};
+$('lfBtn').onclick=e=>{e.stopPropagation();const on=G.lfull();save('nofull',on);G.beep(600,.06,'triangle');if(!on)lfFs();lfUpd()};
+lfMQ.addEventListener?lfMQ.addEventListener('change',lfUpd):lfMQ.addListener(lfUpd);
 function newGame(){$('winDlg').classList.remove('show');$('hand').classList.remove('show');G.busy=false;G.turn=0;GAME.start();G.drawScore()}
 const MODES=[
   {id:'sig',n:'⚡ Startsignal',d:'Warte auf GRÜN „JETZT!“. Gelbe Fake-Signale nicht antippen!'},
@@ -413,7 +436,7 @@ const GAME={start(){
 }};
 window.__rxDbg=()=>({state,mode,pts});
 
-drawWho();applyLook();newGame();
+drawWho();applyLook();newGame();lfUpd();
 /* Spielanleitung (❓ + Einstellungen): nur wenn das Spiel eine hat; öffnet nie automatisch (Seb 2026-12-16) */
 {const h=$('helpDlg'),b=$('helpBtn');if(h){b.hidden=false;const L=(window.I18N&&I18N.lang)||'de';
   for(const x of h.querySelectorAll('[data-hl]'))x.hidden=x.dataset.hl!==(h.querySelector(`[data-hl="${L}"]`)?L:'de');

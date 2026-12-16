@@ -117,6 +117,17 @@ html.cyber small{color:var(--dim)}
 html.cyber .hand{background:#050607}
 html.cyber .hand h2{font-family:Orbitron,sans-serif;color:var(--sun);text-transform:uppercase}
 @keyframes glitch{0%,92%,100%{transform:none}93%{transform:translate(2px,-1px) skewX(-6deg)}95%{transform:translate(-3px,1px)}97%{transform:translate(1px,0) skewX(4deg)}}
+/* Querformat-Vollbild (Seb 2026-12-16): Spiel mit CFG.lfull füllt beim Spielen quer den ganzen Bildschirm, Kopfzeile ausgeblendet, Umschalter ⛶/🗗 (Key <key>-nofull) */
+#lfBtn{position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));z-index:30;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;background:rgba(20,32,74,.5);color:#fff;font-size:20px;line-height:1;display:none;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+body.lfok #lfBtn{display:grid}
+html.cyber #lfBtn{border-radius:3px;background:rgba(0,0,0,.6);box-shadow:0 0 0 1px #00f0ff88,0 0 12px #00f0ff44}
+body.lfull{overflow:hidden}
+body.lfull header{position:fixed;left:0;right:0;top:auto;bottom:max(8px,env(safe-area-inset-bottom));z-index:20;pointer-events:none;padding:0;margin:0;max-width:none;width:auto}
+body.lfull header .top,body.lfull header .who,body.lfull header .score{display:none!important}
+body.lfull .status{font-size:15px!important;min-height:0;margin:0 auto;padding:2px 12px;width:max-content;max-width:56vw;border-radius:12px;background:rgba(20,32,74,.5);text-shadow:0 1px 2px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.lfull .status:empty{display:none}
+html.cyber body.lfull .status{border-radius:2px;background:rgba(0,0,0,.6);font-size:13px!important}
+body.lfull main{position:fixed;inset:0;max-width:none;width:auto;margin:0;padding:0;display:block}
 main{justify-content:flex-start;padding-top:0}
 .tw{display:flex;flex-direction:column;align-items:center;width:100%;gap:6px}
 .scene{position:relative;width:100%;height:min(58vh,560px);perspective:1100px;perspective-origin:50% 25%;touch-action:none;overflow:hidden;cursor:grab}
@@ -157,6 +168,15 @@ html.cyber .meter.bad{box-shadow:inset 0 0 0 2px var(--pink);color:var(--pink)}
 html.cyber .tools button{background:#14171b;color:var(--sun);box-shadow:inset 0 0 0 2px var(--line)}
 html.cyber .tools .go{background:var(--sun);color:#000}
 #blocks{position:absolute;transform-style:preserve-3d}
+
+/* Querformat-Vollbild: Turm groß links, Anzeige + Knöpfe rechts */
+body.lfull .tw{position:fixed;inset:0;display:grid;grid-template-columns:1fr min(240px,32vw);grid-template-rows:1fr auto;gap:10px;padding:6px max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));align-items:end}
+body.lfull .scene{grid-row:1/3;height:100%;align-self:stretch}
+body.lfull .meter{grid-column:2;align-self:end;font-size:16px}
+body.lfull .tools{grid-column:2;justify-content:center;margin-bottom:54px}
+body.lfull header{left:auto;right:max(10px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));bottom:auto;width:min(240px,32vw)}
+body.lfull .status{white-space:normal;max-width:none;width:auto;text-align:center}
+body.lfull .world{bottom:22%}
 
 /* ===== Online-Kern ===== */
 [hidden]{display:none!important}
@@ -298,6 +318,8 @@ html.cyber .dh{font-family:Orbitron,sans-serif;color:var(--sun);text-transform:u
 
 </main>
 
+<button id="lfBtn" aria-label="Vollbild umschalten" title="Vollbild">⛶</button>
+
 <div class="dlg" id="setDlg"><div class="box">
   <h2>Einstellungen</h2>
   <div class="set" id="setList"></div>
@@ -337,7 +359,7 @@ html.cyber .dh{font-family:Orbitron,sans-serif;color:var(--sun);text-transform:u
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CFG={key:'tower',lb:'high',solo:true,always:true,segs:[{id:'mode',label:'Turm',opts:[[0.6,'😊 Ruhig'],[1,'😎 Normal'],[1.5,'😱 Wackelig']],def:1}],
+const CFG={key:'tower',lfull:'always',lb:'high',solo:true,always:true,segs:[{id:'mode',label:'Turm',opts:[[0.6,'😊 Ruhig'],[1,'😎 Normal'],[1.5,'😱 Wackelig']],def:1}],
  fmt:(s,m)=>s+(s===1?' Klotz':' Klötze'),lbNote:'Wie viele Klötze du allein schaffst, bevor der Turm umfällt. Mehr ist besser.',
  mark:i=>i===0?'🟡':'🔵',scoreExtra:()=>window.__twExtra?window.__twExtra():'',winDelay:2200};
 const K=CFG.key;
@@ -447,6 +469,16 @@ $('again').onclick=()=>{$('winDlg').classList.remove('show');newGame()};
 $('winClose').onclick=()=>{$('winDlg').classList.remove('show');G.beep(500,.06,'triangle');CFG.onClose&&CFG.onClose()};
 $('newBtn').onclick=()=>newGame();
 addEventListener('keydown',e=>{if(e.key==='Escape')for(const d of ['setDlg','nameDlg','lbDlg'])$(d).classList.remove('show')});
+/* Querformat-Vollbild: Spiel ruft G.play(true) beim Spielen, G.play(false) im Menü (oder CFG.lfull='always') */
+const lfMQ=matchMedia('(orientation:landscape) and (max-height:560px)');let lfPlay=false;
+G.lfull=()=>document.body.classList.contains('lfull');
+function lfUpd(){if(!CFG.lfull)return;const b=document.body,ok=lfMQ.matches&&(CFG.lfull==='always'||lfPlay),on=ok&&!load('nofull',false),was=b.classList.contains('lfull');
+  b.classList.toggle('lfok',ok);b.classList.toggle('lfull',on);const x=$('lfBtn');x.textContent=on?'🗗':'⛶';x.title=on?'Normale Ansicht':'Vollbild';
+  if(was!==on){dispatchEvent(new Event('resize'));CFG.onFull&&CFG.onFull(on)}}
+function lfFs(){try{const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen&&lfMQ.matches)d.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}catch(e){}}
+G.play=v=>{v=!!v;if(v===lfPlay)return;lfPlay=v;if(v&&lfMQ.matches&&!load('nofull',false))lfFs();lfUpd()};
+$('lfBtn').onclick=e=>{e.stopPropagation();const on=G.lfull();save('nofull',on);G.beep(600,.06,'triangle');if(!on)lfFs();lfUpd()};
+lfMQ.addEventListener?lfMQ.addEventListener('change',lfUpd):lfMQ.addListener(lfUpd);
 function newGame(){$('winDlg').classList.remove('show');$('hand').classList.remove('show');G.busy=false;G.turn=0;GAME.start();G.drawScore()}
 const LEV=15;
 const BUNT=['#ff6b6b','#ffd93d','#6bcb77','#4d96ff','#c77dff','#ff9f45'],NEON=['#00f0ff','#ff2bd6','#39ff88'];
@@ -824,7 +856,7 @@ const inv=(new URLSearchParams(location.search).get('raum')||'');
 if(inv||G.load('room',null)){if(inv)dlg.classList.add('show');init()}
 }
 
-drawWho();applyLook();newGame();
+drawWho();applyLook();newGame();lfUpd();
 /* Spielanleitung (❓ + Einstellungen): nur wenn das Spiel eine hat; öffnet nie automatisch (Seb 2026-12-16) */
 {const h=$('helpDlg'),b=$('helpBtn');if(h){b.hidden=false;const L=(window.I18N&&I18N.lang)||'de';
   for(const x of h.querySelectorAll('[data-hl]'))x.hidden=x.dataset.hl!==(h.querySelector(`[data-hl="${L}"]`)?L:'de');

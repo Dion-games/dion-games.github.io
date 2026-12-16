@@ -117,6 +117,17 @@ html.cyber small{color:var(--dim)}
 html.cyber .hand{background:#050607}
 html.cyber .hand h2{font-family:Orbitron,sans-serif;color:var(--sun);text-transform:uppercase}
 @keyframes glitch{0%,92%,100%{transform:none}93%{transform:translate(2px,-1px) skewX(-6deg)}95%{transform:translate(-3px,1px)}97%{transform:translate(1px,0) skewX(4deg)}}
+/* Querformat-Vollbild (Seb 2026-12-16): Spiel mit CFG.lfull füllt beim Spielen quer den ganzen Bildschirm, Kopfzeile ausgeblendet, Umschalter ⛶/🗗 (Key <key>-nofull) */
+#lfBtn{position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));z-index:30;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;background:rgba(20,32,74,.5);color:#fff;font-size:20px;line-height:1;display:none;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+body.lfok #lfBtn{display:grid}
+html.cyber #lfBtn{border-radius:3px;background:rgba(0,0,0,.6);box-shadow:0 0 0 1px #00f0ff88,0 0 12px #00f0ff44}
+body.lfull{overflow:hidden}
+body.lfull header{position:fixed;left:0;right:0;top:auto;bottom:max(8px,env(safe-area-inset-bottom));z-index:20;pointer-events:none;padding:0;margin:0;max-width:none;width:auto}
+body.lfull header .top,body.lfull header .who,body.lfull header .score{display:none!important}
+body.lfull .status{font-size:15px!important;min-height:0;margin:0 auto;padding:2px 12px;width:max-content;max-width:56vw;border-radius:12px;background:rgba(20,32,74,.5);text-shadow:0 1px 2px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.lfull .status:empty{display:none}
+html.cyber body.lfull .status{border-radius:2px;background:rgba(0,0,0,.6);font-size:13px!important}
+body.lfull main{position:fixed;inset:0;max-width:none;width:auto;margin:0;padding:0;display:block}
 main{justify-content:flex-start;padding-top:2px}
 .wr{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
 .board{position:relative;width:min(100%,520px);aspect-ratio:4/3;max-height:calc(100svh - 430px);min-height:220px;border-radius:20px;overflow:hidden;box-shadow:0 5px 0 rgba(0,0,0,.2);touch-action:none}
@@ -156,6 +167,21 @@ html.cyber .sl input[type=range]{accent-color:var(--sun)}
 html.cyber .ob{background:#0d0f12;border-radius:0;box-shadow:0 0 0 2px var(--sun)}
 html.cyber .ob b{font-family:Orbitron,sans-serif;color:var(--sun);text-transform:uppercase;font-size:17px}
 html.cyber .ov{background:rgba(0,0,0,.55)}
+
+/* Querformat-Vollbild: Spielfeld groß, Steuerknöpfe links/rechts daneben, Werkstatt ausgeblendet */
+body.lfull .wr{position:fixed;inset:0;display:block;max-width:none}
+body.lfull .board{position:fixed;top:0;bottom:0;left:env(safe-area-inset-left);right:env(safe-area-inset-right);width:auto;max-height:none;min-height:0;aspect-ratio:auto;border-radius:0;box-shadow:none}
+body.lfull .ws{display:none}
+body.lfull .pads{position:fixed;inset:auto 0 0 0;width:auto;pointer-events:none;z-index:6}
+body.lfull .pads button{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));width:72px;height:72px;min-height:0;padding:0;flex:none;pointer-events:auto;opacity:.82;border-radius:50%;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+body.lfull #kL{left:max(12px,env(safe-area-inset-left))}
+body.lfull #kR{left:calc(max(12px,env(safe-area-inset-left)) + 84px)}
+body.lfull #kJ{right:max(12px,env(safe-area-inset-right));width:96px;height:96px;font-size:18px}
+html.cyber body.lfull .pads button{border-radius:4px}
+body.lfull #lfBtn{bottom:auto;top:max(6px,env(safe-area-inset-top))}
+body.lfull header{top:max(6px,env(safe-area-inset-top));bottom:auto}
+body.lfull .pads button{width:64px;height:64px}
+body.lfull #kR{left:calc(max(12px,env(safe-area-inset-left)) + 74px)}
 
 /* ===== Online-Kern ===== */
 [hidden]{display:none!important}
@@ -302,6 +328,8 @@ html.cyber .dh{font-family:Orbitron,sans-serif;color:var(--sun);text-transform:u
 
 </main>
 
+<button id="lfBtn" aria-label="Vollbild umschalten" title="Vollbild">⛶</button>
+
 <div class="dlg" id="setDlg"><div class="box">
   <h2>Einstellungen</h2>
   <div class="set" id="setList"></div>
@@ -341,7 +369,7 @@ html.cyber .dh{font-family:Orbitron,sans-serif;color:var(--sun);text-transform:u
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CFG={key:'lab',lb:'high',solo:true,always:true,
+const CFG={key:'lab',lfull:true,lb:'high',solo:true,always:true,
  fmt:(s)=>s+' 🪙',lbNote:'Münzen in 60 Sekunden – mit deinen eigenen Regeln! (Gegner berühren = −3 🪙)',
  mark:i=>i===0?'🟥':'🟦',scoreExtra:()=>window.__lbExtra?window.__lbExtra():'',winDelay:900};
 const K=CFG.key;
@@ -451,6 +479,16 @@ $('again').onclick=()=>{$('winDlg').classList.remove('show');newGame()};
 $('winClose').onclick=()=>{$('winDlg').classList.remove('show');G.beep(500,.06,'triangle');CFG.onClose&&CFG.onClose()};
 $('newBtn').onclick=()=>newGame();
 addEventListener('keydown',e=>{if(e.key==='Escape')for(const d of ['setDlg','nameDlg','lbDlg'])$(d).classList.remove('show')});
+/* Querformat-Vollbild: Spiel ruft G.play(true) beim Spielen, G.play(false) im Menü (oder CFG.lfull='always') */
+const lfMQ=matchMedia('(orientation:landscape) and (max-height:560px)');let lfPlay=false;
+G.lfull=()=>document.body.classList.contains('lfull');
+function lfUpd(){if(!CFG.lfull)return;const b=document.body,ok=lfMQ.matches&&(CFG.lfull==='always'||lfPlay),on=ok&&!load('nofull',false),was=b.classList.contains('lfull');
+  b.classList.toggle('lfok',ok);b.classList.toggle('lfull',on);const x=$('lfBtn');x.textContent=on?'🗗':'⛶';x.title=on?'Normale Ansicht':'Vollbild';
+  if(was!==on){dispatchEvent(new Event('resize'));CFG.onFull&&CFG.onFull(on)}}
+function lfFs(){try{const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen&&lfMQ.matches)d.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}catch(e){}}
+G.play=v=>{v=!!v;if(v===lfPlay)return;lfPlay=v;if(v&&lfMQ.matches&&!load('nofull',false))lfFs();lfUpd()};
+$('lfBtn').onclick=e=>{e.stopPropagation();const on=G.lfull();save('nofull',on);G.beep(600,.06,'triangle');if(!on)lfFs();lfUpd()};
+lfMQ.addEventListener?lfMQ.addEventListener('change',lfUpd):lfMQ.addListener(lfUpd);
 function newGame(){$('winDlg').classList.remove('show');$('hand').classList.remove('show');G.busy=false;G.turn=0;GAME.start();G.drawScore()}
 /* ---------- Regeln (das, was Dion verändert) ---------- */
 const DEF={schwerkraft:1800,sprungkraft:700,tempo:240,groesse:1,gegner:3,gegnerTempo:70,muenzen:6,doppelsprung:true,zeit:60,spielerFarbe:'#ff4f8b',himmelFarbe:'#8fd3ff'};
@@ -577,10 +615,10 @@ $('pP').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)
 for(const[t,p]of[['tbS','pS'],['tbC','pC'],['tbP','pP']])$(t).addEventListener('click',()=>{for(const[a,b]of[['tbS','pS'],['tbC','pC'],['tbP','pP']]){$(a).classList.toggle('on',a===t);$(b).hidden=b!==p}});
 /* ---------- Ablauf ---------- */
 function overlay(h){const o=$('ov');o.innerHTML=h;o.classList.toggle('show',!!h)}
-function readyView(){state='ready';reset();
+function readyView(){G.play(false);state='ready';reset();
   overlay(`<div class="ob"><b>${G.players===2?`${esc(G.name(turn))} ist dran!`:'Spielwerkstatt'}</b><small>Sammle in ${rules.zeit} s so viele Münzen wie möglich. Auf Gegner springen = +1, berühren = −3.<br>Unten kannst du die Regeln ändern – auch während des Spiels!</small><button class="go" id="goBtn">▶ Los!</button></div>`);
   G.status(isDefault()?'Tipp: Öffne „💻 Code“ und ändere die Schwerkraft!':'Du spielst mit deinen eigenen Regeln 🛠')}
-$('ov').addEventListener('click',e=>{if(e.target.closest('#goBtn')){overlay('');state='run';G.beep(880,.1,'triangle')}else if(e.target.closest('#nx')){turn=1;G.setTurn(1);readyView()}});
+$('ov').addEventListener('click',e=>{if(e.target.closest('#goBtn')){overlay('');G.play(true);state='run';G.beep(880,.1,'triangle')}else if(e.target.closest('#nx')){turn=1;G.setTurn(1);readyView()}});
 window.__lbExtra=()=>isDefault()?'':'<div class="pl">🛠 eigene Regeln</div>';
 window.__labDbg=()=>({rules,state,score,P});
 CFG.onLook=()=>{};
@@ -849,7 +887,7 @@ const inv=(new URLSearchParams(location.search).get('raum')||'');
 if(inv||G.load('room',null)){if(inv)dlg.classList.add('show');init()}
 }
 
-drawWho();applyLook();newGame();
+drawWho();applyLook();newGame();lfUpd();
 /* Spielanleitung (❓ + Einstellungen): nur wenn das Spiel eine hat; öffnet nie automatisch (Seb 2026-12-16) */
 {const h=$('helpDlg'),b=$('helpBtn');if(h){b.hidden=false;const L=(window.I18N&&I18N.lang)||'de';
   for(const x of h.querySelectorAll('[data-hl]'))x.hidden=x.dataset.hl!==(h.querySelector(`[data-hl="${L}"]`)?L:'de');

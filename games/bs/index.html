@@ -117,6 +117,17 @@ html.cyber small{color:var(--dim)}
 html.cyber .hand{background:#050607}
 html.cyber .hand h2{font-family:Orbitron,sans-serif;color:var(--sun);text-transform:uppercase}
 @keyframes glitch{0%,92%,100%{transform:none}93%{transform:translate(2px,-1px) skewX(-6deg)}95%{transform:translate(-3px,1px)}97%{transform:translate(1px,0) skewX(4deg)}}
+/* Querformat-Vollbild (Seb 2026-12-16): Spiel mit CFG.lfull füllt beim Spielen quer den ganzen Bildschirm, Kopfzeile ausgeblendet, Umschalter ⛶/🗗 (Key <key>-nofull) */
+#lfBtn{position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));z-index:30;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;background:rgba(20,32,74,.5);color:#fff;font-size:20px;line-height:1;display:none;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+body.lfok #lfBtn{display:grid}
+html.cyber #lfBtn{border-radius:3px;background:rgba(0,0,0,.6);box-shadow:0 0 0 1px #00f0ff88,0 0 12px #00f0ff44}
+body.lfull{overflow:hidden}
+body.lfull header{position:fixed;left:0;right:0;top:auto;bottom:max(8px,env(safe-area-inset-bottom));z-index:20;pointer-events:none;padding:0;margin:0;max-width:none;width:auto}
+body.lfull header .top,body.lfull header .who,body.lfull header .score{display:none!important}
+body.lfull .status{font-size:15px!important;min-height:0;margin:0 auto;padding:2px 12px;width:max-content;max-width:56vw;border-radius:12px;background:rgba(20,32,74,.5);text-shadow:0 1px 2px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.lfull .status:empty{display:none}
+html.cyber body.lfull .status{border-radius:2px;background:rgba(0,0,0,.6);font-size:13px!important}
+body.lfull main{position:fixed;inset:0;max-width:none;width:auto;margin:0;padding:0;display:block}
 main{justify-content:flex-start}
 .bs{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
 @media (min-aspect-ratio:5/4){.bs{flex-direction:row;justify-content:center;align-items:center;gap:24px}}
@@ -216,6 +227,10 @@ html.cyber .mini i.m::after{background:var(--sun)}
 html.cyber .boom{background:radial-gradient(circle,#fff 0 15%,#ff2bd6 40%,rgba(0,240,255,0) 70%)}
 html.cyber .ball{background:radial-gradient(circle at 35% 30%,#fff,#00f0ff 60%);box-shadow:0 0 14px #00f0ff}
 
+/* Querformat-Vollbild: großes Meer in voller Höhe */
+body.lfull .bs{position:fixed;inset:0;flex-direction:row;justify-content:center;align-items:center;gap:20px;padding:4px max(10px,env(safe-area-inset-right)) 4px max(10px,env(safe-area-inset-left))}
+body.lfull .big,body.lfull .plane{--W:min(58vw,calc((100dvh - 96px) * 1.2),560px)}
+
 </style>
 </head>
 <body>
@@ -257,6 +272,8 @@ html.cyber .ball{background:radial-gradient(circle at 35% 30%,#fff,#00f0ff 60%);
 
 </main>
 
+<button id="lfBtn" aria-label="Vollbild umschalten" title="Vollbild">⛶</button>
+
 <div class="dlg" id="setDlg"><div class="box">
   <h2>Einstellungen</h2>
   <div class="set" id="setList"></div>
@@ -294,7 +311,7 @@ html.cyber .ball{background:radial-gradient(circle at 35% 30%,#fff,#00f0ff 60%);
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CFG={key:'bs',lb:'low',segs:[{id:'lvl',label:'Computer',opts:[[1,'😊 Leicht'],[2,'😎 Mittel'],[3,'🧠 Schwer']],def:2}],
+const CFG={key:'bs',lfull:'always',lb:'low',segs:[{id:'lvl',label:'Computer',opts:[[1,'😊 Leicht'],[2,'😎 Mittel'],[3,'🧠 Schwer']],def:2}],
  fmt:(s,m)=>s+' Schüsse',lbNote:'Weniger Schüsse sind besser. Zählt Siege gegen den Computer im 1-Spieler-Modus.',
  scoreExtra:()=>window.__bsExtra?window.__bsExtra():'',loseText:'Der Computer hat gewonnen! 🤖',winDelay:1600};
 const K=CFG.key;
@@ -404,6 +421,16 @@ $('again').onclick=()=>{$('winDlg').classList.remove('show');newGame()};
 $('winClose').onclick=()=>{$('winDlg').classList.remove('show');G.beep(500,.06,'triangle');CFG.onClose&&CFG.onClose()};
 $('newBtn').onclick=()=>newGame();
 addEventListener('keydown',e=>{if(e.key==='Escape')for(const d of ['setDlg','nameDlg','lbDlg'])$(d).classList.remove('show')});
+/* Querformat-Vollbild: Spiel ruft G.play(true) beim Spielen, G.play(false) im Menü (oder CFG.lfull='always') */
+const lfMQ=matchMedia('(orientation:landscape) and (max-height:560px)');let lfPlay=false;
+G.lfull=()=>document.body.classList.contains('lfull');
+function lfUpd(){if(!CFG.lfull)return;const b=document.body,ok=lfMQ.matches&&(CFG.lfull==='always'||lfPlay),on=ok&&!load('nofull',false),was=b.classList.contains('lfull');
+  b.classList.toggle('lfok',ok);b.classList.toggle('lfull',on);const x=$('lfBtn');x.textContent=on?'🗗':'⛶';x.title=on?'Normale Ansicht':'Vollbild';
+  if(was!==on){dispatchEvent(new Event('resize'));CFG.onFull&&CFG.onFull(on)}}
+function lfFs(){try{const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen&&lfMQ.matches)d.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}catch(e){}}
+G.play=v=>{v=!!v;if(v===lfPlay)return;lfPlay=v;if(v&&lfMQ.matches&&!load('nofull',false))lfFs();lfUpd()};
+$('lfBtn').onclick=e=>{e.stopPropagation();const on=G.lfull();save('nofull',on);G.beep(600,.06,'triangle');if(!on)lfFs();lfUpd()};
+lfMQ.addEventListener?lfMQ.addEventListener('change',lfUpd):lfMQ.addListener(lfUpd);
 function newGame(){$('winDlg').classList.remove('show');$('hand').classList.remove('show');G.busy=false;G.turn=0;GAME.start();G.drawScore()}
 const N=8,LENS=[4,3,3,2,2];
 const COLS=['#ff4f8b','#ffcc1f','#2fd6a3','#ff7a1a','#9b6bff'];
@@ -586,7 +613,7 @@ const GAME={start(){
   else{G.status('Stell deine Flotte auf ⚓')}
 }};
 
-drawWho();applyLook();newGame();
+drawWho();applyLook();newGame();lfUpd();
 /* Spielanleitung (❓ + Einstellungen): nur wenn das Spiel eine hat; öffnet nie automatisch (Seb 2026-12-16) */
 {const h=$('helpDlg'),b=$('helpBtn');if(h){b.hidden=false;const L=(window.I18N&&I18N.lang)||'de';
   for(const x of h.querySelectorAll('[data-hl]'))x.hidden=x.dataset.hl!==(h.querySelector(`[data-hl="${L}"]`)?L:'de');

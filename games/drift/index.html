@@ -117,6 +117,17 @@ html.cyber small{color:var(--dim)}
 html.cyber .hand{background:#050607}
 html.cyber .hand h2{font-family:Orbitron,sans-serif;color:var(--sun);text-transform:uppercase}
 @keyframes glitch{0%,92%,100%{transform:none}93%{transform:translate(2px,-1px) skewX(-6deg)}95%{transform:translate(-3px,1px)}97%{transform:translate(1px,0) skewX(4deg)}}
+/* Querformat-Vollbild (Seb 2026-12-16): Spiel mit CFG.lfull füllt beim Spielen quer den ganzen Bildschirm, Kopfzeile ausgeblendet, Umschalter ⛶/🗗 (Key <key>-nofull) */
+#lfBtn{position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));z-index:30;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;background:rgba(20,32,74,.5);color:#fff;font-size:20px;line-height:1;display:none;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+body.lfok #lfBtn{display:grid}
+html.cyber #lfBtn{border-radius:3px;background:rgba(0,0,0,.6);box-shadow:0 0 0 1px #00f0ff88,0 0 12px #00f0ff44}
+body.lfull{overflow:hidden}
+body.lfull header{position:fixed;left:0;right:0;top:auto;bottom:max(8px,env(safe-area-inset-bottom));z-index:20;pointer-events:none;padding:0;margin:0;max-width:none;width:auto}
+body.lfull header .top,body.lfull header .who,body.lfull header .score{display:none!important}
+body.lfull .status{font-size:15px!important;min-height:0;margin:0 auto;padding:2px 12px;width:max-content;max-width:56vw;border-radius:12px;background:rgba(20,32,74,.5);text-shadow:0 1px 2px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.lfull .status:empty{display:none}
+html.cyber body.lfull .status{border-radius:2px;background:rgba(0,0,0,.6);font-size:13px!important}
+body.lfull main{position:fixed;inset:0;max-width:none;width:auto;margin:0;padding:0;display:block}
 main{justify-content:flex-start;padding-top:4px}
 .wr{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
 .hud{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;min-height:32px}
@@ -149,6 +160,14 @@ html.cyber .cd{font-family:Orbitron,sans-serif;color:var(--sun);text-shadow:0 0 
 html.cyber .pads span{border-radius:0;background:rgba(0,240,255,.12);box-shadow:inset 0 0 0 1px #00f0ff66}
 html.cyber .pads span.on{background:var(--sun);color:#000}
 html.cyber .hint{font-family:Rajdhani,sans-serif;color:var(--dim)}
+
+/* Querformat-Vollbild beim Fahren */
+body.lfull .wr{position:fixed;inset:0;display:block;max-width:none}
+body.lfull .board{position:fixed;top:0;bottom:0;left:env(safe-area-inset-left);right:env(safe-area-inset-right);width:auto;min-width:0;aspect-ratio:auto;border-radius:0;box-shadow:none}
+body.lfull .hud{position:fixed;top:6px;left:0;right:0;z-index:5;pointer-events:none;min-height:0}
+body.lfull .hud span{font-size:14px;padding:2px 10px;opacity:.92}
+body.lfull .hint{display:none}
+body.lfull #lfBtn{bottom:auto;top:max(6px,env(safe-area-inset-top));right:auto;left:max(8px,env(safe-area-inset-left))}
 
 /* ===== Online-Kern ===== */
 [hidden]{display:none!important}
@@ -294,6 +313,8 @@ html.cyber .dh{font-family:Orbitron,sans-serif;color:var(--sun);text-transform:u
 
 </main>
 
+<button id="lfBtn" aria-label="Vollbild umschalten" title="Vollbild">⛶</button>
+
 <div class="dlg" id="setDlg"><div class="box">
   <h2>Einstellungen</h2>
   <div class="set" id="setList"></div>
@@ -333,7 +354,7 @@ html.cyber .dh{font-family:Orbitron,sans-serif;color:var(--sun);text-transform:u
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CFG={key:'drift',lb:'low',solo:true,always:true,
+const CFG={key:'drift',lfull:true,lb:'low',solo:true,always:true,
  segs:[{id:'track',label:'Strecke',opts:[[0,'🟢 Oval'],[1,'🟡 Stadtkurs'],[2,'🔴 Schlange']],def:0},{id:'laps',label:'Runden',opts:[[2,'2'],[3,'3'],[5,'5']],def:3}],
  fmt:(s)=>s.toFixed(2)+' s',lbSub:()=>window.__drSub?window.__drSub():'',lbSubName:()=>window.__drSubName?window.__drSubName():'',
  lbNote:'Gesamtzeit für alle Runden – kleiner ist besser. Jede Strecke und Rundenzahl hat eine eigene Liste.',
@@ -445,6 +466,16 @@ $('again').onclick=()=>{$('winDlg').classList.remove('show');newGame()};
 $('winClose').onclick=()=>{$('winDlg').classList.remove('show');G.beep(500,.06,'triangle');CFG.onClose&&CFG.onClose()};
 $('newBtn').onclick=()=>newGame();
 addEventListener('keydown',e=>{if(e.key==='Escape')for(const d of ['setDlg','nameDlg','lbDlg'])$(d).classList.remove('show')});
+/* Querformat-Vollbild: Spiel ruft G.play(true) beim Spielen, G.play(false) im Menü (oder CFG.lfull='always') */
+const lfMQ=matchMedia('(orientation:landscape) and (max-height:560px)');let lfPlay=false;
+G.lfull=()=>document.body.classList.contains('lfull');
+function lfUpd(){if(!CFG.lfull)return;const b=document.body,ok=lfMQ.matches&&(CFG.lfull==='always'||lfPlay),on=ok&&!load('nofull',false),was=b.classList.contains('lfull');
+  b.classList.toggle('lfok',ok);b.classList.toggle('lfull',on);const x=$('lfBtn');x.textContent=on?'🗗':'⛶';x.title=on?'Normale Ansicht':'Vollbild';
+  if(was!==on){dispatchEvent(new Event('resize'));CFG.onFull&&CFG.onFull(on)}}
+function lfFs(){try{const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen&&lfMQ.matches)d.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}catch(e){}}
+G.play=v=>{v=!!v;if(v===lfPlay)return;lfPlay=v;if(v&&lfMQ.matches&&!load('nofull',false))lfFs();lfUpd()};
+$('lfBtn').onclick=e=>{e.stopPropagation();const on=G.lfull();save('nofull',on);G.beep(600,.06,'triangle');if(!on)lfFs();lfUpd()};
+lfMQ.addEventListener?lfMQ.addEventListener('change',lfUpd):lfMQ.addListener(lfUpd);
 function newGame(){$('winDlg').classList.remove('show');$('hand').classList.remove('show');G.busy=false;G.turn=0;GAME.start();G.drawScore()}
 /* ---------- Strecken ---------- */
 const W=900,H=1300,HW=50;
@@ -576,8 +607,9 @@ function drawCar(x,y,h,col,alpha,cy,glow){
 let cam={x:450,y:650};
 function draw(){
   const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);
-  if(cv.width!==Math.round(r.width*dpr)){cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr)}
-  const sc=cv.width/400,vw=400,vh=cv.height/sc;
+  if(cv.width!==Math.round(r.width*dpr)||cv.height!==Math.round(r.height*dpr)){cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr)}
+  /* Querformat-Vollbild: breiterer Ausschnitt (760 statt 400) */
+  const wide=G.lfull()&&cv.width>cv.height,vw=wide?Math.min(760,cv.width/cv.height*420):400,sc=cv.width/vw,vh=cv.height/sc;
   const tx=car.x+car.vx*.35,ty=car.y+car.vy*.35-40;
   cam.x+=(tx-cam.x)*.12;cam.y+=(ty-cam.y)*.12;
   const cx=Math.max(vw/2,Math.min(W-vw/2,cam.x)),cy0=Math.max(vh/2,Math.min(H-vh/2,cam.y));
@@ -591,11 +623,11 @@ function draw(){
       ctx.fillStyle=cy?'#fff':'#14204a';ctx.globalAlpha=.7;ctx.font='700 11px sans-serif';ctx.textAlign='center';ctx.fillText('👻 '+ghostName,gx,gy-18);ctx.globalAlpha=1}}
   drawCar(car.x,car.y,car.h,turn===0?(cy?'#ff2bd6':'#ff4f8b'):(cy?'#00f0ff':'#2f6df6'),1,cy,true);
   // Minikarte
-  ctx.setTransform(sc,0,0,sc,0,0);const mw=70,ms=mw/W,mx=400-mw-8,my=8;
+  ctx.setTransform(sc,0,0,sc,0,0);const mw=70,ms=mw/W,mx=vw-mw-8,my=8;
   ctx.fillStyle=cy?'rgba(0,0,0,.6)':'rgba(255,255,255,.55)';ctx.fillRect(mx-4,my-4,mw+8,H*ms+8);
   ctx.strokeStyle=cy?'#00f0ff':'#14204a';ctx.lineWidth=2.5;ctx.beginPath();TR.forEach((p,i)=>i?ctx.lineTo(mx+p[0]*ms,my+p[1]*ms):ctx.moveTo(mx+p[0]*ms,my+p[1]*ms));ctx.closePath();ctx.stroke();
   ctx.fillStyle=turn===0?'#ff4f8b':'#2f6df6';ctx.beginPath();ctx.arc(mx+car.x*ms,my+car.y*ms,3.5,0,7);ctx.fill();
-  if(wrongT>.6&&state==='race'){ctx.fillStyle='rgba(255,71,87,.9)';ctx.fillRect(100,vh*.32,200,36);ctx.fillStyle='#fff';ctx.font='800 18px sans-serif';ctx.textAlign='center';ctx.fillText('⚠ Falsche Richtung!',200,vh*.32+24)}
+  if(wrongT>.6&&state==='race'){ctx.fillStyle='rgba(255,71,87,.9)';ctx.fillRect(vw/2-100,vh*.32,200,36);ctx.fillStyle='#fff';ctx.font='800 18px sans-serif';ctx.textAlign='center';ctx.fillText('⚠ Falsche Richtung!',vw/2,vh*.32+24)}
 }
 function hud(){
   const el=state==='race'||state==='done'?tNow:0,cur=state==='race'?tNow-lapStart:0,bl=lapTimes.length?Math.min(...lapTimes):null;
@@ -616,13 +648,13 @@ function loop(){
   requestAnimationFrame(f);
 }
 function readyView(){
-  state='ready';pickGhost();placeCar();hud();G.drawScore();
+  G.play(false);state='ready';pickGhost();placeCar();hud();G.drawScore();
   const P=G.players,tn=TRACKS[G.opt('track')].n;
   overlay(`<div class="ob"><b>${P===2?`${esc(G.name(turn))} fährt!`:`${tn} · ${laps} Runden`}</b><small>Das Auto gibt selbst Gas. Tippe links oder rechts zum Lenken. In engen Kurven früh einlenken und driften. Beide Seiten = Bremse.${ghost?`<br>👻 Geisterwagen: ${esc(ghostName)}`:''}</small><button class="go" id="goBtn">▶ Start</button></div>`);
   G.status(P===2?`${G.name(turn)} ist dran – wer ist schneller?`:`Strecke ${tn}: Fahr eine Bestzeit!`);
 }
 $('ov').addEventListener('click',e=>{
-  if(e.target.closest('#goBtn')){overlay('');state='count';cdT=3;loop.n=null;engineOn();G.status('Achtung …')}
+  if(e.target.closest('#goBtn')){overlay('');G.play(true);state='count';cdT=3;loop.n=null;engineOn();G.status('Achtung …')}
   else if(e.target.closest('#nextBtn')){turn=1;G.setTurn(1);readyView()}
 });
 function lapTable(){const bl=Math.min(...lapTimes);return`<table>${lapTimes.map((t,i)=>`<tr class="${t===bl?'bl':''}"><td>Runde ${i+1}</td><td>${t.toFixed(2)} s</td></tr>`).join('')}</table>`}
@@ -910,7 +942,7 @@ const inv=(new URLSearchParams(location.search).get('raum')||'');
 if(inv||G.load('room',null)){if(inv)dlg.classList.add('show');init()}
 }
 
-drawWho();applyLook();newGame();
+drawWho();applyLook();newGame();lfUpd();
 /* Spielanleitung (❓ + Einstellungen): nur wenn das Spiel eine hat; öffnet nie automatisch (Seb 2026-12-16) */
 {const h=$('helpDlg'),b=$('helpBtn');if(h){b.hidden=false;const L=(window.I18N&&I18N.lang)||'de';
   for(const x of h.querySelectorAll('[data-hl]'))x.hidden=x.dataset.hl!==(h.querySelector(`[data-hl="${L}"]`)?L:'de');

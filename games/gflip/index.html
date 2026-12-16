@@ -117,6 +117,17 @@ html.cyber small{color:var(--dim)}
 html.cyber .hand{background:#050607}
 html.cyber .hand h2{font-family:Orbitron,sans-serif;color:var(--sun);text-transform:uppercase}
 @keyframes glitch{0%,92%,100%{transform:none}93%{transform:translate(2px,-1px) skewX(-6deg)}95%{transform:translate(-3px,1px)}97%{transform:translate(1px,0) skewX(4deg)}}
+/* Querformat-Vollbild (Seb 2026-12-16): Spiel mit CFG.lfull füllt beim Spielen quer den ganzen Bildschirm, Kopfzeile ausgeblendet, Umschalter ⛶/🗗 (Key <key>-nofull) */
+#lfBtn{position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));z-index:30;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;background:rgba(20,32,74,.5);color:#fff;font-size:20px;line-height:1;display:none;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+body.lfok #lfBtn{display:grid}
+html.cyber #lfBtn{border-radius:3px;background:rgba(0,0,0,.6);box-shadow:0 0 0 1px #00f0ff88,0 0 12px #00f0ff44}
+body.lfull{overflow:hidden}
+body.lfull header{position:fixed;left:0;right:0;top:auto;bottom:max(8px,env(safe-area-inset-bottom));z-index:20;pointer-events:none;padding:0;margin:0;max-width:none;width:auto}
+body.lfull header .top,body.lfull header .who,body.lfull header .score{display:none!important}
+body.lfull .status{font-size:15px!important;min-height:0;margin:0 auto;padding:2px 12px;width:max-content;max-width:56vw;border-radius:12px;background:rgba(20,32,74,.5);text-shadow:0 1px 2px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.lfull .status:empty{display:none}
+html.cyber body.lfull .status{border-radius:2px;background:rgba(0,0,0,.6);font-size:13px!important}
+body.lfull main{position:fixed;inset:0;max-width:none;width:auto;margin:0;padding:0;display:block}
 main{justify-content:flex-start;padding-top:4px}
 .wr{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
 .board{position:relative;width:min(100%,460px,calc((100vh - 220px) * .7143));min-width:260px;aspect-ratio:400/560;border-radius:24px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.2);touch-action:none;user-select:none;-webkit-user-select:none}
@@ -135,6 +146,11 @@ html.cyber .ob b{font-family:Orbitron,sans-serif;color:var(--sun);text-transform
 html.cyber .ob .go{border-radius:0;box-shadow:0 0 18px #39ff8866;font-family:Orbitron,sans-serif;font-size:16px}
 html.cyber .ov{background:rgba(0,0,0,.5)}
 html.cyber .hint{color:var(--dim)}
+
+/* Querformat-Vollbild beim Spielen */
+body.lfull .wr{position:fixed;inset:0;display:block;max-width:none}
+body.lfull .board{position:fixed;top:0;bottom:0;left:env(safe-area-inset-left);right:env(safe-area-inset-right);width:auto;min-width:0;aspect-ratio:auto;border-radius:0;box-shadow:none}
+body.lfull .hint{display:none}
 
 /* ===== Online-Kern ===== */
 [hidden]{display:none!important}
@@ -278,6 +294,8 @@ html.cyber .dh{font-family:Orbitron,sans-serif;color:var(--sun);text-transform:u
 
 </main>
 
+<button id="lfBtn" aria-label="Vollbild umschalten" title="Vollbild">⛶</button>
+
 <div class="dlg" id="setDlg"><div class="box">
   <h2>Einstellungen</h2>
   <div class="set" id="setList"></div>
@@ -317,7 +335,7 @@ html.cyber .dh{font-family:Orbitron,sans-serif;color:var(--sun);text-transform:u
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CFG={key:'gflip',lb:'high',solo:true,always:true,
+const CFG={key:'gflip',lfull:true,lb:'high',solo:true,always:true,
  segs:[{id:'spd',label:'Start-Tempo',opts:[[0.85,'🙂 Normal'],[1,'⚡ Schnell'],[1.15,'🔥 Irre']],def:0.85}],
  fmt:(s)=>s+' m',lbNote:'Meter bis zum Crash. Kristalle zählen +10 m.',
  mark:i=>i===0?'🟪':'🟦',scoreExtra:()=>window.__gfExtra?window.__gfExtra():'',winDelay:900};
@@ -428,9 +446,19 @@ $('again').onclick=()=>{$('winDlg').classList.remove('show');newGame()};
 $('winClose').onclick=()=>{$('winDlg').classList.remove('show');G.beep(500,.06,'triangle');CFG.onClose&&CFG.onClose()};
 $('newBtn').onclick=()=>newGame();
 addEventListener('keydown',e=>{if(e.key==='Escape')for(const d of ['setDlg','nameDlg','lbDlg'])$(d).classList.remove('show')});
+/* Querformat-Vollbild: Spiel ruft G.play(true) beim Spielen, G.play(false) im Menü (oder CFG.lfull='always') */
+const lfMQ=matchMedia('(orientation:landscape) and (max-height:560px)');let lfPlay=false;
+G.lfull=()=>document.body.classList.contains('lfull');
+function lfUpd(){if(!CFG.lfull)return;const b=document.body,ok=lfMQ.matches&&(CFG.lfull==='always'||lfPlay),on=ok&&!load('nofull',false),was=b.classList.contains('lfull');
+  b.classList.toggle('lfok',ok);b.classList.toggle('lfull',on);const x=$('lfBtn');x.textContent=on?'🗗':'⛶';x.title=on?'Normale Ansicht':'Vollbild';
+  if(was!==on){dispatchEvent(new Event('resize'));CFG.onFull&&CFG.onFull(on)}}
+function lfFs(){try{const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen&&lfMQ.matches)d.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}catch(e){}}
+G.play=v=>{v=!!v;if(v===lfPlay)return;lfPlay=v;if(v&&lfMQ.matches&&!load('nofull',false))lfFs();lfUpd()};
+$('lfBtn').onclick=e=>{e.stopPropagation();const on=G.lfull();save('nofull',on);G.beep(600,.06,'triangle');if(!on)lfFs();lfUpd()};
+lfMQ.addEventListener?lfMQ.addEventListener('change',lfUpd):lfMQ.addListener(lfUpd);
 function newGame(){$('winDlg').classList.remove('show');$('hand').classList.remove('show');G.busy=false;G.turn=0;GAME.start();G.drawScore()}
 /* ---------- Welt ---------- */
-const VW=400,VH=560,TOP=96,BOT=464,S=30,CW=20,PX=90,GRAV=2900;
+const VW=400,VW0=400,LF_Y0=30,LF_Y1=530,VH=560,TOP=96,BOT=464,S=30,CW=20,PX=90,GRAV=2900;
 const cv=$('cv'),ctx=cv.getContext('2d');
 let fl,ce,hz,orbs,genCol,reqSafe,hazEnd,p,dist,bonus,state='ready',gen=0,turn=0,res2=[null,null],parts=[],trail=[],lastT=0,flipT=0,shake=0,bestShown=false;
 const spd=d=>(255+Math.min(300,d/36))*G.opt('spd');
@@ -505,10 +533,12 @@ function die(msg){
 /* ---------- Zeichnen ---------- */
 function draw(dt){
   const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);
-  if(cv.width!==Math.round(r.width*dpr)){cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr)}
-  const sc=cv.width/VW,C=G.look()==='cyber',t=performance.now()/1000;
+  if(cv.width!==Math.round(r.width*dpr)||cv.height!==Math.round(r.height*dpr)){cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr)}
+  /* Querformat-Vollbild: breiterer Ausschnitt (VW lokal), oben/unten etwas beschnitten */
+  const wide=G.lfull()&&cv.width/cv.height>VW0/VH,Y0=wide?LF_Y0:0,sc=wide?cv.height/(LF_Y1-LF_Y0):cv.width/VW0,VW=wide?cv.width/sc:VW0,C=G.look()==='cyber',t=performance.now()/1000;
+  if(wide)genTo(Math.floor((dist+VW+200)/CW));
   let sx=0,sy=0;if(shake>0){shake-=dt;sx=R(-6,6)*shake*2;sy=R(-6,6)*shake*2}
-  ctx.setTransform(sc,0,0,sc,sx*sc,sy*sc);
+  ctx.setTransform(sc,0,0,sc,sx*sc,(sy-Y0)*sc);
   // Hintergrund
   if(C){ctx.fillStyle='#050607';ctx.fillRect(-10,-10,VW+20,VH+20);ctx.strokeStyle='#00f0ff18';ctx.lineWidth=1;const o=(dist*.3)%40;for(let x=-o;x<VW;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,VH);ctx.stroke()}for(let y=0;y<VH;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(VW,y);ctx.stroke()}}
   else{const g=ctx.createLinearGradient(0,0,0,VH);g.addColorStop(0,'#5b3fd6');g.addColorStop(.5,'#7c6cf0');g.addColorStop(1,'#46b4f5');ctx.fillStyle=g;ctx.fillRect(-10,-10,VW+20,VH+20);
@@ -542,8 +572,8 @@ function draw(dt){
   ctx.restore();
   // Anzeige
   ctx.font=C?'900 22px Orbitron,sans-serif':'800 26px "Baloo 2",sans-serif';ctx.textAlign='left';ctx.fillStyle=C?'#00f0ff':'#fff';ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=C?0:4;
-  ctx.fillText(`${score()} m`,14,40);ctx.font=C?'600 13px Orbitron,sans-serif':'700 15px "Baloo 2",sans-serif';ctx.globalAlpha=.85;
-  ctx.fillText(G.players===2?`👉 ${G.name(turn)}`:`💎 ${bonus/10}`,14,62);ctx.textAlign='right';ctx.fillText(`⚡ ${(spd(dist)/255).toFixed(1)}×`,VW-14,40);ctx.globalAlpha=1;ctx.shadowBlur=0;
+  ctx.fillText(`${score()} m`,14,40+Y0);ctx.font=C?'600 13px Orbitron,sans-serif':'700 15px "Baloo 2",sans-serif';ctx.globalAlpha=.85;
+  ctx.fillText(G.players===2?`👉 ${G.name(turn)}`:`💎 ${bonus/10}`,14,62+Y0);ctx.textAlign='right';ctx.fillText(`⚡ ${(spd(dist)/255).toFixed(1)}×`,VW-14,40+Y0);ctx.globalAlpha=1;ctx.shadowBlur=0;
 }
 /* ---------- Ablauf ---------- */
 function overlay(h){const o=$('ov');o.innerHTML=h;o.classList.toggle('show',!!h)}
@@ -551,13 +581,13 @@ function loop(){const g=gen;lastT=performance.now();let acc=0;
   const f=now=>{if(g!==gen)return;const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
     if(state==='run'){acc+=dt;while(acc>=1/240){step(1/240);acc-=1/240;if(state!=='run')break}}
     draw(dt);requestAnimationFrame(f)};requestAnimationFrame(f)}
-function readyView(){
+function readyView(){G.play(false);
   state='ready';reset();
   overlay(`<div class="ob"><b>${G.players===2?`${esc(G.name(turn))} ist dran!`:'Gravity-Flip'}</b><small>Du läufst von selbst. Tippe, um die Schwerkraft umzudrehen: vom Boden an die Decke und zurück. Weich Lücken, Stacheln und Sägen aus. 💎 = +10 m</small><button class="go" id="goBtn">▶ Los!</button></div>`);
   G.status(G.players===2?`${G.name(turn)}: Wer kommt weiter?`:'Wie weit kommst du?');
 }
 $('ov').addEventListener('click',e=>{
-  if(e.target.closest('#goBtn')){overlay('');state='run';G.beep(880,.1,'triangle');G.status('Tippen = Schwerkraft drehen!')}
+  if(e.target.closest('#goBtn')){overlay('');G.play(true);state='run';G.beep(880,.1,'triangle');G.status('Tippen = Schwerkraft drehen!')}
   else if(e.target.closest('#nx')){turn=1;G.setTurn(1);readyView()}
 });
 window.__gfExtra=()=>'';
@@ -827,7 +857,7 @@ const inv=(new URLSearchParams(location.search).get('raum')||'');
 if(inv||G.load('room',null)){if(inv)dlg.classList.add('show');init()}
 }
 
-drawWho();applyLook();newGame();
+drawWho();applyLook();newGame();lfUpd();
 /* Spielanleitung (❓ + Einstellungen): nur wenn das Spiel eine hat; öffnet nie automatisch (Seb 2026-12-16) */
 {const h=$('helpDlg'),b=$('helpBtn');if(h){b.hidden=false;const L=(window.I18N&&I18N.lang)||'de';
   for(const x of h.querySelectorAll('[data-hl]'))x.hidden=x.dataset.hl!==(h.querySelector(`[data-hl="${L}"]`)?L:'de');
