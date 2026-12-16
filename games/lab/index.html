@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<script src="../../i18n.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Spielwerkstatt</title>
 <meta name="claude:search" content="Spielwerkstatt: Ein Jump-and-Run, bei dem du die Spielregeln selbst programmierst. Schwerkraft, Sprungkraft, Tempo, Gegner, Münzen und Farben per Regler oder als echten Code ändern und sofort ausprobieren. 60-Sekunden-Münzjagd mit Bestenliste.">
@@ -284,6 +285,8 @@ html.cyber .dh{font-family:Orbitron,sans-serif;color:var(--sun);text-transform:u
 <div class="dlg" id="setDlg"><div class="box">
   <h2>Einstellungen</h2>
   <div class="set" id="setList"></div>
+  <div class="set" data-notr style="margin-top:12px"><span>🌍 Sprache · Language</span><div class="seg" id="langSeg"><button data-l="de">🇩🇪 Deutsch</button><button data-l="en">🇬🇧 English</button></div></div>
+  <script>(()=>{const s=document.getElementById('langSeg');if(!s||!window.I18N)return;for(const b of s.children)b.classList.toggle('on',b.dataset.l===I18N.lang);s.onclick=e=>{const b=e.target.closest('[data-l]');if(b&&b.dataset.l!==I18N.lang)I18N.set(b.dataset.l)}})()</script>
   <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="go" id="setOk">Fertig</button></div>
 </div></div>
 

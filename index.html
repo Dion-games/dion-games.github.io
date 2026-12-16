@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<script src="i18n.js"></script>
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -147,6 +148,7 @@ html.cyber .tiles .wish h2,html.cyber .list .wish h2{font-size:16px}
 html.cyber .game .art::after{border-radius:0;background:#0d0f12;box-shadow:0 0 0 2px #00f0ff}
 .onl{display:inline-flex;align-items:center;gap:6px;margin:2px 0 4px;padding:6px 14px;min-height:44px;border-radius:999px;background:#fff;color:#14204a;font-weight:800;text-decoration:none;box-shadow:0 4px 0 rgba(0,0,0,.15);position:relative;z-index:1}
 html.cyber .onl{border-radius:0;background:#0d0f12;color:#00f0ff;box-shadow:0 0 0 2px #00f0ff;font-family:Orbitron,sans-serif;font-size:13px;text-transform:uppercase}
+.ic.lang{font-size:15px;font-weight:800;padding:6px 10px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -154,6 +156,7 @@ html.cyber .onl{border-radius:0;background:#0d0f12;color:#00f0ff;box-shadow:0 0 
   <div class="sky" id="sky"></div>
   <div class="top">
     <h1>Dions Spiele</h1>
+    <button class="ic lang" id="langBtn" data-notr aria-label="Sprache · Language"></button>
     <button class="ic" id="setBtn" aria-label="Einstellungen">⚙️</button>
   </div>
   <p class="hi" id="hi">Tipp auf ein Spiel und los geht's!</p>
@@ -486,5 +489,6 @@ $('lookSeg').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;look=
 sky();applyLook();
 }
 </script>
+<script>(()=>{const b=document.getElementById('langBtn');b.textContent=I18N.lang==='en'?'🇩🇪 DE':'🇬🇧 EN';b.onclick=()=>I18N.set(I18N.lang==='en'?'de':'en')})()</script>
 </body>
 </html>

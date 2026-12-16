@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<script src="../../i18n.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Elfmeterschießen</title>
 <meta name="claude:search" content="Elfmeterschießen für Kinder: Man wählt einen Fußballclub mit gezeichnetem Wappen, schießt aufs Tor, indem man eine Stelle im Tor antippt, und hält als Torwart die Schüsse des Gegners. Fünf Schüsse pro Team, danach Sudden Death. Gegen den Computer oder zu zweit, mit Jubel, Konfetti und Bestenliste. Auch bekannt als Penalty Shootout.">
@@ -644,6 +645,8 @@ html.cyber .vsline span{border-radius:0;background:#14171b}
 <div class="dlg" id="setDlg"><div class="box">
   <h2>Einstellungen</h2>
   <div class="set" id="setList"></div>
+  <div class="set" data-notr style="margin-top:12px"><span>🌍 Sprache · Language</span><div class="seg" id="langSeg"><button data-l="de">🇩🇪 Deutsch</button><button data-l="en">🇬🇧 English</button></div></div>
+  <script>(()=>{const s=document.getElementById('langSeg');if(!s||!window.I18N)return;for(const b of s.children)b.classList.toggle('on',b.dataset.l===I18N.lang);s.onclick=e=>{const b=e.target.closest('[data-l]');if(b&&b.dataset.l!==I18N.lang)I18N.set(b.dataset.l)}})()</script>
   <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="go" id="setOk">Fertig</button></div>
 </div></div>
 

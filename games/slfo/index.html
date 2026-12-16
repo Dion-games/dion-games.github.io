@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<script src="../../i18n.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Stadt Land Fluss Online</title>
 <meta name="claude:search" content="Stadt Land Fluss online mit Freunden und Familie: Raum aufmachen, Link oder Code schicken, jeder spielt auf seinem Handy. Gemeinsame Auswertung mit Daumen runter, Punkte und Siegertreppchen.">
@@ -323,6 +324,13 @@ html.cyber .opod li{border-radius:0;background:#14171b;font-family:Orbitron,sans
 html.cyber .opod li:first-child{background:#101317;color:var(--sun);box-shadow:inset 0 0 0 2px var(--sun)}
 html.cyber .oans.iv{background:#2a0f22}
 
+.ohost{flex-wrap:wrap}
+.ocatbtn{flex:1 1 100%;display:flex;flex-direction:column;align-items:center;gap:0;line-height:1.15;min-height:56px}
+.ocatbtn small{font-size:13px;font-weight:700;opacity:.8}
+.oedit{cursor:pointer;width:100%;border:0;background:none;font:inherit;color:inherit;padding:0;min-height:0;box-shadow:none}
+.oedit:active{transform:scale(.98)}
+.oedit .oplus{background:transparent;box-shadow:inset 0 0 0 2px var(--soft);font-weight:800}
+
 </style>
 </head>
 <body>
@@ -364,6 +372,8 @@ html.cyber .oans.iv{background:#2a0f22}
 <div class="dlg" id="setDlg"><div class="box">
   <h2>Einstellungen</h2>
   <div class="set" id="setList"></div>
+  <div class="set" data-notr style="margin-top:12px"><span>🌍 Sprache · Language</span><div class="seg" id="langSeg"><button data-l="de">🇩🇪 Deutsch</button><button data-l="en">🇬🇧 English</button></div></div>
+  <script>(()=>{const s=document.getElementById('langSeg');if(!s||!window.I18N)return;for(const b of s.children)b.classList.toggle('on',b.dataset.l===I18N.lang);s.onclick=e=>{const b=e.target.closest('[data-l]');if(b&&b.dataset.l!==I18N.lang)I18N.set(b.dataset.l)}})()</script>
   <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="go" id="setOk">Fertig</button></div>
 </div></div>
 
@@ -818,8 +828,8 @@ function curSettings(){return{R:G.opt('rounds'),T:G.opt('time'),abc:G.opt('abc')
 /* ---------- Lobby-Teil ---------- */
 function lobbyInfo(room,host){const s=room.st;
   return`<div class="osum"><span>⏱ ${s.T?s.T+' s':'ohne Zeit'}</span><span>🔁 ${s.R} ${s.R===1?'Runde':'Runden'}</span><span>${s.abc==='all'?'🧠 Alle Buchstaben':'😊 Leichte Buchstaben'}</span>${s.each?'<span>🎲 Jede Runde neue Kategorien</span>':''}</div>
-  <div class="cats show">${(s.cats||[]).map(c=>`<span class="cc">${ico(c)} ${esc(c)}</span>`).join('')}</div>
-  ${host?'<div class="row ohost"><button class="chip" id="oSet">⚙️ Zeit & Runden</button><button class="chip" id="oCats">✏️ Kategorien</button></div>':'<p class="odim osmall">Zeit, Runden und Kategorien bestimmt der Raum-Chef 👑.</p>'}`}
+  <${host?'button type="button" id="oCatsBox" aria-label="Kategorien ändern"':'div'} class="cats show${host?' oedit':''}">${(s.cats||[]).map(c=>`<span class="cc">${ico(c)} ${esc(c)}</span>`).join('')}${host?'<span class="cc oplus">✏️ ändern</span>':''}</${host?'button':'div'}>
+  ${host?'<div class="row ohost"><button class="go ocatbtn" id="oCats">🤪 Kategorien wählen<small>Anzahl · lustige · Zufall</small></button><button class="chip" id="oSet">⚙️ Zeit & Runden</button></div>':'<p class="odim osmall">Zeit, Runden und Kategorien bestimmt der Raum-Chef 👑.</p>'}`}
 function pushSettings(){if(!ON.code()||!ON.isHost()||ST().ph!=='lobby')return;ON.fb().update(ON.R('st'),curSettings()).catch(()=>{})}
 function startSt(room){const s=curSettings();
   return{st:Object.assign({ph:'spin',g:(room.st.g||0)+1,r:1,L:'',used:'',ws:0,end:0,stopBy:'',stopAt:0},s),g:null}}
@@ -986,7 +996,7 @@ function click(e,t){
   if(t.id==='oNext')return next();
   if(t.id==='oAgain')return again();
   if(t.id==='oSet'){$('setBtn').click();return}
-  if(t.id==='oCats')return openCats();
+  if(t.id==='oCats'||t.id==='oCatsBox')return openCats();
   if(t.id==='oRdy'){const k=KEY(),cur=(RM().players[ME()]||{}).rdy===k;ON.fb().update(ON.R('players/'+ME()),{rdy:cur?'':k}).catch(()=>{});G.beep(cur?400:760,.07,'triangle');G.vibe(15);return}
   if(t.dataset.tip){const c=t.dataset.tip,x=$('ex-'+norm(c));if(x.textContent){x.textContent='';return}
     const l=LIST[c].filter(w=>first(w)===norm(ST().L));x.textContent=l.length?'z. B. '+l.sort(()=>Math.random()-.5).slice(0,4).join(', '):'Hier weiß ich auch keins! 🤔';G.beep(880,.05,'triangle');return}

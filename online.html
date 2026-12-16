@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<script src="i18n.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Online mit Freunden spielen – Dions Spiele</title>
 <link rel="icon" href="icon.svg">
@@ -68,7 +69,7 @@ html.cyber .nerd,html.cyber details{border-color:#2c3138}
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><a class="back" href="./" aria-label="Zurück zu allen Spielen">🏠</a><h1>Online mit Freunden</h1></div>
+  <div class="top"><a class="back" href="./" aria-label="Zurück zu allen Spielen">🏠</a><h1>Online mit Freunden</h1><button class="back lang" id="langBtn" data-notr type="button" style="margin-left:auto;border:0;color:#fff;font:800 15px inherit;padding:0 12px;cursor:pointer"></button></div>
   <p class="lead">Jeder spielt auf seinem eigenen Handy, egal ob er neben dir sitzt oder zu Hause ist. Kein Konto, kein Anmelden: Website auf, Raum aufmachen, Link schicken, fertig. 🚀</p>
 
   <section class="card">
@@ -187,7 +188,129 @@ html.cyber .nerd,html.cyber details{border-color:#2c3138}
   </section>
   <p class="foot">Viel Spaß beim Zocken! 🎮</p>
 </div>
+<template id="enWrap"><div class="wrap" data-notr>
+  <div class="top"><a class="back" href="./" aria-label="Back to all games">🏠</a><h1>Play online with friends</h1><button class="back lang" id="langBtn" data-notr type="button" style="margin-left:auto;border:0;color:#fff;font:800 15px inherit;padding:0 12px;cursor:pointer"></button></div>
+  <p class="lead">Everyone plays on their own phone, whether they're sitting next to you or at home. No account, no sign-in: open the website, open a room, send the link, done. 🚀</p>
+
+  <section class="card">
+    <h2><span class="n">⚡</span> Ready in 30 seconds</h2>
+    <div class="quick">
+      <b class="q">1️⃣</b><span>Open a game with <span class="k">🌐</span> and tap <span class="k">🌐</span> at the top.</span>
+      <b class="q">2️⃣</b><span>Type your name, then <span class="k">✨ Open a new room</span>.</span>
+      <b class="q">3️⃣</b><span><span class="k">📤 Send link</span> to your friends.</span>
+      <b class="q">4️⃣</b><span>Everyone here? <span class="k">🚀 Let's go!</span></span>
+    </div>
+    <p style="margin-top:10px">Our website address:</p>
+    <div class="addr"><code>dion-games.github.io</code><button class="btn" id="cp" type="button" aria-label="Copy address">📋</button></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">1</span> Which games work online?</h2>
+    <div class="games">
+      <a class="g" href="games/slfo/"><i>🔤</i><span>City Country River Online<small>2 to 8 people. Everyone writes at the same time, then you check the answers together.</small></span><b>›</b></a>
+      <a class="g" href="games/penalty/"><i>⚽</i><span>Penalty Shootout <span class="new">NEW</span><small>1 vs 1: one shoots, the other saves. In secret, on two phones!</small></span><b>›</b></a>
+    </div>
+    <p style="margin-top:12px"><b>🏁 Online duel</b>: everyone plays at the same time and a live ranking shows who's ahead.</p>
+    <div class="chips"><a href="games/runner/">🐹 Hamster Dash</a><a href="games/gflip/">🔄 Gravity Flip</a><a href="games/bridge/">🌉 Bridge Builder</a><a href="games/wire/">⚡ Buzz Wire</a><a href="games/freekick/">⚽ Free Kick</a><a href="games/drift/">🏎️ Neon Drift</a><a href="games/tower/">🧱 Wobble Tower</a><a href="games/lab/">🧪 Game Workshop</a><a href="games/hrace/">🏁 Hamster Race</a></div>
+    <p style="margin-top:12px"><b>⚔️ 1 vs 1</b>: each on your own device.</p>
+    <div class="chips"><a href="games/penalty/">⚽ Penalties</a><a href="games/ttt/">❌⭕ Tic-Tac-Toe</a><a href="games/chess/">♟️ Chess</a></div>
+    <p class="tip">Online games have a <span class="k">🌐</span> on the home page. All other games (like <b>🧠 Memory</b>) you play as usual, alone or with two people on one phone.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="n p">2</span> Open a room</h2>
+    <ol>
+      <li>Open the game and tap <span class="k">🌐</span> at the top. In City Country River Online you go straight in.</li>
+      <li>Type your name so everyone can see who you are.</li>
+      <li>Tap <span class="k">✨ Open a new room</span>.</li>
+      <li>You get a <b>4-letter code</b>, for example <span class="k">KLMX</span>. That makes you the room boss <span class="k">👑</span> and you start the game.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2><span class="n m">3</span> Invite friends</h2>
+    <ul>
+      <li><span class="k">📤 Send link</span>: via WhatsApp, Signal or text. Whoever taps it lands right in your room.</li>
+      <li><span class="k">▦ QR code</span>: friends next to you scan it with their phone camera.</li>
+      <li>Or just tell them the code. Your friends open the same game, tap <span class="k">🌐</span> and type it in.</li>
+    </ul>
+    <p>Your friends type their name and tap <span class="k">🚪 Join</span>. They show up in your list right away. A green dot means: online right now.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="n v">4</span> How to play</h2>
+    <details open><summary>⚽ Penalty Shootout (1 vs 1)</summary>
+      <ul>
+        <li>Everyone picks their team on their own phone first. Your favorite team (even one you built yourself ⭐) is sent along.</li>
+        <li><b>Shooter:</b> tap the goal where the ball should go.</li>
+        <li><b>Keeper:</b> secretly tap a corner. The shooter can't see where you dive, and you can't see where they shoot. 🤫</li>
+        <li>The shot only happens once both have tapped. You both see exactly the same thing.</li>
+        <li>5 shots each. If it's a draw, it's sudden death.</li>
+        <li><span class="k">Play again</span>: then the other player shoots first.</li>
+      </ul>
+    </details>
+    <details><summary>🔤 City Country River Online</summary>
+      <ul>
+        <li>Whoever's turn it is spins the letter. Then everyone writes at the same time.</li>
+        <li>Whoever has everything first hits <span class="k">✋ STOP!</span>. Then everyone has 3 more seconds.</li>
+        <li>In the review, give answers that don't count a <span class="k">👎</span>. If half of the others give 👎, the answer is crossed out.</li>
+        <li>Points: only one in a category 20, unique answer 10, same answer as someone else 5.</li>
+      </ul>
+    </details>
+    <details><summary>🏁 Online duel</summary>
+      <ul>
+        <li>Everyone plays their own game. Your best score goes into the live ranking at the top automatically.</li>
+        <li>Play as often as you like. The boss starts a new ranking with <span class="k">🔁 New round</span>.</li>
+      </ul>
+    </details>
+    <details><summary>❌⭕ Tic-Tac-Toe and ♟️ Chess</summary>
+      <ul>
+        <li>The top bar shows whose turn it is. In chess the board is always the right way round for you.</li>
+        <li><span class="k">Play again</span> starts a new match and you swap sides.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">🛟</span> Something not working?</h2>
+    <ul>
+      <li><b>Kicked out or battery dead?</b> Just open the link again and you're back in the room.</li>
+      <li><b>Boss gone?</b> Someone else automatically becomes the boss.</li>
+      <li><b>Code doesn't work?</b> Check that you're in the <b>same game</b>. A room is only ever for one game.</li>
+      <li><b>"No connection"?</b> Wi-Fi or mobile data on? Then reload the page.</li>
+      <li><b>Something stuck?</b> Reloading the page almost always helps.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="n p">🔒</span> Play safe</h2>
+    <ul>
+      <li>Only invite people you know. Don't post the link publicly.</li>
+      <li>Your first name or a nickname is enough as a name.</li>
+      <li>Rooms are freed up again after half a day.</li>
+      <li>Your records stay on your phone.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="n m">📱</span> Put it on your phone like an app</h2>
+    <p><b>iPhone:</b> open the website in Safari, tap Share <span class="k">⬆️</span> at the bottom, then "Add to Home Screen".<br><b>Android:</b> in Chrome tap <span class="k">⋮</span> at the top, then "Add to Home screen".</p>
+    <p>Then you have your own icon and all games are one tap away.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="n v">🤓</span> For coders: how does it work?</h2>
+    <div class="nerd">
+      <p>The games themselves are normal web pages on <b>GitHub Pages</b>. To play online, you need a place where every phone sees the same data: that's a <b>real-time database</b> (Firebase).</p>
+      <p>Each room is an entry like <span class="k">rooms/KLMX</span> with the player list, game state and moves. When one phone writes something (for example "keeper dives top left"), all the others get it within milliseconds.</p>
+      <p>So nobody can cheat at penalties, the shot only happens once <b>both</b> moves are in. And because every phone runs the same rules, everyone gets the same result.</p>
+    </div>
+  </section>
+  <p class="foot">Have fun playing! 🎮</p>
+</div></template>
+<script>if(window.I18N&&I18N.lang==='en'){const w=document.querySelector('.wrap'),t=document.getElementById('enWrap');w.replaceWith(t.content.cloneNode(true));document.title='Play online with friends – Dion\'s Games'}</script>
 <script>document.getElementById('cp').onclick=e=>{const t='https://dion-games.github.io';(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{e.target.textContent='✅'},()=>{prompt('Adresse kopieren:',t)});setTimeout(()=>e.target.textContent='📋',2000)};
 try{if(JSON.parse(localStorage.getItem('ng-style'))==='cyber')document.documentElement.classList.add('cyber')}catch(e){}</script>
+<script>(()=>{const b=document.getElementById('langBtn');b.textContent=I18N.lang==='en'?'🇩🇪 DE':'🇬🇧 EN';b.onclick=()=>I18N.set(I18N.lang==='en'?'de':'en')})()</script>
 </body>
 </html>
