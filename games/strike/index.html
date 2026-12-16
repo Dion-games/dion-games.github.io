@@ -530,7 +530,7 @@ function lit(M,m,col,emit){use(progL);bind(M,progL);gl.uniformMatrix4fv(progL.u.
 function flat(M,m,rgba){use(progU);bind(M,progU);gl.uniformMatrix4fv(progU.u.m,false,m);gl.uniform4fv(progU.u.c,rgba);gl.drawElements(gl.TRIANGLES,M.c,gl.UNSIGNED_SHORT,0)}
 function tex(M,m,t,a){use(progT);bind(M,progT);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1i(progT.u.t,0);gl.uniform1f(progT.u.a,a??1);gl.uniformMatrix4fv(progT.u.m,false,m);gl.drawElements(gl.TRIANGLES,M.c,gl.UNSIGNED_SHORT,0)}
 function mkTex(canvas,old,rep){const t=old||gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,canvas);
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);const wr_=rep?gl.REPEAT:gl.CLAMP_TO_EDGE;gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,wr_);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,wr_);return t}
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);const wr_=rep?gl.REPEAT:gl.CLAMP_TO_EDGE;if(rep){gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);const ext=gl.getExtension('EXT_texture_filter_anisotropic');if(ext)gl.texParameterf(gl.TEXTURE_2D,ext.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(ext.MAX_TEXTURE_MAX_ANISOTROPY_EXT)))}gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,wr_);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,wr_);return t}
 function init(c){cvs=c;gl=c.getContext('webgl',{antialias:true,alpha:false})||c.getContext('experimental-webgl');if(!gl)return false;
   progL=prog(VS_L,FS_L,['p','n']);progT=prog(VS_T,FS_T,['p','uv']);progU=prog(VS_U,FS_U,['p']);
   meshes={cyl:cyl(14,1,1),body:cyl(14,1,.78),cone:cone(14),sph:sphere(12),box:box(),quad:quad(),disc:disc(24,0),ring:disc(28,.78)};
@@ -935,12 +935,12 @@ function buildTex(){
   x.fillStyle=cy?'#0d0f12':({halle:'#5b6475',strand:'#e8c27a',schnee:'#9cb6cf',vulkan:'#2a1a1a',weltall:'#14163a'}[St.id]||'#3b4f66');x.fillRect(0,0,512,128);
   for(let r=0;r<4;r++){x.fillStyle='rgba(0,0,0,.22)';x.fillRect(0,r*32+26,512,6)}
   const pal=cy?['#00f0ff','#ff2bd6','#39ff88','#ffcc1f','#ffffff']:['#ff4f6d','#3d7bff','#ffcc1f','#2fd6a3','#ffffff','#ff7a1a','#9b5de5'];
-  for(let r=0;r<4;r++)for(let i=0;i<32;i++){if(r2()<.15)continue;const px=i*16+8+(r%2)*6,py=r*32+10;x.fillStyle=pal[(r2()*pal.length)|0];x.fillRect(px-5,py+4,10,12);x.fillStyle='#f2c9a0';x.beginPath();x.arc(px,py,4.5,0,7);x.fill()}
+  for(let r=0;r<4;r++)for(let i=0;i<16;i++){if(r2()<.12)continue;const px=i*32+16+(r%2)*10,py=r*32+9;x.globalAlpha=.8;x.fillStyle=pal[(r2()*pal.length)|0];x.beginPath();x.ellipse(px,py+14,10,8,0,0,7);x.fill();x.fillStyle=cy?'#9aa7b8':'#e8c4a0';x.beginPath();x.arc(px,py+2,6.5,0,7);x.fill();x.globalAlpha=1}
   crowdTex=R3.mkTex(cc,crowdTex,true);
   if(!trib){const P_=[],U=[],I=[];const q=(a,b,c_,d,rep)=>{const o=P_.length/3;P_.push(...a,...b,...c_,...d);U.push(0,1,rep,1,rep,0,0,0);I.push(o,o+1,o+2,o,o+2,o+3)};
     const h=130,n=70,f=240;
-    q([-n,0,-n],[FL+n,0,-n],[FL+n,h,-f],[-n,h,-f],10);q([FL+n,0,FW+n],[-n,0,FW+n],[-n,h,FW+f],[FL+n,h,FW+f],10);
-    q([-n-40,0,FW+n],[-n-40,0,-n],[-f-40,h,-n],[-f-40,h,FW+n],6);q([FL+n+40,0,-n],[FL+n+40,0,FW+n],[FL+f+40,h,FW+n],[FL+f+40,h,-n],6);
+    q([-n,0,-n],[FL+n,0,-n],[FL+n,h,-f],[-n,h,-f],6);q([FL+n,0,FW+n],[-n,0,FW+n],[-n,h,FW+f],[FL+n,h,FW+f],6);
+    q([-n-40,0,FW+n],[-n-40,0,-n],[-f-40,h,-n],[-f-40,h,FW+n],3.5);q([FL+n+40,0,-n],[FL+n+40,0,FW+n],[FL+f+40,h,FW+n],[FL+f+40,h,-n],3.5);
     trib=R3.mk(P_,U,I)}
 }
 function project(x,y,z){return has3d?R3.project(x,y,z):[0,0,1]}
