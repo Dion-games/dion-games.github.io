@@ -144,7 +144,7 @@ html.cyber .list .game::after{color:var(--sun);clip-path:polygon(0 0,100% 0,100%
 html.cyber .tiles .wish h2,html.cyber .list .wish h2{font-size:16px}
 @keyframes glitch{0%,92%,100%{transform:none}93%{transform:translate(2px,-1px) skewX(-6deg)}95%{transform:translate(-3px,1px)}97%{transform:translate(1px,0) skewX(4deg)}}
 .game .art{position:relative}
-.game[data-id="slfo"] .art::after,.game[data-id="bridge"] .art::after,.game[data-id="chess"] .art::after,.game[data-id="drift"] .art::after,.game[data-id="freekick"] .art::after,.game[data-id="gflip"] .art::after,.game[data-id="hrace"] .art::after,.game[data-id="lab"] .art::after,.game[data-id="penalty"] .art::after,.game[data-id="runner"] .art::after,.game[data-id="tower"] .art::after,.game[data-id="ttt"] .art::after,.game[data-id="wire"] .art::after{content:"🌐";position:absolute;top:8px;left:8px;width:30px;height:30px;display:grid;place-items:center;font-size:17px;background:#fff;border-radius:50%;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.game[data-id="slfo"] .art::after,.game[data-id="aim"] .art::after,.game[data-id="bridge"] .art::after,.game[data-id="chess"] .art::after,.game[data-id="drift"] .art::after,.game[data-id="freekick"] .art::after,.game[data-id="gflip"] .art::after,.game[data-id="hrace"] .art::after,.game[data-id="lab"] .art::after,.game[data-id="penalty"] .art::after,.game[data-id="runner"] .art::after,.game[data-id="tower"] .art::after,.game[data-id="ttt"] .art::after,.game[data-id="wire"] .art::after{content:"🌐";position:absolute;top:8px;left:8px;width:30px;height:30px;display:grid;place-items:center;font-size:17px;background:#fff;border-radius:50%;box-shadow:0 2px 0 rgba(0,0,0,.2)}
 html.cyber .game .art::after{border-radius:0;background:#0d0f12;box-shadow:0 0 0 2px #00f0ff}
 .onl{display:inline-flex;align-items:center;gap:6px;margin:2px 0 4px;padding:6px 14px;min-height:44px;border-radius:999px;background:#fff;color:#14204a;font-weight:800;text-decoration:none;box-shadow:0 4px 0 rgba(0,0,0,.15);position:relative;z-index:1}
 html.cyber .onl{border-radius:0;background:#0d0f12;color:#00f0ff;box-shadow:0 0 0 2px #00f0ff;font-family:Orbitron,sans-serif;font-size:13px;text-transform:uppercase}
@@ -184,6 +184,9 @@ const GAMES=[
   {id:'slfo',name:'Stadt Land Fluss Online',url:'games/slfo/',
    text:'Mit Freunden auf ihren eigenen Handys: Raum aufmachen, Link schicken, gemeinsam spielen und auswerten.',
    tags:['🌐 Online','Bis 8 Spieler','Wörter'],color:'#ff4f8b',cyber:'#0b0d10',art:'slfo',added:'2026-12-15'},
+  {id:'aim',name:'Zielmeister',url:'games/aim/',
+   text:'Ziehen, spannen, loslassen: Triff mit Schleuder, Bogen, Schneeball-Kanone und Laser-Bogen Scheiben, Dosen, Ballons und Gongs. 30 Level in 5 Welten, Wind und Zeitjagd.',
+   tags:['🌐 Online-Duell','Zielen','30 Level','Zu zweit'],color:'#4fb8ff',cyber:'#0b0d10',art:'aim',added:'2026-12-16'},
   {id:'karate',name:'Hamster-Karate',url:'games/karate/',
    text:'Zieh deinen Karate-Hamster wie eine Schleuder zurück und schleuder ihn auf den Gegner: 8 lustige Arenen, Gürtel, Kräfte, Training und Shop.',
    tags:['Kampf','Gürtel & Shop','Zu zweit'],color:'#7b2cbf',cyber:'#0b0d10',art:'karate',added:'2026-12-15'},
@@ -278,6 +281,15 @@ function card(x,y,r,inner,cy){
 }
 const GRID='<path d="M0 40h320M0 80h320M0 120h320M0 160h320M40 0v200M80 0v200M120 0v200M160 0v200M200 0v200M240 0v200M280 0v200" stroke="#ffffff0d"/>';
 const ART={
+  aim(cy){
+    const bg=cy?'<rect width="320" height="200" fill="#050607"/>'+GRID+'<circle cx="160" cy="112" r="46" fill="#00f0ff" opacity=".35"/><path d="M0 112H320" stroke="#00f0ff" stroke-width="2"/>':'<defs><linearGradient id="aimS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb8ff"/><stop offset="1" stop-color="#c9efff"/></linearGradient></defs><rect width="320" height="200" fill="url(#aimS)"/><circle cx="270" cy="40" r="18" fill="#fff3a8"/><path d="M0 112Q80 92 160 108T320 104V200H0z" fill="#7fcf6a"/><rect y="112" width="320" height="88" fill="#5cc94f"/><rect y="140" width="320" height="16" fill="#000" opacity=".06"/><rect y="172" width="320" height="28" fill="#000" opacity=".06"/>';
+    const rings=cy?[46,36,26,16,7].map((r,i)=>`<circle cx="160" cy="84" r="${r*.75}" fill="${i?'none':'#0b0e12'}" stroke="${i%2?'#ff2bd6':'#00f0ff'}" stroke-width="3"/>`).join(''):['#fff','#22262e','#2f7df6','#e5383b','#ffcc1f'].map((c,i)=>`<circle cx="160" cy="84" r="${(5-i)*7}" fill="${c}"/>`).join('');
+    const stand=cy?'<path d="M160 120V150" stroke="#00f0ff" stroke-width="3"/>':'<path d="M160 90L140 150M160 90L180 150" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/>';
+    const bal=(x,y,c)=>`<path d="M${x} ${y+14}q-4 12 2 24" stroke="${cy?'#8a929b':'#555'}" fill="none"/><ellipse cx="${x}" cy="${y}" rx="11" ry="14" fill="${cy?c+'55':c}" stroke="${cy?c:'none'}" stroke-width="2"/>`;
+    const arrow=`<path d="M60 196L150 92" stroke="${cy?'#39ff88':'#7a4a22'}" stroke-width="4" stroke-linecap="round"/><path d="M150 92l-4 10 9-3z" fill="${cy?'#fff':'#9aa3ad'}"/><path d="M62 194l-8-2M62 194l2-9" stroke="${cy?'#ff2bd6':'#2fd6a3'}" stroke-width="4"/>`;
+    const cans=[[238,118],[254,118],[246,100]].map(([x,y],i)=>`<rect x="${x-7}" y="${y}" width="14" height="18" rx="2" fill="${cy?'#0b0e12':['#e5383b','#2f6df6','#2fd6a3'][i]}" stroke="${cy?['#ff2bd6','#00f0ff','#39ff88'][i]:'none'}" stroke-width="2"/>`).join('')+`<rect x="228" y="136" width="36" height="4" fill="${cy?'#00f0ff':'#b57a3e'}"/>`;
+    return `<svg viewBox="0 0 320 200" role="img" aria-label="Zielscheibe mit Pfeil, Ballons und Dosen auf einer Wiese">${bg}${stand}${rings}${bal(76,62,'#ff4f8b')}${bal(100,48,'#ffcc1f')}${cans}${arrow}<path d="M296 112V60" stroke="${cy?'#8a929b':'#eee'}" stroke-width="2"/><path d="M296 60l20 5-20 6z" fill="${cy?'#ff2bd6':'#e5383b'}"/></svg>`;
+  },
   karate(cy){
     const bg=cy?'<rect width="320" height="200" fill="#050607"/>'+GRID+'<path d="M14 150V84M306 150V84" stroke="#ff2bd6" stroke-width="6"/><path d="M14 100Q160 112 306 100M14 124Q160 136 306 124" stroke="#00f0ff" stroke-width="3" fill="none"/><rect y="150" width="320" height="50" fill="#0d0f12"/><path d="M0 150h320" stroke="#00f0ff" stroke-width="3"/>'
       :'<rect width="320" height="200" fill="#4a2a86"/><path d="M90 0h30l70 150h-170z" fill="#fff3c4" opacity=".22"/><path d="M200 0h30l60 150h-150z" fill="#fff3c4" opacity=".18"/><rect y="150" width="320" height="50" fill="#1f3fbf"/><rect y="150" width="320" height="7" fill="#4f7dff"/><rect x="8" y="80" width="12" height="72" rx="4" fill="#e5383b"/><rect x="300" y="80" width="12" height="72" rx="4" fill="#2f6df6"/><path d="M14 100Q160 112 306 100" stroke="#fff" stroke-width="4" fill="none"/><path d="M14 124Q160 136 306 124" stroke="#e5383b" stroke-width="4" fill="none"/>';
