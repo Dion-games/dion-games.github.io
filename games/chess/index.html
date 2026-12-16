@@ -373,7 +373,7 @@ let opts=load('opts',{});
 for(const s of CFG.segs||[])if(!(s.id in opts))opts[s.id]=s.def;
 G.turn=0;G.busy=false;
 Object.defineProperty(G,'players',{get:()=>G.vs?2:players});
-G.opt=id=>opts[id];
+G.opt=id=>opts[id];G.setOpt=(id,v)=>{opts[id]=v;save('opts',opts)};
 G.name=i=>G.vs?G.vs.names[i]:i===0?p1:players===2?p2:'Computer';
 G.look=()=>look;
 G.setName=v=>{v=String(v).trim().slice(0,20);if(!v)return;if(!names.includes(v)){names.push(v);save('names',names)}p1=v;save('p1',p1);drawWho()};G.me=()=>p1;
@@ -445,7 +445,7 @@ $('setList').addEventListener('click',e=>{
   if(!b)return;const p=b.parentElement.id,v=b.dataset.v;
   if(p==='sPl'){players=+v;save('players',players);if(players===2&&names.length<2){$('setDlg').classList.remove('show');openNames()}drawWho();newGame()}
   else if(p==='sLook'){look=v;save('style',look);applyLook()}
-  else{const s=CFG.segs.find(x=>'s_'+x.id===p);opts[s.id]=isNaN(+v)?v:+v;save('opts',opts);newGame()}
+  else{const s=CFG.segs.find(x=>'s_'+x.id===p);opts[s.id]=isNaN(+v)?v:+v;save('opts',opts);if(G.vs&&G.vsOpt)G.vsOpt(s.id);else newGame()}
   drawSet();
 });
 function applyLook(){document.documentElement.classList.toggle('cyber',look==='cyber');CFG.onLook&&CFG.onLook(look)}
@@ -891,7 +891,7 @@ function sync(room){
   if(!play){if(G.vs){G.vs=null;curG=null;coreNew()}wasPlay=false;return drawBar(room)}
   const s=room.st,seat=s.seats.indexOf(ON.me()),names=s.seats.map(id=>ON.nameOf(id)),other=s.seats[1-Math.max(0,seat)];
   const op=room.players&&room.players[other];
-  G.vs={g:s.g,seat,names,seats:s.seats,gone:!op||!op.on};
+  G.vs={g:s.g,seat,names,seats:s.seats,gone:!op||!op.on,st:s};
   if(curG!==s.g){curG=s.g;done=new Set();pending=false;coreNew();if(!wasPlay){dlg.classList.remove('show');G.fanfare();G.vibe([30,30,60])}wasPlay=true}
   const M=(((room.g||{}).m||{})[s.g])||{};
   for(const k of Object.keys(M).sort()){if(done.has(k))continue;done.add(k);pending=false;try{H().apply(M[k])}catch(e){console.error(e)}}
@@ -917,6 +917,12 @@ function view(room){
 }
 function again(){const r=ON.room();if(!r||r.st.ph!=='play')return;const g=r.st.g;
   ON.fb().runTransaction(ON.R('st'),cur=>{if(!cur||cur.g!==g)return;cur.g=g+1;cur.seats=[cur.seats[1],cur.seats[0]];return cur}).catch(()=>{})}
+/* Einstellung im Online-Spiel geändert: Raum-Einstellungen (CFG.vsSt) starten eine neue Partie für beide, der Rest gilt nur offline */
+G.vsOpt=id=>{const st=CFG.vsSt?CFG.vsSt():{};
+  if(!(id in st)||G.vs.seat<0){G.status('ℹ️ Diese Einstellung gilt nur, wenn du ohne Online spielst.');return}
+  if(G.vs.st&&G.vs.st[id]===st[id])return;
+  if(!confirmNew())return;const g=G.vs.g;
+  ON.fb().runTransaction(ON.R('st'),cur=>{if(!cur||cur.g!==g)return;cur.g=g+1;Object.assign(cur,st);return cur}).catch(()=>{})};
 $('newBtn').onclick=()=>{if(G.vs){if(confirmNew())again();return}coreNew()};
 $('again').onclick=()=>{if(G.vs){$('winDlg').classList.remove('show');again();return}coreAgain()};
 function confirmNew(){const r=ON.room(),M=((((r&&r.g)||{}).m||{})[G.vs.g])||{};return!Object.keys(M).length||over()||window.confirm('Neue Partie starten? Die laufende Partie ist dann vorbei.')}
@@ -925,9 +931,9 @@ function open(){dlg.classList.add('show');if(!inited)init();else ON.draw()}
 function init(){inited=true;
   ON.init({game:'vs-'+CFG.key,title:document.title,el:box,max:2,offline:'./',quiet:true,lateJoin:true,
     initSt:()=>({}),canStart:room=>ON.online().length<2?'Ihr braucht genau 2 Spieler.':'',
-    startSt:room=>{const o=ON.online().map(p=>p.id),h=ON.me();return{st:{ph:'play',g:(room.st.g||0)+1,seats:[h,o.find(id=>id!==h)]},g:null}},
-    lobbyInfo:()=>`<p class="odim osmall">Spielt gegeneinander, jeder auf seinem Gerät. Wer den Raum aufmacht, fängt an.</p>`,
-    view,onAny:sync,click(e,t){if(t.id==='vsGo')dlg.classList.remove('show')},onLeave(){sync(null)}});
+    startSt:room=>{const o=ON.online().map(p=>p.id),h=ON.me();return{st:Object.assign({ph:'play',g:(room.st.g||0)+1,seats:[h,o.find(id=>id!==h)]},CFG.vsSt?CFG.vsSt():{}),g:null}},
+    lobbyInfo:(room,host)=>`<p class="odim osmall">Spielt gegeneinander, jeder auf seinem Gerät. Wer den Raum aufmacht, fängt an.</p>`+(CFG.vsLobby?CFG.vsLobby(host):''),
+    view,onAny:sync,click(e,t){if(t.id==='vsGo')dlg.classList.remove('show');CFG.vsClick&&CFG.vsClick(e,t)},onLeave(){sync(null)}});
 }
 btn.onclick=open;
 $('vsClose').onclick=()=>dlg.classList.remove('show');

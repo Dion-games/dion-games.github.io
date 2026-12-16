@@ -717,7 +717,7 @@ let opts=load('opts',{});
 for(const s of CFG.segs||[])if(!(s.id in opts))opts[s.id]=s.def;
 G.turn=0;G.busy=false;
 Object.defineProperty(G,'players',{get:()=>G.vs?2:players});
-G.opt=id=>opts[id];
+G.opt=id=>opts[id];G.setOpt=(id,v)=>{opts[id]=v;save('opts',opts)};
 G.name=i=>G.vs?G.vs.names[i]:i===0?p1:players===2?p2:'Computer';
 G.look=()=>look;
 G.setName=v=>{v=String(v).trim().slice(0,20);if(!v)return;if(!names.includes(v)){names.push(v);save('names',names)}p1=v;save('p1',p1);drawWho()};G.me=()=>p1;
@@ -789,7 +789,7 @@ $('setList').addEventListener('click',e=>{
   if(!b)return;const p=b.parentElement.id,v=b.dataset.v;
   if(p==='sPl'){players=+v;save('players',players);if(players===2&&names.length<2){$('setDlg').classList.remove('show');openNames()}drawWho();newGame()}
   else if(p==='sLook'){look=v;save('style',look);applyLook()}
-  else{const s=CFG.segs.find(x=>'s_'+x.id===p);opts[s.id]=isNaN(+v)?v:+v;save('opts',opts);newGame()}
+  else{const s=CFG.segs.find(x=>'s_'+x.id===p);opts[s.id]=isNaN(+v)?v:+v;save('opts',opts);if(G.vs&&G.vsOpt)G.vsOpt(s.id);else newGame()}
   drawSet();
 });
 function applyLook(){document.documentElement.classList.toggle('cyber',look==='cyber');CFG.onLook&&CFG.onLook(look)}
@@ -1303,7 +1303,7 @@ const CGRP=[['big','small'],['mini','ball','hamster','keep2'],['slow','turbo']];
 function comboPick(){const a=TW[Math.floor(Math.random()*TW.length)],ok=TW.filter(b=>b!==a&&!CGRP.some(g=>g.includes(a.id)&&g.includes(b.id)));return[a,ok[Math.floor(Math.random()*ok.length)]]}
 const baseWH=()=>{const h=Math.ceil(TW.length/2);return[...TW.slice(0,h),COMBO,...TW.slice(h),...SPORTS]};
 let WH=baseWH();
-const party=()=>inCup?!!(cup&&cup.party):!G.vs&&G.opt('mode')==='party';
+const party=()=>inCup?!!(cup&&cup.party):G.vs?!!(G.vs.st&&G.vs.st.mode==='party'):G.opt('mode')==='party';
 /* Tor-Form: Skalierung um die Torlinien-Mitte (200|290), weich animiert */
 let gS=[1,1],gAn=0;
 function goalTf(sx,sy,ms){
@@ -1340,10 +1340,15 @@ function wheelSvg(){
     s+=`<text x="${(R*.72*Math.cos(am)).toFixed(1)}" y="${(R*.72*Math.sin(am)).toFixed(1)}" font-size="${fs}" text-anchor="middle" dominant-baseline="central">${t.ic}</text>`});
   return `<svg viewBox="-130 -140 260 270"><defs><linearGradient id="gRain" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4f8b"/><stop offset=".35" stop-color="#ffcc1f"/><stop offset=".65" stop-color="#2fd6a3"/><stop offset="1" stop-color="#2f6df6"/></linearGradient></defs><g class="wrot" id="wrot">${s}<circle r="22" fill="#fff" stroke="#14204a" stroke-width="4"/><text y="1" font-size="20" text-anchor="middle" dominant-baseline="central">🎉</text></g><path d="M0 -112L-14 -136H14Z" fill="#14204a" stroke="#fff" stroke-width="3"/></svg>`;
 }
-function spinWheel(cb){
+function buildWH(){
   const df=goals(0)-goals(1);chT=df>0?1:df<0?0:-1;
   WH=baseWH();if(chT>=0){/* Chance-Anteil bleibt trotz vieler Twists wie früher (~1/6 bzw. ~1/4 bei ≥2 Rückstand) */const add=Math.abs(df)>=2?[...CH,...CH,...CH]:[...CH,...CH],L=WH.length;add.forEach((c,k)=>WH.splice(Math.floor((k+.5)*L/add.length)+k+1,0,c))}
-  const w=$('wheel'),idx=Math.floor(Math.random()*WH.length),t=WH[idx],g=gen;sport=null;
+}
+/* pre (online): {i,id,c} – Ergebnis kommt von Spieler 1, damit beide Geräte dasselbe Feld bekommen */
+function spinWheel(cb,pre){
+  buildWH();
+  let idx=Math.floor(Math.random()*WH.length);if(pre){idx=WH[pre.i]&&WH[pre.i].id===pre.id?pre.i:Math.max(0,WH.findIndex(x=>x.id===pre.id))}
+  const w=$('wheel'),t=WH[idx],g=gen;sport=null;
   setTwist(null);resetScene();role('');G.busy=true;phase='wheel';
   w.innerHTML=`<div class="wb"><b>🎉 Party-Rad</b>${wheelSvg()}<div class="wres" id="wres"></div></div>`;w.classList.add('show');
   G.status('Das Party-Rad dreht sich …');
@@ -1358,7 +1363,7 @@ function spinWheel(cb){
   setTimeout(async()=>{if(g!==gen)return;
     if(t.id!=='combo'){show();return}
     /* Kombo: Rad dreht noch zweimal und sucht zwei Felder aus */
-    const cmb=comboPick(),seg=360/WH.length;let a=end;
+    const cmb=pre&&pre.c?pre.c.map(id=>TW.find(x=>x.id===id)):comboPick(),seg=360/WH.length;let a=end;
     $('wres').innerHTML=`<span class="wic wcombo">🎰</span><b>KOMBO!</b><small>Das Rad dreht nochmal – zwei Felder auf einmal!</small><span class="wpick" id="wpick"></span>`;
     G.fanfare();G.vibe([30,30,60,30,60]);await sleep(1300);
     for(const c of cmb){if(g!==gen)return;const i=WH.findIndex(x=>x.id===c.id);a+=720+(((-(i+.5)*seg-a)%360)+360)%360;
@@ -1379,17 +1384,18 @@ function judge(p,kz,kz2,sf){
   if(k){setBall(x+(k.c===0?0:x<200?60:-60),Math.min(y+80,340),.7,1100,sf);return'save'}
   return'goal';
 }
-async function kick(target,kz,diveEarly,target2){
+async function kick(target,kz,diveEarly,target2,rng){
+  const RN=rng||Math.random,rr=(a,b)=>a+RN()*(b-a);
   G.busy=true;const g=gen;
   const k=$('kk');k.style.transition='transform .6s ease-in';k.classList.add('run');void k.getBoundingClientRect();k.style.transform='translate(36px,-56px) scale(.86)';
   await sleep(600);if(g!==gen)return null;k.classList.remove('run');k.classList.add('kick');
   G.noise(.12,.45);G.beep(110,.12,'square',.14);G.vibe(25);
-  let kz2=null;if(TW_('keep2')){do{kz2={c:[-1,0,1][Math.floor(Math.random()*3)],r:Math.random()<.5?0:1}}while(kz&&kz2.c===kz.c&&kz2.r===kz.r);setTimeout(()=>keeper2(kz2),110)}
+  let kz2=null;if(TW_('keep2')){do{kz2={c:[-1,0,1][Math.floor(RN()*3)],r:RN()<.5?0:1}}while(kz&&kz2.c===kz.c&&kz2.r===kz.r);setTimeout(()=>keeper2(kz2),110)}
   let dzWrong=false;
-  if(TW_('dizzy')&&kz&&Math.random()<.45){const all=[];for(const c of COLS())for(const r of[0,1])if(c!==kz.c||r!==kz.r)all.push({c,r});kz=all[Math.floor(Math.random()*all.length)];dzWrong=true}
+  if(TW_('dizzy')&&kz&&RN()<.45){const all=[];for(const c of COLS())for(const r of[0,1])if(c!==kz.c||r!==kz.r)all.push({c,r});kz=all[Math.floor(RN()*all.length)];dzWrong=true}
   if(!diveEarly||dzWrong)setTimeout(()=>keeper(kz),110);
   if(TW_('fog'))$('fog').classList.add('clear');
-  const wob=p=>{if(TW_('wobble'))p=[p[0]+rnd(-60,60),p[1]+rnd(-34,34)];if(TW_('ice'))p=[p[0]+(Math.random()<.5?-1:1)*rnd(24,50),p[1]+rnd(-4,10)];return p};
+  const wob=p=>{if(TW_('wobble'))p=[p[0]+rr(-60,60),p[1]+rr(-34,34)];if(TW_('ice'))p=[p[0]+(RN()<.5?-1:1)*rr(24,50),p[1]+rr(-4,10)];return p};
   const ts=[wob(target)];if(target2)ts.push(wob(target2));
   const ms=540*(TW_('slow')?2.6:TW_('turbo')?.45:1);
   await Promise.all(ts.map((t,i)=>fly(t,ms,i?'2':'')));if(g!==gen)return null;
@@ -1410,9 +1416,9 @@ function decided(r,live){
 async function after(goal){
   if(goal==null)return;const g=gen;
   const myCh=chance&&shooter===chT;
-  if(myCh&&chance==='c_second'&&goal===false&&!chUsed){chUsed=true;await sleep(1300);if(g!==gen)return;
+  if(myCh&&chance==='c_second'&&goal===false&&!chUsed){chUsed=true;redo=true;await sleep(1300);if(g!==gen)return;
     big('🍀 Zweite Chance!');G.fanfare();G.vibe([30,30,60]);await sleep(1500);if(g!==gen)return;nextTurn();return}
-  res[shooter].push(goal);drawBoard();
+  redo=false;res[shooter].push(goal);drawBoard();
   if(myCh&&goal&&(chance==='c_gold'||chance==='c_steal'&&goals(1-shooter)>0)){
     await sleep(1200);if(g!==gen)return;
     if(chance==='c_gold'){gb[shooter]++;big('🌟 Zählt doppelt!')}else{sb[1-shooter]++;big('🧲 Tor geklaut!')}
@@ -1422,7 +1428,12 @@ async function after(goal){
   shooter=res[0].length>res[1].length?1:0;next();
 }
 function next(){
-  if(party()&&shooter===0&&res[0].length===res[1].length&&twRound!==res[0].length){twRound=res[0].length;kits();drawBoard();spinWheel(nextTurn);return}
+  if(party()&&shooter===0&&res[0].length===res[1].length&&twRound!==res[0].length){twRound=res[0].length;kits();drawBoard();
+    if(G.vs){wWait=nextTurn;resetScene();role('');setTwist(null);G.busy=true;phase='wheel';
+      if(G.vs.seat===0&&!WHL[twRound]){buildWH();const i=Math.floor(Math.random()*WH.length),t=WH[i];G.vsPost({k:'wheel',r:twRound,i,id:t.id,c:t.id==='combo'?comboPick().map(x=>x.id):null})}
+      else G.status('Das Party-Rad kommt gleich … 🎉');
+      tryWheel();return}
+    spinWheel(nextTurn);return}
   nextTurn();
 }
 function nextTurn(){
@@ -1431,8 +1442,8 @@ function nextTurn(){
   if(human(shooter))G.setTurn(sides[shooter].ctl);
   const sd=res[0].length>=KN()&&res[1].length>=KN()?' – Sudden Death!':'',two=(TW_('two')?' (2 Bälle: zweimal tippen!)':'')+(TW_('mirror')?' (🪞 links ↔ rechts!)':'');
   const hs=human(shooter),hk=human(1-shooter),S=sname(shooter),K=sname(1-shooter,1);
-  if(G.vs){curN=res[0].length+res[1].length;G.setTurn(shooter);const me=G.vs.seat;
-    if(me===shooter){phase='shoot';role('⚽ Du schießt!');G.status(`Tipp ins Tor! ${K} sucht sich gerade geheim eine Ecke aus.`+sd)}
+  if(G.vs){curN=shotN();G.setTurn(shooter);const me=G.vs.seat;
+    if(me===shooter){phase='shoot';role('⚽ Du schießt!');G.status(`Tipp ins Tor! ${K} sucht sich gerade geheim eine Ecke aus.`+two+sd)}
     else if(me===1-shooter){phase='okeep';role('🧤 Du bist Torwart!',1);zones(true);G.status(`Tipp geheim eine Ecke! ${S} schießt gleich.`+sd)}
     else{phase='owait';role(`⚽ ${S} schießt`);G.status(`${S} gegen ${K} …`)}
     onlineGo();return}
@@ -1444,13 +1455,20 @@ function nextTurn(){
 function sportTurn(){
   resetScene();kits();drawBoard();keepZone=null;phase='sport';G.busy=true;
   const T=SPN[sport],hs=human(shooter),S=sname(shooter),g=gen;
+  const done=async(ok,show)=>{if(ok==null||g!==gen)return;
+      if(show||!['s_bowl','s_tennis','s_volley'].includes(sport))big(ok?'TREFFER! ✅':'Daneben! 😬',ok?'':'no');
+      if(ok){G.fanfare();G.vibe([40,30,80]);const c=$('crowd');c.classList.remove('cheer');void c.offsetWidth;c.classList.add('cheer')}else G.beep(220,.3,'triangle');
+      await sleep(show?1600:1100);if(g!==gen)return;sportClose();after(ok)};
+  if(G.vs){curN=shotN();G.setTurn(shooter);const n=curN;
+    if(G.vs.seat===shooter){role(`${T.ic} Du bist dran!`);G.status(T.d);
+      playSport(sport,true,lvlNow()).then(ok=>{if(ok==null||g!==gen)return;G.vsPost({k:'sport',n,ok:!!ok});done(ok)})}
+    else{role(`${T.ic} ${S}`);G.status(`${S} spielt gerade: ${T.n} … ⏳`);
+      spWait=ok=>{spWait=null;done(ok,true)};trySport()}
+    return}
   if(hs)G.setTurn(sides[shooter].ctl);
   role(`${T.ic} ${hs&&G.players===1?'Du bist dran!':S}`);
   const go=()=>{if(g!==gen)return;G.status(hs?T.d:`${S} versucht es …`);
-    playSport(sport,hs,lvlNow()).then(async ok=>{if(ok==null||g!==gen)return;
-      if(!['s_bowl','s_tennis','s_volley'].includes(sport))big(ok?'TREFFER! ✅':'Daneben! 😬',ok?'':'no');
-      if(ok){G.fanfare();G.vibe([40,30,80]);const c=$('crowd');c.classList.remove('cheer');void c.offsetWidth;c.classList.add('cheer')}else G.beep(220,.3,'triangle');
-      await sleep(1100);if(g!==gen)return;sportClose();after(ok)})};
+    playSport(sport,hs,lvlNow()).then(ok=>done(ok))};
   if(hs&&G.players===2)G.handOver(sides[shooter].ctl,go,`${T.ic} ${S} ist dran!`,T.d);else go();
 }
 function cpuTarget(){
@@ -1466,24 +1484,35 @@ async function cpuShot(){
   after(await kick(cpuTarget(),keepZone,!!keepZone,TW_('two')?cpuTarget():null));
 }
 /* ---------- Online zu zweit: Schuss und Torwart-Ecke kommen von zwei Geräten ---------- */
-let OS={},curN=0;
+let OS={},curN=0,WHL={},wWait=null,SP={},spWait=null,redo=false;
+/* Schuss-Nummer: 2 pro Schuss, +1 für die Wiederholung bei 🍀 Zweite Chance */
+const shotN=()=>(res[0].length+res[1].length)*2+(redo?1:0);
+/* gleicher Zufall auf beiden Geräten (Schwindel-Torwart, Glatteis, Wackel-Ball, 2. Torwart) */
+function seeded(n){let a=((G.vs?G.vs.g:0)*7919+n*104729+12345)>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const clubMv=(s,c)=>c>=NB&&CLUBS[c]?{k:'club',s,c,d:CLUBS[c]}:{k:'club',s,c};
 function onlineGo(){const o=OS[curN];if(!o||o.go||!o.t||!o.z||!(phase==='owait'||phase==='shoot'||phase==='okeep'))return;
-  if(phase!=='owait')return;o.go=true;phase='kick';zones(false);role('');kick(o.t,o.z,false).then(after)}
+  if(phase!=='owait')return;o.go=true;phase='kick';zones(false);role('');kick(o.t,o.z,false,o.t2||null,seeded(curN)).then(after)}
+function tryWheel(){const m=WHL[twRound];if(!wWait||!m)return;const cb=wWait;wWait=null;spinWheel(cb,m)}
+function trySport(){if(spWait&&SP[curN]!=null)spWait(SP[curN])}
 window.__VS={apply(mv){
   if(mv.k==='club'){if(!sides||!sides[mv.s])return;
     if(mv.d&&mv.s!==G.vs.seat){const d=Object.assign({},mv.d,{del:false});let i=CLUBS.findIndex((x,j)=>j>=900&&x&&x.n===d.n&&x.t===d.t);if(i<0){i=Math.max(900,CLUBS.length);CLUBS[i]=d;CREST[i]=crest(d)}mv.c=i}
     sides[mv.s].club=mv.c;
     if(G.vs&&G.vs.seat===1&&mv.s===0&&sides[1].club===mv.c){const c=(mv.c+15)%NB;sides[1].club=c;G.vsPost({k:'club',s:1,c})}
     stadium();kits();drawBoard();return}
-  const o=OS[mv.n]||(OS[mv.n]={});if(mv.k==='shot')o.t=mv.t;if(mv.k==='keep')o.z=mv.z;
+  if(mv.k==='wheel'){WHL[mv.r]=mv;tryWheel();return}
+  if(mv.k==='sport'){SP[mv.n]=mv.ok;if(mv.n===curN)trySport();return}
+  const o=OS[mv.n]||(OS[mv.n]={});if(mv.k==='shot'){o.t=mv.t;o.t2=mv.t2||null}if(mv.k==='keep')o.z=mv.z;
   if(mv.n===curN&&G.vs&&G.vs.seat<0&&phase!=='kick')phase='owait';
   onlineGo()}};
 $('sc').addEventListener('click',e=>{
   if(G.busy)return;const p=svgPt(e);
-  if(G.vs&&phase==='shoot'){if(p.y>330)return;phase='owait';role('');
+  if(G.vs&&phase==='shoot'){if(p.y>330)return;
+    if(TW_('two')&&!aim1){aim1=[p.x,p.y];$('aim2').setAttribute('cx',p.x);$('aim2').setAttribute('cy',p.y);$('aim2').setAttribute('visibility','visible');G.beep(650,.06,'triangle');G.status('Und wohin fliegt der zweite Ball?');return}
+    phase='owait';role('');
     $('aim').setAttribute('cx',p.x);$('aim').setAttribute('cy',p.y);$('aim').setAttribute('visibility','visible');G.beep(700,.06,'triangle');G.vibe(15);
-    G.status('Geschossen! Warte auf den Torwart … 🧤');G.vsPost({k:'shot',n:curN,t:[p.x,p.y]});return}
+    const mir=q=>TW_('mirror')?[400-q[0],q[1]]:q,t1=mir(aim1||[p.x,p.y]),t2=aim1?mir([p.x,p.y]):null;
+    G.status('Geschossen! Warte auf den Torwart … 🧤');G.vsPost(t2?{k:'shot',n:curN,t:t1,t2}:{k:'shot',n:curN,t:t1});return}
   if(G.vs&&phase==='okeep'){if(p.y>330||p.y<GY0-30)return;const z=zoneOf(Math.max(GX0,Math.min(GX1,p.x)),p.y);phase='owait';
     zones(false);G.beep(500,.08,'triangle');G.vibe(15);G.status('✓ Ecke gewählt! Warte auf den Schuss …');G.vsPost({k:'keep',n:curN,z});return}
   if(phase==='shoot'){
@@ -1675,6 +1704,10 @@ function mateDlg(cb){
   draw();$('mateDlg').classList.add('show');G.status('2 gegen 2: Wer spielt mit?');
 }
 CFG.onLook=()=>{stadium();if(sides&&res)kits()};
+/* Online: Modus gilt für den ganzen Raum (vs.js legt ihn beim Start in st.mode ab) */
+CFG.vsSt=()=>({mode:G.opt('mode')==='party'?'party':'single'});
+CFG.vsLobby=host=>{const m=CFG.vsSt().mode;return host?`<div class="set" style="margin-top:0;gap:6px"><span>Modus</span><div class="seg" style="display:flex;flex-wrap:nowrap;gap:8px"><button style="flex:1 1 0;width:auto" class="${m==='single'?'on':''}" data-vsm="single">⚽ Normal</button><button style="flex:1 1 0;width:auto" class="${m==='party'?'on':''}" data-vsm="party">🎉 Party</button></div></div>`:`<p class="odim osmall">Normal oder 🎉 Party? Das wählt, wer das Spiel startet.</p>`};
+CFG.vsClick=(e,t)=>{const b=e.target.closest('[data-vsm]');if(!b||!G.setOpt)return;G.setOpt('mode',b.dataset.vsm);G.beep(700,.06,'triangle');ON.draw()};
 const GAME={start(){
   gen++;twRound=-1;$('wheel').classList.remove('show');setTwist(null);$('timer').style.visibility='hidden';$('cup').classList.remove('show');inCup=false;role('');
   sides=[{club:clubs[0],ctl:0},{club:clubs[1],ctl:G.players===2?1:-1}];res=[[],[]];gb=[0,0];sb=[0,0];shooter=0;phase='shoot';
@@ -1687,7 +1720,8 @@ const GAME={start(){
   booted=true;
   if(G.players===1&&clubs[1]===clubs[0])clubs[1]=(clubs[0]+15)%NB;
   sides[1].club=clubs[1];G.setTurn(0);
-  if(G.vs){OS={};if(G.vs.seat>=0){sides[G.vs.seat].club=clubs[0];sides[1-G.vs.seat].club=clubs[0]===clubs[1]?(clubs[0]+15)%NB:clubs[1];stadium();kits();G.vsPost(clubMv(G.vs.seat,clubs[0]))}}
+  redo=false;
+  if(G.vs){OS={};WHL={};wWait=null;SP={};spWait=null;if(G.vs.seat>=0){sides[G.vs.seat].club=clubs[0];sides[1-G.vs.seat].club=clubs[0]===clubs[1]?(clubs[0]+15)%NB:clubs[1];stadium();kits();G.vsPost(clubMv(G.vs.seat,clubs[0]))}}
   if(!G.vs&&G.players===2&&G.opt('team')===2){mateDlg(()=>{drawBoard();next()});return}
   next();
 }};
@@ -1916,7 +1950,7 @@ function sync(room){
   if(!play){if(G.vs){G.vs=null;curG=null;coreNew()}wasPlay=false;return drawBar(room)}
   const s=room.st,seat=s.seats.indexOf(ON.me()),names=s.seats.map(id=>ON.nameOf(id)),other=s.seats[1-Math.max(0,seat)];
   const op=room.players&&room.players[other];
-  G.vs={g:s.g,seat,names,seats:s.seats,gone:!op||!op.on};
+  G.vs={g:s.g,seat,names,seats:s.seats,gone:!op||!op.on,st:s};
   if(curG!==s.g){curG=s.g;done=new Set();pending=false;coreNew();if(!wasPlay){dlg.classList.remove('show');G.fanfare();G.vibe([30,30,60])}wasPlay=true}
   const M=(((room.g||{}).m||{})[s.g])||{};
   for(const k of Object.keys(M).sort()){if(done.has(k))continue;done.add(k);pending=false;try{H().apply(M[k])}catch(e){console.error(e)}}
@@ -1942,6 +1976,12 @@ function view(room){
 }
 function again(){const r=ON.room();if(!r||r.st.ph!=='play')return;const g=r.st.g;
   ON.fb().runTransaction(ON.R('st'),cur=>{if(!cur||cur.g!==g)return;cur.g=g+1;cur.seats=[cur.seats[1],cur.seats[0]];return cur}).catch(()=>{})}
+/* Einstellung im Online-Spiel geändert: Raum-Einstellungen (CFG.vsSt) starten eine neue Partie für beide, der Rest gilt nur offline */
+G.vsOpt=id=>{const st=CFG.vsSt?CFG.vsSt():{};
+  if(!(id in st)||G.vs.seat<0){G.status('ℹ️ Diese Einstellung gilt nur, wenn du ohne Online spielst.');return}
+  if(G.vs.st&&G.vs.st[id]===st[id])return;
+  if(!confirmNew())return;const g=G.vs.g;
+  ON.fb().runTransaction(ON.R('st'),cur=>{if(!cur||cur.g!==g)return;cur.g=g+1;Object.assign(cur,st);return cur}).catch(()=>{})};
 $('newBtn').onclick=()=>{if(G.vs){if(confirmNew())again();return}coreNew()};
 $('again').onclick=()=>{if(G.vs){$('winDlg').classList.remove('show');again();return}coreAgain()};
 function confirmNew(){const r=ON.room(),M=((((r&&r.g)||{}).m||{})[G.vs.g])||{};return!Object.keys(M).length||over()||window.confirm('Neue Partie starten? Die laufende Partie ist dann vorbei.')}
@@ -1950,9 +1990,9 @@ function open(){dlg.classList.add('show');if(!inited)init();else ON.draw()}
 function init(){inited=true;
   ON.init({game:'vs-'+CFG.key,title:document.title,el:box,max:2,offline:'./',quiet:true,lateJoin:true,
     initSt:()=>({}),canStart:room=>ON.online().length<2?'Ihr braucht genau 2 Spieler.':'',
-    startSt:room=>{const o=ON.online().map(p=>p.id),h=ON.me();return{st:{ph:'play',g:(room.st.g||0)+1,seats:[h,o.find(id=>id!==h)]},g:null}},
-    lobbyInfo:()=>`<p class="odim osmall">Spielt gegeneinander, jeder auf seinem Gerät. Wer den Raum aufmacht, fängt an.</p>`,
-    view,onAny:sync,click(e,t){if(t.id==='vsGo')dlg.classList.remove('show')},onLeave(){sync(null)}});
+    startSt:room=>{const o=ON.online().map(p=>p.id),h=ON.me();return{st:Object.assign({ph:'play',g:(room.st.g||0)+1,seats:[h,o.find(id=>id!==h)]},CFG.vsSt?CFG.vsSt():{}),g:null}},
+    lobbyInfo:(room,host)=>`<p class="odim osmall">Spielt gegeneinander, jeder auf seinem Gerät. Wer den Raum aufmacht, fängt an.</p>`+(CFG.vsLobby?CFG.vsLobby(host):''),
+    view,onAny:sync,click(e,t){if(t.id==='vsGo')dlg.classList.remove('show');CFG.vsClick&&CFG.vsClick(e,t)},onLeave(){sync(null)}});
 }
 btn.onclick=open;
 $('vsClose').onclick=()=>dlg.classList.remove('show');

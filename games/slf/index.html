@@ -338,7 +338,7 @@ let opts=load('opts',{});
 for(const s of CFG.segs||[])if(!(s.id in opts))opts[s.id]=s.def;
 G.turn=0;G.busy=false;
 Object.defineProperty(G,'players',{get:()=>G.vs?2:players});
-G.opt=id=>opts[id];
+G.opt=id=>opts[id];G.setOpt=(id,v)=>{opts[id]=v;save('opts',opts)};
 G.name=i=>G.vs?G.vs.names[i]:i===0?p1:players===2?p2:'Computer';
 G.look=()=>look;
 G.setName=v=>{v=String(v).trim().slice(0,20);if(!v)return;if(!names.includes(v)){names.push(v);save('names',names)}p1=v;save('p1',p1);drawWho()};G.me=()=>p1;
@@ -410,7 +410,7 @@ $('setList').addEventListener('click',e=>{
   if(!b)return;const p=b.parentElement.id,v=b.dataset.v;
   if(p==='sPl'){players=+v;save('players',players);if(players===2&&names.length<2){$('setDlg').classList.remove('show');openNames()}drawWho();newGame()}
   else if(p==='sLook'){look=v;save('style',look);applyLook()}
-  else{const s=CFG.segs.find(x=>'s_'+x.id===p);opts[s.id]=isNaN(+v)?v:+v;save('opts',opts);newGame()}
+  else{const s=CFG.segs.find(x=>'s_'+x.id===p);opts[s.id]=isNaN(+v)?v:+v;save('opts',opts);if(G.vs&&G.vsOpt)G.vsOpt(s.id);else newGame()}
   drawSet();
 });
 function applyLook(){document.documentElement.classList.toggle('cyber',look==='cyber');CFG.onLook&&CFG.onLook(look)}
