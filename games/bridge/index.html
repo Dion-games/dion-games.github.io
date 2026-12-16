@@ -5,7 +5,7 @@
 <script src="../../i18n.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brücken-Bauer</title>
-<meta name="claude:search" content="Brücken-Bauer: Finger halten, bis der Stab lang genug ist, loslassen – er klappt um. Zu kurz oder zu lang und du fällst! Perfekt in die Mitte gibt Bonus und Combo. Neun Spielfiguren zur Wahl (Hamster, Roboter, Ninja, Dino, Pinguin, freischaltbar Astronaut, Drache, Geist). Bestenliste, allein oder zu zweit.">
+<meta name="claude:search" content="Brücken-Bauer: Finger halten, bis der Stab lang genug ist, loslassen – er klappt um. Zu kurz oder zu lang und du fällst! Perfekt in die Mitte gibt Bonus und Combo. Neun Spielfiguren, die man mit dem Rekord nach und nach freischaltet (Hamster, Pinguin, Roboter, Dino, Ninja, Astronaut, Drache, Geist). Bestenliste, allein oder zu zweit.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="../../icon.svg">
@@ -286,8 +286,8 @@ html.cyber .dh{font-family:Orbitron,sans-serif;color:var(--sun);text-transform:u
 </div>
 
 <div class="dlg" id="helpDlg"><div class="box help" role="dialog" aria-labelledby="helpT">
-  <div data-hl="de"><h2 id="helpT">❓ So geht's: Brücken-Bauer</h2><p class="hgoal">🎯 Bau Brücken von Säule zu Säule, so weit du kommst.</p><h3>So geht's</h3><ul><li><b>Finger gedrückt halten</b>: Der Stab wächst.</li><li><b>Loslassen</b>: Der Stab klappt um.</li><li>Er muss genau auf der nächsten Säule landen. Zu kurz oder zu lang = Absturz!</li><li>Triffst du die <b>rote Mitte</b>, gibt es einen Bonus und die Combo steigt.</li><li><b>Figur wählen</b>: Vor jedem Start tippst du deine Figur an. Astronaut, Drache und Geist schaltest du mit 10, 25 und 50 Punkten Rekord frei.</li></ul></div>
-  <div data-hl="en" data-notr hidden><h2>❓ How to play: Bridge Builder</h2><p class="hgoal">🎯 Build bridges from pillar to pillar as far as you can.</p><h3>How to play</h3><ul><li><b>Hold your finger down</b>: the stick grows.</li><li><b>Let go</b>: the stick falls over.</li><li>It must land exactly on the next pillar. Too short or too long = you fall!</li><li>Hit the <b>red center</b> for a bonus and your combo goes up.</li><li><b>Pick a character</b>: tap one before each start. Unlock Astronaut, Dragon and Ghost with a record of 10, 25 and 50 points.</li></ul></div>
+  <div data-hl="de"><h2 id="helpT">❓ So geht's: Brücken-Bauer</h2><p class="hgoal">🎯 Bau Brücken von Säule zu Säule, so weit du kommst.</p><h3>So geht's</h3><ul><li><b>Finger gedrückt halten</b>: Der Stab wächst.</li><li><b>Loslassen</b>: Der Stab klappt um.</li><li>Er muss genau auf der nächsten Säule landen. Zu kurz oder zu lang = Absturz!</li><li>Triffst du die <b>rote Mitte</b>, gibt es einen Bonus und die Combo steigt.</li><li><b>Figur wählen</b>: Vor jedem Start tippst du deine Figur an. Neue Figuren schaltest du mit deinem Rekord frei: 3, 6, 10, 15, 20, 30, 40 und 50 Punkte.</li></ul></div>
+  <div data-hl="en" data-notr hidden><h2>❓ How to play: Bridge Builder</h2><p class="hgoal">🎯 Build bridges from pillar to pillar as far as you can.</p><h3>How to play</h3><ul><li><b>Hold your finger down</b>: the stick grows.</li><li><b>Let go</b>: the stick falls over.</li><li>It must land exactly on the next pillar. Too short or too long = you fall!</li><li>Hit the <b>red center</b> for a bonus and your combo goes up.</li><li><b>Pick a character</b>: tap one before each start. Your record unlocks new characters: 3, 6, 10, 15, 20, 30, 40 and 50 points.</li></ul></div>
   <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="go" data-hclose>Los geht's! 🚀</button></div>
 </div></div>
 
@@ -443,16 +443,16 @@ $('winClose').onclick=()=>{$('winDlg').classList.remove('show');G.beep(500,.06,'
 $('newBtn').onclick=()=>newGame();
 addEventListener('keydown',e=>{if(e.key==='Escape')for(const d of ['setDlg','nameDlg','lbDlg'])$(d).classList.remove('show')});
 function newGame(){$('winDlg').classList.remove('show');$('hand').classList.remove('show');G.busy=false;G.turn=0;GAME.start();G.drawScore()}
-/* ===== Spielfiguren (IDs nie umbenennen, neue nur hinten anhängen) ===== */
+/* ===== Spielfiguren (IDs nie umbenennen; Reihenfolge = Freischalt-Reihenfolge) ===== */
 const CHARS=[
  {id:'wuerfel',n:'Würfel',e:'🟧'},
- {id:'hamster',n:'Hamster',e:'🐹'},
- {id:'robo',n:'Roboter',e:'🤖'},
- {id:'ninja',n:'Ninja',e:'🥷'},
- {id:'dino',n:'Dino',e:'🦖'},
- {id:'pinguin',n:'Pinguin',e:'🐧'},
- {id:'astro',n:'Astronaut',e:'👩‍🚀',need:10},
- {id:'drache',n:'Drache',e:'🐉',need:25},
+ {id:'hamster',n:'Hamster',e:'🐹',need:3},
+ {id:'pinguin',n:'Pinguin',e:'🐧',need:6},
+ {id:'robo',n:'Roboter',e:'🤖',need:10},
+ {id:'dino',n:'Dino',e:'🦖',need:15},
+ {id:'ninja',n:'Ninja',e:'🥷',need:20},
+ {id:'astro',n:'Astronaut',e:'👩‍🚀',need:30},
+ {id:'drache',n:'Drache',e:'🐉',need:40},
  {id:'geist',n:'Geist',e:'👻',need:50},
 ];
 const charOf=id=>CHARS.find(c=>c.id===id)||CHARS[0];
@@ -632,6 +632,7 @@ function draw(dt){
   ctx.font=C?'600 14px Orbitron,sans-serif':'700 17px "Baloo 2",sans-serif';ctx.globalAlpha=.9;
   ctx.fillText(G.players===2?`👉 ${G.name(turn)}`:combo>1?`🔥 Combo ×${combo}`:state==='idle'&&cur===0?'Finger halten …':'',VW/2,124);ctx.globalAlpha=1;
 }
+function nxtTxt(n){const nx=CHARS.find(c=>!isOpen(c,n));return nx?esc(`Nächste Figur: ${nx.e} ${nx.n} bei ${nx.need} Punkten Rekord (du hast ${bestOf(n)})`):esc('Alle Figuren freigeschaltet! 🏆')}
 function paintChars(){selCv=null;for(const b of $('ov').querySelectorAll('.ch')){const cvs=b.querySelector('canvas');paintThumb(cvs,b.dataset.ch,b.classList.contains('lk'),false);if(b.classList.contains('on'))selCv=cvs}}
 function paintThumb(cvs,id,lk,anim){const x=cvs.getContext('2d'),C=G.look()==='cyber',col=turn===0?(C?'#ff2bd6':'#ff7a1a'):(C?'#00f0ff':'#2f6df6');
   x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,96,96);x.setTransform(2,0,0,2,56,58);
@@ -641,7 +642,7 @@ function overlay(h){const o=$('ov');o.innerHTML=h;o.classList.toggle('show',!!h)
 function loop(){const g=gen;lastT=performance.now();const f=now=>{if(g!==gen)return;const dt=Math.min(.04,(now-lastT)/1000);lastT=now;if(state!=='ready'&&state!=='over')step(dt);draw(dt);if(selCv&&selCv.isConnected&&state==='ready')paintThumb(selCv,selCv.parentNode.dataset.ch,false,true);requestAnimationFrame(f)};requestAnimationFrame(f)}
 function readyView(){state='ready';reset();
   const n=G.name(turn),cur0=charFor(turn);
-  overlay(`<div class="ob"><b>${G.players===2?`${esc(n)} ist dran!`:'Brücken-Bauer'}</b><div class="chs" role="radiogroup" aria-label="Figur wählen">${CHARS.map(c=>{const ok=isOpen(c,n);return`<button class="ch${c.id===cur0?' on':''}${ok?'':' lk'}" data-ch="${c.id}" role="radio" aria-checked="${c.id===cur0}"><canvas width="96" height="96"></canvas><span>${ok?esc(c.n):`🔒 ${c.need}`}</span></button>`}).join('')}</div><small class="chi">${esc(G.players===2?'Wähle deine Figur, dann halte den Finger gedrückt!':'Wähle deine Figur! 🔒 = schaffe so viele Punkte als Rekord.')}</small><button class="go" id="goBtn">▶ Los!</button></div>`);
+  overlay(`<div class="ob"><b>${G.players===2?`${esc(n)} ist dran!`:'Brücken-Bauer'}</b><div class="chs" role="radiogroup" aria-label="Figur wählen">${CHARS.map(c=>{const ok=isOpen(c,n);return`<button class="ch${c.id===cur0?' on':''}${ok?'':' lk'}" data-ch="${c.id}" role="radio" aria-checked="${c.id===cur0}"><canvas width="96" height="96"></canvas><span>${ok?esc(c.n):`🔒 ${c.need}`}</span></button>`}).join('')}</div><small class="chi">${nxtTxt(n)}</small><button class="go" id="goBtn">▶ Los!</button></div>`);
   paintChars();
   G.status(G.players===2?`${G.name(turn)}: Wer baut weiter?`:'Wie weit schaffst du es?')}
 $('ov').addEventListener('click',e=>{const ch=e.target.closest('.ch');if(ch){const c=charOf(ch.dataset.ch);
