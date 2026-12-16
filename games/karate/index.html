@@ -167,7 +167,7 @@ html.cyber .mm.on{background:#00f0ff22}
 .card h3{margin:0 0 8px;font-size:26px;line-height:1.1}
 .sub{margin:4px 0 8px;opacity:.85}
 .lbl{font-weight:800;margin:10px 0 4px;font-size:15px}
-.belts{display:flex;gap:6px;justify-content:space-between;margin:4px 0 10px}
+.belts{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:4px 0 10px}
 .bt{flex:1;min-width:0;padding:0;min-height:44px;border-radius:12px;background:var(--c);color:#14204a;font-size:18px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18);border:3px solid transparent}
 .bt[style*="1d1d22"]{color:#fff}
 .bt.lock{opacity:.4;filter:grayscale(.6)}
@@ -305,6 +305,7 @@ html.cyber .cupb{background:#14171b;border-radius:3px}html.cyber .cupb.on{border
 html.cyber .df{color:#ff5c7a}html.cyber .cupd{background:#14171b;border-radius:3px}html.cyber .shelf{background:#0f1215;box-shadow:inset 0 -4px 0 #00f0ff55;border-radius:3px}
 html.cyber .tcol{border-radius:3px}
 .md[data-mode="cup"]{grid-column:1/-1;flex-direction:row;justify-content:center;gap:8px}.md[data-mode="cup"] span{font-size:14px}
+.pw{position:relative}.pw .lk{position:absolute;top:3px;right:5px;font-size:12px;font-style:normal}
 
 </style>
 </head>
@@ -336,8 +337,8 @@ html.cyber .tcol{border-radius:3px}
 </div>
 
 <div class="dlg" id="helpDlg"><div class="box help" role="dialog" aria-labelledby="helpT">
-  <div data-hl="de"><h2 id="helpT">❓ So geht's: Hamster-Karate</h2><p class="hgoal">🎯 Schleuder deinen Karate-Hamster auf den Gegner, bis er K.O. ist.</p><h3>So geht's</h3><ul><li>Zieh irgendwo auf dem Bildschirm <b>nach hinten</b> und lass los, wie bei einer Schleuder.</li><li>Je weiter du ziehst, desto stärker der Schuss.</li><li>Ihr seid abwechselnd dran. Wer keine Lebenspunkte mehr hat, verliert.</li></ul><h3>Tricks</h3><ul><li>Von Wänden abprallen = ×1,25 Schaden. Von oben treffen = Hamster-Hammer ×1,2.</li><li>Ist die Ki-Leiste voll, kannst du deine <b>Kraft</b> einsetzen.</li><li>Sammle 🥊 und 🌻 in der Arena ein.</li></ul><h3>Mehr</h3><ul><li><b>🥋 Gürtel-Weg</b>: Gewinne Gürtelprüfungen vom weißen bis zum Meister-Gürtel.</li><li><b>🏋️ Training</b> und <b>🛒 Shop</b> machen deinen Hamster stärker.</li><li>In ⚙️ gibt es viele Modi: 2 gegen 2, Jeder gegen jeden, Boss, Überleben, Party, Cups.</li></ul></div>
-  <div data-hl="en" data-notr hidden><h2>❓ How to play: Hamster Karate</h2><p class="hgoal">🎯 Fling your karate hamster at your opponent until they're knocked out.</p><h3>How to play</h3><ul><li>Pull <b>back</b> anywhere on the screen and let go, like a slingshot.</li><li>The further you pull, the stronger the shot.</li><li>You take turns. Whoever runs out of health loses.</li></ul><h3>Tricks</h3><ul><li>Bounce off walls = ×1.25 damage. Hit from above = hamster hammer ×1.2.</li><li>When the ki bar is full, you can use your <b>power</b>.</li><li>Collect 🥊 and 🌻 in the arena.</li></ul><h3>More</h3><ul><li><b>🥋 Belt path</b>: win belt tests from white up to master belt.</li><li><b>🏋️ Training</b> and the <b>🛒 shop</b> make your hamster stronger.</li><li>⚙️ has lots of modes: 2 vs 2, everyone vs everyone, boss, survival, party, cups.</li></ul></div>
+  <div data-hl="de"><h2 id="helpT">❓ So geht's: Hamster-Karate</h2><p class="hgoal">🎯 Schleuder deinen Karate-Hamster auf den Gegner, bis er K.O. ist.</p><h3>So geht's</h3><ul><li>Zieh irgendwo auf dem Bildschirm <b>nach hinten</b> und lass los, wie bei einer Schleuder.</li><li>Je weiter du ziehst, desto stärker der Schuss.</li><li>Ihr seid abwechselnd dran. Wer keine Lebenspunkte mehr hat, verliert.</li></ul><h3>Tricks</h3><ul><li>Von Wänden abprallen = ×1,25 Schaden. Von oben treffen = Hamster-Hammer ×1,2.</li><li>Ist die Ki-Leiste voll, kannst du deine <b>Kraft</b> einsetzen.</li><li>Sammle 🥊 und 🌻 in der Arena ein.</li></ul><h3>Mehr</h3><ul><li><b>🥋 Gürtel-Weg</b>: Gewinne Gürtelprüfungen vom weißen bis zum Legenden-Gürtel (21 Level). Jedes neue Level ab dem Meister-Gürtel schaltet eine neue Kraft frei: Klonen, Laser-Blast, Gift, Schwarzes Loch, Sonnen-Explosion, Unsichtbarkeit und mehr.</li><li><b>🏋️ Training</b> und <b>🛒 Shop</b> machen deinen Hamster stärker.</li><li>In ⚙️ gibt es viele Modi: 2 gegen 2, Jeder gegen jeden, Boss, Überleben, Party, Cups.</li></ul></div>
+  <div data-hl="en" data-notr hidden><h2>❓ How to play: Hamster Karate</h2><p class="hgoal">🎯 Fling your karate hamster at your opponent until they're knocked out.</p><h3>How to play</h3><ul><li>Pull <b>back</b> anywhere on the screen and let go, like a slingshot.</li><li>The further you pull, the stronger the shot.</li><li>You take turns. Whoever runs out of health loses.</li></ul><h3>Tricks</h3><ul><li>Bounce off walls = ×1.25 damage. Hit from above = hamster hammer ×1.2.</li><li>When the ki bar is full, you can use your <b>power</b>.</li><li>Collect 🥊 and 🌻 in the arena.</li></ul><h3>More</h3><ul><li><b>🥋 Belt path</b>: win belt tests from white up to the legend belt (21 levels). Every new level after the master belt unlocks a new power: clones, laser blast, poison, black hole, solar explosion, invisibility and more.</li><li><b>🏋️ Training</b> and the <b>🛒 shop</b> make your hamster stronger.</li><li>⚙️ has lots of modes: 2 vs 2, everyone vs everyone, boss, survival, party, cups.</li></ul></div>
   <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="go" data-hclose>Los geht's! 🚀</button></div>
 </div></div>
 
@@ -656,10 +657,10 @@ const dark=h=>{const n=parseInt(h.slice(1),16);return((n>>16)*299+((n>>8)&255)*5
 const shade=(h,f)=>{const n=parseInt(h.slice(1),16),c=[n>>16,(n>>8)&255,n&255].map(v=>Math.max(0,Math.min(255,Math.round(v*f))));return'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')};
 const hashN=s=>{let x=7;for(const c of s)x=(x*31+c.charCodeAt(0))>>>0;return x};
 /* Gürtel: Index = Anzahl gewonnener Gürtel-Kämpfe (0 = Weiß) */
-const BELTS=['#f4f4f4','#ffd93b','#ff8a1f','#2fbf5b','#2f6df6','#8a5a2b','#1d1d22','#ffcc1f'];
-const BN=['Weißer','Gelber','Oranger','Grüner','Blauer','Brauner','Schwarzer','Goldener'];
-const BD=['Weißen','Gelben','Orangen','Grünen','Blauen','Braunen','Schwarzen','Goldenen'];
-const BA=['den Weißen','den Gelben','den Orangen','den Grünen','den Blauen','den Braunen','den Schwarzen','den Goldenen'];
+const BELTS=['#f4f4f4','#ffd93b','#ff8a1f','#2fbf5b','#2f6df6','#8a5a2b','#1d1d22','#ffcc1f','#e5383b','#9b5de5','#00c2c7','#c0c7d1','#80b918','#ff4fa3','#7fe3ff','#b8c0ff','#7a3e2b','#3a0ca3','#0b6e4f','#14112b','#f3e5ab','#fff3b0'];
+const BN=['Weißer','Gelber','Oranger','Grüner','Blauer','Brauner','Schwarzer','Goldener','Roter','Lila','Türkiser','Silberner','Giftgrüner','Pinker','Eisblauer','Geister','Vulkan','Nachtblauer','Smaragdgrüner','Sternen','Weißgoldener','Legenden'];
+const BD=['Weißen','Gelben','Orangen','Grünen','Blauen','Braunen','Schwarzen','Goldenen','Roten','Lila','Türkisen','Silbernen','Giftgrünen','Pinken','Eisblauen','Geister','Vulkan','Nachtblauen','Smaragdgrünen','Sternen','Weißgoldenen','Legenden'];
+const BA=['den Weißen','den Gelben','den Orangen','den Grünen','den Blauen','den Braunen','den Schwarzen','den Goldenen','den Roten','den Lila','den Türkisen','den Silbernen','den Giftgrünen','den Pinken','den Eisblauen','den Geister','den Vulkan','den Nachtblauen','den Smaragdgrünen','den Sternen','den Weißgoldenen','den Legenden'];
 /* Kräfte (IDs nie umbenennen: kar-pw). belt = so viele Gürtel braucht man */
 const POW=[
  {id:'wirbel',n:'Wirbel-Tritt',e:'🌀',d:'Doppelter Schaden.',c:'#ff7a1a',belt:0},
@@ -669,7 +670,21 @@ const POW=[
  {id:'mega',n:'Mega-Hamster',e:'🎈',d:'Du wirst riesig und machst ×1,5 Schaden.',c:'#c39bff',belt:4},
  {id:'donner',n:'Donner',e:'⚡',d:'×1,6 Schaden und doppelter Rückstoß.',c:'#ffcc1f',belt:5},
  {id:'heil',n:'Heil-Hieb',e:'💚',d:'×1,2 Schaden und du bekommst 15 Lebenspunkte zurück.',c:'#2fd6a3',belt:99},
- {id:'tornado',n:'Tornado',e:'🌪️',d:'×1,4 Schaden und der Gegner wirbelt hoch in die Luft.',c:'#9aa0a8',belt:99}];
+ {id:'tornado',n:'Tornado',e:'🌪️',d:'×1,4 Schaden und der Gegner wirbelt hoch in die Luft.',c:'#9aa0a8',belt:99},
+ {id:'vampir',n:'Vampir-Biss',e:'🧛',d:'×1,2 Schaden und du heilst dich um die Hälfte davon.',c:'#b5179e',belt:8},
+ {id:'schild',n:'Schutzschild',e:'🛡️',d:'Die nächsten 2 Treffer gegen dich machen nur halben Schaden.',c:'#4cc9f0',belt:9},
+ {id:'magnet',n:'Magnet',e:'🧲',d:'Zieht beim Fliegen alle Gegner zu dir heran. ×1,3 Schaden.',c:'#e63946',belt:10},
+ {id:'schrumpf',n:'Schrumpf-Strahl',e:'🔻',d:'Der Gegner wird 2 Züge lang winzig: fliegt weiter und haut schwächer.',c:'#f77f00',belt:11},
+ {id:'gift',n:'Gift',e:'🧪',d:'Vergiftet den Gegner: 10 Sekunden lang −2 pro Sekunde.',c:'#80b918',belt:12},
+ {id:'laser',n:'Laser-Blast',e:'🔫',d:'Beim Abschuss schießt ein Laser in deine Richtung: 14 Schaden für den ersten Gegner im Strahl.',c:'#ff006e',belt:13},
+ {id:'sterne',n:'Sternenhagel',e:'⭐',d:'Beim Treffer regnen Sterne auf den Gegner: +12 Schaden.',c:'#ffd60a',belt:14},
+ {id:'unsichtbar',n:'Unsichtbarkeit',e:'👻',d:'Du wirst unsichtbar: Bis zu deinem nächsten Zug kann dich niemand treffen.',c:'#b8c0ff',belt:15},
+ {id:'erdbeben',n:'Erdbeben',e:'🌋',d:'Wenn du landest, bebt der Boden: Alle Gegner am Boden bekommen 10 Schaden.',c:'#9c6644',belt:16},
+ {id:'klon',n:'Klonen',e:'👥',d:'Zwei Klone fliegen mit dir los. Jeder Klon-Treffer macht 10 Schaden.',c:'#80ffdb',belt:17},
+ {id:'teleport',n:'Teleport-Sprung',e:'✨',d:'Du teleportierst dich über den nächsten Gegner und krachst von oben auf ihn. ×1,3 Schaden.',c:'#c77dff',belt:18},
+ {id:'loch',n:'Schwarzes Loch',e:'🕳️',d:'Ein Schwarzes Loch saugt alle Gegner an und macht 15 Schaden, wenn es platzt.',c:'#5a189a',belt:19},
+ {id:'doppel',n:'Doppelschlag',e:'💫',d:'Nach diesem Schuss bist du gleich nochmal dran.',c:'#06d6a0',belt:20},
+ {id:'sonne',n:'Sonnen-Explosion',e:'☀️',d:'Beim ersten Treffer oder bei der Landung explodierst du wie eine Sonne: 18 Schaden für alle in der Nähe!',c:'#ff9e00',belt:21}];
 const powOf=id=>POW.find(p=>p.id===id)||POW[0];
 /* Skins (IDs nie umbenennen: kar-hams.out). b = nötige Gürtel */
 const OUT=[['','Nur Stirnband',0],['gi','Karate-Anzug',0],['shades','Coole Brille',0],['ninja','Ninja-Maske',1],['cape','Helden-Umhang',2],['luchador','Wrestling-Maske',3],['samurai','Samurai-Helm',4],['crown','Krone',6],['gold','Goldener Anzug',7],['party','Partyhut',99],['pirate','Piratenhut',99],['tophat','Zylinder',99],['wizard','Zauberhut',99],['astro','Astronauten-Helm',99]];
@@ -696,7 +711,21 @@ const FOES=[
  {n:'Wirbelwind Wanda',ar:5,lvl:2,fur:'#f5b8c8',pat:'stripe',band:'#2fd6a3',out:'cape',pw:'eis',st:2},
  {n:'Kommandant Kugel',ar:4,lvl:2,fur:'#9aa0a8',pat:'mask',band:'#ff7a1a',out:'shades',pw:'mega',st:3},
  {n:'Sensei Schnurrbart',ar:2,lvl:3,fur:'#f7f3ec',pat:'spots',band:'#14204a',out:'gi',pw:'donner',st:3,stache:1},
- {n:'Großmeister Pfötchen',ar:6,lvl:3,fur:'#c9783b',pat:'stripe',band:'#ffcc1f',out:'samurai',pw:'feuer',st:4,stache:1}];
+ {n:'Großmeister Pfötchen',ar:6,lvl:3,fur:'#c9783b',pat:'stripe',band:'#ffcc1f',out:'samurai',pw:'feuer',st:4,stache:1},
+ {n:'Graf Knabberich',ar:6,lvl:3,fur:'#4a4458',pat:'mask',band:'#b5179e',out:'cape',pw:'vampir',st:5,dan:1},
+ {n:'Ritter Rüstrich',ar:0,lvl:3,fur:'#d9c7a8',pat:'plain',band:'#4cc9f0',out:'samurai',pw:'schild',st:5,dan:1},
+ {n:'Professor Magnetowitz',ar:4,lvl:3,fur:'#b0b7c3',pat:'spots',band:'#e63946',out:'shades',pw:'magnet',st:5,stache:1,dan:1},
+ {n:'Mini-Max',ar:5,lvl:3,fur:'#f2a65a',pat:'stripe',band:'#f77f00',out:'ninja',pw:'schrumpf',st:5,dan:1},
+ {n:'Hexe Giftzahn',ar:1,lvl:3,fur:'#6a994e',pat:'spots',band:'#80b918',out:'wizard',pw:'gift',st:5,dan:1},
+ {n:'Laser-Lola',ar:7,lvl:3,fur:'#fbe7f0',pat:'plain',band:'#ff006e',out:'astro',pw:'laser',st:6,dan:1},
+ {n:'Sternchen Stella',ar:3,lvl:3,fur:'#ffe8a3',pat:'spots',band:'#ffd60a',out:'party',pw:'sterne',st:6,dan:1},
+ {n:'Geister-Gustav',ar:6,lvl:3,fur:'#e8e8f0',pat:'plain',band:'#b8c0ff',out:'tophat',pw:'unsichtbar',st:6,stache:1,dan:1},
+ {n:'Vulkan-Volker',ar:2,lvl:3,fur:'#7a3e2b',pat:'stripe',band:'#9c6644',out:'luchador',pw:'erdbeben',st:6,dan:1},
+ {n:'Doktor Doppelgänger',ar:1,lvl:3,fur:'#cfd8dc',pat:'mask',band:'#80ffdb',out:'gi',pw:'klon',st:7,stache:1,dan:1},
+ {n:'Schatten-Shiro',ar:6,lvl:3,fur:'#2b2d42',pat:'plain',band:'#c77dff',out:'ninja',pw:'teleport',st:7,dan:1},
+ {n:'Astro-Anton',ar:4,lvl:3,fur:'#3d348b',pat:'spots',band:'#5a189a',out:'astro',pw:'loch',st:7,dan:1},
+ {n:'Kaiserin Kicherkralle',ar:0,lvl:3,fur:'#f7f3ec',pat:'stripe',band:'#06d6a0',out:'crown',pw:'doppel',st:7,dan:1},
+ {n:'Sonnenkönig Solarius',ar:7,lvl:3,fur:'#ffb703',pat:'stripe',band:'#ff9e00',out:'gold',pw:'sonne',st:8,stache:1,dan:1}];
 function hamSvg(h,belt,stache){
   const f=h.fur,o=h.out||'',ac=h.band||'#e5383b',bel=dark(f)?'#e9dccb':'#fff7ea',pc=dark(f)?'#ffffffcc':'#3b3330cc';
   const pat=h.pat==='spots'?`<ellipse cx="30" cy="36" rx="9" ry="7" fill="${pc}"/><ellipse cx="50" cy="30" rx="7" ry="5" fill="${pc}"/><ellipse cx="22" cy="50" rx="6" ry="5" fill="${pc}"/>`:h.pat==='stripe'?`<path d="M10 30Q40 14 74 20" stroke="${pc}" stroke-width="7" fill="none" stroke-linecap="round"/>`:'';
@@ -797,7 +826,8 @@ let cust=Object.assign({n:1,hp:120,lvl:2,it:1,ki:1,gr:1,wi:0},load('custom',{}))
 const cyber=()=>G.look()==='cyber';
 const XPL=[0,10,25,45,70,100];
 const lvlOf=xp=>{let l=0;while(l<5&&xp>=XPL[l+1])l++;return l};
-const beltOf=n=>Math.min(7,belts[n]||0);
+const NB=FOES.length,beltOf=n=>Math.min(NB,belts[n]||0);
+const beltTxt=nb=>BA[nb]+(nb===7?' Meister-Gürtel':nb===NB?'-Gürtel':' Gürtel');
 const statOf=n=>{const s=stats[n]||{};return{spd:lvlOf(s.spd||0),str:lvlOf(s.str||0),end:lvlOf(s.end||0)}};
 const walOf=n=>Object.assign({c:0,g:0,e:0,d:0,r:0,p:0},wal[n]);
 const owns=(n,id)=>(own[n]||[]).includes(id);
@@ -812,7 +842,7 @@ const mode=()=>{const m=G.opt('mode');if(G.players===2&&(m==='belt'||m==='cup'))
 const TCOL=['#2f6df6','#ff4757','#2fd6a3','#ffb400'];
 const BUD=['Flocke','Keks','Pünktchen','Nugget','Mochi','Toffee','Krokant','Muffin'];
 const BOSS={n:'König Kugelbauch',fur:'#7a4a2e',pat:'stripe',band:'#ffcc1f',out:'crown',pw:'donner',stache:1};
-const BL=[1,2,2,3,3,3,3];
+const BL=[1,2,2,3,3,3,3,...Array(14).fill(3)];
 let FT=[],S=null,MS=null,SER=null,wave=0,phase='intro',vis=[],dyn={},parts=[],texts=[],shake=0,aim=null,aimOff=null,cpuA=null,path={},slow=0,acc=0,koT=0,curAr=0;
 function mkF(name,look,belt,pw,st,stache){const ok=POW.some(p=>p.id===pw&&(p.belt<=belt||owns(name,'pw:'+p.id)));return{name,look,belt,pw:ok?pw:'wirbel',st,stache,img:hamImg(look,BELTS[belt],stache)}}
 function humanF(i,team){const n=G.name(i),f=mkF(n,lookOf(n),beltOf(n),pws[n],statOf(n));f.ctrl=i;f.team=team;f.human=1;return f}
@@ -829,7 +859,7 @@ function seatPick(m){const P2=G.players===2,tm=m==='t2'||m==='t4',xs=seatNames(t
   return `<div class="lbl">Mitspieler (alle an diesem Gerät)</div><div class="seats">${seat(G.name(0),-1,1)}${P2?seat(G.name(1),-1,1):seat(xs[0],0)}${seat(xs[1],1)}${seat(xs[2],2)}</div><p class="sub">Tipp auf einen Platz, um einen Namen aus der Spielerliste einzusetzen. Neue Namen fügst du oben bei der Spielerauswahl hinzu.</p>`}
 function cycleSeat(k){const key=['t2','t4'].includes(mode())?'xst':'xs',nl=load('names',['Dion','Papa']),xs=seatNames(key),P2=G.players===2,used=new Set([G.name(0),...(P2?[G.name(1)]:[]),...xs.filter((n,j)=>n&&j!==k)]);
   const opt=[null,...nl.filter(n=>!used.has(n))],i=opt.indexOf(xs[k]);xs[k]=opt[(i+1)%opt.length];save(key,xs)}
-const pickFoes=k=>[...FOES.keys()].sort(()=>Math.random()-.5).slice(0,k).map(i=>FOES[i]);
+const pickFoes=k=>FOES.filter(f=>!f.dan).sort(()=>Math.random()-.5).slice(0,k);
 function setupMatch(){
   const m=mode(),P2=G.players===2,lvl=m==='custom'?cust.lvl:G.opt('lvl');let L=[],r=48,hp=120;
   MS={m,gr:1,ki:1,it:1,wi:0,lvl,party:m==='party'};
@@ -851,7 +881,7 @@ function setupMatch(){
   L.forEach(f=>{f.r=f.boss?86:r;f.mx=(f.boss?(P2?560:400):hp)+6*f.st.end});
   FT=L;
 }
-function mkB(f){return{x:450,y:0,vx:0,vy:0,r:f.r,r0:f.r,rb:f.r,sup:true,wet:false,inW:false,team:f.team,hp:f.mx,mx:f.mx,ki:0,glove:0,sl:0,frz:0,burn:0,pw:f.pw,str:f.st.str,spd:f.st.spd,dm:f.cpu?[1,.85,1,1.1][f.lvl||1]*(f.boss?.75:1):1,alive:true,out:false,hcd:0,shots:0,hitT:0,slam:0,carHit:0}}
+function mkB(f){return{x:450,y:0,vx:0,vy:0,r:f.r,r0:f.r,rb:f.r,sup:true,wet:false,inW:false,team:f.team,hp:f.mx,mx:f.mx,ki:0,glove:0,sl:0,frz:0,burn:0,pw:f.pw,str:f.st.str,spd:f.st.spd,dm:f.cpu?[1,.85,1,1.1][f.lvl||1]*(f.boss?.75:1)*(f.dan?1.08:1):1,alive:true,out:false,hcd:0,shots:0,hitT:0,slam:0,carHit:0}}
 function place(S){
   const A=AR[S.ar],teams=[...new Set(FT.map(f=>f.team))];
   if(teams.length>2){const xs=[130,770,330,570];S.b.forEach((b,i)=>b.x=xs[i])}
@@ -867,7 +897,17 @@ function launch(S,vx,vy){const a=S.active,b=S.b[a];S.sp='';
   if(!S.noKi&&b.ki>=100){S.sp=b.pw;b.ki=0;if(S.sp==='mega'){b.r=b.r0*1.6;b.y-=b.r0*.6}}
   if(b.sl>0)b.sl--;b.shots++;
   for(const x of S.b){x.hitT=0;x.slam=0;x.carHit=0;x.hcd=0}
-  b.vx=vx;b.vy=vy;b.sup=false;S.t=0;S.restT=0;S.bank=false;S.hits=0;S.minD=1e9;S.done=false}
+  b.vx=vx;b.vy=vy;b.sup=false;S.t=0;S.restT=0;S.bank=false;S.hits=0;S.minD=1e9;S.done=false;S.qk=0;S.clones=[];S.laser=null;S.tpFrom=null;S.bh=null;S.boom=0;
+  if(S.sp==='unsichtbar')b.inv=1;
+  if(S.sp==='schild')b.shd=2;
+  if(S.sp==='doppel')S.extra=1;
+  if(S.sp==='klon'){const sp0=Math.hypot(vx,vy),a0=Math.atan2(vy,vx);S.clones=[-.28,.28].map(da=>({x:b.x,y:b.y,vx:Math.cos(a0+da)*sp0*.95,vy:Math.sin(a0+da)*sp0*.95,r:b.r0*.8,t:0,hit:[]}))}
+  if(S.sp==='laser'){const L=Math.hypot(vx,vy)||1,ux=vx/L,uy=vy/L;let bi=-1,bt=1100;
+    S.b.forEach((e,i)=>{if(i===a||!e.alive||e.out||e.inv>0||e.team===b.team)return;const px=e.x-b.x,py=e.y-b.y,tt=px*ux+py*uy;if(tt<0||tt>bt)return;if(Math.abs(px*uy-py*ux)<e.r+10){bt=tt;bi=i}});
+    S.laser={x0:b.x,y0:b.y,x1:b.x+ux*bt,y1:b.y+uy*bt,t:0,hit:bi};
+    if(bi>=0){const e=S.b[bi],m=(e.r0/48)**2;dmg(S,bi,14,null);e.vx+=ux*500/m;e.vy+=uy*500/m-200/m;e.sup=false;e.hitT=1;b.ki=Math.min(100,b.ki+20)}}
+  if(S.sp==='teleport'){let bi=-1,bd=1e9;S.b.forEach((e,i)=>{if(i===a||!e.alive||e.out||e.team===b.team)return;const d=Math.hypot(e.x-b.x,e.y-b.y);if(d<bd){bd=d;bi=i}});
+    if(bi>=0){const e=S.b[bi];S.tpFrom={x:b.x,y:b.y};b.x=Math.max(b.r,Math.min(W-b.r,e.x));b.y=Math.max(b.r+4,e.y-e.r-b.r-230);b.vx=vx*.12;b.vy=Math.max(700,Math.hypot(vx,vy)*.7)}}}
 function dmg(S,i,d,fx){const b=S.b[i];b.hp=Math.max(0,b.hp-d);if(b.hp<=0&&b.alive){b.alive=false;fx&&fx('ko',{i})}}
 function coll(S,i,sp,fx,k,ny,ref){
   const b=S.b[i];
@@ -875,7 +915,7 @@ function coll(S,i,sp,fx,k,ny,ref){
   if(i!==S.active&&b.hitT&&sp>650&&!b.slam&&b.alive&&(k==='wall'||k==='rect')){b.slam=1;dmg(S,i,4,fx);fx&&fx('slam',{i})}
   if(fx&&sp>90)fx(k,{i,sp,ref,ny});
 }
-const MUL={wirbel:2,schleim:1.1,feuer:1.3,eis:1.1,mega:1.5,donner:1.6,heil:1.2,tornado:1.4};
+const MUL={wirbel:2,schleim:1.1,feuer:1.3,eis:1.1,mega:1.5,donner:1.6,heil:1.2,tornado:1.4,vampir:1.2,schild:1.1,magnet:1.3,schrumpf:1.2,laser:1.1,sterne:1,erdbeben:1.1,klon:1.1,teleport:1.3,doppel:1.2,gift:1.1,unsichtbar:1.1,loch:1,sonne:1};
 function hit(S,ai,ti,imp,dx,dy,fx){
   const a=S.b[ai],t=S.b[ti],tags=[];
   let d=Math.max(4,Math.min(32,(imp-140)/1350*32))*(1+.05*a.str)*a.dm;
@@ -884,12 +924,18 @@ function hit(S,ai,ti,imp,dx,dy,fx){
   const sp=S.hits===0?S.sp:'';
   if(sp)d*=MUL[sp];
   if(a.glove){d*=1.5;a.glove=0;tags.push('glove')}
+  if(a.shr>0)d*=.7;
+  if(t.shd>0){d*=.5;t.shd--;tags.push('shield')}
+  if(sp==='sterne')d+=12;
   if(S.hits>0)d*=.5;
   d*=S.dmx||1;
   d=Math.round(Math.min(90,d));S.hits++;t.hcd=.35;t.hitT=1;
   a.ki=Math.min(100,a.ki+30);t.ki=Math.min(100,t.ki+15);
   if(sp==='schleim')t.sl=2;if(sp==='eis')t.frz=1;if(sp==='heil')a.hp=Math.min(a.mx,a.hp+15);
   if(sp==='feuer'){if(fx)t.burn=3;else d+=3}
+  if(sp==='gift'){if(fx)t.poi=10;else d+=12}
+  if(sp==='vampir')a.hp=Math.min(a.mx,a.hp+Math.round(d*.5));
+  if(sp==='schrumpf'&&!t.boss){t.shr=2;const nr=Math.round((t.rb||t.r0)*.62);t.r0=t.r=nr}
   const m=(t.r0/48)**2,kb=(sp==='donner'?.7:.35)*imp/m;t.vx+=dx*kb;t.vy+=dy*kb-(260+(sp==='tornado'?1300:0))/m;
   dmg(S,ti,d,fx);if(!t.alive&&sp)S.koSp=1;
   fx&&fx('hit',{d,tags,sp,x:(a.x+t.x)/2,y:(a.y+t.y)/2,t:ti});
@@ -923,7 +969,7 @@ function step(S,dt,fx){
     if(b.sup)b.vx*=Math.pow(.16,dt);
     if(b.alive)for(let k=S.items.length-1;k>=0;k--){const it=S.items[k];if(Math.hypot(b.x-it.x,b.y-it.y)<r+26){S.items.splice(k,1);if(it.k==='kern')b.hp=Math.min(b.mx,b.hp+15);else b.glove=1;fx&&fx('item',{it,i})}}
   }
-  for(let i=0;i<B.length;i++){const a=B[i];if(a.out)continue;for(let j=i+1;j<B.length;j++){const c=B[j];if(c.out)continue;
+  for(let i=0;i<B.length;i++){const a=B[i];if(a.out)continue;for(let j=i+1;j<B.length;j++){const c=B[j];if(c.out)continue;if((a.inv>0||c.inv>0)&&a.team!==c.team)continue;
     const dx=c.x-a.x,dy=c.y-a.y,d=Math.hypot(dx,dy),m=a.r+c.r;if(d>=m||d===0)continue;
     const nx=dx/d,ny=dy/d,pen=m-d,ma=a.r*a.r,mc=c.r*c.r,wa=mc/(ma+mc),wc=ma/(ma+mc);
     a.x-=nx*pen*wa;a.y-=ny*pen*wa;c.x+=nx*pen*wc;c.y+=ny*pen*wc;
@@ -931,8 +977,19 @@ function step(S,dt,fx){
     if(vrel<0){const j_=-1.5*vrel/(1/ma+1/mc);a.vx-=j_*nx/ma;a.vy-=j_*ny/ma;c.vx+=j_*nx/mc;c.vy+=j_*ny/mc;
       if(-vrel>140&&a.team!==c.team){if(i===S.active&&c.alive&&c.hcd<=0)hit(S,i,j,-vrel,nx,ny,fx);else if(j===S.active&&a.alive&&a.hcd<=0)hit(S,j,i,-vrel,-nx,-ny,fx)}}
     if(ny>.6)a.sup=true;if(ny<-.6)c.sup=true}}
+  {const P=B[S.active];
+    if(S.sp==='magnet'&&S.hits===0&&S.t<2.5)for(const e of B){if(e===P||e.out||e.team===P.team)continue;const dx=P.x-e.x,dy=P.y-e.y,d=Math.hypot(dx,dy);if(d>40&&d<520){e.vx+=dx/d*1500*dt;e.vy+=dy/d*1500*dt;if(e.sup&&dy<0)e.vy-=200*dt}}
+    if(S.sp==='erdbeben'&&!S.qk&&S.t>.25&&P.sup){S.qk=1;B.forEach((e,i)=>{if(e===P||!e.alive||e.out||e.inv>0||e.team===P.team||!e.sup)return;const m=(e.r0/48)**2;dmg(S,i,10,fx);e.vy=-760/Math.sqrt(m);e.sup=false;e.hitT=1});fx&&fx('quake',{})}
+    if(S.clones&&S.clones.length)for(const k of S.clones){if(k.gone)continue;k.t+=dt;k.vy+=g*dt;k.x+=k.vx*dt;k.y+=k.vy*dt;
+      if(k.x<x0+k.r){k.x=x0+k.r;k.vx=Math.abs(k.vx)*.6}if(k.x>x1-k.r){k.x=x1-k.r;k.vx=-Math.abs(k.vx)*.6}if(k.y>H-k.r){k.y=H-k.r;k.vy=-Math.abs(k.vy)*.35;k.vx*=.8}if(k.y<k.r){k.y=k.r;k.vy=Math.abs(k.vy)*.5}
+      B.forEach((e,i)=>{if(e.out||!e.alive||e.inv>0||e.team===P.team||k.hit.includes(i))return;const dx=e.x-k.x,dy=e.y-k.y,d=Math.hypot(dx,dy);if(d<e.r+k.r){k.hit.push(i);const m=(e.r0/48)**2;dmg(S,i,10,fx);e.vx+=dx/d*600/m+k.vx*.3/m;e.vy+=dy/d*400/m-300/m;e.sup=false;e.hitT=1;fx&&fx('clonehit',{i,x:k.x,y:k.y})}});
+      if(k.t>2.4)k.gone=1}
+    if(S.sp==='loch'&&!S.bh&&(S.hits>0||S.t>.6))S.bh={x:Math.max(120,Math.min(W-120,P.x)),y:Math.max(140,Math.min(H-140,P.y)),t:0};
+    const bh=S.bh;if(bh&&!bh.done){bh.t+=dt;B.forEach((e,i)=>{if(e.out||!e.alive||e.inv>0||e.team===P.team)return;const dx=bh.x-e.x,dy=bh.y-e.y,d=Math.hypot(dx,dy)||1;if(d<700){const f=2600*(1.2-d/700);e.vx+=dx/d*f*dt;e.vy+=dy/d*f*dt-g*dt*.85;e.vx*=Math.pow(.5,dt);e.vy*=Math.pow(.5,dt);e.sup=false}});
+      if(bh.t>1.5){bh.done=1;B.forEach((e,i)=>{if(e.out||!e.alive||e.inv>0||e.team===P.team)return;const dx=e.x-bh.x,dy=e.y-bh.y,d=Math.hypot(dx,dy)||1;if(d<190){const m=(e.r0/48)**2;dmg(S,i,15,fx);e.vx=dx/d*700/m;e.vy=dy/d*500/m-400/m;e.hitT=1}});fx&&fx('bhboom',{x:bh.x,y:bh.y})}}
+    if(S.sp==='sonne'&&!S.boom&&(S.hits>0||(S.t>.3&&P.sup))){S.boom=1;B.forEach((e,i)=>{if(e===P||e.out||!e.alive||e.inv>0||e.team===P.team)return;const dx=e.x-P.x,dy=e.y-P.y,d=Math.hypot(dx,dy)||1;if(d<330){const m=(e.r0/48)**2;dmg(S,i,18,fx);e.vx+=dx/d*950/m;e.vy+=dy/d*600/m-500/m;e.sup=false;e.hitT=1}});fx&&fx('sun',{x:P.x,y:P.y})}}
   const P=B[S.active];for(const e of B)if(e.alive&&!e.out&&e.team!==P.team)S.minD=Math.min(S.minD,Math.hypot(P.x-e.x,P.y-e.y)-P.r-e.r);
-  let rest=true;for(const b of B)if(!b.out&&!(Math.hypot(b.vx,b.vy)<40&&(b.sup||b.wet)))rest=false;
+  let rest=!(S.bh&&!S.bh.done);for(const b of B)if(!b.out&&!(Math.hypot(b.vx,b.vy)<40&&(b.sup||b.wet)))rest=false;
   S.restT=rest?S.restT+dt:0;if(S.restT>.3||S.t>7)S.done=true;
 }
 /* ---------- KI ---------- */
@@ -967,8 +1024,13 @@ function fx(k,o){
       if(o.tags.includes('top')){txt('Hamster-Hammer! ×1,2',o.x,o.y+dy,'#c39bff',30,1.6);dy-=36}
       if(o.tags.includes('glove')){txt('🥊 Power-Handschuh!',o.x,o.y+dy,'#ff7a1a',30,1.6);dy-=36}
       if(o.sp){const p=powOf(o.sp);burst(tb.x,tb.y,24,[p.c,'#fff'],600,'dot');
-        if(o.sp==='donner'){dyn.flash=1;G.noise(.5,.5)}if(o.sp==='eis')G.beep(1400,.3,'triangle',.08);if(o.sp==='schleim')G.beep(160,.3,'sawtooth',.06);if(o.sp==='heil')txt('+15 ❤',S.b[S.active].x,S.b[S.active].y-80,'#2fd6a3',40)}
+        if(o.sp==='donner'){dyn.flash=1;G.noise(.5,.5)}if(o.sp==='eis')G.beep(1400,.3,'triangle',.08);if(o.sp==='schleim')G.beep(160,.3,'sawtooth',.06);if(o.sp==='heil')txt('+15 ❤',S.b[S.active].x,S.b[S.active].y-80,'#2fd6a3',40);if(o.sp==='vampir'){txt('🧛 +'+Math.round(o.d*.5)+' ❤',S.b[S.active].x,S.b[S.active].y-80,'#b5179e',40);G.beep(300,.25,'sawtooth',.05)}if(o.sp==='sterne'){for(let k=0;k<14;k++)parts.push({x:tb.x+(Math.random()-.5)*160,y:tb.y-260-Math.random()*120,vx:(Math.random()-.5)*60,vy:500+Math.random()*300,life:.7,max:.7,col:'#ffd60a',sz:18+Math.random()*10,kind:'star',g:600,rot:0});txt('⭐ +12',tb.x,tb.y-150,'#ffd60a',40);[880,1100,1320].forEach((f,k)=>setTimeout(()=>G.beep(f,.1,'triangle',.06),k*80))}if(o.sp==='gift'){txt('🧪 Vergiftet!',tb.x,tb.y-150,'#80b918',36);G.beep(120,.4,'sawtooth',.05)}if(o.sp==='schrumpf'){txt('🔻 Winzig!',tb.x,tb.y-150,'#f77f00',36);G.beep(1600,.25,'sine',.06)}}
+      if(o.tags.includes('shield')){txt('🛡️ Geblockt!',tb.x,tb.y-190,'#4cc9f0',32,1.4);G.beep(1000,.1,'square',.05)}
       hud();break}
+    case 'bhboom':{shake=24;burst(o.x,o.y,36,['#5a189a','#c77dff','#fff'],800,'star');txt('🕳️ WUSCH!',o.x,o.y-120,'#c77dff',52,1.4);G.noise(.5,.5);G.beep(50,.6,'sawtooth',.1);G.vibe([50,30,50]);hud();break}
+    case 'sun':{shake=34;dyn.sun={x:o.x,y:o.y,t:0};dyn.flash=.8;burst(o.x,o.y,50,['#ff9e00','#ffd60a','#fff','#ff4757'],1000,'star');txt('☀️ SONNEN-EXPLOSION!',W/2,H*.28,'#ff9e00',48,1.6);G.noise(.8,.7);G.beep(80,.7,'sawtooth',.12);G.vibe([80,40,120]);hud();break}
+    case 'quake':{shake=30;G.noise(.6,.6);G.beep(60,.5,'sawtooth',.12);G.vibe([60,30,60]);txt('🌋 ERDBEBEN!',W/2,H*.3,'#9c6644',56,1.4);burst(S.b[S.active].x,S.b[S.active].y+40,30,['#9c6644','#d9c7a8'],600,'chip');hud();break}
+    case 'clonehit':{const tb=S.b[o.i];burst(o.x,o.y,14,['#80ffdb','#fff'],400,'dot');txt('👥 −10',tb.x,tb.y-110,'#80ffdb',34);G.beep(500,.08,'square',.05);shake=Math.max(shake,8);vis[o.i].sq=1;hud();break}
     case 'ko':{const b=S.b[o.i];slow=1;burst(b.x,b.y,30,['#fff','#ffcc1f','#ff4757'],700,'star');txt('K.O.!',b.x,b.y-110,'#ff4757',60,1.6);G.beep(880,.4,'triangle',.15);G.vibe([80,40,80]);hud();break}
     case 'break':{const q=o.q;burst(q.x+q.w/2,q.y+q.h/2,16,cy?['#ff2bd6','#fff']:['#e9c48a','#b9844a'],600,'chip');txt('KRACH!',q.x+q.w/2,q.y-20,'#ff7a1a',52);G.noise(.3,.5);G.beep(140,.2,'square',.1);shake=12;G.vibe(30);hud();break}
     case 'wall':if(AR[S.ar].we>1)dyn.rope=Math.min(1,o.sp/1200);G.beep(90+o.sp/20,.08,'sine',Math.min(.25,o.sp/3000));if(o.sp>500)shake=Math.max(shake,5);break;
@@ -1027,8 +1089,8 @@ function drawHam(c,i){
   let x=b.x,y=b.y+(v.jy||0);
   if(aimOff&&aimOff.i===i){x-=aimOff.px*.3;y-=aimOff.py*.3}
   const k=b.r/R0;
-  c.save();if(b.out)c.globalAlpha=Math.max(0,v.fade);
-  if(multi&&!b.out){c.fillStyle=TCOL[b.team];c.globalAlpha*=.55;c.beginPath();c.ellipse(b.x,b.y+b.r*.95,b.r*1.05,8,0,0,7);c.fill();c.globalAlpha=b.out?Math.max(0,v.fade):1}
+  c.save();if(b.out)c.globalAlpha=Math.max(0,v.fade);else if(b.inv>0)c.globalAlpha=.22+.08*Math.sin(dyn.t*6);
+  if(multi&&!b.out){c.fillStyle=TCOL[b.team];c.globalAlpha*=.55;c.beginPath();c.ellipse(b.x,b.y+b.r*.95,b.r*1.05,8,0,0,7);c.fill();c.globalAlpha=b.out?Math.max(0,v.fade):b.inv>0?.25:1}
   if((phase==='aim'||phase==='cpu')&&S.active===i){c.fillStyle=cy?'rgba(0,240,255,.45)':'rgba(255,255,255,.7)';c.beginPath();c.ellipse(b.x,b.y+b.r*.95,b.r*1.25+Math.sin(dyn.t*6)*4,11,0,0,7);c.fill()}
   if(!S.noKi&&b.ki>=100&&b.alive){c.fillStyle=powOf(b.pw).c;c.globalAlpha=.22+.14*Math.sin(dyn.t*8);c.beginPath();c.arc(x,y,b.r*1.5,0,7);c.fill();c.globalAlpha=1}
   if(S.sp&&S.active===i&&phase==='fly'){const p=powOf(S.sp);if(Math.random()<.7)parts.push({x:x+(Math.random()-.5)*30,y:y+(Math.random()-.5)*30,vx:0,vy:-40,life:.4,max:.4,col:p.c,sz:10+Math.random()*8,kind:'dot',g:0})}
@@ -1067,6 +1129,7 @@ function draw(){
   ctx.drawImage(bgImg(),0,0,W,H);
   if(!S)return;
   drawDyn(ctx);for(const it of S.items)drawItem(ctx,it);drawGhost(ctx);drawAim(ctx);
+  drawPw(ctx);
   S.b.map((b,i)=>i).filter(i=>i!==S.active).concat([S.active]).forEach(i=>drawHam(ctx,i));
   drawCar(ctx);drawFront(ctx);
   for(const p of parts){ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.col;if(p.kind==='star')star(ctx,p.x,p.y,p.sz);else if(p.kind==='note'){ctx.font='800 30px system-ui';ctx.textAlign='center';ctx.fillText('♪',p.x,p.y)}else if(p.kind==='coin'){ctx.beginPath();ctx.ellipse(p.x,p.y,p.sz/2*Math.abs(Math.cos(p.life*6)),p.sz/2,0,0,7);ctx.fill();ctx.strokeStyle='#c9971a';ctx.lineWidth=2;ctx.stroke()}else if(p.kind==='chip'){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillRect(-p.sz,-p.sz/3,p.sz*2,p.sz*.66);ctx.restore()}else{ctx.beginPath();ctx.arc(p.x,p.y,p.sz/2,0,7);ctx.fill()}}
@@ -1086,6 +1149,7 @@ function frame(ts){
   if(phase==='fly'||phase==='ko'){slow-=dt;acc+=dt*(slow>0?.35:1);let n=0;while(acc>=DT&&n<14){step(S,DT,fx);acc-=DT;n++;if(phase==='fly'&&n%3===0){const b=S.b[S.active],p=path[S.active]=path[S.active]||[];p.push([b.x,b.y]);if(p.length>240)p.shift()}}
     if(phase==='fly'&&S.done)endTurn();
     if(phase==='ko'&&(koT-=dt)<=0)finishRound(S.winTeam)}
+  if(['aim','cpu','fly','wait'].includes(phase))S.b.forEach((b,i)=>{if(b.poi>0&&b.alive){const c0=Math.ceil(b.poi);b.poi=Math.max(0,b.poi-dt);if(Math.ceil(b.poi)<c0){txt('−2 🧪',b.x,b.y-60,'#80b918',34);G.beep(150,.07,'sawtooth',.04);dmg(S,i,2,fx);hud();if(!b.alive&&phase!=='fly'){b.out=true;vis[i].fade=1;checkEnd()}}}});
   if(['aim','cpu','fly','wait'].includes(phase))S.b.forEach((b,i)=>{if(b.burn>0&&b.alive){const c0=Math.ceil(b.burn);b.burn=Math.max(0,b.burn-dt);if(Math.ceil(b.burn)<c0){txt('−1 🔥',b.x,b.y-60,'#ff7a1a',34);G.beep(200,.06,'sawtooth',.04);dmg(S,i,1,fx);hud();if(!b.alive&&phase!=='fly'){b.out=true;vis[i].fade=1;checkEnd()}}}});
   if(phase==='cele'&&cele)celeStep(dt);
   if(dyn.spin)spinStep(dt);
@@ -1106,6 +1170,8 @@ function shoot(px,py){
   const a=S.active,vm=vmOf(S,a),ki=!S.noKi&&S.b[a].ki>=100;
   launch(S,px/MAXP*vm,py/MAXP*vm);phase='fly';acc=0;aimOff=null;path[a]=[];
   const pw=Math.hypot(px,py)/MAXP;G.noise(.22,.15+pw*.2);G.beep(260+pw*300,.12,'triangle',.08);G.vibe(15);
+  if(S.laser){G.beep(1800,.25,'sawtooth',.06);G.beep(900,.3,'square',.05);if(S.laser.hit>=0){const e=S.b[S.laser.hit];txt('🔫 −14',e.x,e.y-110,'#ff006e',40);burst(e.x,e.y,20,['#ff006e','#fff'],500,'dot');vis[S.laser.hit].sq=1;shake=14;if(!e.alive){fx('ko',{i:S.laser.hit})}}}
+  if(S.tpFrom){burst(S.tpFrom.x,S.tpFrom.y,24,['#c77dff','#fff'],500,'star');burst(S.b[a].x,S.b[a].y,24,['#c77dff','#fff'],500,'star');G.beep(1500,.15,'sine',.07);setTimeout(()=>G.beep(2000,.15,'sine',.07),80)}
   if(ki){const p=powOf(S.sp);banner(p.e+' '+p.n+'!',p.c);G.beep(700,.12,'square',.07);setTimeout(()=>G.beep(1050,.16,'square',.07),90)}
   G.status('');$('hint').textContent='';hud();
 }
@@ -1120,6 +1186,7 @@ function endTurn(){
   const b=S.b[S.active];b.r=b.r0;S.sp='';S.car=null;phase='wait';
   S.b.forEach((x,i)=>{if(!x.alive&&!x.out){x.out=true;vis[i].fade=1;burst(x.x,x.y,20,['#fff','#ddd'],300,'dot',0)}});
   if(checkEnd())return;
+  if(S.extra&&b.alive&&!b.out){S.extra=0;banner('💫 Nochmal!','#06d6a0');setTimeout(nextTurn,700);return}S.extra=0;
   S.active=nextActive();setTimeout(nextTurn,350);
 }
 function spawnItem(){
@@ -1133,6 +1200,8 @@ function spawnItem(){
 }
 function nextTurn(){
   if(phase!=='wait')return;const a=S.active,b=S.b[a],f=FT[a];
+  if(b.inv>0)b.inv--;
+  if(b.shr>0){b.shr--;if(!b.shr){const nr=b.rb||b.r0;b.y-=nr-b.r0;b.r0=b.r=nr}}
   if(!S.noIt&&S.items.length<2&&Math.random()<.4)spawnItem();
   if(MS.party){if(!S.justSpun&&S.turnNo%2===0){spinWheel();return}S.justSpun=0;S.turnNo++}
   if(S.storm)S.wind=(Math.random()<.5?-1:1)*(400+Math.round(Math.random()*10)*20);else if(AR[S.ar].wind||S.windOn)S.wind=Math.round((Math.random()*2-1)*18)*20;
@@ -1209,7 +1278,7 @@ function finishMatch(team){
     const score=Math.round((hpSum*10/tm.length+Math.max(0,15*tm.length-shots)*20)*[1,1,1.5,2][lvl]*(m==='boss'?2:1)*(m==='ffa'?1.5:1));
     let msg=`${score} Punkte · ${shots} Schüsse`,nbw=false;const n=G.name(0);
     if(m==='belt'&&beltSel===beltOf(n)){const nb=beltSel+1;belts[n]=nb;save('belt',belts);nbw=true;
-      msg=`Gürtelprüfung bestanden! Du hast ${BA[nb]}${nb===7?' Meister-Gürtel':' Gürtel'}! 🥋 `+msg;
+      msg=`Gürtelprüfung bestanden! Du hast ${beltTxt(nb)}! 🥋 `+(nb===NB?'Du bist eine Karate-Legende! 👑 ':'')+msg;
       const np=POW.find(p=>p.belt===nb);if(np)msg+=` · Neue Kraft: ${np.e} ${np.n}`;
       const no=OUT.find(o=>o[2]===nb);if(no)msg+=` · Neuer Skin: ${no[1]}`}
     const l=loot(n,true,Object.assign(opt(0),{belt:nbw}));if(l)msg+=' · '+l;
@@ -1227,7 +1296,7 @@ function hud(){
   if(!S)return;
   S.b.forEach((b,i)=>{const e=$('hud').querySelector(`.mm[data-i="${i}"]`);if(!e)return;const p=powOf(b.pw),r=b.hp/b.mx;
     e.classList.toggle('on',S.active===i&&['aim','cpu','fly','wait'].includes(phase));e.classList.toggle('ko',!b.alive);
-    e.querySelector('.fx').textContent=(b.glove?'🥊':'')+(b.sl?'🟢':'')+(b.frz?'🧊':'')+(b.burn>0?'🔥':'')+(!b.alive?'💫':'');
+    e.querySelector('.fx').textContent=(b.glove?'🥊':'')+(b.sl?'🟢':'')+(b.frz?'🧊':'')+(b.burn>0?'🔥':'')+(b.poi>0?'🧪':'')+(b.shd>0?'🛡️':'')+(b.shr>0?'🔻':'')+(b.inv>0?'👻':'')+(!b.alive?'💫':'');
     const s=e.querySelector('.hp span');s.style.width=r*100+'%';s.style.background=r>.5?'var(--mint)':r>.25?'var(--sun)':'var(--red)';e.querySelector('.hp small').textContent=b.hp+' / '+b.mx;
     const k=e.querySelector('.ki');if(k){k.classList.toggle('full',b.ki>=100);k.querySelector('span').style.width=b.ki+'%';k.querySelector('span').style.background=p.c;k.querySelector('small').textContent=b.ki>=100?`${p.e} ${p.n} bereit!`:`${p.e} Ki ${b.ki} %`}});
   $('hud').querySelectorAll('.fc').forEach(c=>c.classList.toggle('on',['aim','cpu','fly','wait'].includes(phase)&&S.b[S.active]&&+c.dataset.team===S.b[S.active].team));
@@ -1246,7 +1315,7 @@ function startMatch(){
 function foeImg(f,belt){return svgUrl(hamSvg(f,BELTS[belt],f.stache))}
 function powPick(i,name){
   const cur=pws[name]&&POW.find(p=>p.id===pws[name]&&powOk(name,p))?pws[name]:'wirbel';
-  return `<div class="pp" data-who="${i}">${POW.map(p=>{const ok=powOk(name,p);return `<button class="pw${p.id===cur?' on':''}${ok?'':' lock'}" data-pw="${p.id}" style="--c:${p.c}" title="${esc(p.n+': '+p.d)}">${ok?p.e:'🔒'}<span>${esc(p.n)}</span></button>`}).join('')}</div><p class="pdesc">${esc(powOf(cur).e+' '+powOf(cur).n+': '+powOf(cur).d)}</p>`;
+  return `<div class="pp" data-who="${i}">${POW.map(p=>{const ok=powOk(name,p);return `<button class="pw${p.id===cur?' on':''}${ok?'':' lock'}" data-pw="${p.id}" style="--c:${p.c}" title="${esc(p.n+': '+p.d)}">${p.e}${ok?'':'<i class="lk">🔒</i>'}<span>${esc(p.n)}</span></button>`}).join('')}</div><p class="pdesc">${esc(powOf(cur).e+' '+powOf(cur).n+': '+powOf(cur).d)}</p>`;
 }
 function arenaPick(){return `<div class="ars">${[[-1,'🎲','Zufall'],...AR.map((a,i)=>[i,a.e,a.n])].map(([i,e,n])=>`<button class="ar${i===arenaSel?' on':''}" data-ar="${i}">${e}<span>${esc(n)}</span></button>`).join('')}</div>`}
 const CUO=[['n','Größe',[[1,'1 gegen 1'],[2,'2 gegen 2'],[3,'3 gegen 3']]],['hp','Leben',[[60,'60'],[120,'120'],[200,'200'],[300,'300']]],['lvl','Computer',[[1,'😊 Leicht'],[2,'😎 Mittel'],[3,'🔥 Schwer']]],['it','Power-ups',[[1,'An'],[0,'Aus']]],['ki','Kräfte',[[1,'An'],[0,'Aus']]],['gr','Schwerkraft',[[1,'Normal'],[.4,'🌙 Mond'],[1.6,'🪨 Super']]],['wi','Wind',[[0,'Aus'],[1,'💨 An']]]];
@@ -1256,7 +1325,7 @@ function showIntro(){
   h+=`<div class="modes">${MODES.filter(x=>!(P2&&(x[0]==='belt'||x[0]==='cup'))).map(([v,e,l])=>`<button class="md${v===m?' on':''}" data-mode="${v}">${e}<span>${l}</span></button>`).join('')}</div>`;
   if(m==='cup')h+=cupIntro();
   else if(m==='belt'){
-    if(beltSel==null||beltSel>Math.min(6,b0))beltSel=Math.min(6,b0);
+    if(beltSel==null||beltSel>Math.min(NB-1,b0))beltSel=Math.min(NB-1,b0);
     const f=FOES[beltSel],A=AR[f.ar],lv=BL[beltSel];
     h+=`<h3>🥋 Gürtel-Weg</h3><div class="belts">${FOES.map((_,k)=>{const st=k<b0?'done':k===b0?'next':'lock';return `<button class="bt ${st}${k===beltSel?' on':''}" data-belt="${k}" style="--c:${BELTS[k+1]}" aria-label="Kampf ${k+1}" ${k>b0?'disabled':''}>${k<b0?'✓':k>b0?'🔒':k+1}</button>`}).join('')}</div>
     <div class="foe"><img src="${foeImg(f,beltSel+1)}" alt=""><div><b>${esc(f.n)}</b><div>📍 ${A.e} ${esc(A.n)} · Stufe ${'●'.repeat(lv)}${'○'.repeat(3-lv)}</div><div>Kraft: ${powOf(f.pw).e} ${esc(powOf(f.pw).n)}</div><div class="gain">${beltSel<b0?'Schon geschafft – nochmal für Punkte!':'Gürtelprüfung: Gewinne 2 Runden für '+BA[beltSel+1]+(beltSel===6?' Meister-Gürtel':' Gürtel')+'!'}</div></div></div>`;
@@ -1402,6 +1471,15 @@ function drawTwBadge(c){if(!MS||!MS.party||!S.tw||phase==='intro'||phase==='over
   c.save();c.font='800 24px "Baloo 2",system-ui';const tw=c.measureText(t.n).width+70;const x=W-tw-16,y=AR[S.ar].wind||S.windOn?92:18;
   c.fillStyle=cy?'rgba(0,0,0,.65)':'rgba(255,255,255,.9)';rr(c,x,y,tw,48,24);c.fill();c.lineWidth=3;c.strokeStyle=cy?'#ff2bd6':'#7b2cbf';c.stroke();
   c.textBaseline='middle';c.textAlign='left';c.fillStyle=cy?'#fff':'#14204a';c.fillText(t.e+'  '+t.n,x+16,y+25);c.restore()}
+
+function drawPw(c){
+  if(S.clones&&S.clones.length&&phase!=='intro'){const f=FT[S.active];for(const k of S.clones){if(k.gone)continue;const al=Math.max(0,Math.min(.65,(2.4-k.t)*1.5));c.save();c.globalAlpha=al;c.translate(k.x,k.y);c.rotate(k.t*8);const s=k.r/R0;c.scale(s,s);if(cyber()){c.shadowColor='#80ffdb';c.shadowBlur=20}c.filter='hue-rotate(140deg) saturate(1.4)';if(f.img.complete&&f.img.naturalWidth)c.drawImage(f.img,-62*1.27,-44*1.27,124*1.27,92*1.27);c.restore()}}
+  const bh=S.bh;if(bh&&!bh.done){const k=Math.min(1,bh.t/.3);c.save();c.translate(bh.x,bh.y);for(let n=0;n<3;n++){c.rotate(dyn.t*(3+n));c.strokeStyle=['#c77dff','#7b2cbf','#e0aaff'][n];c.globalAlpha=.7;c.lineWidth=6;c.beginPath();c.arc(0,0,(70+n*26)*k,n,n+4.2);c.stroke()}c.globalAlpha=1;const g=c.createRadialGradient(0,0,4,0,0,60*k);g.addColorStop(0,'#000');g.addColorStop(.7,'#10002b');g.addColorStop(1,'rgba(90,24,154,0)');c.fillStyle=g;c.beginPath();c.arc(0,0,60*k,0,7);c.fill();c.restore()}
+  if(dyn.sun){const u=dyn.sun;u.t+=1/60;if(u.t>.7)dyn.sun=null;else{const r=60+u.t*520;c.save();c.globalAlpha=1-u.t/.7;const g=c.createRadialGradient(u.x,u.y,0,u.x,u.y,r);g.addColorStop(0,'#fff');g.addColorStop(.35,'#ffd60a');g.addColorStop(.7,'#ff9e00');g.addColorStop(1,'rgba(255,71,87,0)');c.fillStyle=g;c.beginPath();c.arc(u.x,u.y,r,0,7);c.fill();c.restore()}}
+  const L=S.laser;if(L&&L.t<.5){L.t+=1/60;const a=1-L.t/.5;c.save();c.lineCap='round';c.globalAlpha=a;c.strokeStyle='#ff006e';c.lineWidth=26;c.shadowColor='#ff006e';c.shadowBlur=30;c.beginPath();c.moveTo(L.x0,L.y0);c.lineTo(L.x1,L.y1);c.stroke();c.strokeStyle='#fff';c.lineWidth=8;c.stroke();c.restore()}
+  S.b.forEach((b,i)=>{if(b.out)return;if(b.shd>0){c.save();c.strokeStyle='rgba(76,201,240,.8)';c.fillStyle='rgba(76,201,240,.15)';c.lineWidth=5;c.beginPath();c.arc(b.x,b.y,b.r*1.35+Math.sin(dyn.t*5)*3,0,7);c.fill();c.stroke();c.restore()}
+    if(b.poi>0&&Math.random()<.25)parts.push({x:b.x+(Math.random()-.5)*b.r,y:b.y-b.r*.5,vx:0,vy:-60,life:.6,max:.6,col:'#80b918',sz:8+Math.random()*8,kind:'dot',g:0})});
+}
 
 drawWho();applyLook();newGame();
 /* Spielanleitung (❓ + Einstellungen): nur wenn das Spiel eine hat; öffnet nie automatisch (Seb 2026-12-16) */
