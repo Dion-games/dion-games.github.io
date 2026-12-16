@@ -5,7 +5,7 @@
 <script src="../../i18n.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Schach</title>
-<meta name="claude:search" content="Schach für Kinder auf einem bunten, leicht schrägen 3D-Brett: Figuren antippen, erlaubte Felder werden angezeigt, Züge gleiten animiert. Gegen den Computer in drei Stufen mit Tipp- und Zurück-Knopf oder zu zweit an einem Gerät, mit Schach- und Matt-Anzeige, geschlagenen Figuren und Bestenliste. Laufende Partien werden automatisch gespeichert und gehen beim nächsten Öffnen weiter. Auch bekannt als Chess.">
+<meta name="claude:search" content="Schach für Kinder auf einem bunten, leicht schrägen 3D-Brett: Figuren antippen, erlaubte Felder werden angezeigt, Züge gleiten animiert. Gegen den Computer in drei Stufen mit Tipp- und Zurück-Knopf oder zu zweit an einem Gerät, mit Schach- und Matt-Anzeige, geschlagenen Figuren und Bestenliste. Auch bekannt als Chess.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="../../icon.svg">
@@ -163,10 +163,6 @@ html.cyber .pc.b span{color:#0d0f12;-webkit-text-stroke:2px var(--pink);text-sha
 html.cyber .tools button{background:#14171b;color:var(--sun);box-shadow:inset 0 0 0 2px var(--line)}
 html.cyber .cap .w{color:#000;-webkit-text-stroke:1px var(--sun)}
 html.cyber .cap .b{color:#000;-webkit-text-stroke:1px var(--pink)}
-.sv{font-size:12px;font-weight:700;color:#fff;opacity:.6;margin-top:2px;letter-spacing:.02em}
-.sv.flash{animation:svf .9s ease-out}
-@keyframes svf{0%{opacity:1;transform:scale(1.08)}100%{opacity:.6;transform:none}}
-html.cyber .sv{color:var(--sun);font-family:Orbitron,sans-serif;text-transform:uppercase;font-size:10px}
 
 /* ===== Online-Kern ===== */
 [hidden]{display:none!important}
@@ -307,14 +303,7 @@ html.cyber .vsline span{border-radius:0;background:#14171b}
   <div class="tilt"><div class="frame"><div class="brd" id="brd"><div class="sq" id="sqs"></div><div class="pcs" id="pcs"></div></div></div></div>
   <div class="cap" id="capB"></div>
   <div class="tools"><button id="undo">↩ Zurück</button><button id="hint">💡 Tipp</button></div>
-  <div class="sv" id="saved" hidden>💾 Automatisch gespeichert</div>
 </div>
-<div class="dlg" id="newDlg"><div class="box" style="text-align:center">
-  <div class="big" style="font-size:56px;margin-bottom:4px">♟️</div>
-  <h2>Neue Partie?</h2>
-  <p>Die laufende Partie ist gespeichert. Wenn du neu anfängst, ist sie weg.</p>
-  <div class="row" style="justify-content:center;gap:10px"><button class="chip" id="newNo">Weiterspielen</button><button class="go" id="newYes">Neu anfangen</button></div>
-</div></div>
 
 </main>
 
@@ -546,7 +535,6 @@ function draw(){
   $('capB').innerHTML=capB.map(p=>`<span class="b">${GL[p]}\uFE0E</span>`).join('');
   $('undo').disabled=hist.length===0||over||G.busy;
   $('undo').hidden=$('hint').hidden=G.players===2;
-  $('saved').hidden=!!G.vs||over||!hist.length;
 }
 function placePieces(fresh){
   const pc=$('pcs');
@@ -569,21 +557,21 @@ function sayTurn(){
   else G.status(`${w?'⚪':'⚫'} ${G.name(w?0:1)} ist dran${chk?' – Schach! ⚠️':''}`);
 }
 function doMove(m){
-  const prev=S;hist.push({S,last,capW:capW.slice(),capB:capB.slice(),m});
+  const prev=S;hist.push({S,last,capW:capW.slice(),capB:capB.slice()});
   S=apply(S,m);last=m;sel=-1;targets=[];
   if(S.cap){(isW(S.cap)?capW:capB).push(lo(S.cap))}
   movePieces(m,prev);
   if(S.cap){G.noise(.25,.25);G.beep(220,.15,'square',.06);G.vibe(30)}else G.beep(isW(prev.b[m.f])?520:440,.08,'triangle');
   G.setTurn(S.turn==='w'?0:1);
   const ms=legal(S),w=S.turn==='w';
-  if(!ms.length){over=true;svWrite();draw();
+  if(!ms.length){over=true;draw();
     if(inCheck(S,w)){const winner=w?1:0;G.status('Schachmatt! 👑');G.finish(winner,G.players===1&&winner===0?1:null,winner===0&&G.players===1?'Schachmatt! Du hast den Computer besiegt!':'Schachmatt!')}
     else{G.status('Patt – keiner kann ziehen');G.finish(-1,null,'Patt! Es gibt keinen erlaubten Zug mehr.')}
     return}
   const left=S.b.filter(Boolean);
-  if(left.length===2||S.ply>=300){over=true;svWrite();draw();G.status('Unentschieden');G.finish(-1,null,left.length===2?'Nur noch die Könige sind übrig.':'Das Spiel war sehr lang.');return}
+  if(left.length===2||S.ply>=300){over=true;draw();G.status('Unentschieden');G.finish(-1,null,left.length===2?'Nur noch die Könige sind übrig.':'Das Spiel war sehr lang.');return}
   if(inCheck(S,w)){setTimeout(()=>{G.beep(880,.12,'square',.06);setTimeout(()=>G.beep(880,.12,'square',.06),150)},300)}
-  svWrite();draw();sayTurn();
+  draw();sayTurn();
   if(G.players===1&&!w)cpu();
 }
 function cpu(){
@@ -616,7 +604,7 @@ function unlift(){document.querySelectorAll('.pc.up').forEach(e=>e.classList.rem
 $('undo').onclick=()=>{
   if(G.busy||over||!hist.length)return;
   let h=hist.pop();if(G.players===1&&h.S.turn==='b'&&hist.length)h=hist.pop();
-  S=h.S;last=h.last;capW=h.capW;capB=h.capB;sel=-1;targets=[];placePieces(true);G.setTurn(S.turn==='w'?0:1);svWrite();draw();sayTurn();G.beep(400,.08,'triangle');
+  S=h.S;last=h.last;capW=h.capW;capB=h.capB;sel=-1;targets=[];placePieces(true);G.setTurn(S.turn==='w'?0:1);draw();sayTurn();G.beep(400,.08,'triangle');
 };
 $('hint').onclick=()=>{
   if(G.busy||over||S.turn!=='w')return;G.status('Ich überlege … 💡');
@@ -625,46 +613,10 @@ $('hint').onclick=()=>{
 };
 window.__chExtra=()=>`<div class="pl${G.turn===0&&!over?' turn':''}">⚪ ${esc(G.name(0))}</div><div class="pl${G.turn===1&&!over?' turn':''}">⚫ 🤖</div>`;
 window.__VS={apply:mv=>{if(over)return;const m=legal(S).find(x=>x.f===mv.f&&x.t===mv.t);if(m){unlift();doMove(m)}}};
-/* ---------- Zwischenstand (Seb 2026-12-16) ----------
-   Laufende Partie wird nach jedem Zug gespeichert (key chess-save), getrennt je Spieler-Kombi
-   ('1|Dion' bzw. '2|Dion|Papa'). Beim Öffnen geht sie weiter. Gelöscht bei Partieende und bei ↻ Neues Spiel.
-   Online-Partien (G.vs, nur Website) werden nicht lokal gespeichert. */
-let freshNext=false,resTimer=0;
-const svKey=()=>G.players===2?'2|'+G.name(0)+'|'+G.name(1):'1|'+G.name(0);
-const svAll=()=>{const a=G.load('save',{});return a&&typeof a==='object'&&!Array.isArray(a)?a:{}};
-function svWrite(){
-  if(G.vs)return;const a=svAll(),k=svKey(),keep=!over&&hist.length>0;
-  if(keep)a[k]={m:hist.map(h=>[h.m.f,h.m.t]),ts:Date.now()};else if(k in a)delete a[k];else return;
-  G.save('save',a);
-  if(keep){const e=$('saved');e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}
-}
-function svRestore(){
-  if(G.vs)return false;const e=svAll()[svKey()];if(!e||!Array.isArray(e.m))return false;
-  for(const x of e.m){const m=Array.isArray(x)&&legal(S).find(y=>y.f===x[0]&&y.t===x[1]);if(!m)break;
-    hist.push({S,last,capW:capW.slice(),capB:capB.slice(),m});S=apply(S,m);last=m;if(S.cap)(isW(S.cap)?capW:capB).push(lo(S.cap))}
-  if(hist.length&&legal(S).length&&S.b.filter(Boolean).length>2)return true;
-  S=initState();hist=[];last=null;capW=[];capB=[];return false;
-}
-/* ↻ Neues Spiel: bei laufender Partie erst fragen (Capture-Phase, damit es vor dem Kern-Knopf greift) */
-document.addEventListener('click',e=>{
-  if(!e.target.closest||!e.target.closest('#newBtn')||G.vs)return;
-  if(over||hist.length<2){freshNext=true;return}
-  e.stopPropagation();e.preventDefault();$('newDlg').classList.add('show');G.beep(600,.05,'triangle');
-},true);
-$('newYes').onclick=()=>{$('newDlg').classList.remove('show');freshNext=true;newGame()};
-$('newNo').onclick=()=>$('newDlg').classList.remove('show');
-$('newDlg').addEventListener('click',e=>{if(e.target.id==='newDlg')e.target.classList.remove('show')});
 let cgen=0;
 const GAME={start(){
-  cgen++;clearTimeout(resTimer);G.busy=false;S=initState();hist=[];sel=-1;targets=[];last=null;over=false;capW=[];capB=[];
-  const fresh=freshNext;freshNext=false;
-  const res=!fresh&&svRestore();
-  if(fresh)svWrite();
-  placePieces(true);G.setTurn(S.turn==='w'?0:1);draw();
-  if(!res){sayTurn();return}
-  const n=hist.length;G.status(`💾 Partie fortgesetzt – Zug ${Math.floor(n/2)+1}`);G.beep(660,.08,'triangle');
-  resTimer=setTimeout(()=>{if(hist.length===n&&!over)sayTurn()},2200);
-  if(G.players===1&&S.turn==='b')cpu();
+  cgen++;G.busy=false;S=initState();hist=[];sel=-1;targets=[];last=null;over=false;capW=[];capB=[];
+  placePieces(true);G.setTurn(0);draw();sayTurn();
 }};
 /* QR-Code: qrcode-generator 2.0.4, (c) Kazuhiko Arase, MIT-Lizenz */
 var QRLIB=(()=>{var F=Object.defineProperty;var V=Object.getOwnPropertyDescriptor;var q=Object.getOwnPropertyNames;var z=Object.prototype.hasOwnProperty;var tt=(a,w)=>{for(var g in w)F(a,g,{get:w[g],enumerable:!0})},et=(a,w,g,i)=>{if(w&&typeof w=="object"||typeof w=="function")for(let o of q(w))!z.call(a,o)&&o!==g&&F(a,o,{get:()=>w[o],enumerable:!(i=V(w,o))||i.enumerable});return a};var nt=a=>et(F({},"__esModule",{value:!0}),a);var gt={};tt(gt,{default:()=>at,qrcode:()=>U,stringToBytes:()=>ht});var U=function(a,w){let o=a,l=j[w],e=null,t=0,u=null,x=[],y={},d=function(r,c){t=o*4+17,e=(function(n){let f=new Array(n);for(let s=0;s<n;s+=1){f[s]=new Array(n);for(let p=0;p<n;p+=1)f[s][p]=null}return f})(t),h(0,0),h(t-7,0),h(0,t-7),D(),P(),I(r,c),o>=7&&E(r),u==null&&(u=$(o,l,x)),m(u,c)},h=function(r,c){for(let n=-1;n<=7;n+=1)if(!(r+n<=-1||t<=r+n))for(let f=-1;f<=7;f+=1)c+f<=-1||t<=c+f||(0<=n&&n<=6&&(f==0||f==6)||0<=f&&f<=6&&(n==0||n==6)||2<=n&&n<=4&&2<=f&&f<=4?e[r+n][c+f]=!0:e[r+n][c+f]=!1)},_=function(){let r=0,c=0;for(let n=0;n<8;n+=1){d(!0,n);let f=O.getLostPoint(y);(n==0||r>f)&&(r=f,c=n)}return c},P=function(){for(let r=8;r<t-8;r+=1)e[r][6]==null&&(e[r][6]=r%2==0);for(let r=8;r<t-8;r+=1)e[6][r]==null&&(e[6][r]=r%2==0)},D=function(){let r=O.getPatternPosition(o);for(let c=0;c<r.length;c+=1)for(let n=0;n<r.length;n+=1){let f=r[c],s=r[n];if(e[f][s]==null)for(let p=-2;p<=2;p+=1)for(let A=-2;A<=2;A+=1)p==-2||p==2||A==-2||A==2||p==0&&A==0?e[f+p][s+A]=!0:e[f+p][s+A]=!1}},E=function(r){let c=O.getBCHTypeNumber(o);for(let n=0;n<18;n+=1){let f=!r&&(c>>n&1)==1;e[Math.floor(n/3)][n%3+t-8-3]=f}for(let n=0;n<18;n+=1){let f=!r&&(c>>n&1)==1;e[n%3+t-8-3][Math.floor(n/3)]=f}},I=function(r,c){let n=l<<3|c,f=O.getBCHTypeInfo(n);for(let s=0;s<15;s+=1){let p=!r&&(f>>s&1)==1;s<6?e[s][8]=p:s<8?e[s+1][8]=p:e[t-15+s][8]=p}for(let s=0;s<15;s+=1){let p=!r&&(f>>s&1)==1;s<8?e[8][t-s-1]=p:s<9?e[8][15-s-1+1]=p:e[8][15-s-1]=p}e[t-8][8]=!r},m=function(r,c){let n=-1,f=t-1,s=7,p=0,A=O.getMaskFunction(c);for(let B=t-1;B>0;B-=2)for(B==6&&(B-=1);;){for(let M=0;M<2;M+=1)if(e[f][B-M]==null){let T=!1;p<r.length&&(T=(r[p]>>>s&1)==1),A(f,B-M)&&(T=!T),e[f][B-M]=T,s-=1,s==-1&&(p+=1,s=7)}if(f+=n,f<0||t<=f){f-=n,n=-n;break}}},Z=function(r,c){let n=0,f=0,s=0,p=new Array(c.length),A=new Array(c.length);for(let b=0;b<c.length;b+=1){let C=c[b].dataCount,L=c[b].totalCount-C;f=Math.max(f,C),s=Math.max(s,L),p[b]=new Array(C);for(let R=0;R<p[b].length;R+=1)p[b][R]=255&r.getBuffer()[R+n];n+=C;let Q=O.getErrorCorrectPolynomial(L),S=K(p[b],Q.getLength()-1).mod(Q);A[b]=new Array(Q.getLength()-1);for(let R=0;R<A[b].length;R+=1){let Y=R+S.getLength()-A[b].length;A[b][R]=Y>=0?S.getAt(Y):0}}let B=0;for(let b=0;b<c.length;b+=1)B+=c[b].totalCount;let M=new Array(B),T=0;for(let b=0;b<f;b+=1)for(let C=0;C<c.length;C+=1)b<p[C].length&&(M[T]=p[C][b],T+=1);for(let b=0;b<s;b+=1)for(let C=0;C<c.length;C+=1)b<A[C].length&&(M[T]=A[C][b],T+=1);return M},$=function(r,c,n){let f=G.getRSBlocks(r,c),s=J();for(let A=0;A<n.length;A+=1){let B=n[A];s.put(B.getMode(),4),s.put(B.getLength(),O.getLengthInBits(B.getMode(),r)),B.write(s)}let p=0;for(let A=0;A<f.length;A+=1)p+=f[A].dataCount;if(s.getLengthInBits()>p*8)throw"code length overflow. ("+s.getLengthInBits()+">"+p*8+")";for(s.getLengthInBits()+4<=p*8&&s.put(0,4);s.getLengthInBits()%8!=0;)s.putBit(!1);for(;!(s.getLengthInBits()>=p*8||(s.put(236,8),s.getLengthInBits()>=p*8));)s.put(17,8);return Z(s,f)};y.addData=function(r,c){c=c||"Byte";let n=null;switch(c){case"Numeric":n=rt(r);break;case"Alphanumeric":n=ot(r);break;case"Byte":n=it(r);break;case"Kanji":n=st(r);break;default:throw"mode:"+c}x.push(n),u=null},y.isDark=function(r,c){if(r<0||t<=r||c<0||t<=c)throw r+","+c;return e[r][c]},y.getModuleCount=function(){return t},y.make=function(){if(o<1){let r=1;for(;r<40;r++){let c=G.getRSBlocks(r,l),n=J();for(let s=0;s<x.length;s++){let p=x[s];n.put(p.getMode(),4),n.put(p.getLength(),O.getLengthInBits(p.getMode(),r)),p.write(n)}let f=0;for(let s=0;s<c.length;s++)f+=c[s].dataCount;if(n.getLengthInBits()<=f*8)break}o=r}d(!1,_())},y.createTableTag=function(r,c){r=r||2,c=typeof c>"u"?r*4:c;let n="";n+='<table style="',n+=" border-width: 0px; border-style: none;",n+=" border-collapse: collapse;",n+=" padding: 0px; margin: "+c+"px;",n+='">',n+="<tbody>";for(let f=0;f<y.getModuleCount();f+=1){n+="<tr>";for(let s=0;s<y.getModuleCount();s+=1)n+='<td style="',n+=" border-width: 0px; border-style: none;",n+=" border-collapse: collapse;",n+=" padding: 0px; margin: 0px;",n+=" width: "+r+"px;",n+=" height: "+r+"px;",n+=" background-color: ",n+=y.isDark(f,s)?"#000000":"#ffffff",n+=";",n+='"/>';n+="</tr>"}return n+="</tbody>",n+="</table>",n},y.createSvgTag=function(r,c,n,f){let s={};typeof arguments[0]=="object"&&(s=arguments[0],r=s.cellSize,c=s.margin,n=s.alt,f=s.title),r=r||2,c=typeof c>"u"?r*4:c,n=typeof n=="string"?{text:n}:n||{},n.text=n.text||null,n.id=n.text?n.id||"qrcode-description":null,f=typeof f=="string"?{text:f}:f||{},f.text=f.text||null,f.id=f.text?f.id||"qrcode-title":null;let p=y.getModuleCount()*r+c*2,A,B,M,T,b="",C;for(C="l"+r+",0 0,"+r+" -"+r+",0 0,-"+r+"z ",b+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',b+=s.scalable?"":' width="'+p+'px" height="'+p+'px"',b+=' viewBox="0 0 '+p+" "+p+'" ',b+=' preserveAspectRatio="xMinYMin meet"',b+=f.text||n.text?' role="img" aria-labelledby="'+v([f.id,n.id].join(" ").trim())+'"':"",b+=">",b+=f.text?'<title id="'+v(f.id)+'">'+v(f.text)+"</title>":"",b+=n.text?'<description id="'+v(n.id)+'">'+v(n.text)+"</description>":"",b+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',b+='<path d="',M=0;M<y.getModuleCount();M+=1)for(T=M*r+c,A=0;A<y.getModuleCount();A+=1)y.isDark(M,A)&&(B=A*r+c,b+="M"+B+","+T+C);return b+='" stroke="transparent" fill="black"/>',b+="</svg>",b},y.createDataURL=function(r,c){r=r||2,c=typeof c>"u"?r*4:c;let n=y.getModuleCount()*r+c*2,f=c,s=n-c;return lt(n,n,function(p,A){if(f<=p&&p<s&&f<=A&&A<s){let B=Math.floor((p-f)/r),M=Math.floor((A-f)/r);return y.isDark(M,B)?0:1}else return 1})},y.createImgTag=function(r,c,n){r=r||2,c=typeof c>"u"?r*4:c;let f=y.getModuleCount()*r+c*2,s="";return s+="<img",s+=' src="',s+=y.createDataURL(r,c),s+='"',s+=' width="',s+=f,s+='"',s+=' height="',s+=f,s+='"',n&&(s+=' alt="',s+=v(n),s+='"'),s+="/>",s};let v=function(r){let c="";for(let n=0;n<r.length;n+=1){let f=r.charAt(n);switch(f){case"<":c+="&lt;";break;case">":c+="&gt;";break;case"&":c+="&amp;";break;case'"':c+="&quot;";break;default:c+=f;break}}return c},W=function(r){r=typeof r>"u"?2:r;let n=y.getModuleCount()*1+r*2,f=r,s=n-r,p,A,B,M,T,b={"\u2588\u2588":"\u2588","\u2588 ":"\u2580"," \u2588":"\u2584","  ":" "},C={"\u2588\u2588":"\u2580","\u2588 ":"\u2580"," \u2588":" ","  ":" "},L="";for(p=0;p<n;p+=2){for(B=Math.floor((p-f)/1),M=Math.floor((p+1-f)/1),A=0;A<n;A+=1)T="\u2588",f<=A&&A<s&&f<=p&&p<s&&y.isDark(B,Math.floor((A-f)/1))&&(T=" "),f<=A&&A<s&&f<=p+1&&p+1<s&&y.isDark(M,Math.floor((A-f)/1))?T+=" ":T+="\u2588",L+=r<1&&p+1>=s?C[T]:b[T];L+=`
