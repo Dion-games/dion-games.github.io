@@ -36,7 +36,8 @@ html.cyber .chip.hub{border-radius:3px;text-transform:uppercase;letter-spacing:.
 .who{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin-top:6px;font-weight:700}
 .who select{font-size:17px;font-weight:700;min-height:44px;border-radius:14px;border:0;padding:4px 10px;background:var(--panel);color:var(--ink)}
 .who .helpb{min-width:44px;min-height:44px;padding:0;font-size:20px;border-radius:50%}
-.who .helpb[hidden]{display:none}
+.who .helpb[hidden],#setHelp[hidden]{display:none}
+#setHelp{border:0;border-radius:12px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer}
 .help h2{margin:0 0 6px}
 .help h3{margin:12px 0 4px;font-size:17px}
 .help ul{margin:4px 0;padding-left:20px}
@@ -302,7 +303,7 @@ html.cyber .dh{font-family:Orbitron,sans-serif;color:var(--sun);text-transform:u
   <div class="set" id="setList"></div>
   <div class="set" data-notr style="margin-top:12px"><span>🌍 Sprache · Language</span><div class="seg" id="langSeg"><button data-l="de">🇩🇪 Deutsch</button><button data-l="en">🇬🇧 English</button></div></div>
   <script>(()=>{const s=document.getElementById('langSeg');if(!s||!window.I18N)return;for(const b of s.children)b.classList.toggle('on',b.dataset.l===I18N.lang);s.onclick=e=>{const b=e.target.closest('[data-l]');if(b&&b.dataset.l!==I18N.lang)I18N.set(b.dataset.l)}})()</script>
-  <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="go" id="setOk">Fertig</button></div>
+  <div class="row" style="margin-top:16px;justify-content:space-between"><button class="chip" id="setHelp" hidden>❓ So geht's</button><button class="go" id="setOk" style="margin-left:auto">Fertig</button></div>
 </div></div>
 
 <div class="dlg" id="nameDlg"><div class="box">
@@ -824,12 +825,11 @@ if(inv||G.load('room',null)){if(inv)dlg.classList.add('show');init()}
 }
 
 drawWho();applyLook();newGame();
-/* Spielanleitung (❓): nur wenn das Spiel eine hat; beim ersten Besuch einmal automatisch */
+/* Spielanleitung (❓ + Einstellungen): nur wenn das Spiel eine hat; öffnet nie automatisch (Seb 2026-12-16) */
 {const h=$('helpDlg'),b=$('helpBtn');if(h){b.hidden=false;const L=(window.I18N&&I18N.lang)||'de';
   for(const x of h.querySelectorAll('[data-hl]'))x.hidden=x.dataset.hl!==(h.querySelector(`[data-hl="${L}"]`)?L:'de');
-  const open=()=>{h.classList.add('show');G.beep(660,.05,'triangle')};b.onclick=open;
-  h.addEventListener('click',e=>{if(e.target===h||e.target.closest('[data-hclose]'))h.classList.remove('show')});
-  if(!load('help',0)){save('help',1);setTimeout(open,500)}}}
+  const open=()=>{$('setDlg').classList.remove('show');h.classList.add('show');G.beep(660,.05,'triangle')};b.onclick=open;const sh=$('setHelp');sh.hidden=false;sh.onclick=open;
+  h.addEventListener('click',e=>{if(e.target===h||e.target.closest('[data-hclose]'))h.classList.remove('show')});}}
 }
 </script>
 </body>
