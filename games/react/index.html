@@ -35,6 +35,15 @@ header{color:#fff;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-ar
 html.cyber .chip.hub{border-radius:3px;text-transform:uppercase;letter-spacing:.06em}
 .who{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin-top:6px;font-weight:700}
 .who select{font-size:17px;font-weight:700;min-height:44px;border-radius:14px;border:0;padding:4px 10px;background:var(--panel);color:var(--ink)}
+.who .helpb{min-width:44px;min-height:44px;padding:0;font-size:20px;border-radius:50%}
+.who .helpb[hidden]{display:none}
+.help h2{margin:0 0 6px}
+.help h3{margin:12px 0 4px;font-size:17px}
+.help ul{margin:4px 0;padding-left:20px}
+.help li{margin:4px 0;line-height:1.35}
+.help p{margin:4px 0}
+.help .hgoal{background:var(--soft);border-radius:14px;padding:8px 12px;font-weight:700}
+html.cyber .help .hgoal{border-radius:0}
 .who .cpu{background:rgba(255,255,255,.18);border-radius:14px;padding:8px 12px}
 .score{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px}
 .pl{background:var(--panel);color:var(--ink);border-radius:14px;padding:4px 12px;font-weight:700;font-size:15px;border:3px solid transparent;font-variant-numeric:tabular-nums;transition:transform .2s}
@@ -162,6 +171,7 @@ html.cyber .ov{border-radius:0;background:rgba(0,0,0,.6)}
     <span id="vs">gegen</span>
     <select id="p2" aria-label="Spieler 2" hidden></select>
     <span class="cpu" id="cpu">🤖 Computer</span>
+    <button class="ic helpb" id="helpBtn" aria-label="So geht's" title="So geht's" hidden>❓</button>
   </div>
   <div class="score" id="score"></div>
   <div class="status" id="status"></div>
@@ -173,6 +183,12 @@ html.cyber .ov{border-radius:0;background:rgba(0,0,0,.6)}
   <button class="half bot" id="h0" aria-label="Spielfeld unten"><div class="in"><span class="who" id="n0"></span><span class="msg" id="m0"></span><span class="bar"><i id="b0"></i></span></div></button>
   <div class="ov" id="ov"></div>
 </div>
+
+<div class="dlg" id="helpDlg"><div class="box help" role="dialog" aria-labelledby="helpT">
+  <div data-hl="de"><h2 id="helpT">❓ So geht's: Schnellster Finger</h2><p class="hgoal">🎯 Sei schneller als dein Gegner!</p><h3>So geht's</h3><ul><li>Legt das Handy flach zwischen euch. Jeder tippt nur auf <b>seine Hälfte</b>.</li><li>Gegen den Computer tippst du auf die untere Hälfte.</li></ul><h3>Die drei Spiele</h3><ul><li><b>🚦 Startsignal</b>: Erst bei grünem „JETZT!“ tippen. Gelbe Fake-Signale nicht antippen!</li><li><b>🎨 Farbfalle</b>: Nur tippen, wenn das Wort in seiner eigenen Farbe leuchtet (ROT in Rot).</li><li><b>🏃 Tipp-Sprint</b>: Wer zuerst 15-mal tippt, gewinnt.</li><li>Zu früh getippt = Punkt für den anderen!</li></ul></div>
+  <div data-hl="en" data-notr hidden><h2>❓ How to play: Fastest Finger</h2><p class="hgoal">🎯 Be faster than your opponent!</p><h3>How to play</h3><ul><li>Lay the phone flat between you. Each of you only taps <b>your own half</b>.</li><li>Against the computer you tap the bottom half.</li></ul><h3>The three games</h3><ul><li><b>🚦 Start signal</b>: only tap on the green "NOW!". Don't tap the yellow fake signals!</li><li><b>🎨 Color trap</b>: only tap when the word glows in its own color (RED in red).</li><li><b>🏃 Tap sprint</b>: first to tap 15 times wins.</li><li>Tap too early = point for the other player!</li></ul></div>
+  <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="go" data-hclose>Los geht's! 🚀</button></div>
+</div></div>
 
 </main>
 
@@ -397,6 +413,12 @@ const GAME={start(){
 window.__rxDbg=()=>({state,mode,pts});
 
 drawWho();applyLook();newGame();
+/* Spielanleitung (❓): nur wenn das Spiel eine hat; beim ersten Besuch einmal automatisch */
+{const h=$('helpDlg'),b=$('helpBtn');if(h){b.hidden=false;const L=(window.I18N&&I18N.lang)||'de';
+  for(const x of h.querySelectorAll('[data-hl]'))x.hidden=x.dataset.hl!==(h.querySelector(`[data-hl="${L}"]`)?L:'de');
+  const open=()=>{h.classList.add('show');G.beep(660,.05,'triangle')};b.onclick=open;
+  h.addEventListener('click',e=>{if(e.target===h||e.target.closest('[data-hclose]'))h.classList.remove('show')});
+  if(!load('help',0)){save('help',1);setTimeout(open,500)}}}
 }
 </script>
 </body>

@@ -35,6 +35,15 @@ header{color:#fff;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-ar
 html.cyber .chip.hub{border-radius:3px;text-transform:uppercase;letter-spacing:.06em}
 .who{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin-top:6px;font-weight:700}
 .who select{font-size:17px;font-weight:700;min-height:44px;border-radius:14px;border:0;padding:4px 10px;background:var(--panel);color:var(--ink)}
+.who .helpb{min-width:44px;min-height:44px;padding:0;font-size:20px;border-radius:50%}
+.who .helpb[hidden]{display:none}
+.help h2{margin:0 0 6px}
+.help h3{margin:12px 0 4px;font-size:17px}
+.help ul{margin:4px 0;padding-left:20px}
+.help li{margin:4px 0;line-height:1.35}
+.help p{margin:4px 0}
+.help .hgoal{background:var(--soft);border-radius:14px;padding:8px 12px;font-weight:700}
+html.cyber .help .hgoal{border-radius:0}
 .who .cpu{background:rgba(255,255,255,.18);border-radius:14px;padding:8px 12px}
 .score{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px}
 .pl{background:var(--panel);color:var(--ink);border-radius:14px;padding:4px 12px;font-weight:700;font-size:15px;border:3px solid transparent;font-variant-numeric:tabular-nums;transition:transform .2s}
@@ -465,6 +474,9 @@ html.cyber .oqr{border-radius:0;box-shadow:0 0 0 3px var(--sun)}
 html.cyber .onet{border-radius:0;background:var(--pink);color:#000}
 
 .box .ocard{padding:0;max-width:none}
+
+.ooff{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;margin-top:14px;min-height:54px;text-decoration:none;font-weight:800;line-height:1.2}
+.ooff small{font-size:13px;font-weight:600;opacity:.75}
 /* ===== Online-Duell ===== */
 #duelBtn.live{background:var(--mint);color:#08372a;animation:spop 2.4s infinite}
 .duelbar{display:flex;justify-content:center;margin-top:6px}
@@ -512,6 +524,7 @@ html.cyber .vsline span{border-radius:0;background:#14171b}
     <span id="vs">gegen</span>
     <select id="p2" aria-label="Spieler 2" hidden></select>
     <span class="cpu" id="cpu">🤖 Computer</span>
+    <button class="ic helpb" id="helpBtn" aria-label="So geht's" title="So geht's" hidden>❓</button>
   </div>
   <div class="score" id="score"></div>
   <div class="duelbar" id="vsBar" hidden></div>
@@ -639,6 +652,12 @@ html.cyber .vsline span{border-radius:0;background:#14171b}
   <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="go" id="mateGo">⚽ Los geht's!</button></div>
 </div></div>
 <div class="dlg" id="cupSelDlg"><div class="box"><h2>🏆 Cup wählen</h2><p class="cupinfo" id="cupInfo"></p><div class="cupl" id="cupList"></div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="chip" id="cupSelX">Schließen</button></div></div></div>
+
+<div class="dlg" id="helpDlg"><div class="box help" role="dialog" aria-labelledby="helpT">
+  <div data-hl="de"><h2 id="helpT">❓ So geht's: Elfmeterschießen</h2><p class="hgoal">🎯 Schieß mehr Tore als der Gegner – und halte seine Schüsse!</p><h3>So geht's</h3><ul><li><b>Schießen:</b> Tipp ins Tor, wohin der Ball fliegen soll. Ecken sind schwerer zu halten.</li><li><b>Halten:</b> Tipp schnell auf eine Ecke, bevor der Schütze schießt.</li><li>Jeder hat 5 Schüsse. Steht es dann unentschieden, gibt es Sudden Death.</li><li>Tipp oben auf ein Wappen, um dein Team zu wechseln. Im Baukasten baust du eigene Teams.</li></ul><h3>Modi (⚙️)</h3><ul><li><b>⚽ Einzelspiel</b>: ein Spiel gegen Computer oder Freund.</li><li><b>🎉 Party</b>: Vor jeder Runde dreht ein Rad und bringt Überraschungen wie Riesentor, Nebel oder Hamster im Tor.</li><li><b>🏆 Cups</b>: Turniere mit Pokalen für deinen Pokalschrank.</li><li><b>🌐 Online</b>: zu zweit auf zwei Handys, beide tippen geheim.</li></ul></div>
+  <div data-hl="en" data-notr hidden><h2>❓ How to play: Penalty Shootout</h2><p class="hgoal">🎯 Score more goals than your opponent – and save their shots!</p><h3>How to play</h3><ul><li><b>Shooting:</b> tap the goal where the ball should go. Corners are harder to save.</li><li><b>Saving:</b> quickly tap a corner before the shooter shoots.</li><li>Everyone has 5 shots. If it's still a draw, it's sudden death.</li><li>Tap a crest at the top to change your team. In the team builder you can make your own teams.</li></ul><h3>Modes (⚙️)</h3><ul><li><b>⚽ Single match</b>: one match against the computer or a friend.</li><li><b>🎉 Party</b>: before each round a wheel spins and brings surprises like a giant goal, fog or a hamster in goal.</li><li><b>🏆 Cups</b>: tournaments with trophies for your trophy cabinet.</li><li><b>🌐 Online</b>: two players on two phones, both tap in secret.</li></ul></div>
+  <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="go" data-hclose>Los geht's! 🚀</button></div>
+</div></div>
 
 </main>
 
@@ -1802,6 +1821,7 @@ function entry(){
     <div class="ojoin"><input type="text" id="onCode" class="otxt ocode" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABCD" value="${esc(uc)}" aria-label="Raum-Code"><button class="go" id="onJoin">Beitreten</button></div>
     <p class="omsg" id="onMsg" role="status">${esc(msg)}</p>
     ${busy?'<p class="odim">Verbinde …</p>':''}
+    ${opt.offline?`<a class="chip ooff" href="${esc(opt.offline)}">🎮 Ohne Online spielen<small>allein oder zu zweit an einem Handy</small></a>`:''}
   </div>`;
 }
 function qrSvg(text){try{const q=QRLIB.qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount();let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
@@ -1942,6 +1962,12 @@ if(inv||G.load('room',null)){if(inv)dlg.classList.add('show');init()}
 }
 
 drawWho();applyLook();newGame();
+/* Spielanleitung (❓): nur wenn das Spiel eine hat; beim ersten Besuch einmal automatisch */
+{const h=$('helpDlg'),b=$('helpBtn');if(h){b.hidden=false;const L=(window.I18N&&I18N.lang)||'de';
+  for(const x of h.querySelectorAll('[data-hl]'))x.hidden=x.dataset.hl!==(h.querySelector(`[data-hl="${L}"]`)?L:'de');
+  const open=()=>{h.classList.add('show');G.beep(660,.05,'triangle')};b.onclick=open;
+  h.addEventListener('click',e=>{if(e.target===h||e.target.closest('[data-hclose]'))h.classList.remove('show')});
+  if(!load('help',0)){save('help',1);setTimeout(open,500)}}}
 }
 </script>
 </body>

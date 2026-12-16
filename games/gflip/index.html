@@ -35,6 +35,15 @@ header{color:#fff;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-ar
 html.cyber .chip.hub{border-radius:3px;text-transform:uppercase;letter-spacing:.06em}
 .who{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin-top:6px;font-weight:700}
 .who select{font-size:17px;font-weight:700;min-height:44px;border-radius:14px;border:0;padding:4px 10px;background:var(--panel);color:var(--ink)}
+.who .helpb{min-width:44px;min-height:44px;padding:0;font-size:20px;border-radius:50%}
+.who .helpb[hidden]{display:none}
+.help h2{margin:0 0 6px}
+.help h3{margin:12px 0 4px;font-size:17px}
+.help ul{margin:4px 0;padding-left:20px}
+.help li{margin:4px 0;line-height:1.35}
+.help p{margin:4px 0}
+.help .hgoal{background:var(--soft);border-radius:14px;padding:8px 12px;font-weight:700}
+html.cyber .help .hgoal{border-radius:0}
 .who .cpu{background:rgba(255,255,255,.18);border-radius:14px;padding:8px 12px}
 .score{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px}
 .pl{background:var(--panel);color:var(--ink);border-radius:14px;padding:4px 12px;font-weight:700;font-size:15px;border:3px solid transparent;font-variant-numeric:tabular-nums;transition:transform .2s}
@@ -203,6 +212,9 @@ html.cyber .oqr{border-radius:0;box-shadow:0 0 0 3px var(--sun)}
 html.cyber .onet{border-radius:0;background:var(--pink);color:#000}
 
 .box .ocard{padding:0;max-width:none}
+
+.ooff{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;margin-top:14px;min-height:54px;text-decoration:none;font-weight:800;line-height:1.2}
+.ooff small{font-size:13px;font-weight:600;opacity:.75}
 /* ===== Online-Duell ===== */
 #duelBtn.live{background:var(--mint);color:#08372a;animation:spop 2.4s infinite}
 .duelbar{display:flex;justify-content:center;margin-top:6px}
@@ -242,6 +254,7 @@ html.cyber .dh{font-family:Orbitron,sans-serif;color:var(--sun);text-transform:u
     <span id="vs">gegen</span>
     <select id="p2" aria-label="Spieler 2" hidden></select>
     <span class="cpu" id="cpu">🤖 Computer</span>
+    <button class="ic helpb" id="helpBtn" aria-label="So geht's" title="So geht's" hidden>❓</button>
   </div>
   <div class="score" id="score"></div>
   <div class="duelbar" id="duelBar" hidden></div>
@@ -255,6 +268,12 @@ html.cyber .dh{font-family:Orbitron,sans-serif;color:var(--sun);text-transform:u
   </div>
   <div class="hint">Tippen (oder Leertaste) = Schwerkraft umdrehen</div>
 </div>
+
+<div class="dlg" id="helpDlg"><div class="box help" role="dialog" aria-labelledby="helpT">
+  <div data-hl="de"><h2 id="helpT">❓ So geht's: Gravity-Flip</h2><p class="hgoal">🎯 Komm so weit wie möglich, ohne abzustürzen.</p><h3>So geht's</h3><ul><li>Du läufst von selbst.</li><li><b>Tippen dreht die Schwerkraft</b>: vom Boden an die Decke und zurück.</li><li>Weich Lücken, Stacheln und Sägen aus.</li><li>💎 Kristalle geben +10 Meter.</li></ul></div>
+  <div data-hl="en" data-notr hidden><h2>❓ How to play: Gravity Flip</h2><p class="hgoal">🎯 Get as far as you can without crashing.</p><h3>How to play</h3><ul><li>You run by yourself.</li><li><b>Tap to flip gravity</b>: from the floor to the ceiling and back.</li><li>Dodge gaps, spikes and saws.</li><li>💎 Crystals give +10 meters.</li></ul></div>
+  <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="go" data-hclose>Los geht's! 🚀</button></div>
+</div></div>
 
 </main>
 
@@ -675,6 +694,7 @@ function entry(){
     <div class="ojoin"><input type="text" id="onCode" class="otxt ocode" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABCD" value="${esc(uc)}" aria-label="Raum-Code"><button class="go" id="onJoin">Beitreten</button></div>
     <p class="omsg" id="onMsg" role="status">${esc(msg)}</p>
     ${busy?'<p class="odim">Verbinde …</p>':''}
+    ${opt.offline?`<a class="chip ooff" href="${esc(opt.offline)}">🎮 Ohne Online spielen<small>allein oder zu zweit an einem Handy</small></a>`:''}
   </div>`;
 }
 function qrSvg(text){try{const q=QRLIB.qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount();let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
@@ -807,6 +827,12 @@ if(inv||G.load('room',null)){if(inv)dlg.classList.add('show');init()}
 }
 
 drawWho();applyLook();newGame();
+/* Spielanleitung (❓): nur wenn das Spiel eine hat; beim ersten Besuch einmal automatisch */
+{const h=$('helpDlg'),b=$('helpBtn');if(h){b.hidden=false;const L=(window.I18N&&I18N.lang)||'de';
+  for(const x of h.querySelectorAll('[data-hl]'))x.hidden=x.dataset.hl!==(h.querySelector(`[data-hl="${L}"]`)?L:'de');
+  const open=()=>{h.classList.add('show');G.beep(660,.05,'triangle')};b.onclick=open;
+  h.addEventListener('click',e=>{if(e.target===h||e.target.closest('[data-hclose]'))h.classList.remove('show')});
+  if(!load('help',0)){save('help',1);setTimeout(open,500)}}}
 }
 </script>
 </body>

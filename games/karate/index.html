@@ -35,6 +35,15 @@ header{color:#fff;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-ar
 html.cyber .chip.hub{border-radius:3px;text-transform:uppercase;letter-spacing:.06em}
 .who{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin-top:6px;font-weight:700}
 .who select{font-size:17px;font-weight:700;min-height:44px;border-radius:14px;border:0;padding:4px 10px;background:var(--panel);color:var(--ink)}
+.who .helpb{min-width:44px;min-height:44px;padding:0;font-size:20px;border-radius:50%}
+.who .helpb[hidden]{display:none}
+.help h2{margin:0 0 6px}
+.help h3{margin:12px 0 4px;font-size:17px}
+.help ul{margin:4px 0;padding-left:20px}
+.help li{margin:4px 0;line-height:1.35}
+.help p{margin:4px 0}
+.help .hgoal{background:var(--soft);border-radius:14px;padding:8px 12px;font-weight:700}
+html.cyber .help .hgoal{border-radius:0}
 .who .cpu{background:rgba(255,255,255,.18);border-radius:14px;padding:8px 12px}
 .score{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px}
 .pl{background:var(--panel);color:var(--ink);border-radius:14px;padding:4px 12px;font-weight:700;font-size:15px;border:3px solid transparent;font-variant-numeric:tabular-nums;transition:transform .2s}
@@ -312,6 +321,7 @@ html.cyber .tcol{border-radius:3px}
     <span id="vs">gegen</span>
     <select id="p2" aria-label="Spieler 2" hidden></select>
     <span class="cpu" id="cpu">🤖 Computer</span>
+    <button class="ic helpb" id="helpBtn" aria-label="So geht's" title="So geht's" hidden>❓</button>
   </div>
   <div class="score" id="score"></div>
   <div class="status" id="status"></div>
@@ -323,6 +333,12 @@ html.cyber .tcol{border-radius:3px}
   <div class="hint" id="hint"></div>
   <div class="ov" id="ov"></div>
 </div>
+
+<div class="dlg" id="helpDlg"><div class="box help" role="dialog" aria-labelledby="helpT">
+  <div data-hl="de"><h2 id="helpT">❓ So geht's: Hamster-Karate</h2><p class="hgoal">🎯 Schleuder deinen Karate-Hamster auf den Gegner, bis er K.O. ist.</p><h3>So geht's</h3><ul><li>Zieh irgendwo auf dem Bildschirm <b>nach hinten</b> und lass los, wie bei einer Schleuder.</li><li>Je weiter du ziehst, desto stärker der Schuss.</li><li>Ihr seid abwechselnd dran. Wer keine Lebenspunkte mehr hat, verliert.</li></ul><h3>Tricks</h3><ul><li>Von Wänden abprallen = ×1,25 Schaden. Von oben treffen = Hamster-Hammer ×1,2.</li><li>Ist die Ki-Leiste voll, kannst du deine <b>Kraft</b> einsetzen.</li><li>Sammle 🥊 und 🌻 in der Arena ein.</li></ul><h3>Mehr</h3><ul><li><b>🥋 Gürtel-Weg</b>: Gewinne Gürtelprüfungen vom weißen bis zum Meister-Gürtel.</li><li><b>🏋️ Training</b> und <b>🛒 Shop</b> machen deinen Hamster stärker.</li><li>In ⚙️ gibt es viele Modi: 2 gegen 2, Jeder gegen jeden, Boss, Überleben, Party, Cups.</li></ul></div>
+  <div data-hl="en" data-notr hidden><h2>❓ How to play: Hamster Karate</h2><p class="hgoal">🎯 Fling your karate hamster at your opponent until they're knocked out.</p><h3>How to play</h3><ul><li>Pull <b>back</b> anywhere on the screen and let go, like a slingshot.</li><li>The further you pull, the stronger the shot.</li><li>You take turns. Whoever runs out of health loses.</li></ul><h3>Tricks</h3><ul><li>Bounce off walls = ×1.25 damage. Hit from above = hamster hammer ×1.2.</li><li>When the ki bar is full, you can use your <b>power</b>.</li><li>Collect 🥊 and 🌻 in the arena.</li></ul><h3>More</h3><ul><li><b>🥋 Belt path</b>: win belt tests from white up to master belt.</li><li><b>🏋️ Training</b> and the <b>🛒 shop</b> make your hamster stronger.</li><li>⚙️ has lots of modes: 2 vs 2, everyone vs everyone, boss, survival, party, cups.</li></ul></div>
+  <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="go" data-hclose>Los geht's! 🚀</button></div>
+</div></div>
 
 </main>
 
@@ -1387,6 +1403,12 @@ function drawTwBadge(c){if(!MS||!MS.party||!S.tw||phase==='intro'||phase==='over
   c.textBaseline='middle';c.textAlign='left';c.fillStyle=cy?'#fff':'#14204a';c.fillText(t.e+'  '+t.n,x+16,y+25);c.restore()}
 
 drawWho();applyLook();newGame();
+/* Spielanleitung (❓): nur wenn das Spiel eine hat; beim ersten Besuch einmal automatisch */
+{const h=$('helpDlg'),b=$('helpBtn');if(h){b.hidden=false;const L=(window.I18N&&I18N.lang)||'de';
+  for(const x of h.querySelectorAll('[data-hl]'))x.hidden=x.dataset.hl!==(h.querySelector(`[data-hl="${L}"]`)?L:'de');
+  const open=()=>{h.classList.add('show');G.beep(660,.05,'triangle')};b.onclick=open;
+  h.addEventListener('click',e=>{if(e.target===h||e.target.closest('[data-hclose]'))h.classList.remove('show')});
+  if(!load('help',0)){save('help',1);setTimeout(open,500)}}}
 }
 </script>
 </body>
