@@ -609,6 +609,7 @@ var QRLIB=(()=>{var F=Object.defineProperty;var V=Object.getOwnPropertyDescripto
 /* ===== Online-Kern (für alle Online-Spiele): Räume mit Code, Spielerliste, Lobby, Firebase ===== */
 const ON=(()=>{
 const ROOT=new URL('../../online/',location.href).href;
+const ON_V=Math.floor(Date.now()/36e5);
 const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ';
 const COLS=['#ff4f8b','#2f6df6','#20b98c','#ff7a1a','#9b6bff','#e0a800','#00a8c6','#e84393','#6c8a00','#b05cff'];
 let FB=null,db=null,me=null,offs=0,code=null,room=null,unsub=null,conn=true,opt=null,el=null,msg='',cfgState='?',busy=false,started=false,joinGuard=0;
@@ -626,9 +627,9 @@ const vib=ms=>G.vibe(ms);
 /* ---------- Verbindung ---------- */
 async function connect(){
   if(FB)return true;if(cfgState==='none')return false;
-  let cfg=null;try{cfg=(await import(ROOT+'config.js')).default}catch(e){cfg=null}
+  let cfg=null;try{cfg=(await import(ROOT+'config.js?v='+ON_V)).default}catch(e){cfg=null}
   if(!cfg||!cfg.apiKey||!cfg.databaseURL){cfgState='none';return false}
-  const m=await import(ROOT+'fb.js');
+  const m=await import(ROOT+'fb.js?v=13.5.1');
   const app=m.initializeApp(cfg);
   const auth=m.initializeAuth(app,{persistence:[m.browserLocalPersistence,m.inMemoryPersistence]});
   if(cfg.emulator)m.connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});
@@ -810,11 +811,13 @@ return{init,draw,leave,now,R,me:()=>me,room:()=>room,code:()=>code,fb:()=>FB,pli
 const dlg=$('vsDlg'),box=$('vsIn'),bar=$('vsBar'),btn=$('vsBtn');
 const H=()=>window.__VS||{apply(){}};
 const coreNew=$('newBtn').onclick,coreAgain=$('again').onclick;
-let inited=false,applied=0,pending=false,curG=null,wasPlay=false;
+let inited=false,done=new Set(),pending=false,curG=null,wasPlay=false;
 G.vs=null;
 G.vsMine=()=>!!G.vs&&G.vs.seat>=0&&G.turn===G.vs.seat&&!pending&&!G.vs.gone;
-G.vsSend=mv=>{if(!G.vsMine())return;pending=true;
-  ON.fb().set(ON.R(`g/m/${G.vs.g}/${applied}`),mv).catch(e=>{pending=false;G.status('⚠️ '+ON.errText(e))})};
+const push=mv=>ON.fb().push(ON.R(`g/m/${G.vs.g}`),mv).catch(e=>{pending=false;G.status('⚠️ '+ON.errText(e))});
+G.vsSend=mv=>{if(!G.vsMine())return;pending=true;push(mv)};
+/* Für Spiele, in denen beide gleichzeitig handeln (z. B. Elfmeter): ohne Zug-Prüfung */
+G.vsPost=mv=>{if(G.vs&&G.vs.seat>=0)push(mv)};
 const mark=i=>CFG.mark?CFG.mark(i):(i?'🔵':'🔴');
 function sync(room){
   const play=!!room&&room.st.ph==='play'&&Array.isArray(room.st.seats);
@@ -823,9 +826,9 @@ function sync(room){
   const s=room.st,seat=s.seats.indexOf(ON.me()),names=s.seats.map(id=>ON.nameOf(id)),other=s.seats[1-Math.max(0,seat)];
   const op=room.players&&room.players[other];
   G.vs={g:s.g,seat,names,seats:s.seats,gone:!op||!op.on};
-  if(curG!==s.g){curG=s.g;applied=0;pending=false;coreNew();if(!wasPlay){dlg.classList.remove('show');G.fanfare();G.vibe([30,30,60])}wasPlay=true}
+  if(curG!==s.g){curG=s.g;done=new Set();pending=false;coreNew();if(!wasPlay){dlg.classList.remove('show');G.fanfare();G.vibe([30,30,60])}wasPlay=true}
   const M=(((room.g||{}).m||{})[s.g])||{};
-  while(M[applied]!==undefined){const mv=M[applied];applied++;pending=false;try{H().apply(mv)}catch(e){console.error(e)}}
+  for(const k of Object.keys(M).sort()){if(done.has(k))continue;done.add(k);pending=false;try{H().apply(M[k])}catch(e){console.error(e)}}
   drawBar(room);
 }
 function drawBar(room){

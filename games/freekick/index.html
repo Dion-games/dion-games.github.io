@@ -720,6 +720,7 @@ var QRLIB=(()=>{var F=Object.defineProperty;var V=Object.getOwnPropertyDescripto
 /* ===== Online-Kern (für alle Online-Spiele): Räume mit Code, Spielerliste, Lobby, Firebase ===== */
 const ON=(()=>{
 const ROOT=new URL('../../online/',location.href).href;
+const ON_V=Math.floor(Date.now()/36e5);
 const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ';
 const COLS=['#ff4f8b','#2f6df6','#20b98c','#ff7a1a','#9b6bff','#e0a800','#00a8c6','#e84393','#6c8a00','#b05cff'];
 let FB=null,db=null,me=null,offs=0,code=null,room=null,unsub=null,conn=true,opt=null,el=null,msg='',cfgState='?',busy=false,started=false,joinGuard=0;
@@ -737,9 +738,9 @@ const vib=ms=>G.vibe(ms);
 /* ---------- Verbindung ---------- */
 async function connect(){
   if(FB)return true;if(cfgState==='none')return false;
-  let cfg=null;try{cfg=(await import(ROOT+'config.js')).default}catch(e){cfg=null}
+  let cfg=null;try{cfg=(await import(ROOT+'config.js?v='+ON_V)).default}catch(e){cfg=null}
   if(!cfg||!cfg.apiKey||!cfg.databaseURL){cfgState='none';return false}
-  const m=await import(ROOT+'fb.js');
+  const m=await import(ROOT+'fb.js?v=13.5.1');
   const app=m.initializeApp(cfg);
   const auth=m.initializeAuth(app,{persistence:[m.browserLocalPersistence,m.inMemoryPersistence]});
   if(cfg.emulator)m.connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});

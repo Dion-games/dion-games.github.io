@@ -47,73 +47,147 @@ html.cyber h2{font-family:Orbitron,sans-serif;font-size:18px;color:var(--sun);te
 html.cyber .n{border-radius:0;color:#000;box-shadow:none}
 html.cyber .g,html.cyber .k,html.cyber .tip,html.cyber .chips a,html.cyber .back{border-radius:0}
 html.cyber .lead,html.cyber .foot{color:var(--sun)}
+.addr{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:16px;padding:8px 8px 8px 14px;margin-top:8px}
+.addr code{flex:1;min-width:0;font:800 clamp(15px,4.6vw,19px)/1.2 "Baloo 2",system-ui,sans-serif;word-break:break-all}
+.btn{border:0;border-radius:14px;background:var(--pink);color:#fff;font:800 16px "Baloo 2",system-ui,sans-serif;padding:10px 14px;min-height:46px;cursor:pointer;box-shadow:0 3px 0 #c2185b}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.quick{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;margin-top:6px;align-items:start}
+.quick b.q{font-size:22px;line-height:1.3}
+.nerd{border:2px dashed #c9d3f5;border-radius:16px;padding:10px 12px;margin-top:8px;font-size:16px}
+details{border-top:1px solid #e3e8fb;padding:2px 0}
+details summary{cursor:pointer;font-weight:800;list-style:none;min-height:44px;display:flex;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"▾";margin-left:auto;opacity:.6}
+details[open] summary::after{content:"▴"}
+.new{display:inline-block;background:var(--pink);color:#fff;border-radius:8px;padding:0 6px;font-size:13px;font-weight:800;vertical-align:middle;margin-left:4px}
+html.cyber .addr,html.cyber .btn,html.cyber .nerd,html.cyber .new{border-radius:0}
+html.cyber .btn{box-shadow:none}
+html.cyber .nerd,html.cyber details{border-color:#2c3138}
 @media (prefers-reduced-motion:reduce){.card{animation:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top"><a class="back" href="./" aria-label="Zurück zu allen Spielen">🏠</a><h1>Online mit Freunden</h1></div>
-  <p class="lead">Jeder spielt auf seinem eigenen Handy, egal wo er gerade ist. Du brauchst nur diese Website und einen Link. 🚀</p>
+  <p class="lead">Jeder spielt auf seinem eigenen Handy, egal ob er neben dir sitzt oder zu Hause ist. Kein Konto, kein Anmelden: Website auf, Raum aufmachen, Link schicken, fertig. 🚀</p>
+
+  <section class="card">
+    <h2><span class="n">⚡</span> In 30 Sekunden startklar</h2>
+    <div class="quick">
+      <b class="q">1️⃣</b><span>Spiel mit <span class="k">🌐</span> öffnen und oben auf <span class="k">🌐</span> tippen.</span>
+      <b class="q">2️⃣</b><span>Namen eintippen, <span class="k">✨ Neuen Raum aufmachen</span>.</span>
+      <b class="q">3️⃣</b><span><span class="k">📤 Link schicken</span> an deine Freunde.</span>
+      <b class="q">4️⃣</b><span>Alle da? <span class="k">🚀 Los geht's!</span></span>
+    </div>
+    <p style="margin-top:10px">Die Adresse unserer Website:</p>
+    <div class="addr"><code>dion-games.github.io</code><button class="btn" id="cp" type="button" aria-label="Adresse kopieren">📋</button></div>
+  </section>
 
   <section class="card">
     <h2><span class="n">1</span> Welche Spiele gehen online?</h2>
     <div class="games">
-      <a class="g" href="games/slfo/"><i>🔤</i><span>Stadt Land Fluss Online<small>Bis 8 Leute. Alle schreiben gleichzeitig, dann prüft ihr zusammen.</small></span><b>›</b></a>
+      <a class="g" href="games/slfo/"><i>🔤</i><span>Stadt Land Fluss Online<small>2 bis 8 Leute. Alle schreiben gleichzeitig, dann prüft ihr zusammen.</small></span><b>›</b></a>
+      <a class="g" href="games/penalty/"><i>⚽</i><span>Elfmeterschießen <span class="new">NEU</span><small>Zu zweit: einer schießt, der andere hält. Geheim, auf zwei Handys!</small></span><b>›</b></a>
     </div>
-    <p style="margin-top:12px"><b>🏁 Online-Duell</b> – alle spielen gleichzeitig, eine Live-Rangliste zeigt, wer vorne ist:</p>
+    <p style="margin-top:12px"><b>🏁 Online-Duell</b>: alle spielen gleichzeitig, eine Live-Rangliste zeigt, wer vorne liegt.</p>
     <div class="chips"><a href="games/runner/">🐹 Hamster-Flitzer</a><a href="games/gflip/">🔄 Gravity-Flip</a><a href="games/bridge/">🌉 Brücken-Bauer</a><a href="games/wire/">⚡ Heißer Draht</a><a href="games/freekick/">⚽ Freistoß</a><a href="games/drift/">🏎️ Neon-Drift</a><a href="games/tower/">🧱 Wackelturm</a><a href="games/lab/">🧪 Spielwerkstatt</a><a href="games/hrace/">🏁 Hamster-Rennen</a></div>
-    <p style="margin-top:12px"><b>⚔️ Zu zweit gegeneinander</b> – jeder auf seinem Gerät, Zug um Zug:</p>
-    <div class="chips"><a href="games/ttt/">❌⭕ Tic-Tac-Toe</a><a href="games/chess/">♟️ Schach</a></div>
-    <p class="tip">Online-Spiele erkennst du am <span class="k">🌐</span> auf der Startseite und oben im Spiel.</p>
+    <p style="margin-top:12px"><b>⚔️ Zu zweit gegeneinander</b>: jeder auf seinem Gerät.</p>
+    <div class="chips"><a href="games/penalty/">⚽ Elfmeter</a><a href="games/ttt/">❌⭕ Tic-Tac-Toe</a><a href="games/chess/">♟️ Schach</a></div>
+    <p class="tip">Online-Spiele erkennst du am <span class="k">🌐</span> auf der Startseite. Alle anderen Spiele (auch <b>🧠 Memory</b>) spielst du wie immer allein oder zu zweit an einem Handy.</p>
   </section>
 
   <section class="card">
     <h2><span class="n p">2</span> Raum aufmachen</h2>
     <ol>
-      <li>Öffne das Spiel und tippe oben auf <span class="k">🌐</span>.<br><small>(Bei Stadt Land Fluss Online geht es sofort los.)</small></li>
-      <li>Tipp deinen Namen ein, damit alle wissen, wer du bist.</li>
+      <li>Öffne das Spiel und tippe oben auf <span class="k">🌐</span>. Bei Stadt Land Fluss Online kommst du direkt rein.</li>
+      <li>Tipp deinen Namen ein, damit alle sehen, wer du bist.</li>
       <li>Tippe auf <span class="k">✨ Neuen Raum aufmachen</span>.</li>
-      <li>Du bekommst einen <b>Code aus 4 Buchstaben</b>, zum Beispiel <span class="k">KLMX</span>. Du bist jetzt der Raum-Chef <span class="k">👑</span>.</li>
+      <li>Du bekommst einen <b>Code aus 4 Buchstaben</b>, zum Beispiel <span class="k">KLMX</span>. Damit bist du Raum-Chef <span class="k">👑</span> und startest das Spiel.</li>
     </ol>
   </section>
 
   <section class="card">
     <h2><span class="n m">3</span> Freunde einladen</h2>
     <ul>
-      <li><span class="k">📤 Link schicken</span>: per WhatsApp, Signal oder SMS.</li>
+      <li><span class="k">📤 Link schicken</span>: per WhatsApp, Signal oder SMS. Wer drauftippt, landet direkt in deinem Raum.</li>
       <li><span class="k">▦ QR-Code</span>: Freunde neben dir scannen ihn mit der Handy-Kamera.</li>
-      <li>Oder sag einfach den Code. Deine Freunde öffnen dasselbe Spiel, tippen auf <span class="k">🌐</span> und geben den Code ein.</li>
+      <li>Oder sag einfach den Code. Deine Freunde öffnen dasselbe Spiel, tippen auf <span class="k">🌐</span> und geben ihn ein.</li>
     </ul>
-    <p>Deine Freunde tippen ihren Namen ein und dann <span class="k">🚪 Beitreten</span>. Sie erscheinen sofort in deiner Liste.</p>
+    <p>Deine Freunde tippen ihren Namen ein und dann <span class="k">🚪 Beitreten</span>. Sie tauchen sofort in deiner Liste auf. Ein grüner Punkt heißt: ist gerade online.</p>
   </section>
 
   <section class="card">
-    <h2><span class="n v">4</span> Los geht's!</h2>
-    <p>Wenn alle da sind, tippst du <span class="k">🚀 Los geht's!</span>.</p>
+    <h2><span class="n v">4</span> So wird gespielt</h2>
+    <details open><summary>⚽ Elfmeterschießen (zu zweit)</summary>
+      <ul>
+        <li>Jeder sucht sich vorher in seinem Handy sein Team aus. Euer Lieblingsteam (auch ein selbst gebautes ⭐) wird mitgeschickt.</li>
+        <li><b>Schütze:</b> Tipp ins Tor, wohin der Ball fliegen soll.</li>
+        <li><b>Torwart:</b> Tipp geheim eine Ecke. Der Schütze sieht nicht, wohin du springst, und du nicht, wohin er schießt. 🤫</li>
+        <li>Erst wenn beide getippt haben, wird geschossen. Ihr seht beide genau dasselbe.</li>
+        <li>5 Schüsse für jeden, bei Gleichstand gibt es Sudden Death.</li>
+        <li><span class="k">Nochmal spielen</span>: dann schießt der andere zuerst.</li>
+      </ul>
+    </details>
+    <details><summary>🔤 Stadt Land Fluss Online</summary>
+      <ul>
+        <li>Wer dran ist, dreht den Buchstaben. Dann schreiben alle gleichzeitig.</li>
+        <li>Wer zuerst alles hat, ruft <span class="k">✋ STOPP!</span>. Danach habt ihr noch 3 Sekunden.</li>
+        <li>Bei der Auswertung gebt ihr Antworten, die nicht gelten, ein <span class="k">👎</span>. Hat die Hälfte der anderen 👎 gegeben, wird die Antwort gestrichen.</li>
+        <li>Punkte: allein in einer Kategorie 20, eigene Antwort 10, gleiche Antwort wie jemand anderes 5.</li>
+      </ul>
+    </details>
+    <details><summary>🏁 Online-Duell</summary>
+      <ul>
+        <li>Alle spielen ihr eigenes Spiel. Dein bestes Ergebnis kommt automatisch in die Live-Rangliste oben.</li>
+        <li>Spielt so oft ihr wollt. Der Chef startet mit <span class="k">🔁 Neue Runde</span> eine neue Rangliste.</li>
+      </ul>
+    </details>
+    <details><summary>❌⭕ Tic-Tac-Toe und ♟️ Schach</summary>
+      <ul>
+        <li>Oben steht, wer dran ist. Beim Schach ist das Brett für dich immer richtig herum gedreht.</li>
+        <li><span class="k">Nochmal spielen</span> startet eine neue Partie, dann wird getauscht.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">🛟</span> Klappt was nicht?</h2>
     <ul>
-      <li><b>Stadt Land Fluss:</b> Wer dran ist, dreht den Buchstaben. Wer zuerst alles ausgefüllt hat, ruft <span class="k">✋ STOPP!</span>. Bei der Auswertung tippt ihr auf Antworten, die nicht gelten: <span class="k">👎</span>.</li>
-      <li><b>Online-Duell:</b> Spielt so oft ihr wollt. Euer bestes Ergebnis kommt in die Rangliste. Der Chef startet mit <span class="k">🔁 Neue Runde</span> von vorn.</li>
-      <li><b>Tic-Tac-Toe und Schach:</b> Oben steht, wer dran ist. Nach dem Spiel startet <span class="k">Nochmal spielen</span> eine neue Partie, dann wird getauscht.</li>
+      <li><b>Rausgeflogen oder Akku leer?</b> Öffne einfach den Link nochmal, dann bist du wieder im Raum.</li>
+      <li><b>Chef ist weg?</b> Dann wird automatisch jemand anderes Chef.</li>
+      <li><b>Code passt nicht?</b> Prüft, ob ihr im <b>gleichen Spiel</b> seid. Ein Raum gilt immer nur für ein Spiel.</li>
+      <li><b>„Keine Verbindung“?</b> WLAN oder mobile Daten an? Dann die Seite neu laden.</li>
+      <li><b>Hängt irgendwas?</b> Seite neu laden hilft fast immer.</li>
     </ul>
   </section>
 
   <section class="card">
-    <h2><span class="n">💡</span> Gut zu wissen</h2>
+    <h2><span class="n p">🔒</span> Sicher spielen</h2>
     <ul>
-      <li>Rausgeflogen? Einfach den Link nochmal öffnen, dann bist du wieder drin.</li>
-      <li>Ist der Chef weg, wird automatisch jemand anderes Chef.</li>
-      <li>Ein Raum gilt nur für ein Spiel. Für ein anderes Spiel macht ihr einen neuen Raum auf.</li>
-      <li>Lade nur Leute ein, die du kennst, und poste den Link nicht öffentlich.</li>
-      <li>Deine Rekorde bleiben auf deinem Handy gespeichert.</li>
+      <li>Lade nur Leute ein, die du kennst. Den Link nicht öffentlich posten.</li>
+      <li>Als Name reicht dein Vorname oder ein Spitzname.</li>
+      <li>Räume werden nach einem halben Tag wieder frei.</li>
+      <li>Deine Rekorde bleiben auf deinem Handy. Auf der Website fangen sie neu an, die Spiele in Claude behalten ihre alten Rekorde.</li>
     </ul>
   </section>
 
   <section class="card">
     <h2><span class="n m">📱</span> Als App aufs Handy</h2>
-    <p><b>iPhone:</b> In Safari unten auf Teilen, dann „Zum Home-Bildschirm“.<br><b>Android:</b> In Chrome oben auf ⋮, dann „Zum Startbildschirm hinzufügen“.</p>
+    <p><b>iPhone:</b> Website in Safari öffnen, unten auf Teilen <span class="k">⬆️</span>, dann „Zum Home-Bildschirm“.<br><b>Android:</b> In Chrome oben auf <span class="k">⋮</span>, dann „Zum Startbildschirm hinzufügen“.</p>
+    <p>Dann hast du ein eigenes Symbol und alle Spiele mit einem Tipp.</p>
   </section>
-  <p class="foot">Viel Spaß! 🎮</p>
+
+  <section class="card">
+    <h2><span class="n v">🤓</span> Für Coder: Wie funktioniert das?</h2>
+    <div class="nerd">
+      <p>Die Spiele selbst liegen als normale Webseiten auf <b>GitHub Pages</b>. Für online braucht man aber einen Ort, an dem alle Handys dieselben Daten sehen: das ist eine <b>Echtzeit-Datenbank</b> (Firebase).</p>
+      <p>Jeder Raum ist dort ein Eintrag wie <span class="k">rooms/KLMX</span> mit Spielerliste, Spielstand und Zügen. Wenn ein Handy etwas reinschreibt (zum Beispiel „Torwart springt links oben“), bekommen alle anderen das in Millisekunden mit.</p>
+      <p>Damit beim Elfmeter keiner schummelt, schießt das Spiel erst, wenn <b>beide</b> Züge da sind. Und weil alle Handys dieselben Regeln ausrechnen, kommt überall dasselbe raus.</p>
+    </div>
+  </section>
+  <p class="foot">Viel Spaß beim Zocken! 🎮</p>
 </div>
-<script>try{if(JSON.parse(localStorage.getItem('ng-style'))==='cyber')document.documentElement.classList.add('cyber')}catch(e){}</script>
+<script>document.getElementById('cp').onclick=e=>{const t='https://dion-games.github.io';(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{e.target.textContent='✅'},()=>{prompt('Adresse kopieren:',t)});setTimeout(()=>e.target.textContent='📋',2000)};
+try{if(JSON.parse(localStorage.getItem('ng-style'))==='cyber')document.documentElement.classList.add('cyber')}catch(e){}</script>
 </body>
 </html>
