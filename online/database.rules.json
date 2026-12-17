@@ -47,6 +47,16 @@
           ".validate": false
         }
       }
+    },
+    "likes": {
+      ".read": "auth != null",
+      "$game": {
+        ".validate": "$game.matches(/^[a-z]{2,12}$/)",
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isBoolean() && newData.val() === true"
+        }
+      }
     }
   }
 }

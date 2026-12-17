@@ -143,9 +143,49 @@ html.cyber .tiles .game .txt,html.cyber .list .game .txt{clip-path:none}
 html.cyber .tiles .txt h2,html.cyber .list .txt h2{font-size:15px}
 html.cyber .list .game::after{color:var(--sun);clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}
 html.cyber .tiles .wish h2,html.cyber .list .wish h2{font-size:16px}
+/* Lieblinge (Herz) + Beliebt (Seb 2026-12-17) */
+.gw{position:relative;display:flex;flex-direction:column}
+.gw>.game{flex:1}
+.fav{position:absolute;top:8px;right:8px;z-index:2;height:40px;min-height:40px;min-width:44px;padding:0 10px;border-radius:20px;background:rgba(255,255,255,.94);color:#e0245e;display:flex;align-items:center;justify-content:center;gap:5px;box-shadow:0 3px 0 rgba(0,0,0,.18);transition:transform .12s}
+.fav:active{transform:scale(.9)}
+.fav svg{width:22px;height:22px;flex:none;overflow:visible}
+.fav svg path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linejoin:round;transition:fill .15s}
+.fav.on svg path{fill:currentColor}
+.fav.pop svg{animation:hpop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hpop{0%{transform:scale(.6)}50%{transform:scale(1.45)}100%{transform:none}}
+.fav b{font-size:15px;line-height:1;color:#14204a;font-weight:800}
+.fav i{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;pointer-events:none;background:currentColor;clip-path:path("M6 11C2 8 0 6 0 3.5A3 3 0 0 1 6 2.2A3 3 0 0 1 12 3.5C12 6 10 8 6 11Z");animation:hfly .7s ease-out forwards}
+@keyframes hfly{to{transform:translate(var(--x),var(--y)) scale(.4);opacity:0}}
+.tiles .fav{top:6px;right:6px;height:36px;min-height:36px;min-width:40px;padding:0 8px}
+.tiles .fav svg{width:19px;height:19px}
+.list .fav{top:50%;right:42px;transform:translateY(-50%)}
+.list .fav:active{transform:translateY(-50%) scale(.9)}
+.list .txt{padding-right:64px}
+.sec{grid-column:1/-1;color:#fff;margin:4px 2px -4px;font-size:20px;font-weight:800;line-height:1.2;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}
+.viewbar.hastabs .vseg:not(.vtabs) button span{display:none}.viewbar.hastabs .vseg:not(.vtabs) button{padding:4px 12px}
+@media (min-width:600px){.viewbar.hastabs .vseg:not(.vtabs) button span{display:inline}}
+.sec small{font-size:15px;font-weight:600;opacity:.85}
+.sec.tip{font-size:16px;font-weight:600;opacity:.9;margin-bottom:-2px;align-items:center;flex-wrap:nowrap}
+.sec.tip svg{width:18px;height:18px;flex:none}
+.sec.tip path{fill:none;stroke:currentColor;stroke-width:2.4}
+.rank{position:absolute;left:8px;bottom:8px;z-index:1;min-width:38px;height:34px;padding:0 9px;border-radius:17px;background:#14204a;color:#fff;font-weight:800;font-size:17px;display:grid;place-items:center;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.rank.r1{background:#ffcc1f;color:#14204a}.rank.r2{background:#dfe6f2;color:#14204a}.rank.r3{background:#e8a25a;color:#14204a}
+.tiles .rank{height:28px;min-width:32px;font-size:15px;left:6px;bottom:6px}
+.empty{grid-column:1/-1;background:rgba(255,255,255,.14);color:#fff;border-radius:22px;padding:18px;text-align:center;font-weight:600}
+.vtabs button{font-size:15px}
+@media (max-width:380px){.vtabs button span{display:inline}.vtabs button{padding:4px 10px}}
+html.cyber .fav{border-radius:0;background:#0d0f12;color:var(--pink);box-shadow:inset 0 0 0 2px var(--pink),0 0 12px #ff2bd655;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+html.cyber .fav b{color:var(--ink)}
+html.cyber .fav.on{box-shadow:inset 0 0 0 2px var(--pink),0 0 18px #ff2bd6aa}
+html.cyber .fav i{display:none}
+html.cyber .sec{color:var(--sun);font-family:Orbitron,sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:16px}
+html.cyber .sec small,html.cyber .sec.tip{color:var(--dim);font-family:Rajdhani,sans-serif;font-size:15px;letter-spacing:.04em}
+html.cyber .rank{border-radius:0;background:#0d0f12;color:var(--sun);box-shadow:inset 0 0 0 2px var(--sun);font-family:Orbitron,sans-serif;font-size:14px}
+html.cyber .rank.r1{background:var(--sun);color:#000}html.cyber .rank.r2{color:#fff;box-shadow:inset 0 0 0 2px #fff}html.cyber .rank.r3{color:var(--pink);box-shadow:inset 0 0 0 2px var(--pink)}
+html.cyber .empty{border-radius:0;background:#0d0f12;box-shadow:inset 0 0 0 1px var(--line);color:var(--dim)}
 @keyframes glitch{0%,92%,100%{transform:none}93%{transform:translate(2px,-1px) skewX(-6deg)}95%{transform:translate(-3px,1px)}97%{transform:translate(1px,0) skewX(4deg)}}
 .game .art{position:relative}
-.game[data-id="slfo"] .art::after,.game[data-id="aim"] .art::after,.game[data-id="bridge"] .art::after,.game[data-id="chess"] .art::after,.game[data-id="drift"] .art::after,.game[data-id="freekick"] .art::after,.game[data-id="gflip"] .art::after,.game[data-id="hrace"] .art::after,.game[data-id="karate"] .art::after,.game[data-id="lab"] .art::after,.game[data-id="penalty"] .art::after,.game[data-id="runner"] .art::after,.game[data-id="tower"] .art::after,.game[data-id="ttt"] .art::after,.game[data-id="wire"] .art::after{content:"🌐";position:absolute;top:8px;left:8px;width:30px;height:30px;display:grid;place-items:center;font-size:17px;background:#fff;border-radius:50%;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.game[data-id="slfo"] .art::after,.game[data-id="aim"] .art::after,.game[data-id="bridge"] .art::after,.game[data-id="chess"] .art::after,.game[data-id="drift"] .art::after,.game[data-id="freekick"] .art::after,.game[data-id="gflip"] .art::after,.game[data-id="hrace"] .art::after,.game[data-id="karate"] .art::after,.game[data-id="lab"] .art::after,.game[data-id="penalty"] .art::after,.game[data-id="runner"] .art::after,.game[data-id="strike"] .art::after,.game[data-id="tower"] .art::after,.game[data-id="ttt"] .art::after,.game[data-id="wire"] .art::after{content:"🌐";position:absolute;top:8px;left:8px;width:30px;height:30px;display:grid;place-items:center;font-size:17px;background:#fff;border-radius:50%;box-shadow:0 2px 0 rgba(0,0,0,.2)}
 html.cyber .game .art::after{border-radius:0;background:#0d0f12;box-shadow:0 0 0 2px #00f0ff}
 .onl{display:inline-flex;align-items:center;gap:6px;margin:2px 0 4px;padding:6px 14px;min-height:44px;border-radius:999px;background:#fff;color:#14204a;font-weight:800;text-decoration:none;box-shadow:0 4px 0 rgba(0,0,0,.15);position:relative;z-index:1}
 html.cyber .onl{border-radius:0;background:#0d0f12;color:#00f0ff;box-shadow:0 0 0 2px #00f0ff;font-family:Orbitron,sans-serif;font-size:13px;text-transform:uppercase}
@@ -154,6 +194,7 @@ a.ic.hlp{display:grid;place-items:center;text-decoration:none;border-radius:16px
 .syb{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;margin:4px 0;padding:8px 14px;border:0;border-radius:14px;background:var(--soft);color:var(--ink);font:inherit;font-weight:800;font-size:17px;text-decoration:none;cursor:pointer;box-sizing:border-box}
 html.cyber .syb{border-radius:0;background:#1c2026;color:var(--sun);box-shadow:inset 0 0 0 2px var(--line)}
 </style>
+<script>window.NGLIKES_ON=1</script>
 </head>
 <body>
 <header>
@@ -168,7 +209,7 @@ html.cyber .syb{border-radius:0;background:#1c2026;color:var(--sun);box-shadow:i
 </header>
 
 <main>
-  <div class="viewbar"><b>Ansicht</b><div class="vseg" id="viewSeg" role="group" aria-label="Ansicht"></div></div>
+  <div class="viewbar"><b id="vLbl">Ansicht</b><div class="vseg vtabs" id="tabSeg" role="group" aria-label="Auswahl" hidden></div><div class="vseg" id="viewSeg" role="group" aria-label="Ansicht"></div></div>
   <div class="grid" id="grid"></div>
 </main>
 
@@ -190,12 +231,12 @@ html.cyber .syb{border-radius:0;background:#1c2026;color:var(--sun);box-shadow:i
 {
 /* ===== Neue Spiele hier eintragen: ein Eintrag pro Spiel ===== */
 const GAMES=[
-  {id:'bowl',name:'Neon-Bowling',url:'games/bowl/',
-   text:'3D-Bowling mit Wisch-Wurf und Effet: Strike, Spare und echte Wertung. 30 Level auf 5 Bahnen von der Disco übers Piratenschiff bis ins Weltall, dazu 10 Kugeln zum Freischalten.',
-   tags:['Sport','3D','30 Level','Zu zweit'],color:'#2f6df6',cyber:'#0b0d10',art:'bowl',added:'2026-12-17'},
   {id:'slfo',name:'Stadt Land Fluss Online',url:'games/slfo/',
    text:'Mit Freunden auf ihren eigenen Handys: Raum aufmachen, Link schicken, gemeinsam spielen und auswerten.',
    tags:['🌐 Online','Bis 8 Spieler','Wörter'],color:'#ff4f8b',cyber:'#0b0d10',art:'slfo',added:'2026-12-15'},
+  {id:'bowl',name:'Neon-Bowling',url:'games/bowl/',
+   text:'3D-Bowling mit Wisch-Wurf und Effet: Strike, Spare und echte Wertung. 30 Level auf 5 Bahnen von der Disco übers Piratenschiff bis ins Weltall, dazu 10 Kugeln zum Freischalten.',
+   tags:['Sport','3D','30 Level','Zu zweit'],color:'#2f6df6',cyber:'#0b0d10',art:'bowl',added:'2026-12-17'},
   {id:'footy',name:'Aussie Footy',url:'games/footy/',
    text:'Australian Football in 3D: Kick durch die Stangen (Goal 6, Behind 1), Marks und Speckys fangen, tackeln. Saison mit Grand Final, Torschuss-Challenge und Teams, Stadien und Bälle zum Freischalten.',
    tags:['Sport','3D','Saison mit Finals','Zu zweit'],color:'#e8742a',cyber:'#0b0d10',art:'footy',added:'2026-12-17'},
@@ -210,7 +251,7 @@ const GAMES=[
    tags:['Arcade','6 Tische','Zu zweit'],color:'#7b2cbf',cyber:'#0b0d10',art:'pin',added:'2026-12-17'},
   {id:'strike',name:'Strikeball',url:'games/strike/',
    text:'Dions eigene Sportart in 3D: 16 gegen 16, drei Tore pro Seite, Gegner abwerfen wie beim Völkerball und Interceptions fangen.',
-   tags:['Sport','3D','Liga','Zu zweit'],color:'#2e9e44',cyber:'#0b0d10',art:'strike',added:'2026-12-16'},
+   tags:['🌐 Online zu zweit','Sport','3D','Liga','Zu zweit'],color:'#2e9e44',cyber:'#0b0d10',art:'strike',added:'2026-12-16'},
   {id:'aim',name:'Zielmeister',url:'games/aim/',
    text:'Ziehen, spannen, loslassen: Triff mit Schleuder, Bogen, Schneeball-Kanone und Laser-Bogen Scheiben, Dosen, Ballons und Gongs. 30 Level in 5 Welten, Wind und Zeitjagd.',
    tags:['🌐 Online-Duell','Zielen','30 Level','Zu zweit'],color:'#4fb8ff',cyber:'#0b0d10',art:'aim',added:'2026-12-16'},
@@ -281,6 +322,10 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let look=load('ng-style','bunt');
 let seen=load('ng-seen',{});
 let view=load('ng-view','tiles');
+let fav=load('ng-fav',{});if(!fav||typeof fav!=='object'||Array.isArray(fav))fav={};
+const LIKES=!!window.NGLIKES_ON;   /* nur Website: Herzen von allen (Firebase, likes.js) */
+let LK=null,lkErr=false;            /* LK = {spielId: Anzahl Herzen} */
+let tab=LIKES?load('ng-tab','all'):'all';if(tab!=='all'&&tab!=='top')tab='all';
 const VIEWS=[['tiles','Kacheln','<rect x="2" y="2" width="6" height="6" rx="1.5"/><rect x="10" y="2" width="6" height="6" rx="1.5"/><rect x="2" y="10" width="6" height="6" rx="1.5"/><rect x="10" y="10" width="6" height="6" rx="1.5"/>'],['list','Liste','<rect x="2" y="2.5" width="4" height="3" rx="1"/><rect x="7.5" y="3" width="8.5" height="2" rx="1"/><rect x="2" y="7.5" width="4" height="3" rx="1"/><rect x="7.5" y="8" width="8.5" height="2" rx="1"/><rect x="2" y="12.5" width="4" height="3" rx="1"/><rect x="7.5" y="13" width="8.5" height="2" rx="1"/>'],['cards','Karten','<rect x="2" y="2" width="14" height="8" rx="2"/><rect x="2" y="11.5" width="9" height="2" rx="1"/><rect x="2" y="14.5" width="6" height="1.5" rx=".75"/>']];
 if(!VIEWS.some(v=>v[0]===view))view='tiles';
 
@@ -540,19 +585,36 @@ function when(d){
 }
 function isNew(g){if(!g.added)return false;const n=(new Date(today()+'T12:00')-new Date(g.added+'T12:00'))/864e5;return n<14&&!seen[g.id]}
 
+const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C6 16.4 2.5 13 2.5 8.9A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 9.5 2.5c0 4.1-3.5 7.5-9.5 11.6Z"/></svg>';
 function draw(){
   const cy=look==='cyber';
   $('grid').className='grid '+view;
   $('viewSeg').innerHTML=VIEWS.map(([v,l,ic])=>`<button data-v="${v}" class="${v===view?'on':''}" aria-pressed="${v===view}"><svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">${ic}</svg><span>${l}</span></button>`).join('');
-  $('grid').innerHTML=GAMES.map(g=>`<a class="game" href="${esc(g.url)}" data-id="${esc(g.id)}">
-    <div class="art" style="--c:${cy?g.cyber:g.color}">${ART[g.art]?ART[g.art](cy):''}</div>
+  $('vLbl').hidden=LIKES;document.querySelector('.viewbar').classList.toggle('hastabs',LIKES);$('tabSeg').hidden=!LIKES;
+  if(LIKES)$('tabSeg').innerHTML=[['all','🎮','Alle'],['top','🔥','Beliebt']].map(([v,e,l])=>`<button data-t="${v}" class="${v===tab?'on':''}" aria-pressed="${v===tab}">${e} <span>${l}</span></button>`).join('');
+  const card=(g,rk)=>{const on=!!fav[g.id],n=LK&&LK[g.id]||0;
+    return `<div class="gw"><a class="game" href="${esc(g.url)}" data-id="${esc(g.id)}">
+    <div class="art" style="--c:${cy?g.cyber:g.color}">${ART[g.art]?ART[g.art](cy):''}${rk?`<span class="rank r${rk}">${rk}</span>`:''}</div>
     <div class="txt">
       <h2>${esc(g.name)}${isNew(g)?'<span class="new">Neu</span>':''}</h2>
       <p>${esc(g.text)}</p>
       <div class="tags">${g.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
       <div class="play"><small>${when(seen[g.id])}</small><strong>Spielen ▶</strong></div>
-    </div></a>`).join('')+
-   `<div class="wish"><div class="plus">+</div><h2>Bald mehr!</h2><p>Was möchtest du als Nächstes spielen? Sag es Papa, dann bauen wir es.</p></div>`;
+    </div></a><button class="fav${on?' on':''}" data-fav="${esc(g.id)}" aria-pressed="${on}" aria-label="${on?'Aus Lieblingen entfernen':'Zu Lieblingen'}: ${esc(g.name)}">${HEART}${LIKES&&n?`<b>${n}</b>`:''}</button></div>`};
+  let html='';
+  if(tab==='top'){
+    html+=`<div class="sec">🔥 Am meisten Herzen <small>von allen Spielern</small></div>`;
+    if(!LK)html+=`<div class="empty">${lkErr?'Die Herzen sind gerade nicht erreichbar. Versuch es später noch mal.':'Herzen werden geladen …'}</div>`;
+    else{const top=GAMES.map((g,i)=>[g,LK[g.id]||0,i]).sort((a,b)=>b[1]-a[1]||a[2]-b[2]);
+      if(!top[0]||!top[0][1])html+=`<div class="empty">Noch keine Herzen. Tipp bei deinem Lieblingsspiel aufs Herz!</div>`;
+      let r=0,last=-1;html+=top.map(([g,n],i)=>{if(n!==last){r=i+1;last=n}return card(g,n?r:0)}).join('')}
+  }else{
+    const F=GAMES.filter(g=>fav[g.id]),R=GAMES.filter(g=>!fav[g.id]);
+    if(F.length)html+=`<div class="sec">❤️ Deine Lieblinge</div>`+F.map(g=>card(g)).join('')+`<div class="sec">🎮 Alle Spiele</div>`;
+    else html+=`<div class="sec tip">${HEART} <span>Tipp aufs Herz, dann steht dein Lieblingsspiel ganz oben.</span></div>`;
+    html+=R.map(g=>card(g)).join('')+`<div class="wish"><div class="plus">+</div><h2>Bald mehr!</h2><p>Was möchtest du als Nächstes spielen? Sag es Papa, dann bauen wir es.</p></div>`;
+  }
+  $('grid').innerHTML=html;
   $('hi').textContent=GAMES.length===1?'Tipp auf dein Spiel und los geht\'s!':`${GAMES.length} Spiele. Tipp eins an und los geht's!`;
 }
 function sky(){
@@ -569,7 +631,21 @@ function applyLook(){
   draw();
 }
 
+let favT=0;
+function toggleFav(b){
+  const id=b.dataset.fav,on=!fav[id];
+  if(on)fav[id]=1;else delete fav[id];save('ng-fav',fav);
+  b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
+  b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
+  if(on){for(let i=0;i<7;i++){const s=document.createElement('i'),a=i/7*6.283-1.2;s.style.setProperty('--x',Math.cos(a)*34+'px');s.style.setProperty('--y',Math.sin(a)*34-8+'px');b.appendChild(s);setTimeout(()=>s.remove(),750)}
+    beep(784,.07);setTimeout(()=>beep(1175,.12),80)}else beep(392,.09);
+  try{navigator.vibrate&&navigator.vibrate(on?[12,40,18]:10)}catch(err){}
+  if(LIKES&&window.NGLIKES)NGLIKES.set(id,on);
+  clearTimeout(favT);favT=setTimeout(draw,on?650:350);
+}
+window.HUB={likes(c,mine){LK=c;lkErr=false;for(const id in mine)if(!fav[id]&&window.NGLIKES)NGLIKES.set(id,false);draw()},err(){lkErr=true;if(tab==='top')draw()},get fav(){return fav}};
 $('grid').addEventListener('click',e=>{
+  const fb=e.target.closest('.fav');if(fb){e.preventDefault();toggleFav(fb);return}
   const a=e.target.closest('.game');if(!a)return;
   seen[a.dataset.id]=today();save('ng-seen',seen);
   beep(660,.08);setTimeout(()=>beep(990,.12),90);
@@ -581,11 +657,13 @@ $('setOk').onclick=()=>$('setDlg').classList.remove('show');
 $('setDlg').addEventListener('click',e=>{if(e.target.id==='setDlg')e.target.classList.remove('show')});
 addEventListener('keydown',e=>{if(e.key==='Escape')$('setDlg').classList.remove('show')});
 $('viewSeg').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||b.dataset.v===view)return;view=b.dataset.v;save('ng-view',view);beep(view==='list'?520:view==='tiles'?620:720,.07);try{navigator.vibrate&&navigator.vibrate(10)}catch(err){}draw()};
+$('tabSeg').onclick=e=>{const b=e.target.closest('[data-t]');if(!b||b.dataset.t===tab)return;tab=b.dataset.t;save('ng-tab',tab);beep(tab==='top'?880:620,.07);try{navigator.vibrate&&navigator.vibrate(10)}catch(err){}draw();scrollTo({top:Math.min(scrollY,$('grid').offsetTop-90),behavior:'smooth'})};
 $('lookSeg').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;look=b.dataset.v;save('ng-style',look);beep(look==='cyber'?440:740,.1);applyLook()};
 
 sky();applyLook();
 }
 </script>
 <script>(()=>{const w=document.getElementById('langSw');for(const b of w.children){b.classList.toggle('on',b.dataset.l===I18N.lang);b.setAttribute('aria-pressed',b.dataset.l===I18N.lang)}w.onclick=e=>{const b=e.target.closest('[data-l]');if(b&&b.dataset.l!==I18N.lang)I18N.set(b.dataset.l)}})()</script>
+<script type="module" src="likes.js?v=7f7a7105"></script>
 </body>
 </html>
