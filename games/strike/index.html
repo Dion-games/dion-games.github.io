@@ -218,6 +218,18 @@ body.lfull .wr.two .c0{right:auto;top:8px;flex-direction:column-reverse;justify-
 body.lfull .wr.two .c1{right:max(8px,env(safe-area-inset-right));top:8px;bottom:8px;flex-direction:column-reverse;justify-content:space-between;transform:none}
 body.lfull #lfBtn{bottom:auto;top:max(6px,env(safe-area-inset-top));right:auto;left:max(8px,env(safe-area-inset-left))}
 body.lfull .wr.two~#lfBtn,body.lfull .wr.two #lfBtn{left:50%}
+/* Dribbeln-Knopf (erscheint, wenn man den Ball in der Hand hält) */
+.bd{flex:none;min-height:56px;padding:4px 12px;border-radius:18px;background:var(--mint);color:#08372a;font-size:14px;box-shadow:0 4px 0 #1a9c78;animation:boxin .2s}
+.bd[hidden]{display:none}
+.ctl.hasd .info{display:none}
+html.cyber .bd{border-radius:0;background:#03140d;color:var(--mint);box-shadow:inset 0 0 0 2px var(--mint);font-family:Rajdhani,sans-serif;text-transform:uppercase}
+body.lfull .bd{position:fixed;bottom:12px;right:calc(max(8px,env(safe-area-inset-right)) + 80px);pointer-events:auto}
+body.lfull .wr.two .c0 .bd{right:auto;left:calc(max(8px,env(safe-area-inset-left)) + 80px);bottom:auto;top:12px}
+body.lfull .wr.two .c1 .bd{bottom:auto;top:12px;right:calc(max(8px,env(safe-area-inset-right)) + 80px)}
+.bd{width:66px;padding:2px 4px;font-size:12px;line-height:1.1;white-space:normal}
+.ctl.hasd{gap:8px}.ctl.hasd .btns{gap:8px}.ctl.hasd .btns button{width:78px;height:78px}
+body.lfull .bd{width:auto;padding:4px 12px;font-size:14px}
+body.lfull .ctl.hasd .btns button{width:66px;height:66px}
 
 </style>
 </head>
@@ -242,27 +254,27 @@ body.lfull .wr.two~#lfBtn,body.lfull .wr.two #lfBtn{left:50%}
 </header>
 <main id="stage">
 <div class="wr" id="wr">
-  <div class="ctl c1" id="c1" hidden><div class="joy"><div class="knob"></div></div><div class="btns"><button class="ba" type="button">Pass</button><button class="bb" type="button">Schuss</button></div></div>
+  <div class="ctl c1" id="c1" hidden><div class="joy"><div class="knob"></div></div><button class="bd" type="button" hidden>⚽ Dribbeln</button><div class="btns"><button class="ba" type="button">Pass</button><button class="bb" type="button">Schuss</button></div></div>
   <div class="hud" id="hud"></div>
   <div class="fld" id="fld">
     <canvas id="gl" aria-label="Strikeball-Spielfeld in 3D"></canvas>
     <canvas id="cv" aria-hidden="true"></canvas>
     <div class="ov" id="ov"></div>
   </div>
-  <div class="ctl c0" id="c0"><div class="joy"><div class="knob"></div></div><div class="info" id="info"></div><div class="btns"><button class="ba" type="button">Pass</button><button class="bb" type="button">Schuss</button></div></div>
+  <div class="ctl c0" id="c0"><div class="joy"><div class="knob"></div></div><div class="info" id="info"></div><button class="bd" type="button" hidden>⚽ Dribbeln</button><div class="btns"><button class="ba" type="button">Pass</button><button class="bb" type="button">Schuss</button></div></div>
 </div>
 <div class="dlg" id="helpDlg"><div class="box help" role="dialog" aria-labelledby="helpT">
   <div data-hl="de"><h2 id="helpT">❓ So geht's: Strikeball</h2><p class="hgoal">🎯 Erfunden von Dion! Wer zuerst die Ziel-Punktzahl hat (Standard 25), gewinnt.</p>
   <h3>Tore</h3><ul><li>Jedes Team hat <b>3 Tore</b>. Das mittlere bringt <b>2 Punkte</b>, die Seiten-Tore je <b>1 Punkt</b>.</li><li>Vor jedem Tor ist eine <b>Guard Box</b> mit <b>Back Guard Box</b>.</li></ul>
   <h3>Die Rollen</h3><ul><li>■ <b>Guards</b> bleiben in ihrer Guard Box.</li><li>○ <b>Protectors</b> bleiben in der Protector-Zone (bis zur gestrichelten Linie).</li><li>★ <b>Striker</b> dürfen überall hin und greifen an.</li></ul>
-  <h3>Steuerung</h3><ul><li>🕹️ Joystick: deinen Spieler bewegen (gelber Ring).</li><li>🤝 <b>Pass</b> in Joystick-Richtung, ⚽ <b>Schuss</b> / 🤾 <b>Wurf</b> aufs Tor oder auf einen Gegner.</li><li>Ohne Ball: 🔄 <b>Wechsel</b> zum nächsten Spieler, 💥 <b>Tackle</b> klaut den Ball.</li><li>Tastatur: WASD/Pfeile, Leertaste = Schuss, Shift = Pass (zu zweit: WASD+J/K und Pfeile+Komma/Punkt).</li></ul>
-  <h3>Die Regeln</h3><ul><li>🎯 <b>Abwerfen:</b> Trifft ein schneller Ball einen Gegner und er fängt ihn nicht, muss er raus.</li><li>🙌 <b>Interception:</b> Fängt er den Ball, bekommt sein Team den Ball, ein Spieler darf zurück und alle Striker müssen in ihre Protector-Zone.</li><li>⬆️ Bei einem Tor kommen alle Spieler des Teams zurück ins Spiel.</li><li>🚪 Sind alle Striker raus, dürfen die Protectors überall hin. Sind auch alle Protectors raus, dürfen die Guards raus.</li><li>💥 Ist das ganze Team raus, bekommt das andere Team <b>8 Punkte</b>.</li><li>🤾 Gefangene Bälle hältst du in der Hand: höchstens <b>3 Schritte</b> (gelbe Punkte), sonst bekommt der Gegner den Ball. Dribbeln geht unbegrenzt.</li><li>🚫 Mit Ball darfst du nicht in die gegnerische Guard Box, sonst gibt es einen <b>Trebuche</b>: Ein Guard kickt den Ball über das Feld.</li><li>✅ Ohne Ball darfst du rein! Fängst du dort einen Pass, müssen die Guards in die Back Guard Box und du bist frei zum Schuss.</li></ul>
+  <h3>Steuerung</h3><ul><li>🕹️ Joystick: deinen Spieler bewegen (gelber Ring).</li><li>🤝 <b>Pass</b> in Joystick-Richtung, ⚽ <b>Schuss</b> / 🤾 <b>Wurf</b> aufs Tor oder auf einen Gegner.</li><li>Ohne Ball: 🔄 <b>Wechsel</b> zum nächsten Spieler, 💥 <b>Tackle</b> klaut den Ball.</li><li>Tastatur: WASD/Pfeile, Leertaste = Schuss, Shift = Pass, E = Dribbeln (zu zweit: WASD+J/K und Pfeile+Komma/Punkt).</li></ul>
+  <h3>Die Regeln</h3><ul><li>🎯 <b>Abwerfen:</b> Trifft ein schneller Ball einen Gegner und er fängt ihn nicht, muss er raus.</li><li>🙌 <b>Interception:</b> Fängt er den Ball, bekommt sein Team den Ball, ein Spieler darf zurück und alle Striker müssen in ihre Protector-Zone.</li><li>⬆️ Bei einem Tor kommen alle Spieler des Teams zurück ins Spiel.</li><li>🚪 Sind alle Striker raus, dürfen die Protectors überall hin. Sind auch alle Protectors raus, dürfen die Guards raus.</li><li>💥 Ist das ganze Team raus, bekommt das andere Team <b>8 Punkte</b>.</li><li>🤾 Gefangene Bälle hältst du in der Hand: höchstens <b>3 Schritte</b> (gelbe Punkte), sonst bekommt der Gegner den Ball. Mit <b>⚽ Dribbeln</b> legst du den Ball auf den Boden und dribbelst so lange du willst.</li><li>🚫 Mit Ball darfst du nicht in die gegnerische Guard Box, sonst gibt es einen <b>Trebuche</b>: Ein Guard kickt den Ball über das Feld.</li><li>✅ Ohne Ball darfst du rein! Fängst du dort einen Pass, müssen die Guards in die Back Guard Box und du bist frei zum Schuss.</li></ul>
   <h3>Freischalten</h3><ul><li>Gewinne die Liga Stufe für Stufe: neue Gegner, Teams, Formationen und Stadien.</li><li>Mit deinen Punkten schaltest du neue Bälle frei.</li></ul></div>
   <div data-hl="en" data-notr hidden><h2>❓ How to play: Strikeball</h2><p class="hgoal">🎯 Invented by Dion! First to the target score (default 25) wins.</p>
   <h3>Goals</h3><ul><li>Each team has <b>3 goals</b>. The middle one is worth <b>2 points</b>, the side goals <b>1 point</b> each.</li><li>In front of each goal is a <b>Guard Box</b> with a <b>Back Guard Box</b>.</li></ul>
   <h3>Roles</h3><ul><li>■ <b>Guards</b> stay in their Guard Box.</li><li>○ <b>Protectors</b> stay in the Protector Zone (up to the dashed line).</li><li>★ <b>Strikers</b> can go anywhere and attack.</li></ul>
-  <h3>Controls</h3><ul><li>🕹️ Joystick: move your player (yellow ring).</li><li>🤝 <b>Pass</b> in joystick direction, ⚽ <b>Shoot</b> / 🤾 <b>Throw</b> at a goal or at an opponent.</li><li>Without the ball: 🔄 <b>Switch</b> to the nearest player, 💥 <b>Tackle</b> steals the ball.</li><li>Keyboard: WASD/arrows, Space = shoot, Shift = pass (two players: WASD+J/K and arrows+comma/period).</li></ul>
-  <h3>Rules</h3><ul><li>🎯 <b>Hit out:</b> if a fast ball hits an opponent and they don't catch it, they're out.</li><li>🙌 <b>Interception:</b> if they catch it, their team gets the ball, one player comes back and all strikers must return to their Protector Zone.</li><li>⬆️ When a team scores, all of its players come back.</li><li>🚪 If all strikers are out, the protectors may go anywhere. If all protectors are out too, the guards may leave their box.</li><li>💥 If a whole team is out, the other team gets <b>8 points</b>.</li><li>🤾 A caught ball is held in your hands: at most <b>3 steps</b> (yellow dots), otherwise the other team gets the ball. Dribbling is unlimited.</li><li>🚫 You may not enter the opponent's Guard Box with the ball, or it's a <b>Trebuche</b>: a guard kicks the ball across the pitch.</li><li>✅ Without the ball you may go in! Catch a pass there and the guards must move to the Back Guard Box, so you're free to shoot.</li></ul>
+  <h3>Controls</h3><ul><li>🕹️ Joystick: move your player (yellow ring).</li><li>🤝 <b>Pass</b> in joystick direction, ⚽ <b>Shoot</b> / 🤾 <b>Throw</b> at a goal or at an opponent.</li><li>Without the ball: 🔄 <b>Switch</b> to the nearest player, 💥 <b>Tackle</b> steals the ball.</li><li>Keyboard: WASD/arrows, Space = shoot, Shift = pass, E = dribble (two players: WASD+J/K and arrows+comma/period).</li></ul>
+  <h3>Rules</h3><ul><li>🎯 <b>Hit out:</b> if a fast ball hits an opponent and they don't catch it, they're out.</li><li>🙌 <b>Interception:</b> if they catch it, their team gets the ball, one player comes back and all strikers must return to their Protector Zone.</li><li>⬆️ When a team scores, all of its players come back.</li><li>🚪 If all strikers are out, the protectors may go anywhere. If all protectors are out too, the guards may leave their box.</li><li>💥 If a whole team is out, the other team gets <b>8 points</b>.</li><li>🤾 A caught ball is held in your hands: at most <b>3 steps</b> (yellow dots), otherwise the other team gets the ball. Tap <b>⚽ Dribble</b> to put the ball down and dribble as long as you like.</li><li>🚫 You may not enter the opponent's Guard Box with the ball, or it's a <b>Trebuche</b>: a guard kicks the ball across the pitch.</li><li>✅ Without the ball you may go in! Catch a pass there and the guards must move to the Back Guard Box, so you're free to shoot.</li></ul>
   <h3>Unlocks</h3><ul><li>Win the league level by level: new opponents, teams, formations and stadiums.</li><li>Your points unlock new balls.</li></ul></div>
   <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="go" data-hclose>Los geht's! 🚀</button></div>
 </div></div>
@@ -656,6 +668,8 @@ function doShoot(p,dir,acc){
   const hand=ball.hand;release(p,tx,ty,hand?760:840,true,hand?'throw':'shot');
   G.noise(.08,.25);G.beep(hand?330:220,.08,'square',.06);
 }
+/* Ball aus der Hand auf den Boden: ab jetzt dribbeln, so lange man will */
+function dribble(p){if(ball.owner!==p||!ball.hand||ball.inb)return false;ball.hand=false;ball.steps=0;G.beep(330,.05,'triangle',.07);G.vibe(15);return true}
 function tackle(p){
   const o=ball.owner;if(!o||o.t===p.t||o.prot>0)return false;
   if(hyp(o.x-p.x,o.y-p.y)>PR*2+12)return false;
@@ -896,6 +910,7 @@ function aiOwner(o,dt){
     if(tgt&&(rnd()<.18+.25*d||ball.hand&&ball.steps>40)){const dir={x:tgt.x-o.x,y:tgt.y-o.y},l=hyp(dir.x,dir.y);dir.x/=l;dir.y/=l;doShoot(o,dir,acc*.8);return}
   }
   if(ball.inb){const q=bestPass(o,null);if(q){doPass(o,{x:(q.x-o.x)/hyp(q.x-o.x,q.y-o.y),y:(q.y-o.y)/hyp(q.x-o.x,q.y-o.y)});return}if(ball.hold>1.2){doShoot(o,null,.2);return}return}
+  if(ball.hand&&eff(o)==='s'&&!press&&u<FL-420&&rnd()<.45){dribble(o);return}
   const mustPass=eff(o)!=='s'||ball.hand||press&&rnd()<.6;
   if(mustPass){const q=bestPass(o,null);if(q){doPass(o,{x:(q.x-o.x)/hyp(q.x-o.x,q.y-o.y),y:(q.y-o.y)/hyp(q.x-o.x,q.y-o.y)});return}
     if(ball.hand&&ball.hold>.9||ball.hold>2.5){const ap=ga||aimPoint(o,1-o.t,1),dir={x:ap.x-o.x,y:ap.y-o.y},l=hyp(dir.x,dir.y);dir.x/=l;dir.y/=l;doShoot(o,dir,acc);return}}
@@ -1069,6 +1084,7 @@ function btns(){
     if(a.textContent!==la)a.textContent=la;if(b.textContent!==lb)b.textContent=lb;
     b.classList.toggle('hot',own);
   }
+  for(const t of [0,1]){const el=$('c'+t);if(!el||el.hidden)continue;const d=el.querySelector('.bd'),T=teams[t],show=!!(T&&ball&&ball.owner&&ball.owner===T.ctrl&&ball.hand&&!ball.inb);if(d.hidden===show){d.hidden=!show;el.classList.toggle('hasd',show)}}
   const inf=$('info');if(inf){const T=teams[0];let s='';
     if(ball&&ball.owner&&ball.owner.t===0&&T.ctrl===ball.owner){s=`${ROLE[ball.owner.role]}${ball.hand?` · ${Math.max(0,3-Math.floor(ball.steps/22))} Schritte`:' · dribbelt'}`}
     else if(T&&T.ctrl)s=ROLE[T.ctrl.role];
@@ -1096,6 +1112,7 @@ function bindCtl(t){
   joy.addEventListener('pointermove',e=>{if(e.pointerId===pid)upd(e)});
   const end=e=>{if(e.pointerId!==pid)return;pid=null;joy.classList.remove('on');knob.style.transform='';input[t].x=input[t].y=0};
   joy.addEventListener('pointerup',end);joy.addEventListener('pointercancel',end);
+  const bd=el.querySelector('.bd');bd.addEventListener('pointerdown',e=>{e.preventDefault();const T=teams[t];if(phase==='play'&&T&&T.ctrl)dribble(T.ctrl)});
   for(const k of ['a','b']){const b=el.querySelector('.b'+k);b.addEventListener('pointerdown',e=>{e.preventDefault();b.classList.add('dn');press(t,k)});
     const up=()=>b.classList.remove('dn');b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('pointerleave',up);
     b.addEventListener('click',e=>{if(e.detail===0)press(t,k)})}
@@ -1113,6 +1130,7 @@ addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,sele
   const c=e.code;if(/^(Arrow|Key[WASD]|Space)/.test(c))e.preventDefault();if(keys[c])return;keys[c]=true;
   const two=G.players===2;
   if(c==='KeyK'||(!two&&c==='Space'))press(0,'b');if(c==='KeyJ'||(!two&&(c==='ShiftLeft'||c==='ShiftRight'||c==='KeyX')))press(0,'a');
+  if(c==='KeyL'||(!two&&(c==='KeyE'||c==='KeyC'))){const T=teams[0];if(T.ctrl)dribble(T.ctrl)}if(two&&c==='Slash'){const T=teams[1];if(T.ctrl)dribble(T.ctrl)}
   if(two&&(c==='Period'||c==='Numpad0'))press(1,'b');if(two&&(c==='Comma'||c==='NumpadDecimal'))press(1,'a');});
 addEventListener('keyup',e=>{keys[e.code]=false});
 function applyKeys(){
@@ -1185,7 +1203,7 @@ function endGame(){
   if(newB.length)msg+=` · 🔓 Neuer Ball: ${newB.map(b=>b.e+' '+b.n).join(', ')}`;
   G.finish(two?w:(w===0?0:1),score,msg);
 }
-if(location.hash==='#simtest')window.__SK={ST,clock:()=>clock,teams:()=>teams,P:()=>P,ball:()=>ball,step,pickChasers,ownerMove,phase:()=>phase,setPhase:v=>phase=v,freeze:()=>freeze,start};
+if(location.hash==='#simtest')window.__SK={give,ST,clock:()=>clock,teams:()=>teams,P:()=>P,ball:()=>ball,step,pickChasers,ownerMove,phase:()=>phase,setPhase:v=>phase=v,freeze:()=>freeze,start};
 const GAME={start(){cancelAnimationFrame(raf);lastT=0;banners=[];fx=[];mkTeams();kickoff(0);phase='menu';hud();
   $('c1').hidden=G.players!==2;wr.classList.toggle('two',G.players===2);requestAnimationFrame(()=>{layout();menu();raf=requestAnimationFrame(loop)})}};
 CFG.onClose=()=>{GAME.start()};
