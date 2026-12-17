@@ -1,6 +1,6 @@
 /* ===== Herzen von allen (nur Website, Seb 2026-12-17) =====
-   Firebase RTDB: likes/<spielId>/<anonyme uid> = true. Die Startseite zeigt die Anzahl und sortiert „🔥 Beliebt“.
-   Eigene Herzen (ng-fav) bleiben auf dem Gerät; hier wird nur beim Tippen ein Herz gesetzt bzw. entfernt. */
+   Firebase RTDB: likes/<spielId>/<uid>_<Namens-Kürzel> = true (ein Herz pro Person und Gerät).
+   Die Startseite zeigt die Anzahl, sortiert „🔥 Beliebt“ und gleicht eigene Herzen mit den Lieblingen (ng-favs) ab. */
 (async()=>{
   const H=window.HUB;if(!H)return;
   const fail=()=>{try{H.err()}catch(e){}};
@@ -15,12 +15,15 @@
     await new Promise(r=>{const u=m.onAuthStateChanged(auth,()=>{u();r()})});
     if(!auth.currentUser)await m.signInAnonymously(auth);
     const uid=auth.currentUser.uid,ok=id=>/^[a-z]{2,12}$/.test(id);
-    window.NGLIKES={set(id,on){if(!ok(id))return;m.set(m.ref(db,'likes/'+id+'/'+uid),on?true:null).catch(()=>{})}};
-    /* Startseite entfernt eigene Herzen wieder, wenn das Spiel kein Liebling mehr ist (z. B. per Geräte-Abgleich auf einem anderen Gerät abgewählt) */
+    const hsh=s=>{let x=5381;for(const c of String(s).trim().toLowerCase())x=(x*33+c.codePointAt(0))>>>0;return x.toString(36)};
+    const key=n=>uid+'_'+hsh(n);
+    const put=(g,k,v)=>{if(ok(g))m.set(m.ref(db,'likes/'+g+'/'+k),v).catch(()=>{})};
+    window.NGLIKES={uid,key,set(g,n,on){put(g,key(n),on?true:null)},drop(g,k){put(g,k,null)}};
     m.onValue(m.ref(db,'likes'),s=>{
-      const v=s.val()||{},c={},mine={};
-      for(const g in v){const o=v[g]||{};c[g]=Object.keys(o).length;if(o[uid])mine[g]=1}
-      H.likes(c,mine);
+      const v=s.val()||{},c={},own={};
+      for(const g in v){const o=v[g]||{},ks=Object.keys(o);c[g]=ks.length;
+        const mine=ks.filter(k=>k===uid||k.startsWith(uid+'_'));if(mine.length)own[g]=mine}
+      H.likes(c,own);
     },fail);
   }catch(e){fail()}
 })();

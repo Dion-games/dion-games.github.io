@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<script src="sync.js?v=e1243d39" data-k="ng"></script>
+<script src="sync.js?v=e1243d39m" data-k="ng"></script>
 <script src="i18n.js"></script>
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -183,6 +183,29 @@ html.cyber .sec small,html.cyber .sec.tip{color:var(--dim);font-family:Rajdhani,
 html.cyber .rank{border-radius:0;background:#0d0f12;color:var(--sun);box-shadow:inset 0 0 0 2px var(--sun);font-family:Orbitron,sans-serif;font-size:14px}
 html.cyber .rank.r1{background:var(--sun);color:#000}html.cyber .rank.r2{color:#fff;box-shadow:inset 0 0 0 2px #fff}html.cyber .rank.r3{color:var(--pink);box-shadow:inset 0 0 0 2px var(--pink)}
 html.cyber .empty{border-radius:0;background:#0d0f12;box-shadow:inset 0 0 0 1px var(--line);color:var(--dim)}
+/* Wer spielt? (Seb 2026-12-17) */
+.whorow{max-width:1100px;margin:8px auto 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.whorow .hi{margin:0;flex:1 1 180px}
+.who{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#14204a;border-radius:999px;padding:4px 14px 4px 4px;min-height:48px;font-size:19px;font-weight:800;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.who:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.who small{font-size:14px;font-weight:600;opacity:.6}
+.who .dn{font-size:13px;opacity:.6;margin-left:2px}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;flex:none;background:var(--ac,#ff4f8b);text-shadow:0 1px 0 rgba(0,0,0,.2)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:6px 0 4px}
+.pbtn{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px 10px;background:var(--soft);color:var(--ink);border-radius:20px;min-height:112px;font-size:19px}
+.pbtn .av{width:52px;height:52px;font-size:26px}
+.pbtn small{font-size:13px;font-weight:600;opacity:.7}
+.pbtn.on{background:var(--sun);color:#14204a;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.pdel{position:absolute;top:4px;right:4px;min-height:0;width:32px;height:32px;padding:0;border-radius:50%;background:transparent;color:inherit;opacity:.55;font-size:18px}
+.pdel:hover{opacity:1}
+.padd{display:flex;gap:8px;margin-top:8px}
+.padd input{flex:1;min-width:0;font:inherit;font-size:18px;padding:8px 14px;border-radius:14px;border:2px solid var(--soft);background:var(--panel);color:var(--ink)}
+.pnote{font-size:14px;opacity:.75;margin-top:10px}
+html.cyber .who{border-radius:0;background:#0d0f12;color:var(--sun);box-shadow:inset 0 0 0 2px var(--sun),0 0 14px #00f0ff44;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);font-family:Orbitron,sans-serif;font-size:15px;text-transform:uppercase;letter-spacing:.06em;padding-left:6px}
+html.cyber .av{border-radius:0;background:#0d0f12;color:var(--ac2,#ff2bd6);box-shadow:inset 0 0 0 2px var(--ac2,#ff2bd6);text-shadow:none;font-family:Orbitron,sans-serif;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+html.cyber .pbtn{border-radius:0;background:#14171b;box-shadow:inset 0 0 0 1px var(--line);clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);font-family:Orbitron,sans-serif;font-size:15px;text-transform:uppercase}
+html.cyber .pbtn.on{background:#0d0f12;color:var(--sun);box-shadow:inset 0 0 0 2px var(--sun),0 0 16px #00f0ff55}
+html.cyber .padd input{border-radius:0;border-color:var(--line);background:#0d0f12}
 @keyframes glitch{0%,92%,100%{transform:none}93%{transform:translate(2px,-1px) skewX(-6deg)}95%{transform:translate(-3px,1px)}97%{transform:translate(1px,0) skewX(4deg)}}
 .game .art{position:relative}
 .game[data-id="slfo"] .art::after,.game[data-id="aim"] .art::after,.game[data-id="bridge"] .art::after,.game[data-id="chess"] .art::after,.game[data-id="drift"] .art::after,.game[data-id="freekick"] .art::after,.game[data-id="gflip"] .art::after,.game[data-id="hrace"] .art::after,.game[data-id="karate"] .art::after,.game[data-id="lab"] .art::after,.game[data-id="penalty"] .art::after,.game[data-id="runner"] .art::after,.game[data-id="sball"] .art::after,.game[data-id="strike"] .art::after,.game[data-id="tower"] .art::after,.game[data-id="ttt"] .art::after,.game[data-id="wire"] .art::after{content:"🌐";position:absolute;top:8px;left:8px;width:30px;height:30px;display:grid;place-items:center;font-size:17px;background:#fff;border-radius:50%;box-shadow:0 2px 0 rgba(0,0,0,.2)}
@@ -205,13 +228,21 @@ html.cyber .syb{border-radius:0;background:#1c2026;color:var(--sun);box-shadow:i
     <a class="ic hlp" href="online.html" aria-label="Hilfe: So geht's" title="Hilfe">❓</a>
     <button class="ic" id="setBtn" aria-label="Einstellungen">⚙️</button>
   </div>
-  <p class="hi" id="hi">Tipp auf ein Spiel und los geht's!</p>
+  <div class="whorow"><button class="who" id="whoBtn" aria-haspopup="dialog"></button><p class="hi" id="hi">Tipp auf ein Spiel und los geht's!</p></div>
 </header>
 
 <main>
   <div class="viewbar"><b id="vLbl">Ansicht</b><div class="vseg vtabs" id="tabSeg" role="group" aria-label="Auswahl" hidden></div><div class="vseg" id="viewSeg" role="group" aria-label="Ansicht"></div></div>
   <div class="grid" id="grid"></div>
 </main>
+
+<div class="dlg" id="whoDlg" role="dialog" aria-modal="true" aria-labelledby="whoT"><div class="box">
+  <h2 id="whoT">Wer spielt?</h2>
+  <div class="pgrid" id="pGrid"></div>
+  <div class="padd"><input id="pTxt" maxlength="20" placeholder="Neuer Name" aria-label="Neuer Name" autocomplete="off"><button class="go" id="pAdd">＋ Dazu</button></div>
+  <p class="pnote" id="pNote">Alle Spiele starten mit diesem Namen, und jeder hat eigene Lieblinge ❤️ und Herzen.</p>
+  <div class="end"><button class="go" id="whoOk">Fertig</button></div>
+</div></div>
 
 <div class="dlg" id="setDlg" role="dialog" aria-modal="true" aria-labelledby="setT"><div class="box">
   <h2 id="setT">Einstellungen</h2>
@@ -328,7 +359,15 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let look=load('ng-style','bunt');
 let seen=load('ng-seen',{});
 let view=load('ng-view','tiles');
-let fav=load('ng-fav',{});if(!fav||typeof fav!=='object'||Array.isArray(fav))fav={};
+/* Spieler: ng-names (Liste), ng-me (wer spielt auf diesem Gerät), ng-favs {Name:{spielId:1}} */
+let pnames=load('ng-names',null);
+if(!Array.isArray(pnames)||!pnames.length){pnames=['Dion','Papa'];
+  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^[a-z]{2,8}-names$/.test(k)&&k!=='ng-names'){const l=load(k,[]);if(Array.isArray(l))for(const n of l)if(typeof n==='string'&&n.trim()&&!pnames.includes(n))pnames.push(n)}}}catch(e){}
+  save('ng-names',pnames)}
+let me=load('ng-me',null);if(typeof me!=='string'||!pnames.includes(me)){me=pnames[0];save('ng-me',me)}
+let favs=load('ng-favs',{});if(!favs||typeof favs!=='object'||Array.isArray(favs))favs={};
+{const old=load('ng-fav',null);if(old&&typeof old==='object'&&!Array.isArray(old)&&Object.keys(old).length&&!favs[me]){favs[me]=old;save('ng-favs',favs)}}
+let fav=favs[me]||{};
 const LIKES=!!window.NGLIKES_ON;   /* nur Website: Herzen von allen (Firebase, likes.js) */
 let LK=null,lkErr=false;            /* LK = {spielId: Anzahl Herzen} */
 let tab=LIKES?load('ng-tab','all'):'all';if(tab!=='all'&&tab!=='top')tab='all';
@@ -613,7 +652,12 @@ function when(d){
 function isNew(g){if(!g.added)return false;const n=(new Date(today()+'T12:00')-new Date(g.added+'T12:00'))/864e5;return n<14&&!seen[g.id]}
 
 const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C6 16.4 2.5 13 2.5 8.9A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 9.5 2.5c0 4.1-3.5 7.5-9.5 11.6Z"/></svg>';
+const PC=['#ff4f8b','#2f6df6','#2fd6a3','#ff7a1a','#9b6bff','#e0245e','#1b8fe0','#43b649'],PC2=['#ff2bd6','#00f0ff','#39ff88','#ffe600'];
+const hsh=s=>{let x=5381;for(const c of String(s))x=(x*33+c.codePointAt(0))>>>0;return x};
+const avatar=n=>`<span class="av" style="--ac:${PC[hsh(n)%PC.length]};--ac2:${PC2[hsh(n)%PC2.length]}" aria-hidden="true">${esc([...n.trim()][0]||'?').toUpperCase()}</span>`;
+function drawWhoBtn(){$('whoBtn').innerHTML=`${avatar(me)}<span data-notr>${esc(me)}</span><span class="dn">▾</span>`;$('whoBtn').setAttribute('aria-label','Wer spielt? Gerade: '+me)}
 function draw(){
+  drawWhoBtn();
   const cy=look==='cyber';
   $('grid').className='grid '+view;
   $('viewSeg').innerHTML=VIEWS.map(([v,l,ic])=>`<button data-v="${v}" class="${v===view?'on':''}" aria-pressed="${v===view}"><svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">${ic}</svg><span>${l}</span></button>`).join('');
@@ -637,7 +681,7 @@ function draw(){
       let r=0,last=-1;html+=top.map(([g,n],i)=>{if(n!==last){r=i+1;last=n}return card(g,n?r:0)}).join('')}
   }else{
     const F=GAMES.filter(g=>fav[g.id]),R=GAMES.filter(g=>!fav[g.id]);
-    if(F.length)html+=`<div class="sec">❤️ Deine Lieblinge</div>`+F.map(g=>card(g)).join('')+`<div class="sec">🎮 Alle Spiele</div>`;
+    if(F.length)html+=`<div class="sec">❤️ <span>Lieblinge von</span> <span data-notr>${esc(me)}</span></div>`+F.map(g=>card(g)).join('')+`<div class="sec">🎮 Alle Spiele</div>`;
     else html+=`<div class="sec tip">${HEART} <span>Tipp aufs Herz, dann steht dein Lieblingsspiel ganz oben.</span></div>`;
     html+=R.map(g=>card(g)).join('')+`<div class="wish"><div class="plus">+</div><h2>Bald mehr!</h2><p>Was möchtest du als Nächstes spielen? Sag es Papa, dann bauen wir es.</p></div>`;
   }
@@ -661,16 +705,39 @@ function applyLook(){
 let favT=0;
 function toggleFav(b){
   const id=b.dataset.fav,on=!fav[id];
-  if(on)fav[id]=1;else delete fav[id];save('ng-fav',fav);
+  if(on)fav[id]=1;else delete fav[id];favs[me]=fav;save('ng-favs',favs);
   b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
   b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
   if(on){for(let i=0;i<7;i++){const s=document.createElement('i'),a=i/7*6.283-1.2;s.style.setProperty('--x',Math.cos(a)*34+'px');s.style.setProperty('--y',Math.sin(a)*34-8+'px');b.appendChild(s);setTimeout(()=>s.remove(),750)}
     beep(784,.07);setTimeout(()=>beep(1175,.12),80)}else beep(392,.09);
   try{navigator.vibrate&&navigator.vibrate(on?[12,40,18]:10)}catch(err){}
-  if(LIKES&&window.NGLIKES)NGLIKES.set(id,on);
+  if(LIKES&&window.NGLIKES)NGLIKES.set(id,me,on);
   clearTimeout(favT);favT=setTimeout(draw,on?650:350);
 }
-window.HUB={likes(c,mine){LK=c;lkErr=false;for(const id in mine)if(!fav[id]&&window.NGLIKES)NGLIKES.set(id,false);draw()},err(){lkErr=true;if(tab==='top')draw()},get fav(){return fav}};
+/* Herzen von allen (Website): eigene Einträge an die Lieblinge der Personen auf diesem Gerät anpassen */
+window.HUB={likes(c,own){LK=c;lkErr=false;const L=window.NGLIKES;
+    if(L)for(const g in own)for(const k of own[g]){const n=pnames.find(x=>L.key(x)===k);
+      if(k===L.uid){if(favs[me]&&favs[me][g])L.set(g,me,true);L.drop(g,k)}      /* alte Herzen ohne Namen */
+      else if(!n||!(favs[n]&&favs[n][g]))L.drop(g,k)}
+    draw()},
+  err(){lkErr=true;if(tab==='top')draw()},get favs(){return favs}};
+/* Wer spielt? */
+function drawPeople(){
+  $('pGrid').innerHTML=pnames.map((n,i)=>{const k=Object.keys(favs[n]||{}).length;
+    return `<div style="position:relative"><button class="pbtn${n===me?' on':''}" data-p="${i}" aria-pressed="${n===me}" style="width:100%">${avatar(n)}<span data-notr>${esc(n)}</span><small>❤️ ${k}</small></button>${pnames.length>1?`<button class="pdel" data-pd="${i}" aria-label="${esc(n)} entfernen">✕</button>`:''}</div>`}).join('');
+}
+function openWho(){drawPeople();$('whoDlg').classList.add('show');beep(660,.06)}
+function setMe(n){if(n===me)return;me=n;save('ng-me',me);fav=favs[me]||{};beep(880,.07);setTimeout(()=>beep(1320,.1),70);try{navigator.vibrate&&navigator.vibrate(15)}catch(err){}draw();drawPeople()}
+function addPerson(){const v=$('pTxt').value.trim().slice(0,20);if(!v)return;if(!pnames.includes(v)){pnames.push(v);save('ng-names',pnames)}$('pTxt').value='';setMe(v);drawPeople()}
+$('whoBtn').onclick=openWho;
+$('whoOk').onclick=()=>$('whoDlg').classList.remove('show');
+$('whoDlg').addEventListener('click',e=>{if(e.target.id==='whoDlg'){e.target.classList.remove('show');return}
+  const d=e.target.closest('[data-pd]');if(d){const n=pnames[+d.dataset.pd];if(pnames.length<2||!confirmDel(d,n))return;if(LIKES&&window.NGLIKES)for(const g in favs[n]||{})NGLIKES.set(g,n,false);pnames.splice(+d.dataset.pd,1);delete favs[n];save('ng-names',pnames);save('ng-favs',favs);if(me===n){me=pnames[0];save('ng-me',me);fav=favs[me]||{}}draw();drawPeople();return}
+  const b=e.target.closest('[data-p]');if(b){setMe(pnames[+b.dataset.p]);setTimeout(()=>$('whoDlg').classList.remove('show'),260)}});
+/* Löschen braucht zweimal Tippen (kein Browser-Dialog) */
+function confirmDel(b,n){if(b.dataset.sure){return true}b.dataset.sure=1;b.textContent='?';b.style.opacity=1;b.style.background='var(--pink)';b.style.color='#fff';b.setAttribute('aria-label',n+' wirklich entfernen?');setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;drawPeople()}},2500);return false}
+$('pAdd').onclick=addPerson;
+$('pTxt').addEventListener('keydown',e=>{if(e.key==='Enter')addPerson()});
 $('grid').addEventListener('click',e=>{
   const fb=e.target.closest('.fav');if(fb){e.preventDefault();toggleFav(fb);return}
   const a=e.target.closest('.game');if(!a)return;
@@ -682,7 +749,7 @@ $('grid').addEventListener('click',e=>{
 $('setBtn').onclick=()=>{$('setDlg').classList.add('show');$('setOk').focus()};
 $('setOk').onclick=()=>$('setDlg').classList.remove('show');
 $('setDlg').addEventListener('click',e=>{if(e.target.id==='setDlg')e.target.classList.remove('show')});
-addEventListener('keydown',e=>{if(e.key==='Escape')$('setDlg').classList.remove('show')});
+addEventListener('keydown',e=>{if(e.key==='Escape'){$('setDlg').classList.remove('show');$('whoDlg').classList.remove('show')}});
 $('viewSeg').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||b.dataset.v===view)return;view=b.dataset.v;save('ng-view',view);beep(view==='list'?520:view==='tiles'?620:720,.07);try{navigator.vibrate&&navigator.vibrate(10)}catch(err){}draw()};
 $('tabSeg').onclick=e=>{const b=e.target.closest('[data-t]');if(!b||b.dataset.t===tab)return;tab=b.dataset.t;save('ng-tab',tab);beep(tab==='top'?880:620,.07);try{navigator.vibrate&&navigator.vibrate(10)}catch(err){}draw();scrollTo({top:Math.min(scrollY,$('grid').offsetTop-90),behavior:'smooth'})};
 $('lookSeg').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;look=b.dataset.v;save('ng-style',look);beep(look==='cyber'?440:740,.1);applyLook()};
@@ -691,6 +758,6 @@ sky();applyLook();
 }
 </script>
 <script>(()=>{const w=document.getElementById('langSw');for(const b of w.children){b.classList.toggle('on',b.dataset.l===I18N.lang);b.setAttribute('aria-pressed',b.dataset.l===I18N.lang)}w.onclick=e=>{const b=e.target.closest('[data-l]');if(b&&b.dataset.l!==I18N.lang)I18N.set(b.dataset.l)}})()</script>
-<script type="module" src="likes.js?v=7f7a7105"></script>
+<script type="module" src="likes.js?v=1842b447"></script>
 </body>
 </html>

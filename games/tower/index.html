@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<script src="../../sync.js?v=e1243d39" data-k="tower"></script>
+<script src="../../sync.js?v=e1243d39m" data-k="tower"></script>
 <script src="../../i18n.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Wackelturm</title>
@@ -370,6 +370,8 @@ const save=(k,v)=>{try{localStorage.setItem(K+'-'+k,JSON.stringify(v))}catch(e){
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const G={$,esc,load,save,today};
 let names=load('names',['Dion','Papa']),p1=load('p1',names[0]),p2=load('p2',names[1]||names[0]);
+{let m=null;try{m=JSON.parse(localStorage.getItem('ng-me'))}catch(e){}if(typeof m==='string'&&m.trim()){if(!names.includes(m)){names.push(m);save('names',names)}if(p1!==m){if(p2===m)p2=p1;p1=m;save('p1',p1);save('p2',p2)}}}
+const meSet=n=>{try{localStorage.setItem('ng-me',JSON.stringify(n));let l=JSON.parse(localStorage.getItem('ng-names'))||[];if(Array.isArray(l)&&!l.includes(n)){l.push(n);localStorage.setItem('ng-names',JSON.stringify(l))}}catch(e){}};
 let players=load('players',1),look=load('style','bunt'),wins=load('wins',{}),best=load('best',{}),log=load('log',[]);
 /* Optional: getrennte Bestenlisten je Unterbereich (z. B. Strecke), CFG.lbSub() liefert die Kennung */
 const lbSub_=()=>CFG.lbSub?CFG.lbSub():'';const bk_=()=>lbSub_()?'best-'+lbSub_():'best';G.reloadBest=()=>{best=load(bk_(),{});G.drawScore()};
@@ -455,7 +457,7 @@ $('setList').addEventListener('click',e=>{
 function applyLook(){document.documentElement.classList.toggle('cyber',look==='cyber');CFG.onLook&&CFG.onLook(look)}
 function drawNames(){$('names').innerHTML=names.map((n,i)=>`<div class="pl" style="display:flex;gap:8px;align-items:center">${esc(n)}${names.length>1?`<button data-n="${i}" style="min-height:0;width:30px;height:30px;padding:0;border-radius:50%;background:var(--pink);color:#fff" aria-label="${esc(n)} entfernen">×</button>`:''}</div>`).join('')}
 function openNames(){drawNames();$('nameDlg').classList.add('show');setTimeout(()=>$('nameTxt').focus(),50)}
-function addName(){const v=$('nameTxt').value.trim();if(!v)return;if(!names.includes(v))names.push(v);save('names',names);$('nameTxt').value='';if(players===2&&p1!==v)p2=v;else p1=v;fixP();drawNames();drawWho();newGame()}
+function addName(){const v=$('nameTxt').value.trim();if(!v)return;if(!(players===2&&p1!==v))meSet(v);if(!names.includes(v))names.push(v);save('names',names);$('nameTxt').value='';if(players===2&&p1!==v)p2=v;else p1=v;fixP();drawNames();drawWho();newGame()}
 $('nameOk').onclick=addName;$('nameTxt').addEventListener('keydown',e=>{if(e.key==='Enter')addName()});
 $('names').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b||names.length<2)return;names.splice(+b.dataset.n,1);save('names',names);drawNames();drawWho();newGame()});
 $('nameClose').onclick=()=>$('nameDlg').classList.remove('show');
@@ -465,7 +467,7 @@ $('setOk').onclick=()=>$('setDlg').classList.remove('show');
 $('lbBtn').onclick=()=>{lbDay=true;drawLB();$('lbDlg').classList.add('show')};
 $('tDay').onclick=()=>{lbDay=true;drawLB()};$('tAll').onclick=()=>{lbDay=false;drawLB()};
 $('lbClose').onclick=()=>$('lbDlg').classList.remove('show');
-$('p1').onchange=e=>{p1=e.target.value;if(p2===p1)p2=names.find(n=>n!==p1)||p1;save('p1',p1);save('p2',p2);drawWho();newGame()};
+$('p1').onchange=e=>{p1=e.target.value;meSet(p1);if(p2===p1)p2=names.find(n=>n!==p1)||p1;save('p1',p1);save('p2',p2);drawWho();newGame()};
 $('p2').onchange=e=>{p2=e.target.value;if(p1===p2)p1=names.find(n=>n!==p2)||p2;save('p1',p1);save('p2',p2);drawWho();newGame()};
 $('again').onclick=()=>{$('winDlg').classList.remove('show');newGame()};
 $('winClose').onclick=()=>{$('winDlg').classList.remove('show');G.beep(500,.06,'triangle');CFG.onClose&&CFG.onClose()};

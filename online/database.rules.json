@@ -53,7 +53,7 @@
       "$game": {
         ".validate": "$game.matches(/^[a-z]{2,12}$/)",
         "$uid": {
-          ".write": "auth != null && auth.uid === $uid",
+          ".write": "auth != null && ($uid === auth.uid || $uid.beginsWith(auth.uid + '_'))",
           ".validate": "newData.isBoolean() && newData.val() === true"
         }
       }

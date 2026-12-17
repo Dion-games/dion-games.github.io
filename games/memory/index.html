@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<script src="../../sync.js?v=e1243d39" data-k="dm"></script>
+<script src="../../sync.js?v=e1243d39m" data-k="dm"></script>
 <script src="../../i18n.js"></script>
 <link rel="icon" href="../../icon.svg">
 <link rel="apple-touch-icon" href="../../icon-180.png">
@@ -342,6 +342,8 @@ let best=load('dm-best',{}),t0=0,secs=0,tick=null;
 for(const k in best){if(best[k]&&typeof best[k].moves==='number')best[k]={Dion:best[k]}}
 let names=load('dm-names',['Dion','Papa']);
 let p1=load('dm-p1',names[0]),p2=load('dm-p2',names[1]||names[0]);
+{let m=null;try{m=JSON.parse(localStorage.getItem('ng-me'))}catch(e){}if(typeof m==='string'&&m.trim()){if(!names.includes(m)){names.push(m);save('dm-names',names)}if(p1!==m){if(p2===m)p2=p1;p1=m;save('dm-p1',p1);save('dm-p2',p2)}}}
+const meSet=n=>{try{localStorage.setItem('ng-me',JSON.stringify(n))}catch(e){}};
 let wins=load('dm-wins',{});
 let log=load('dm-log',[]);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -505,7 +507,7 @@ $('nameOk').onclick=addName;
 $('nameTxt').addEventListener('keydown',e=>{if(e.key==='Enter')addName()});
 $('names').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b||names.length<2)return;names.splice(+b.dataset.n,1);save('dm-names',names);drawNames();newGame()});
 $('nameDlg').addEventListener('click',e=>{if(e.target.id==='nameDlg')e.target.classList.remove('show')});
-$('p1').onchange=e=>{p1=e.target.value;if(p2===p1)p2=names.find(n=>n!==p1)||p1;save('dm-p1',p1);save('dm-p2',p2);newGame()};
+$('p1').onchange=e=>{p1=e.target.value;meSet(p1);if(p2===p1)p2=names.find(n=>n!==p1)||p1;save('dm-p1',p1);save('dm-p2',p2);newGame()};
 $('p2').onchange=e=>{p2=e.target.value;if(p1===p2)p1=names.find(n=>n!==p2)||p2;save('dm-p1',p1);save('dm-p2',p2);newGame()};
 $('newBtn').onclick=newGame;
 $('editBtn').onclick=openEdit;
