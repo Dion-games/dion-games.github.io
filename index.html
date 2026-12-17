@@ -190,6 +190,9 @@ html.cyber .syb{border-radius:0;background:#1c2026;color:var(--sun);box-shadow:i
 {
 /* ===== Neue Spiele hier eintragen: ein Eintrag pro Spiel ===== */
 const GAMES=[
+  {id:'bowl',name:'Neon-Bowling',url:'games/bowl/',
+   text:'3D-Bowling mit Wisch-Wurf und Effet: Strike, Spare und echte Wertung. 30 Level auf 5 Bahnen von der Disco übers Piratenschiff bis ins Weltall, dazu 10 Kugeln zum Freischalten.',
+   tags:['Sport','3D','30 Level','Zu zweit'],color:'#2f6df6',cyber:'#0b0d10',art:'bowl',added:'2026-12-17'},
   {id:'slfo',name:'Stadt Land Fluss Online',url:'games/slfo/',
    text:'Mit Freunden auf ihren eigenen Handys: Raum aufmachen, Link schicken, gemeinsam spielen und auswerten.',
    tags:['🌐 Online','Bis 8 Spieler','Wörter'],color:'#ff4f8b',cyber:'#0b0d10',art:'slfo',added:'2026-12-15'},
@@ -305,6 +308,16 @@ function card(x,y,r,inner,cy){
 }
 const GRID='<path d="M0 40h320M0 80h320M0 120h320M0 160h320M40 0v200M80 0v200M120 0v200M160 0v200M200 0v200M240 0v200M280 0v200" stroke="#ffffff0d"/>';
 const ART={
+  bowl(cy){
+    const bg=cy?'<rect width="320" height="200" fill="#050607"/>'+GRID:'<defs><linearGradient id="bwB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22346e"/><stop offset="1" stop-color="#16224d"/></linearGradient><linearGradient id="bwL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d99c55"/><stop offset="1" stop-color="#f0c27e"/></linearGradient></defs><rect width="320" height="200" fill="url(#bwB)"/><path d="M0 60Q80 40 160 58T320 50" stroke="#ff4f8b" stroke-width="7" fill="none" opacity=".6"/><path d="M0 78Q90 60 170 76T320 70" stroke="#ffcc1f" stroke-width="7" fill="none" opacity=".6"/>';
+    const lane=cy?'<path d="M134 84H186L250 200H70Z" fill="#0d1014"/><path d="M134 84L70 200M186 84L250 200" stroke="#00f0ff" stroke-width="3"/><path d="M160 84V200" stroke="#00f0ff33" stroke-width="1"/>':'<path d="M120 84H200L270 200H50Z" fill="#2a3140"/><path d="M134 84H186L250 200H70Z" fill="url(#bwL)"/><path d="M146 84L118 200M160 84V200M174 84L202 200" stroke="#8a5a2a33" stroke-width="2"/>';
+    const ar=[[128,160],[144,154],[160,150],[176,154],[192,160]].map(([x,y])=>`<path d="M${x} ${y}l-4-9h8z" fill="${cy?'#ff2bd6':'#c0392b'}"/>`).join('');
+    const pin=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0-22C-3-22-3-17-2-14C-6-10-6-2-4 0H4C6-2 6-10 2-14C3-17 3-22 0-22Z" fill="${cy?'#e8ecef':'#fff'}" stroke="${cy?'#00f0ff':'#14204a'}" stroke-width="1.2"/><path d="M-2.4-15.5H2.4M-2.6-13.5H2.6" stroke="${cy?'#ff2bd6':'#e63946'}" stroke-width="1.2"/></g>`;
+    const pins=[[160,92],[152,88],[168,88],[144,84],[160,84],[176,84],[136,80],[152,80],[168,80],[184,80]].reverse().map(([x,y])=>pin(x,y,.9)).join('');
+    const ball=`<circle cx="176" cy="168" r="19" fill="${cy?'#ff2bd6':'#2f6df6'}" stroke="${cy?'#00f0ff':'#14204a'}" stroke-width="2.5"/><path d="M165 158q8-6 18 0" stroke="${cy?'#ffffff99':'#7fb0ff'}" stroke-width="3" fill="none"/><circle cx="182" cy="164" r="2.4" fill="#000a"/><circle cx="188" cy="168" r="2.4" fill="#000a"/><circle cx="183" cy="172" r="2.4" fill="#000a"/>`;
+    const path_=`<path d="M176 148Q170 120 162 100" stroke="${cy?'#00f0ff':'#fff'}" stroke-width="3" fill="none" stroke-dasharray="1 7" stroke-linecap="round"/>`;
+    return `<svg viewBox="0 0 320 200" role="img" aria-label="Bowlingbahn mit zehn Pins im Dreieck und rollender Kugel">${bg}${lane}${ar}${path_}${pins}${ball}<text x="16" y="34" font-family="${cy?'Orbitron,sans-serif':'Baloo 2,sans-serif'}" font-weight="900" font-size="${cy?18:24}" fill="${cy?'#00f0ff':'#ffcc1f'}" ${cy?'':'stroke="#14204a" stroke-width="1.5" paint-order="stroke"'}>STRIKE!</text></svg>`;
+  },
   footy(cy){
     const bg=cy?'<rect width="320" height="200" fill="#050607"/>'+GRID+'<path d="M0 118Q160 92 320 118V200H0Z" fill="#0b0e12" stroke="#00f0ff" stroke-width="2"/>':'<rect width="320" height="200" fill="#8fd3ff"/><path d="M0 60H320V112H0Z" fill="#3b4f66"/><g fill="#ffcc1f" opacity=".9">'+Array.from({length:30},(_,i)=>`<circle cx="${6+i*11}" cy="${72+(i%3)*12}" r="3.4" fill="${['#e8742a','#ffffff','#ffcc1f','#ff4f8b'][i%4]}"/>`).join('')+'</g><path d="M0 108H320V114H0Z" fill="#e8742a"/><path d="M0 114H320V200H0Z" fill="#4fae45"/><path d="M0 140H320V160H0Z" fill="#45a03c"/><path d="M0 180H320V200H0Z" fill="#45a03c"/>';
     const L=cy?'#00f0ff':'#ffffff',pad=cy?'#ff2bd6':'#e8742a';
