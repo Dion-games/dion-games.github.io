@@ -231,6 +231,9 @@ body.lfull .wr.two .c1 .bd{bottom:auto;top:12px;right:calc(max(8px,env(safe-area
 .ctl.hasd{gap:8px}.ctl.hasd .btns{gap:8px}.ctl.hasd .btns button{width:78px;height:78px}
 body.lfull .bd{width:auto;padding:4px 12px;font-size:14px}
 body.lfull .ctl.hasd .btns button{width:66px;height:66px}
+.btns .bb.sup{background:linear-gradient(135deg,#ffcc1f,#ff7a1f);color:#14204a;animation:supP .6s ease-in-out infinite alternate}
+html.cyber .btns .bb.sup{background:#ffcc1f;color:#000;box-shadow:0 0 22px #ffcc1f}
+@keyframes supP{to{transform:scale(1.07)}}
 
 /* ===== Online-Kern ===== */
 [hidden]{display:none!important}
@@ -382,13 +385,13 @@ html.cyber .vsline span{border-radius:0;background:#14171b}
   <h3>Die Rollen</h3><ul><li>■ <b>Guards</b> bleiben in ihrer Guard Box.</li><li>○ <b>Protectors</b> bleiben in der Protector-Zone (bis zur gestrichelten Linie).</li><li>★ <b>Striker</b> dürfen überall hin und greifen an.</li></ul>
   <h3>Steuerung</h3><ul><li>🕹️ Joystick: deinen Spieler bewegen (gelber Ring).</li><li>🤝 <b>Pass</b> in Joystick-Richtung, ⚽ <b>Schuss</b> / 🤾 <b>Wurf</b> aufs Tor oder auf einen Gegner.</li><li>Ohne Ball: 🔄 <b>Wechsel</b> zum nächsten Spieler, 💥 <b>Tackle</b> klaut den Ball.</li><li>Tastatur: WASD/Pfeile, Leertaste = Schuss, Shift = Pass, E = Dribbeln (zu zweit: WASD+J/K und Pfeile+Komma/Punkt).</li></ul>
   <h3>Die Regeln</h3><ul><li>🎯 <b>Abwerfen:</b> Trifft ein schneller Ball einen Gegner und er fängt ihn nicht, muss er raus.</li><li>🙌 <b>Interception:</b> Fängt er den Ball, bekommt sein Team den Ball, ein Spieler darf zurück und alle Striker müssen in ihre Protector-Zone.</li><li>⬆️ Bei einem Tor kommen alle Spieler des Teams zurück ins Spiel.</li><li>🚪 Sind alle Striker raus, dürfen die Protectors überall hin. Sind auch alle Protectors raus, dürfen die Guards raus.</li><li>💥 Ist das ganze Team raus, bekommt das andere Team <b>8 Punkte</b>.</li><li>🤾 Gefangene Bälle hältst du in der Hand: höchstens <b>3 Schritte</b> (gelbe Punkte), sonst bekommt der Gegner den Ball. Mit <b>⚽ Dribbeln</b> legst du den Ball auf den Boden und dribbelst so lange du willst.</li><li>🚫 Mit Ball darfst du nicht in die gegnerische Guard Box, sonst gibt es einen <b>Trebuche</b>: Ein Guard kickt den Ball über das Feld.</li><li>✅ Ohne Ball darfst du rein! Fängst du dort einen Pass, müssen die Guards in die Back Guard Box und du bist frei zum Schuss.</li></ul>
-  <h3>🌐 Online zu zweit</h3><ul><li>Auf der Website: 🌐 tippen, Raum erstellen und den Link oder QR-Code an deinen Freund schicken. Jeder wählt sein Team und tippt „Bereit! ✅“ – jeder spielt auf seinem eigenen Gerät.</li></ul><h3>Freischalten</h3><ul><li>Gewinne die Liga Stufe für Stufe: neue Gegner, Teams, Formationen und Stadien.</li><li>Mit deinen Punkten schaltest du neue Bälle frei.</li></ul></div>
+  <h3>👑 Kapitän-Modus</h3><ul><li>Jedes Team hat einen <b>Kapitän</b> mit Krone. Er ist etwas schneller und fängt Bälle besser.</li><li>Mit Interceptions, Treffern, Tackles und Toren lädt sich sein <b>Super-Schuss</b> auf (gelber Balken). Ist er voll (⚡), wird der nächste Schuss oder Wurf vom Kapitän superschnell: Wer getroffen wird, ist sicher raus.</li><li>Fliegt der Kapitän raus, ist die Ladung weg. Er kommt wie alle über ein Tor zurück, bei einer Interception sogar als Erster.</li><li>An/aus in ⚙️ Einstellungen.</li></ul><h3>🌐 Online zu zweit</h3><ul><li>Auf der Website: 🌐 tippen, Raum erstellen und den Link oder QR-Code an deinen Freund schicken. Jeder wählt sein Team und tippt „Bereit! ✅“ – jeder spielt auf seinem eigenen Gerät.</li></ul><h3>Freischalten</h3><ul><li>Gewinne die Liga Stufe für Stufe: neue Gegner, Teams, Formationen und Stadien.</li><li>Mit deinen Punkten schaltest du neue Bälle frei.</li></ul></div>
   <div data-hl="en" data-notr hidden><h2>❓ How to play: Strikeball</h2><p class="hgoal">🎯 Invented by Dion! First to the target score (default 25) wins.</p>
   <h3>Goals</h3><ul><li>Each team has <b>3 goals</b>. The middle one is worth <b>2 points</b>, the side goals <b>1 point</b> each.</li><li>In front of each goal is a <b>Guard Box</b> with a <b>Back Guard Box</b>.</li></ul>
   <h3>Roles</h3><ul><li>■ <b>Guards</b> stay in their Guard Box.</li><li>○ <b>Protectors</b> stay in the Protector Zone (up to the dashed line).</li><li>★ <b>Strikers</b> can go anywhere and attack.</li></ul>
   <h3>Controls</h3><ul><li>🕹️ Joystick: move your player (yellow ring).</li><li>🤝 <b>Pass</b> in joystick direction, ⚽ <b>Shoot</b> / 🤾 <b>Throw</b> at a goal or at an opponent.</li><li>Without the ball: 🔄 <b>Switch</b> to the nearest player, 💥 <b>Tackle</b> steals the ball.</li><li>Keyboard: WASD/arrows, Space = shoot, Shift = pass, E = dribble (two players: WASD+J/K and arrows+comma/period).</li></ul>
   <h3>Rules</h3><ul><li>🎯 <b>Hit out:</b> if a fast ball hits an opponent and they don't catch it, they're out.</li><li>🙌 <b>Interception:</b> if they catch it, their team gets the ball, one player comes back and all strikers must return to their Protector Zone.</li><li>⬆️ When a team scores, all of its players come back.</li><li>🚪 If all strikers are out, the protectors may go anywhere. If all protectors are out too, the guards may leave their box.</li><li>💥 If a whole team is out, the other team gets <b>8 points</b>.</li><li>🤾 A caught ball is held in your hands: at most <b>3 steps</b> (yellow dots), otherwise the other team gets the ball. Tap <b>⚽ Dribble</b> to put the ball down and dribble as long as you like.</li><li>🚫 You may not enter the opponent's Guard Box with the ball, or it's a <b>Trebuche</b>: a guard kicks the ball across the pitch.</li><li>✅ Without the ball you may go in! Catch a pass there and the guards must move to the Back Guard Box, so you're free to shoot.</li></ul>
-  <h3>🌐 Online for two</h3><ul><li>On the website: tap 🌐, create a room and send the link or QR code to your friend. Each picks a team and taps “Ready! ✅” – everyone plays on their own device.</li></ul><h3>Unlocks</h3><ul><li>Win the league level by level: new opponents, teams, formations and stadiums.</li><li>Your points unlock new balls.</li></ul></div>
+  <h3>👑 Captain mode</h3><ul><li>Each team has a <b>captain</b> with a crown. They are a bit faster and catch better.</li><li>Interceptions, hits, tackles and goals charge their <b>Super Shot</b> (yellow bar). When full (⚡), the captain's next shot or throw is super fast: whoever it hits is out for sure.</li><li>If the captain is knocked out, the charge is lost. They come back like everyone else after a goal, and first on an interception.</li><li>On/off in ⚙️ Settings.</li></ul><h3>🌐 Online for two</h3><ul><li>On the website: tap 🌐, create a room and send the link or QR code to your friend. Each picks a team and taps “Ready! ✅” – everyone plays on their own device.</li></ul><h3>Unlocks</h3><ul><li>Win the league level by level: new opponents, teams, formations and stadiums.</li><li>Your points unlock new balls.</li></ul></div>
   <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="go" data-hclose>Los geht's! 🚀</button></div>
 </div></div>
 
@@ -437,7 +440,7 @@ html.cyber .vsline span{border-radius:0;background:#14171b}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CFG={key:'strike',lfull:true,lb:'high',
- segs:[{id:'ziel',label:'Gewinnt bei',opts:[[10,'10 Punkte'],[15,'15'],[25,'25 ⭐']],def:25},{id:'tempo',label:'Tempo',opts:[[0,'🐢 Ruhig'],[1,'⚡ Normal'],[2,'🔥 Turbo']],def:1}],
+ segs:[{id:'ziel',label:'Gewinnt bei',opts:[[10,'10 Punkte'],[15,'15'],[25,'25 ⭐']],def:25},{id:'tempo',label:'Tempo',opts:[[0,'🐢 Ruhig'],[1,'⚡ Normal'],[2,'🔥 Turbo']],def:1},{id:'kap',label:'Kapitän-Modus',opts:[[0,'Aus'],[1,'👑 An']],def:1}],
  fmt:s=>`Stufe ${Math.floor(s/100)} · +${s%100}`,
  lbNote:'Höchste besiegte Liga-Stufe, dahinter der Punkte-Vorsprung im besten Spiel.',
  mark:i=>i===0?'🔴':'🔵',scoreExtra:()=>window.__skExtra?window.__skExtra():'',winDelay:1400};
@@ -678,6 +681,10 @@ const K0={x:0,y:0},input=[{x:0,y:0,a:false,b:false},{x:0,y:0,a:false,b:false}],k
 const ONL=()=>!!(G.vs&&G.vs.seat>=0),GUEST=()=>!!G.vs&&G.vs.seat!==0,LOCAL2=()=>G.players===2&&!G.vs,MYT=()=>G.vs?Math.max(0,G.vs.seat):0;
 let OM={},OGO=null,oFin=false;
 const ZIEL=()=>G.vs&&OGO?OGO.ziel:G.opt('ziel');
+/* Kapitän-Modus (Seb 17.12.): je Team ein Kapitän 👑 mit Super-Schuss */
+const KAP=()=>G.vs&&OGO?!!OGO.kap:!!+G.opt('kap');
+const capOf=t=>{const c=teams[t]&&teams[t].cap;return c&&!c.out?c:null};
+function chg(p,v){if(!p||!p.cap||p.out)return;const was=p.ch<1;p.ch=Math.min(1,p.ch+v);if(was&&p.ch>=1){pop(p.x,p.y,'⚡ SUPER!','#ffcc1f');if(teams[p.t].human){G.beep(1320,.1,'triangle',.08);G.vibe(20)}}}
 const ST={ko:0,ic:0,goal:0,treb:0,out:0,step:0,tk:0};
 const ROLE={g:'Guard',p:'Protector',s:'Striker'};
 const tempo=()=>[.8,1,1.22][G.opt('tempo')??1];
@@ -728,7 +735,8 @@ function mkTeams(){
        :{human:false,name:opp.n,e:opp.e,c:c1,form:f1,score:0,ctrl:null,d:opp.d}
   ];
   P=[];let id=0;
-  teams.forEach((T,t)=>{for(const h of homes(T.form))P.push({id:id++,t,role:h.role,box:h.box,hu:h.u,hv:h.v,x:X(t,h.u),y:h.v,vx:0,vy:0,fx:t?-1:1,fy:0,out:false,stun:0,prot:0,ret:false,ko:0})});
+  teams.forEach((T,t)=>{for(const h of homes(T.form))P.push({id:id++,t,role:h.role,box:h.box,hu:h.u,hv:h.v,x:X(t,h.u),y:h.v,vx:0,vy:0,fx:t?-1:1,fy:0,out:false,stun:0,prot:0,ret:false,ko:0,cap:false,ch:0})});
+  teams.forEach((T,t)=>{T.cap=null;if(!KAP())return;const c=P.filter(p=>p.t===t&&p.role==='s').sort((a,b)=>Math.abs(a.hv-FW/2)-Math.abs(b.hv-FW/2))[0]||P.find(p=>p.t===t);if(c){c.cap=true;T.cap=c}});
 }
 function colDist(a,b){const p=h=>{const n=parseInt(h.slice(1),16);return [n>>16,n>>8&255,n&255]},x=p(a),y=p(b);return hyp(x[0]-y[0],x[1]-y[1],x[2]-y[2])}
 function kickoff(t){
@@ -740,7 +748,7 @@ function kickoff(t){
   if(k)give(k,false);
   teams.forEach(T=>T.ctrl=null);freeze=.9;updAlive();
 }
-function give(p,hand,pass){ball.owner=p;ball.last=p.t;ball.inb=false;ball.hand=hand;ball.steps=0;ball.hold=0;ball.kick=null;ball.vx=ball.vy=0;p.prot=.55;
+function give(p,hand,pass){ball.owner=p;ball.sup=false;ball.last=p.t;ball.inb=false;ball.hand=hand;ball.steps=0;ball.hold=0;ball.kick=null;ball.vx=ball.vy=0;p.prot=.55;
   const bx=boxAt(1-p.t,p.x,p.y);ball.inBox=bx>=0;
   if(bx>=0&&pass){/* Pass in der Guard Box gefangen: Guards müssen in die Back Guard Box */
     for(const q of active(1-p.t))if(q.role==='g'&&q.box===bx)q.back=2.6;
@@ -752,7 +760,7 @@ function active(t){return P.filter(p=>p.t===t&&!p.out)}
 function release(p,tx,ty,sp,fast,kind){
   const dx=tx-p.x,dy=ty-p.y,d=hyp(dx,dy)||1;
   ball.owner=null;ball.x=p.x+dx/d*(PR+BR+1);ball.y=p.y+dy/d*(PR+BR+1);ball.vx=dx/d*sp;ball.vy=dy/d*sp;
-  ball.kick={t:p.t,by:p,fast,hit:new Set([p.id]),kind,age:0};ball.hand=false;ball.last=p.t;ball.inb=false;ball.lob=0;ball.inBox=false;p.fx=dx/d;p.fy=dy/d;
+  ball.kick={t:p.t,by:p,fast,hit:new Set([p.id]),kind,age:0};ball.sup=false;ball.hand=false;ball.last=p.t;ball.inb=false;ball.lob=0;ball.inBox=false;p.fx=dx/d;p.fy=dy/d;
 }
 function bestPass(p,dir){
   let best=null,bs=-1e9;
@@ -786,7 +794,8 @@ function shotTarget(p,dir){
 }
 function doShoot(p,dir,acc){
   const tg=shotTarget(p,dir);let tx=tg.x,ty=tg.y;if(acc){const a=(rnd()-.5)*acc,dx=tx-p.x,dy=ty-p.y;tx=p.x+dx*Math.cos(a)-dy*Math.sin(a);ty=p.y+dx*Math.sin(a)+dy*Math.cos(a)}
-  const hand=ball.hand;release(p,tx,ty,hand?760:840,true,hand?'throw':'shot');
+  const hand=ball.hand,sup=p.cap&&p.ch>=1;release(p,tx,ty,sup?1180:hand?760:840,true,hand?'throw':'shot');
+  if(sup){ST.sup=(ST.sup||0)+1;p.ch=0;ball.kick.sup=true;ball.sup=true;pop(p.x,p.y,'💥 SUPER-SCHUSS!','#ffcc1f');G.noise(.25,.4);G.vibe([30,20,60])}
   G.noise(.08,.25);G.beep(hand?330:220,.08,'square',.06);
 }
 /* Ball aus der Hand auf den Boden: ab jetzt dribbeln, so lange man will */
@@ -794,7 +803,7 @@ function dribble(p){if(ball.owner!==p||!ball.hand||ball.inb)return false;ball.ha
 function tackle(p){
   const o=ball.owner;if(!o||o.t===p.t||o.prot>0)return false;
   if(hyp(o.x-p.x,o.y-p.y)>PR*2+12)return false;
-  ST.tk++;o.stun=.55;give(p,false);G.beep(180,.1,'sawtooth',.08);G.vibe(25);pop(p.x,p.y,'💥');return true;
+  ST.tk++;o.stun=.55;give(p,false);chg(p,.15);G.beep(180,.1,'sawtooth',.08);G.vibe(25);pop(p.x,p.y,'💥');return true;
 }
 
 /* ---------- Ereignisse ---------- */
@@ -803,7 +812,8 @@ function banner(t,c,sub){banners.push({t,c,sub,age:0});if(G.vs&&G.vs.seat===0)oE
 function knockOut(p,by){ST.ko++;
   p.out=true;p.ko=1;fx.push({x:p.x,y:p.y,ko:p.t,age:0});if(ball.owner===p)ball.owner=null;
   const T=teams[p.t];if(T.ctrl===p)T.ctrl=null;
-  pop(p.x,p.y,'RAUS!','#ff4757');G.beep(150,.25,'sawtooth',.09);G.vibe(60);
+  if(by&&by.t!==p.t)chg(capOf(by.t),.2);
+  if(p.cap){p.ch=0;pop(p.x,p.y,'👑 KAPITÄN RAUS!','#ff4757')}else pop(p.x,p.y,'RAUS!','#ff4757');G.beep(150,.25,'sawtooth',.09);G.vibe(60);
   updAlive();
   if(!alive[p.t].s&&p.role==='s')banner('STRIKER WEG!',teams[p.t].c,'Protectors dürfen jetzt überall hin');
   else if(!alive[p.t].s&&!alive[p.t].p&&p.role==='p')banner('PROTECTORS WEG!',teams[p.t].c,'Guards dürfen jetzt raus');
@@ -811,12 +821,12 @@ function knockOut(p,by){ST.ko++;
 }
 function revive(t,all){
   const outs=P.filter(p=>p.t===t&&p.out);if(!outs.length)return 0;
-  const list=all?outs:[outs.sort((a,b)=>({s:0,p:1,g:2}[a.role])-({s:0,p:1,g:2}[b.role]))[0]];
+  const list=all?outs:[outs.sort((a,b)=>(a.cap?-1:{s:0,p:1,g:2}[a.role])-(b.cap?-1:{s:0,p:1,g:2}[b.role]))[0]];
   for(const p of list){p.out=false;p.x=X(t,p.hu);p.y=p.hv;p.vx=p.vy=0;pop(p.x,p.y,'⬆️')}
   return list.length;
 }
 function intercept(p,title){ST.ic++;
-  give(p,true);
+  give(p,true);chg(capOf(p.t),.25);if(p.cap)chg(p,.1);
   const n=revive(p.t,false);banner(title||'INTERCEPTION!',teams[p.t].c,n?`${teams[p.t].name}: 1 Spieler kommt zurück`:'Striker zurück!');
   for(const q of P)if(q.role==='s'&&!q.out&&q!==p){const u=q.t?FL-q.x:q.x;if(u>PL)q.ret=true}
   G.beep(880,.1,'triangle',.1);setTimeout(()=>G.beep(1175,.12,'triangle',.1),90);G.vibe(30);
@@ -854,7 +864,8 @@ function launchTreb(g){
   G.noise(.15,.3);G.beep(160,.2,'triangle',.1);
 }
 function teamWiped(l){
-  if(phase!=='play')return;const t=1-l,T=teams[t];T.score+=8;ST.wipe=(ST.wipe||0)+1;
+  if(phase!=='play')return;
+  const t=1-l,T=teams[t];T.score+=8;ST.wipe=(ST.wipe||0)+1;
   for(const q of P)if(q.t===l)q.out=false;
   banner('TEAM WEG! +8',T.c,`${teams[l].name} ist komplett raus`);G.fanfare();G.vibe([60,40,100]);
   ball.owner=null;ball.vx=ball.vy=0;ball.kick=null;hud();
@@ -863,7 +874,7 @@ function teamWiped(l){
 }
 function goal(t,b){ST.goal++;
   const pts=b===1?2:1,T=teams[t];T.score+=pts;
-  const n=revive(t,true);
+  const n=revive(t,true);chg(capOf(t),.3);
   banner(`TOR! +${pts}`,T.c,`${T.name}${n?` · ${n} zurück im Spiel`:''}`);
   G.noise(.6,.25);G.fanfare();G.vibe([50,30,80]);
   for(let i=0;i<26;i++)fx.push({x:X(1-t,0),y:GY[b],sp:{vx:(t?-1:1)*(80+rnd()*260),vy:(rnd()-.5)*380},c:i%2?T.c:'#ffcc1f',age:0});
@@ -880,12 +891,14 @@ function step(dt){
   if(phase!=='play')return;
   if(ball.treb&&ball.owner===ball.treb){launchTreb(ball.treb);return}
   clock+=dt;
+  for(const T of teams)if(T.cap&&!T.cap.out&&T.cap.ch<1)chg(T.cap,dt*.012);
   /* Steuerung Menschen */
   teams.forEach((T,t)=>{if(!T.human)return;autoSwitch(t,dt)});
   decideT-=dt;updAlive();
   for(const p of P){if(p.out)continue;p.stun=Math.max(0,p.stun-dt);p.prot=Math.max(0,p.prot-dt);if(p.recv)p.recv=Math.max(0,p.recv-dt);if(p.back)p.back=Math.max(0,p.back-dt);
     const T=teams[p.t];let tx,ty,spd=({g:128,p:148,s:162})[p.role];
     if(!T.human)spd*=.84+.3*T.d;else if(T.ctrl!==p)spd*=.95;
+    if(p.cap)spd*=1.12;
     if(ball.owner===p)spd*=ball.hand?.95:.86;
     if(p.ret){const u=p.t?FL-p.x:p.x;if(u<PL-6)p.ret=false}
     let mv=null;
@@ -953,9 +966,11 @@ function contacts(){
     /* Gegner-Ball: fangen = Interception, sonst bei schnellem Ball raus (Völkerball) */
     let c=k.fast?(p.role==='g'?.3:.2):.8;
     if(!T.human)c+=k.fast?T.d*.2:T.d*.1;else if(T.ctrl===p)c+=.12;else c+=.06;
-    if(k.fast&&v>700)c-=.08;
+    if(k.fast&&v>700&&!k.sup)c-=.08;
+    if(p.cap)c+=.2;
+    if(k.sup&&k.fast)c=0;
     if(rnd()<c){intercept(p);return true}
-    if(k.fast){knockOut(p,k.by);const v0=ball.vx,w0=ball.vy;deflect(p,.6);ball.vx=ball.vx*.4+v0*.45;ball.vy=ball.vy*.4+w0*.45;ball.kick.fast=false;return true}
+    if(k.fast){if(k.sup)ST.supko=(ST.supko||0)+1;knockOut(p,k.by);const v0=ball.vx,w0=ball.vy;deflect(p,.6);ball.vx=ball.vx*.4+v0*.45;ball.vy=ball.vy*.4+w0*.45;ball.kick.fast=false;return true}
     deflect(p,.5);return false;
   }
   /* eigener oder freier Ball */
@@ -1140,6 +1155,10 @@ function draw(dt){
     /* Augen in Blickrichtung */
     const ex=p.fx*7,ez=p.fy*7,sx=-p.fy*3.5,sz=p.fx*3.5,hy=bob+(p.role==='s'?36:37);
     R3.lit(M.sph,m(p.x+ex+sx,hy,p.y+ez+sz,2.2,2.2,2.2),[.08,.1,.2],0);R3.lit(M.sph,m(p.x+ex-sx,hy,p.y+ez-sz,2.2,2.2,2.2),[.08,.1,.2],0);
+    if(p.cap){const gd=hx('#ffcc1f'),cyb=hy+4;R3.lit(M.cyl,m(p.x,cyb,p.y,12,7,12),gd,.6);
+      for(let i=0;i<5;i++){const a=i/5*Math.PI*2+ry;R3.lit(M.cone,m(p.x+Math.cos(a)*9.5,cyb+6,p.y+Math.sin(a)*9.5,4,11,4),gd,.6)}
+      R3.lit(M.sph,m(p.x+p.fx*11.5,cyb+3.5,p.y+p.fy*11.5,2.6,2.6,2.6),hx('#ff3b6b'),.7)
+      if(p.ch>=1){const k=1+Math.sin(now*10)*.12;R3.flat(M.ring,m(p.x,1.3,p.y,30*k,1,30*k),[1,.8,.12,.9])}}
     if(p.stun>0)R3.flat(M.ring,m(p.x,1.2,p.y,22,1,22),[1,.28,.34,.9]);
     if(ctrl){const k=1+Math.sin(now*8)*.1;R3.flat(M.ring,m(p.x,1.4,p.y,26*k,1,26*k),[...hx(cy?'#ffffff':'#ffcc1f'),.95]);
       R3.lit(M.cone,m(p.x,72+Math.sin(now*5)*4,p.y,7,-12,7),hx(G.players===2?T.c:'#ffcc1f'),.6)}
@@ -1149,8 +1168,9 @@ function draw(dt){
     if(o){by=ball.hand?30:8}
     if(lob)by+=lob*130;
     R3.flat(M.disc,m(bx,.9,bz,9,1,9),[0,0,0,.3]);if(cy&&B.id==='klassik')R3.flat(M.disc,m(bx,1.1,bz,20,1,20),[.22,1,.53,.28]);
-    if(!o){const tr=ball.trail;for(let i=0;i<tr.length;i+=2){const a=i/tr.length;R3.flat(M.sph,m(tr[i][0],8+(lob?lob*130:0),tr[i][1],7*a,7*a,7*a),[...hx(trailCol(B,i,now)),a*.5])}}
-    R3.lit(M.sph,m(bx,by,bz,BR*1.3,BR*1.3,BR*1.3),hx(ballCol(B,now)),B.id==='klassik'?(cy?1:.1):.7)}
+    const su=ball.sup&&!o;if(!o){const tr=ball.trail;for(let i=0;i<tr.length;i+=su?1:2){const a=i/tr.length,z=su?10:7;R3.flat(M.sph,m(tr[i][0],8+(lob?lob*130:0),tr[i][1],z*a,z*a,z*a),[...hx(su?(i%2?'#ff3b30':'#ffcc1f'):trailCol(B,i,now)),a*(su?.8:.5)])}}
+    if(su)R3.flat(M.disc,m(bx,1.2,bz,24,1,24),[1,.6,.1,.35]);
+    R3.lit(M.sph,m(bx,by,bz,BR*(su?1.5:1.3),BR*(su?1.5:1.3),BR*(su?1.5:1.3)),hx(su?'#ffd23a':ballCol(B,now)),su?1:B.id==='klassik'?(cy?1:.1):.7)}
   /* Netze (durchsichtig, zuletzt) */
   const gl=R3.gl;gl.depthMask(false);
   for(const t of [0,1])for(let b=0;b<3;b++){const g=GY[b];R3.flat(M.box,m(X(t,-12),0,g,24,42,GM*2),[1,1,1,cy?.08:.22])}
@@ -1168,6 +1188,10 @@ function overlay(now){
   /* Schritte beim Halten + Zeichen über Spielern */
   if(ball.owner&&ball.hand){const o=ball.owner,q=project(o.x,58,o.y);if(q){const left=3-Math.min(3,Math.floor(ball.steps/22)),r=clamp(2600/q[2],3,6);
     for(let i=0;i<3;i++){ctx.fillStyle=i<left?'#ffcc1f':'rgba(255,255,255,.4)';ctx.beginPath();ctx.arc(q[0]-r*2.6+i*r*2.6,q[1],r,0,7);ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='rgba(0,0,0,.5)';ctx.stroke()}}}
+  for(const p of P){if(p.out||!p.cap)continue;const q=project(p.x,ball.owner===p&&ball.hand?70:64,p.y);if(!q)continue;const w=clamp(9000/q[2],16,30),h=clamp(1300/q[2],3,5);
+    const fs=Math.round(clamp(6000/q[2],14,24)),cx=q[0]+fs*.55;ctx.font=`${fs}px sans-serif`;ctx.fillText('👑',q[0]-w/2-fs*.1+fs*.55-fs*.6,q[1]);
+    if(p.ch>=1){ctx.font=`900 ${fs}px sans-serif`;ctx.globalAlpha=.7+Math.sin(now*10)*.3;ctx.fillText('⚡',cx,q[1]);ctx.globalAlpha=1;continue}
+    ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(cx-w/2-1,q[1]-h/2-1,w+2,h+2);ctx.fillStyle='#ffcc1f';ctx.fillRect(cx-w/2,q[1]-h/2,w*p.ch,h)}
   for(const p of P){if(p.out)continue;if(p.ret||p.back>0){const q=project(p.x,60,p.y);if(q){ctx.font=`800 ${Math.round(clamp(5000/q[2],10,18))}px sans-serif`;ctx.fillStyle='#fff';ctx.fillText(p.back>0?'⬅':'↩',q[0],q[1])}}
     if(G.players===2){const T=teams[p.t];if(T.ctrl===p){const q=project(p.x,95,p.y);if(q){ctx.font=`800 13px ${font},sans-serif`;ctx.lineWidth=4;ctx.strokeStyle='rgba(0,0,0,.6)';ctx.strokeText(p.t?'P2':'P1',q[0],q[1]);ctx.fillStyle='#fff';ctx.fillText(p.t?'P2':'P1',q[0],q[1])}}}}
   /* Effekte */
@@ -1201,14 +1225,14 @@ function hud(){
 function btns(){
   for(const e of [0,1]){const el=$('c'+e);if(!el||el.hidden)continue;const t=G.vs?MYT():e,T=teams[t];if(!T)continue;
     const own=ball&&ball.owner&&ball.owner.t===t,a=el.querySelector('.ba'),b=el.querySelector('.bb');
-    const inb=own&&ball.inb,la=inb?'🤾 Einwurf':own?'🤝 Pass':'🔄 Wechsel',lb=inb?'⚽ Einkick':own?(ball.hand?'🤾 Wurf':'⚽ Schuss'):'💥 Tackle';
+    const inb=own&&ball.inb,sup=own&&!inb&&ball.owner.cap&&ball.owner.ch>=1,la=inb?'🤾 Einwurf':own?'🤝 Pass':'🔄 Wechsel',lb=inb?'⚽ Einkick':sup?'💥 Super':own?(ball.hand?'🤾 Wurf':'⚽ Schuss'):'💥 Tackle';
     if(a.textContent!==la)a.textContent=la;if(b.textContent!==lb)b.textContent=lb;
-    b.classList.toggle('hot',own);
+    b.classList.toggle('hot',own);b.classList.toggle('sup',!!sup);
   }
   for(const e of [0,1]){const el=$('c'+e);if(!el||el.hidden)continue;const t=G.vs?MYT():e,d=el.querySelector('.bd'),T=teams[t],show=!!(T&&ball&&ball.owner&&ball.owner===T.ctrl&&ball.hand&&!ball.inb);if(d.hidden===show){d.hidden=!show;el.classList.toggle('hasd',show)}}
   const inf=$('info');if(inf){const mt=G.vs?MYT():0,T=teams[mt];let s='';
-    if(ball&&ball.owner&&T&&ball.owner.t===mt&&T.ctrl===ball.owner){s=`${ROLE[ball.owner.role]}${ball.hand?` · ${Math.max(0,3-Math.floor(ball.steps/22))} Schritte`:' · dribbelt'}`}
-    else if(T&&T.ctrl)s=ROLE[T.ctrl.role];
+    if(ball&&ball.owner&&T&&ball.owner.t===mt&&T.ctrl===ball.owner){s=`${ball.owner.cap?'👑 ':''}${ROLE[ball.owner.role]}${ball.hand?` · ${Math.max(0,3-Math.floor(ball.steps/22))} Schritte`:' · dribbelt'}`}
+    else if(T&&T.ctrl)s=(T.ctrl.cap?'👑 ':'')+ROLE[T.ctrl.role];
     if(inf.textContent!==s)inf.textContent=s}
 }
 const OIN={a:0,b:0,d:0};
@@ -1362,12 +1386,12 @@ function oMenu(){
 }
 function oReady(){if(!G.vs||G.vs.seat<0||!G.vsPost)return;const s=G.vs.seat;oReadySent=true;G.vsPost({k:'me',s,tm:myTeam(s).id,fm:myForm(s).id});G.beep(660,.08,'triangle');oMenu()}
 window.__VS={apply(mv){if(!G.vs||!mv)return;
-  if(mv.k==='me'){OM[mv.s]=mv;if(G.vs.seat===0&&OM[0]&&OM[1]&&!OGO)G.vsPost({k:'go',tm:[OM[0].tm,OM[1].tm],fm:[OM[0].fm,OM[1].fm],stad:myStad().id,ball:myBall().id,ziel:+(G.vs.st&&G.vs.st.ziel)||G.opt('ziel')});return}
+  if(mv.k==='me'){OM[mv.s]=mv;if(G.vs.seat===0&&OM[0]&&OM[1]&&!OGO)G.vsPost({k:'go',tm:[OM[0].tm,OM[1].tm],fm:[OM[0].fm,OM[1].fm],stad:myStad().id,ball:myBall().id,ziel:+(G.vs.st&&G.vs.st.ziel)||G.opt('ziel'),kap:G.vs.st&&G.vs.st.kap!=null?+G.vs.st.kap:+G.opt('kap')});return}
   if(mv.k==='go'&&!OGO){OGO=mv;oFin=false;oLastN=-1;oEvSeen=0;oEvs=[];oInBase=null;texDirty=true;
     $('ov').classList.remove('show');mkTeams();kickoff(0);clock=0;phase='play';G.play(true);hud();
     G.status(`🌐 ${G.name(0)} gegen ${G.name(1)} – los!`);[523,523,784].forEach((f,i)=>setTimeout(()=>G.beep(f,.12,'square',.06),i*160))}
 }};
-CFG.vsSt=()=>({ziel:G.opt('ziel')});
+CFG.vsSt=()=>({ziel:G.opt('ziel'),kap:+G.opt('kap')});
 CFG.vsRT=true;
 CFG.vsLobby=()=>'<p class="odim osmall">Strikeball live: Jeder steuert sein Team auf dem eigenen Handy.</p>';
 /* Sitz 0: Eingaben von Sitz 1 lesen */
@@ -1380,10 +1404,10 @@ function oHostIn(){
 /* Sitz 0: Spielstand schicken */
 function oHostSend(){
   const now=performance.now();if(now-oSendT<66||!OGO)return;oSendT=now;
-  const p=[];for(const q of P)p.push(Math.round(q.x),Math.round(q.y),Math.round(Math.atan2(q.fy,q.fx)*100),(q.out?1:0)|(q.stun>0?2:0)|(q.ret?4:0)|(q.back>0?8:0));
+  const p=[];for(const q of P)p.push(Math.round(q.x),Math.round(q.y),Math.round(Math.atan2(q.fy,q.fx)*100),(q.out?1:0)|(q.stun>0?2:0)|(q.ret?4:0)|(q.back>0?8:0)|(Math.round((q.ch||0)*15)<<4));
   const o=ball.owner;
   const s={g:G.vs.g,n:++oSeq,ph:phase,fz:freeze>0&&clock<.01?1:0,sc:[teams[0].score,teams[1].score],c:[teams[0].ctrl?teams[0].ctrl.id:-1,teams[1].ctrl?teams[1].ctrl.id:-1],p,
-    b:[Math.round(ball.x),Math.round(ball.y),Math.round(ball.vx),Math.round(ball.vy),o?o.id:-1,ball.hand?1:0,Math.round((ball.lob||0)*100),ball.inb?1:0,Math.round(ball.steps||0)],e:oEvs};
+    b:[Math.round(ball.x),Math.round(ball.y),Math.round(ball.vx),Math.round(ball.vy),o?o.id:-1,ball.hand?1:0,Math.round((ball.lob||0)*100),ball.inb?1:0,Math.round(ball.steps||0),ball.sup?1:0],e:oEvs};
   ON.fb().set(ON.R('g/ls'),s).catch(()=>{});
 }
 /* Sitz 1 + Zuschauer: Spielstand übernehmen, weich nachziehen */
@@ -1397,8 +1421,8 @@ function oGuest(dt){
   const r=ON.room(),S=r&&r.g&&r.g.ls;
   if(S&&S.g===G.vs.g&&S.n!==oLastN&&Array.isArray(S.p)){oLastN=S.n;
     for(let i=0;i<P.length;i++){const q=P[i],j=i*4;if(S.p[j]==null)continue;q.tx=S.p[j];q.ty=S.p[j+1];const a=S.p[j+2]/100;q.fx=Math.cos(a);q.fy=Math.sin(a);const f=S.p[j+3];
-      if(q.out&&!(f&1)){q.x=q.tx;q.y=q.ty}q.out=!!(f&1);q.stun=f&2?.3:0;q.ret=!!(f&4);q.back=f&8?1:0}
-    const b=S.b;ball.owner=b[4]>=0?P[b[4]]:null;ball.hand=!!b[5];ball.lob=b[6]/100;ball.inb=!!b[7];ball.steps=b[8];ball.vx=b[2];ball.vy=b[3];ball.tx=b[0];ball.ty=b[1];
+      if(q.out&&!(f&1)){q.x=q.tx;q.y=q.ty}q.out=!!(f&1);q.stun=f&2?.3:0;q.ret=!!(f&4);q.back=f&8?1:0;q.ch=(f>>4)/15}
+    const b=S.b;ball.owner=b[4]>=0?P[b[4]]:null;ball.hand=!!b[5];ball.lob=b[6]/100;ball.inb=!!b[7];ball.steps=b[8];ball.sup=!!b[9];ball.vx=b[2];ball.vy=b[3];ball.tx=b[0];ball.ty=b[1];
     if(hyp(ball.x-b[0],ball.y-b[1])>120){ball.x=b[0];ball.y=b[1]}
     teams[0].score=S.sc[0];teams[1].score=S.sc[1];teams[0].ctrl=S.c[0]>=0?P[S.c[0]]:null;teams[1].ctrl=S.c[1]>=0?P[S.c[1]]:null;
     freeze=S.fz?.5:0;if(S.ph!==phase){phase=S.ph}hud();
