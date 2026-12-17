@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<script src="sync.js?v=4ab75ebf" data-k="ng"></script>
+<script src="sync.js?v=e1243d39" data-k="ng"></script>
 <script src="i18n.js"></script>
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -193,6 +193,9 @@ const GAMES=[
   {id:'slfo',name:'Stadt Land Fluss Online',url:'games/slfo/',
    text:'Mit Freunden auf ihren eigenen Handys: Raum aufmachen, Link schicken, gemeinsam spielen und auswerten.',
    tags:['🌐 Online','Bis 8 Spieler','Wörter'],color:'#ff4f8b',cyber:'#0b0d10',art:'slfo',added:'2026-12-15'},
+  {id:'footy',name:'Aussie Footy',url:'games/footy/',
+   text:'Australian Football in 3D: Kick durch die Stangen (Goal 6, Behind 1), Marks und Speckys fangen, tackeln. Saison mit Grand Final, Torschuss-Challenge und Teams, Stadien und Bälle zum Freischalten.',
+   tags:['Sport','3D','Saison mit Finals','Zu zweit'],color:'#e8742a',cyber:'#0b0d10',art:'footy',added:'2026-12-17'},
   {id:'golf',name:'Neon-Minigolf',url:'games/golf/',
    text:'Zurückziehen, loslassen, einlochen! 36 Löcher in 6 Welten von der Sommerwiese über Piratenbucht, Gletscher und Vulkan bis ins Weltall. Platzrunde mit Bestenliste und 10 Bälle zum Freischalten.',
    tags:['Sport','36 Löcher','Zu zweit'],color:'#43b649',cyber:'#0b0d10',art:'golf',added:'2026-12-17'},
@@ -302,6 +305,16 @@ function card(x,y,r,inner,cy){
 }
 const GRID='<path d="M0 40h320M0 80h320M0 120h320M0 160h320M40 0v200M80 0v200M120 0v200M160 0v200M200 0v200M240 0v200M280 0v200" stroke="#ffffff0d"/>';
 const ART={
+  footy(cy){
+    const bg=cy?'<rect width="320" height="200" fill="#050607"/>'+GRID+'<path d="M0 118Q160 92 320 118V200H0Z" fill="#0b0e12" stroke="#00f0ff" stroke-width="2"/>':'<rect width="320" height="200" fill="#8fd3ff"/><path d="M0 60H320V112H0Z" fill="#3b4f66"/><g fill="#ffcc1f" opacity=".9">'+Array.from({length:30},(_,i)=>`<circle cx="${6+i*11}" cy="${72+(i%3)*12}" r="3.4" fill="${['#e8742a','#ffffff','#ffcc1f','#ff4f8b'][i%4]}"/>`).join('')+'</g><path d="M0 108H320V114H0Z" fill="#e8742a"/><path d="M0 114H320V200H0Z" fill="#4fae45"/><path d="M0 140H320V160H0Z" fill="#45a03c"/><path d="M0 180H320V200H0Z" fill="#45a03c"/>';
+    const L=cy?'#00f0ff':'#ffffff',pad=cy?'#ff2bd6':'#e8742a';
+    const post=(x,h)=>`<rect x="${x-2.5}" y="${118-h}" width="5" height="${h}" fill="${L}"${cy?' filter="url(#gl)"':''}/><rect x="${x-4}" y="104" width="8" height="15" rx="2" fill="${pad}"/>`;
+    const lines=`<path d="M70 120L52 176H268L250 120" fill="none" stroke="${cy?'#e8f6ff':'#fff'}" stroke-width="2.5" opacity=".9"/>`;
+    const ball=`<g transform="translate(160 44) rotate(-30)"><ellipse rx="11" ry="7" fill="${cy?'#ff2bd6':'#c8202a'}" stroke="${cy?'#fff':'#7a1016'}" stroke-width="1.5"/><path d="M-5 0H5M-3 -2V2M0 -2V2M3 -2V2" stroke="#fff" stroke-width="1.2"/></g><path d="M160 190Q150 120 158 54" stroke="${cy?'#39ff88':'#ffcc1f'}" stroke-width="3" fill="none" stroke-dasharray="5 5"/>`;
+    const kicker=`<ellipse cx="165" cy="194" rx="18" ry="5" fill="#000" opacity=".25"/><rect x="152" y="150" width="26" height="30" rx="7" fill="${cy?'#0d0f12':'#e8742a'}" stroke="${cy?'#00f0ff':'none'}" stroke-width="2"/><rect x="152" y="150" width="26" height="9" rx="4" fill="${cy?'#00f0ff':'#3b2414'}"/><circle cx="165" cy="142" r="9" fill="#e0b088"/><path d="M156 140a9 9 0 0 1 18 0z" fill="#3b2414"/><rect x="155" y="178" width="7" height="16" fill="#3b2414"/><rect x="167" y="174" width="7" height="14" fill="#3b2414" transform="rotate(-25 170 176)"/>`;
+    const flags=`<g fill="${cy?'#fff':'#fff'}"><path d="M150 28V12L141 16L150 20" stroke="#ddd"/><path d="M170 28V12L179 16L170 20" stroke="#ddd"/></g>`;
+    return `<svg viewBox="0 0 320 200" role="img" aria-label="Kicker von hinten, Ball fliegt zwischen den hohen Torpfosten durch, zwei kleine Behind-Pfosten außen">${cy?'<defs><filter id="gl"><feGaussianBlur stdDeviation="1.5"/></filter></defs>':''}${bg}${lines}${post(84,46)}${post(130,86)}${post(190,86)}${post(236,46)}${ball}${kicker}<text x="16" y="34" font-family="${cy?'Orbitron,sans-serif':'Baloo 2,sans-serif'}" font-weight="900" font-size="${cy?17:24}" fill="${cy?'#00f0ff':'#14204a'}">${cy?'GOAL!':'Goal!'}</text><text x="250" y="34" font-family="${cy?'Orbitron,sans-serif':'Baloo 2,sans-serif'}" font-weight="900" font-size="${cy?15:20}" fill="${cy?'#ff2bd6':'#e8742a'}">+6</text></svg>`;
+  },
   golf(cy){
     const bg=cy?'<rect width="320" height="200" fill="#050607"/>'+GRID:'<rect width="320" height="200" fill="#7ccf5a"/><path d="M0 0h22v200H0zM44 0h22v200H44zM88 0h22v200H88zM132 0h22v200h-22zM176 0h22v200h-22zM220 0h22v200h-22zM264 0h22v200h-22zM308 0h22v200h-22z" fill="#6abf4b"/><circle cx="292" cy="36" r="22" fill="#2f8f3a"/><circle cx="286" cy="30" r="13" fill="#3fae48"/><circle cx="26" cy="170" r="18" fill="#2f8f3a"/>';
     const fw='M40 150Q40 120 70 120H180V60Q180 34 206 34H262Q288 34 288 60V148Q288 176 260 176H70Q40 176 40 150Z';
