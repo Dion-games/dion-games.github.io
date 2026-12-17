@@ -480,7 +480,7 @@ html.cyber .vsline span{border-radius:0;background:#14171b}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CFG={key:'sball',lfull:true,lb:'high',
- segs:[{id:'ziel',label:'Gewinnt bei',opts:[[10,'10 Punkte'],[15,'15 ⭐'],[25,'25']],def:15},{id:'zielen',label:'Zielen',opts:[[0,'Aus'],[1,'🎯 Wischen']],def:1},{id:'tempo',label:'Tempo',opts:[[0,'🐢 Ruhig'],[1,'⚡ Normal'],[2,'🔥 Turbo']],def:1},{id:'kap',label:'Kapitän-Modus',opts:[[0,'Aus'],[1,'👑 An']],def:1},{id:'komm',label:'Kommentator',opts:[[0,'Aus'],[1,'💬 Text'],[2,'🔊 Sprechen']],def:2},{id:'kstim',label:'Kommentator-Stimme',opts:[[0,'🎙️ Normal'],[1,'🎤 Tief'],[2,'📣 Hell'],[3,'🔄 Andere']],def:0},{id:'koft',label:'Kommentator spricht',opts:[[0,'Selten'],[1,'Normal'],[2,'Oft']],def:0},{id:'cam',label:'Kamera',opts:[[0,'🔄 Auto'],[1,'↕️ Vertikal'],[2,'↔️ Horizontal'],[3,'⚽ Ball'],[4,'🏃 Spieler'],[5,'📺 TV']],def:0},{id:'tv',label:'Strikeball TV',opts:[[0,'Aus'],[1,'📺 An']],def:1},{id:'tvi',label:'TV-Intro vor dem Spiel',opts:[[0,'Aus'],[1,'An']],def:1},{id:'wdh',label:'Tor-Wiederholung',opts:[[0,'Aus'],[1,'🎥 An']],def:1}],
+ segs:[{id:'ziel',label:'Gewinnt bei',opts:[[10,'10 Punkte'],[15,'15 ⭐'],[25,'25']],def:15},{id:'zielen',label:'Zielen',opts:[[0,'Aus'],[1,'🎯 Wischen']],def:1},{id:'tempo',label:'Tempo',opts:[[0,'🐢 Ruhig'],[1,'⚡ Normal'],[2,'🔥 Turbo']],def:1},{id:'kap',label:'Kapitän-Modus',opts:[[0,'Aus'],[1,'👑 An']],def:1},{id:'komm',label:'Kommentator',opts:[[0,'Aus'],[1,'💬 Text'],[2,'🔊 Sprechen']],def:2},{id:'kstim',label:'Kommentator-Stimme',opts:[[0,'🎙️ Normal'],[1,'🎤 Tief'],[2,'📣 Hell'],[3,'🔄 Andere']],def:0},{id:'koft',label:'Kommentator spricht',opts:[[0,'Selten'],[1,'Normal'],[2,'Oft']],def:2},{id:'cam',label:'Kamera',opts:[[0,'🔄 Auto'],[1,'↕️ Vertikal'],[2,'↔️ Horizontal'],[3,'⚽ Ball'],[4,'🏃 Spieler'],[5,'📺 TV']],def:0},{id:'tv',label:'Strikeball TV',opts:[[0,'Aus'],[1,'📺 An']],def:1},{id:'tvi',label:'TV-Intro vor dem Spiel',opts:[[0,'Aus'],[1,'An']],def:1},{id:'wdh',label:'Tor-Wiederholung',opts:[[0,'Aus'],[1,'🎥 An']],def:1}],
  fmt:s=>`${s} Siege`,
  lbNote:'Zählt alle Siege gegen den Computer (Liga, Turnier, Testspiel).',
  mark:i=>i===0?'🔴':'🔵',scoreExtra:()=>window.__skExtra?window.__skExtra():'',winDelay:1400};
@@ -641,7 +641,7 @@ if(window.speechSynthesis){commPickVoice();speechSynthesis.onvoiceschanged=commP
 /* k = Ereignis, d = Werte für {a} {b} {s} {n}; prio: 2 = wichtig (Tor, Sieg), unterbricht */
 function say(k,d,prio){
   const m=commMode();if(!m||G.vs&&G.vs.seat>0)return;
-  const now=performance.now()/1000,oft=+(G.opt('koft')??0);if(!prio&&now-commT<(oft===2?3.2:oft===1?5:8))return;if(prio===0&&Math.random()<(oft===2?.45:oft===1?.6:.85))return;if(prio===1&&oft===0&&now-commT<5)return;
+  const now=performance.now()/1000,oft=+(G.opt('koft')??2);if(!prio&&now-commT<(oft===2?3.2:oft===1?5:8))return;if(prio===0&&Math.random()<(oft===2?.45:oft===1?.6:.85))return;if(prio===1&&oft===0&&now-commT<5)return;
   const L=COMM[k];if(!L)return;let t=L[Math.floor(Math.random()*L.length)];if(t===commLast&&L.length>1)t=L[(L.indexOf(t)+1)%L.length];commLast=t;
   for(const key of ['a','b','s','n','p','q'])t=t.split('{'+key+'}').join(d&&d[key]!=null?d[key]:'');
   commT=now;commLine={t,age:0};if(G.vs&&G.vs.seat===0&&typeof oEv==='function')oEv({k:'c',t});
