@@ -193,6 +193,9 @@ const GAMES=[
   {id:'slfo',name:'Stadt Land Fluss Online',url:'games/slfo/',
    text:'Mit Freunden auf ihren eigenen Handys: Raum aufmachen, Link schicken, gemeinsam spielen und auswerten.',
    tags:['🌐 Online','Bis 8 Spieler','Wörter'],color:'#ff4f8b',cyber:'#0b0d10',art:'slfo',added:'2026-12-15'},
+  {id:'golf',name:'Neon-Minigolf',url:'games/golf/',
+   text:'Zurückziehen, loslassen, einlochen! 36 Löcher in 6 Welten von der Sommerwiese über Piratenbucht, Gletscher und Vulkan bis ins Weltall. Platzrunde mit Bestenliste und 10 Bälle zum Freischalten.',
+   tags:['Sport','36 Löcher','Zu zweit'],color:'#43b649',cyber:'#0b0d10',art:'golf',added:'2026-12-17'},
   {id:'flip',name:'Flaschen-Flip',url:'games/flip/',
    text:'Wisch die Flasche hoch, lass sie drehen und lande aufrecht auf dem nächsten Brett. 40 Level in 5 Welten bis zu den Neon-Dächern, Endlos-Turm und 10 Flaschen zum Freischalten.',
    tags:['Geschick','40 Level','Zu zweit'],color:'#ff9a1a',cyber:'#0b0d10',art:'flip',added:'2026-12-17'},
@@ -299,6 +302,17 @@ function card(x,y,r,inner,cy){
 }
 const GRID='<path d="M0 40h320M0 80h320M0 120h320M0 160h320M40 0v200M80 0v200M120 0v200M160 0v200M200 0v200M240 0v200M280 0v200" stroke="#ffffff0d"/>';
 const ART={
+  golf(cy){
+    const bg=cy?'<rect width="320" height="200" fill="#050607"/>'+GRID:'<rect width="320" height="200" fill="#7ccf5a"/><path d="M0 0h22v200H0zM44 0h22v200H44zM88 0h22v200H88zM132 0h22v200h-22zM176 0h22v200h-22zM220 0h22v200h-22zM264 0h22v200h-22zM308 0h22v200h-22z" fill="#6abf4b"/><circle cx="292" cy="36" r="22" fill="#2f8f3a"/><circle cx="286" cy="30" r="13" fill="#3fae48"/><circle cx="26" cy="170" r="18" fill="#2f8f3a"/>';
+    const fw='M40 150Q40 120 70 120H180V60Q180 34 206 34H262Q288 34 288 60V148Q288 176 260 176H70Q40 176 40 150Z';
+    const fair=cy?`<path d="${fw}" fill="#0b0d10" stroke="#39ff88" stroke-width="3"/>`:`<path d="${fw}" fill="none" stroke="#7a4a26" stroke-width="16" stroke-linejoin="round"/><path d="${fw}" fill="none" stroke="#a86a3a" stroke-width="10" stroke-linejoin="round"/><path d="${fw}" fill="#43b649"/><path d="M48 128h232v12H48zM48 152h232v12H48zM186 56h96v12h-96zM186 80h96v12h-96zM186 104h96v12h-96z" fill="#3aa641"/>`;
+    const water=cy?'<rect x="196" y="126" width="40" height="26" fill="#04202c" stroke="#00f0ff" stroke-width="2"/>':'<rect x="196" y="126" width="40" height="26" rx="6" fill="#2bb3e8"/><path d="M202 136q5-4 10 0t10 0t10 0" stroke="#fff" stroke-width="2" fill="none"/>';
+    const mill=`<g transform="translate(234 92) rotate(-25)"><rect x="-26" y="-4" width="52" height="8" rx="4" fill="${cy?'#39ff88':'#f4efe3'}"/><rect x="-26" y="-1.5" width="52" height="3" fill="${cy?'#0b0d10':'#c8392f'}"/></g><circle cx="234" cy="92" r="6" fill="${cy?'#0b0d10':'#7a4a26'}" stroke="${cy?'#39ff88':'none'}" stroke-width="2"/>`;
+    const cup=`<circle cx="258" cy="54" r="8" fill="${cy?'#000':'#1a2a1a'}" stroke="${cy?'#39ff88':'#fff'}" stroke-width="2"/><path d="M259 52V16" stroke="${cy?'#e8ecef':'#f4efe3'}" stroke-width="3"/><path d="M259 16q10 3 22 1v14q-12 2-22-1z" fill="${cy?'#ff2bd6':'#ff4f8b'}"/>`;
+    const path_=`<path d="M70 150Q150 146 206 150Q262 152 262 110Q262 78 258 60" fill="none" stroke="${cy?'#00f0ff':'#fff'}" stroke-width="3" stroke-dasharray="1 8" stroke-linecap="round"/>`;
+    const ball=`<circle cx="70" cy="150" r="8" fill="#fff" stroke="${cy?'#00f0ff':'#14204a'}" stroke-width="1.5"/><circle cx="67" cy="147" r="2.5" fill="#fff"/>`;
+    return `<svg viewBox="0 0 320 200" role="img" aria-label="Minigolf-Bahn um die Ecke mit Wasser, Windmühle, Ball und Fahne">${bg}${fair}${water}${mill}${path_}${cup}${ball}<text x="16" y="30" font-family="${cy?'Orbitron,sans-serif':'Baloo 2,sans-serif'}" font-weight="900" font-size="${cy?17:22}" fill="${cy?'#39ff88':'#14204a'}">${cy?'PUTT!':'Putt!'}</text></svg>`;
+  },
   flip(cy){
     const bg=cy?'<rect width="320" height="200" fill="#050607"/>'+GRID:'<defs><linearGradient id="flB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9c7"/><stop offset="1" stop-color="#ffd59a"/></linearGradient></defs><rect width="320" height="200" fill="url(#flB)"/><path d="M20 0v200M66 0v200M112 0v200M158 0v200M204 0v200M250 0v200M296 0v200" stroke="#ffffff66" stroke-width="18"/>';
     const sh=(x,y,w,c,d)=>cy?`<path d="M${x+5} ${y}H${x+w}V${y+11}L${x+w-5} ${y+16}H${x}V${y+5}Z" fill="#0b0d10" stroke="${c}" stroke-width="2.5"/>`:`<rect x="${x}" y="${y+3}" width="${w}" height="14" rx="5" fill="${d}"/><rect x="${x}" y="${y}" width="${w}" height="12" rx="5" fill="${c}"/><path d="M${x+10} ${y+16}v14l14-14ZM${x+w-10} ${y+16}v14l-14-14Z" fill="${d}"/>`;
