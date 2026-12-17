@@ -425,7 +425,7 @@ function newGame(){$('winDlg').classList.remove('show');$('hand').classList.remo
 /* ===== Flaschen-Flip: Physik (läuft auch in Node für den Level-Prüfer) =====
    Welt: x 0..400, y nach unten, Plattformen {x0,x1,y(top),h}. Flasche: Schwerpunkt (x,y), Winkel a (0 = aufrecht, + = im Uhrzeigersinn).
    Zustände: stand, fly, rock (wackelt auf Boden- oder Deckel-Kante), crash (fällt/prallt ab), down (liegt) */
-const FW=400,FB={hc:24,I:430};let FW0=9,FBRAKE=11,FABS=[.5,.45,.25];
+const FW=400,FB={hc:24,I:430};let FW0=14,FBRAKE=45,FLOCKW=21,FABS=[.5,.45,.25],FROCK=[.6,.45,40];
 /* Kontaktpunkte lokal (u rechts, v nach oben, Ursprung = Schwerpunkt): Boden, Schulter, Deckel */
 const FPTS=[[-12,-24,'b'],[12,-24,'b'],[-12,-2,'s'],[12,-2,'s'],[-11,12,'s'],[11,12,'s'],[-6,40,'c'],[6,40,'c']];
 const fwrap=a=>{a%=2*Math.PI;if(a>Math.PI)a-=2*Math.PI;if(a<-Math.PI)a+=2*Math.PI;return a};
@@ -439,7 +439,7 @@ function platUpd(p,t){const [x,y]=platAt(p,t);p.dx=x-(p.cx??x);p.dy=y-(p.y??y);p
 function windAt(S,x,y){let ax=0;for(const z of S.wind||[])if(y>z.y0&&y<z.y1)ax+=z.ax*(z.gust?(.35+.65*Math.max(0,Math.sin(S.t*z.gust+z.ph))):1);return ax}
 function fnew(x,y){return {x,y,a:0,vx:0,vy:0,w:0,st:'stand',on:null,ft:0,spin:0,t:0,pu:0,pv:0,pox:0,flat:0,maxd:0,land:null}}
 function fstand(b,p){b.st='stand';b.on=p;b.a=0;b.w=b.vx=b.vy=0;b.y=p.y-FB.hc;b.oy=-FB.hc;b.pox=b.x-p.x0;b.cap=false}
-function flaunch(b,vx,vy,kw){b.st='fly';b.vx=vx;b.vy=vy;const sp=Math.hypot(vx,vy);b.w=(vx>=-1?1:-1)*(FW0+kw*sp);b.ft=0;b.spin=0;b.t=0;b.from=b.on;b.on=null;b.maxd=0;b.land=null}
+function flaunch(b,vx,vy,kw){b.st='fly';b.vx=vx;b.vy=vy;const sp=Math.hypot(vx,vy);b.w=(vx>=-1?1:-1)*(FW0+kw*sp);b.ft=0;b.spin=0;b.t=0;b.inZ=0;b.from=b.on;b.on=null;b.maxd=0;b.land=null}
 function fcrash(b){if(b.st!=='crash'){b.st='crash';b.t=0}}
 /* ein Teilschritt h; gibt Ereignis zurück: 'land' (berührt), 'stand' (steht), 'fall' (Fehlversuch-Anfang), 'side', 'bump' */
 function fstep(S,b,h){
@@ -451,7 +451,9 @@ function fstep(S,b,h){
   const px=b.x,py=b.y,pa=b.a;
   b.vx+=windAt(S,b.x,b.y)*h;b.vy+=S.g*h;
   b.x+=b.vx*h;b.y+=b.vy*h;b.a+=b.w*h;
-  if(b.st==='fly'){b.ft+=h;b.spin+=b.w*h;let k=S.damp;if(Math.abs(b.spin)>2.6)k+=FBRAKE*Math.exp(-((fwrap(b.a)/.45)**2));b.w*=Math.exp(-k*h)}
+  if(b.st==='fly'){b.ft+=h;b.spin+=b.w*h;let k=S.damp;const dz=fwrap(b.a);
+    if(Math.abs(b.spin)>2.6&&Math.abs(dz)<.95){if(!b.inZ){b.inZ=1;b.brk=Math.abs(b.w)<FLOCKW}if(b.brk)k+=FBRAKE*Math.exp(-((dz/.45)**2))}else b.inZ=0;
+    b.w*=Math.exp(-k*h)}
   let ev;
   // Wände links/rechts
   let mn=1e9,mx=-1e9;for(const q of FPTS){const w=fpt(b.x,b.y,b.a,q[0],q[1]);if(w[0]<mn)mn=w[0];if(w[0]>mx)mx=w[0]}
@@ -482,13 +484,13 @@ function rockStep(S,b,h){
   const p=b.on;if(p.gone){fcrash(b);b.vy=0;b.vx=0;return 'fall'}
   const pvx=p.x0+b.pox,pvy=p.y,u=b.pu,v=b.pv,R2=u*u+v*v;
   let c=Math.cos(b.a),s=Math.sin(b.a);let rx=-(u*c+v*s);
-  b.w+=S.g*rx/(FB.I+R2)*h;b.w*=Math.exp(-1.2*h);b.a+=b.w*h;
+  b.w+=S.g*rx/(FB.I+R2)*h;{const dd=fwrap(b.a-b.flat);if(b.flat===0&&Math.abs(dd)<.6)b.w-=FROCK[2]*dd*h}b.w*=Math.exp(-FROCK[0]*h);b.a+=b.w*h;
   const d=fwrap(b.a-b.flat),want=(b.flat===0?1:-1)*Math.sign(u);
   if(Math.abs(d)>b.maxd)b.maxd=Math.abs(d);
   let ev;
   if(d*want<0){ // andere Kante setzt auf
     const ox=fpt(0,0,b.flat,-u,v)[0]-fpt(0,0,b.flat,u,v)[0]+pvx; // Position der anderen Kante bei flach
-    if(ox>=p.x0-1&&ox<=p.x1+1){b.pu=-u;b.pox=ox-p.x0;b.w*=.3;ev='tick';
+    if(ox>=p.x0-1&&ox<=p.x1+1){b.pu=-u;b.pox=ox-p.x0;b.w*=FROCK[1];ev='tick';
       if(Math.abs(b.w)<.35){b.a=b.flat;b.w=0;placeFlat(b,p);b.st='stand';b.cap=b.flat!==0;return 'stand'}}
   }
   c=Math.cos(b.a);s=Math.sin(b.a);const uu=b.pu,pvx2=p.x0+b.pox;
@@ -502,7 +504,7 @@ function rockStep(S,b,h){
 function placeFlat(b,p){const c=Math.cos(b.a),s=Math.sin(b.a),u=b.pu,v=b.pv,pvx=p.x0+b.pox;b.x=pvx-(u*c+v*s);b.y=p.y-(u*s-v*c);b.pox=b.x-p.x0;b.oy=b.y-p.y;b.tipped=0}
 /* ===== Flaschen-Flip: Welten, Flaschen, Turm-Generator ===== */
 /* Welt- und Flaschen-IDs nie umbenennen (Spielstände!), neue nur hinten anfügen */
-const FG=1600,FDAMP=.4,FKW=.006,FVMAX=1250;
+let FG=1600,FDAMP=.4,FKW=.008,FVMAX=1250;
 const WORLDS=[
  {id:'zimmer',name:'Kinderzimmer',emo:'🛏️',txt:'Regale an der Wand. Flip die Flasche von Brett zu Brett nach oben!',g:1,
   f:{},d:[.02,.42],
@@ -584,7 +586,7 @@ let prog=G.load('prog',{}),selW=G.load('sel',{}),selB=G.load('bottle',{});
 /* prog = {Name:{'zimmer:1':Sterne}}, sel = {Name:{w,l,m}} (m: 'lv' Level | 'end' Endlos) */
 let S=null,b=null,plats=[],ck=0,st='menu',paused=false,failing=false,failT=0,cam=0,camT=0,VW=FW,VH=700,k=1,dpr=1,lastT=0,acc=0;
 let mode='lv',wi=0,li=0,fails=0,hearts=3,score=0,lands=0,tStart=0,tricks=[],aim=null,parts=[],pops=[],shake=0,squash=0,slosh=0,sloshV=0,rng=null,genN=0,themeA=0,themeW=0,themeFrom=0;
-let P=[],cur=0,again=false,curBottle=BOTTLES[0],sparkT=0,doneInfo=null;
+let wob=null,P=[],cur=0,again=false,curBottle=BOTTLES[0],sparkT=0,doneInfo=null;
 const me=()=>G.name(cur);
 const lvKey=(w,l)=>WORLDS[w].id+':'+(l+1);
 const starsOf=(n,w,l)=>((prog[n]||{})[lvKey(w,l)]||0);
@@ -631,10 +633,10 @@ function beginRun(){
 function onStand(){
   if(failing)return;
   const j=plats.indexOf(b.on),flips=Math.round(Math.abs(b.spin)/(2*Math.PI)*2)/2;
-  G.beep(330,.06,'triangle',.1);G.vibe(18);splash(b.x,b.on.y,b.cap?8:14);squash=.18;
+  G.beep(330,.06,'triangle',.1);G.vibe(18);splash(b.x,b.on.y,b.cap?8:14);squash=.18;wob={A:Math.min(.2,.05+(b.imp||400)/4500)*(Math.random()<.5?-1:1),t:0};
   if(j<=ck){if(j<ck){ck=j;camT=camFor()}return}
   const tr=[];let bonus=0;
-  if(b.cap){tr.push(T_('KOPFSTAND!'));bonus+=3}
+  if(b.cap){tr.push(T_('KOPFSTAND!'));bonus+=3;wob=null}
   else if(flips>=2){tr.push(flips>=3?T_('DREIFACH-FLIP!'):T_('DOPPEL-FLIP!'));bonus+=flips>=3?2:1}
   if(b.maxd<.045){tr.push(T_('PERFEKT!'));bonus+=1}
   const gain=j-ck;ck=Math.max(ck,j);camT=camFor();
@@ -706,7 +708,7 @@ function loop(t){
   }
   if(!paused){
     cam+=(camT-cam)*Math.min(1,dt*(b&&b.st==='fly'?5:3.2));
-    if(shake>0)shake-=dt;if(squash>0)squash-=dt;sparkT+=dt;if(themeA<1)themeA=Math.min(1,themeA+dt*.8);
+    if(shake>0)shake-=dt;if(squash>0)squash-=dt;if(wob){wob.t+=dt;if(wob.t>1.6||!b||b.st!=='stand')wob=null;else if(Math.abs(Math.sin(wob.t*13))>.995&&wob.t<1)G.beep(380,.02,'triangle',.03)}sparkT+=dt;if(themeA<1)themeA=Math.min(1,themeA+dt*.8);
     for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=900*dt;p.l-=dt}parts=parts.filter(p=>p.l>0);
     for(const p of pops){p.y-=26*dt;p.t-=dt}pops=pops.filter(p=>p.t>0);
     for(const p of plats)if(p.gone){p.dv=(p.dv||0)+1400*dt;p.drop+=p.dv*dt}
@@ -870,8 +872,9 @@ function drawWind(){
 }
 /* Flasche */
 function bottlePath(sport){ctx.beginPath();ctx.moveTo(-12,19);ctx.lineTo(-12,-6);ctx.quadraticCurveTo(-12,-14,-5.5,-20);ctx.lineTo(-5.5,-31);ctx.lineTo(5.5,-31);ctx.lineTo(5.5,-20);ctx.quadraticCurveTo(12,-14,12,-6);ctx.lineTo(12,19);ctx.quadraticCurveTo(12,24,7,24);ctx.lineTo(-7,24);ctx.quadraticCurveTo(-12,24,-12,19);ctx.closePath()}
-function drawBottle(x,y,a,bt,alpha,sc){
+function drawBottle(x,y,a,bt,alpha,sc,wa){
   const cy=cyb();ctx.save();ctx.globalAlpha=alpha??1;ctx.translate(x,y);ctx.rotate(a);
+  if(wa){const px=wa>0?12:-12;ctx.translate(px,24);ctx.rotate(wa);ctx.translate(-px,-24)}
   let sx=1,sy=1;if(sc){sx=1+sc*.6;sy=1-sc}ctx.translate(0,24);ctx.scale(sx,sy);ctx.translate(0,-24);
   // Schatten-Glow
   if(bt.glow||cy){ctx.shadowColor=bt.glow||'#00f0ff';ctx.shadowBlur=cy?14:18}
@@ -922,7 +925,7 @@ function draw(){
   const fl=plats[0].by+60;if(fl<cam+VH){ctx.fillStyle=cy?'#0b0d10':pal(plats[0].wi).plank2;ctx.fillRect(0,fl,FW,400);if(cy){nline(pal(plats[0].wi).plank,2);ctx.beginPath();ctx.moveTo(0,fl);ctx.lineTo(FW,fl);ctx.stroke();ctx.shadowBlur=0}}
   drawWind();
   for(const p of plats){if(p.y==null)continue;if(p.y+(p.drop||0)>cam+VH+80||p.y<cam-120)continue;drawPlat(p)}
-  if(b){const failA=failing&&failT>.8?Math.max(0,1-(failT-.8)/.35):1;drawBottle(b.x,b.y,b.a,curBottle,failA,squash>0?Math.sin(squash/.18*Math.PI)*.12:0)}
+  if(b){const failA=failing&&failT>.8?Math.max(0,1-(failT-.8)/.35):1;let wa=0;if(wob)wa=wob.A*Math.exp(-wob.t*2.6)*Math.sin(wob.t*13);drawBottle(b.x,b.y,b.a,curBottle,failA,squash>0?Math.sin(squash/.18*Math.PI)*.12:0,wa)}
   if(aim&&canAim())drawAim();
   for(const p of parts){ctx.globalAlpha=Math.min(1,p.l*2);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,2.6,0,7);ctx.fill()}ctx.globalAlpha=1;
   ctx.textAlign='center';
