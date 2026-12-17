@@ -425,7 +425,7 @@ function newGame(){$('winDlg').classList.remove('show');$('hand').classList.remo
 /* ===== Flaschen-Flip: Physik (läuft auch in Node für den Level-Prüfer) =====
    Welt: x 0..400, y nach unten, Plattformen {x0,x1,y(top),h}. Flasche: Schwerpunkt (x,y), Winkel a (0 = aufrecht, + = im Uhrzeigersinn).
    Zustände: stand, fly, rock (wackelt auf Boden- oder Deckel-Kante), crash (fällt/prallt ab), down (liegt) */
-const FW=400,FB={hc:24,I:430};let FW0=14,FBRAKE=45,FLOCKW=21,FABS=[.5,.45,.25],FROCK=[.6,.45,40];
+const FW=400,FB={hc:24,I:430};let FW0=14,FBRAKE=23,FLOCKW=21,FABS=[.5,.45,.25],FROCK=[.6,.45,40];
 /* Kontaktpunkte lokal (u rechts, v nach oben, Ursprung = Schwerpunkt): Boden, Schulter, Deckel */
 const FPTS=[[-12,-24,'b'],[12,-24,'b'],[-12,-2,'s'],[12,-2,'s'],[-11,12,'s'],[11,12,'s'],[-6,40,'c'],[6,40,'c']];
 const fwrap=a=>{a%=2*Math.PI;if(a>Math.PI)a-=2*Math.PI;if(a<-Math.PI)a+=2*Math.PI;return a};
@@ -597,7 +597,7 @@ const lOpen=(n,w,l)=>wOpen(n,w)&&(l===0||starsOf(n,w,l-1)>0);
 const bOk=(n,bt)=>bt.rec?endBest(n)>=bt.rec:totalStars(n)>=bt.need;
 function getSel(n){const s=Object.assign({w:0,l:0,m:'lv'},selW[n]||{});if(!wOpen(n,s.w))s.w=0;if(!lOpen(n,s.w,s.l))s.l=0;return s}
 function bottleOf(n){const x=BOTTLES.find(q=>q.id===selB[n]);return x&&bOk(n,x)?x:BOTTLES[0]}
-const SEEDS=[[13,20,27,34,41,48,55,62],[113,120,127,134,141,148,155,162],[213,220,227,234,241,248,255,262],[313,320,327,334,341,348,355,362],[413,420,427,434,441,448,455,462]];
+const SEEDS=[[13,20,27,1034,41,48,55,62],[113,120,127,134,141,148,155,162],[213,220,227,234,241,248,255,262],[313,320,327,334,341,348,355,362],[413,420,427,434,441,448,455,462]];
 
 /* ---------- Turm laden ---------- */
 function mkPlat(p,w){const q=Object.assign({},p);q.wi=w;q.cx=undefined;q.y=undefined;q.gone=false;q.drop=0;q.crT=0;return q}
