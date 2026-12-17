@@ -172,18 +172,29 @@ html.cyber .tcard b{font-family:Orbitron,sans-serif;font-size:11px;text-transfor
 html.cyber .bchip{border-radius:0}
 html.cyber .ob .go{border-radius:0;box-shadow:0 0 18px #39ff8866;font-family:Orbitron,sans-serif;font-size:16px}
 html.cyber .ov{background:rgba(0,0,0,.5)}
-/* Querformat-Vollbild: Tisch in der Mitte, große Flipper-Tasten links und rechts */
-body.lfull .wr{position:fixed;inset:0;display:block;max-width:none}
-body.lfull .board{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);height:100%;width:auto;min-width:0;aspect-ratio:400/770;border-radius:0;box-shadow:none}
-body.lfull .pads{position:fixed;inset:0;width:auto;pointer-events:none;justify-content:space-between;align-items:stretch;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 10px max(10px,env(safe-area-inset-left))}
-body.lfull .pad{flex:0 0 calc(50vw - 50vh * .5195 - 24px);flex-direction:column;min-height:0;font-size:17px}
-body.lfull #padL{margin-bottom:50px}
+/* Hochformat-Vollbild beim Spielen (Seb 2026-12-17) */
+.pz{display:none;position:absolute;top:8px;right:8px;z-index:3;width:44px;height:44px;min-height:0;padding:0;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font-size:18px;line-height:1}
+body.pfull .pz{display:grid;place-items:center}
+body.pfull header{display:none}
+body.pfull main{padding:max(4px,env(safe-area-inset-top)) max(4px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));justify-content:center}
+body.pfull .wr{gap:6px;height:100%;justify-content:center}
+body.pfull .board{width:min(100%,600px,calc((100svh - 82px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .5195));min-width:0;border-radius:16px;box-shadow:0 0 0 3px #ffcc1f}
+body.pfull .pads{width:min(100%,600px)}
+body.pfull .pad{min-height:64px}
+.pmenu .row{gap:6px}
+html.cyber .pz{border-radius:0;background:rgba(0,0,0,.6);box-shadow:inset 0 0 0 1px #00f0ff88}
+html.cyber body.pfull .board{border-radius:0;box-shadow:0 0 0 2px var(--sun)}
+.rot{display:none}
+@media (orientation:landscape) and (max-height:560px){body.pfull .rot{position:fixed;inset:0;z-index:45;display:grid;place-items:center;background:var(--bg);color:#fff;text-align:center;font-size:44px}
+ .rot b{display:block;font-size:24px;margin-top:6px}.rot small{display:block;font-size:15px;opacity:.85}}
 #padR.shoot{font-size:16px;white-space:nowrap}
 #padR.shoot span{display:none}
 #padR.shoot b::before{content:'🚀 '}
 html.cyber .top h1{font-size:clamp(15px,4.5vw,34px)}
 .brow>span{flex-basis:100%;font-size:13px;opacity:.8;margin-bottom:-2px}
 html.cyber .tcard b{font-size:10px;letter-spacing:0;overflow-wrap:anywhere}
+.pz i{display:block;width:14px;height:16px;border-left:5px solid currentColor;border-right:5px solid currentColor}
+html.cyber #padR.shoot{font-size:12px;letter-spacing:0}
 
 </style>
 </head>
@@ -211,12 +222,14 @@ html.cyber .tcard b{font-size:10px;letter-spacing:0;overflow-wrap:anywhere}
   <div class="board" id="brd">
     <canvas id="cv" aria-label="Flipper-Tisch: links und rechts tippen bewegt die Flipper, rechts halten spannt den Abschuss"></canvas>
     <div class="ov" id="ov"></div>
+    <button class="pz" id="pzBtn" aria-label="Pause" title="Pause"><i></i></button>
   </div>
   <div class="pads" id="pads">
     <div class="pad" id="padL" aria-hidden="true"><span>◀</span><b>Links</b></div>
     <div class="pad" id="padR" aria-hidden="true"><b id="padRt">Rechts</b><span>▶</span></div>
   </div>
 </div>
+<div class="rot" aria-hidden="true"><div>📱↻<b>Bitte hochkant halten</b><small>Flipper spielt man im Hochformat.</small></div></div>
 <div class="dlg" id="helpDlg"><div class="box help" role="dialog" aria-labelledby="helpT">
   <div data-hl="de"><h2 id="helpT">❓ So geht's: Neon-Flipper</h2><p class="hgoal">🎯 Halte die Kugel im Spiel und sammle so viele Punkte wie möglich. Du hast 3 Kugeln.</p>
    <h3>Steuerung</h3><ul><li><b>Rechts halten</b> spannt den Abschuss, <b>loslassen</b> schießt die Kugel hoch.</li><li><b>Linke Hälfte</b> antippen = linker Flipper, <b>rechte Hälfte</b> = rechter Flipper. Beide gleichzeitig geht auch.</li><li>Tastatur: ← und → (oder A und L), Leertaste = Abschuss.</li></ul>
@@ -270,7 +283,7 @@ html.cyber .tcard b{font-size:10px;letter-spacing:0;overflow-wrap:anywhere}
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CFG={key:'pin',lfull:true,lb:'high',solo:true,always:true,
+const CFG={key:'pin',lb:'high',solo:true,always:true,
  fmt:(s)=>s.toLocaleString((window.I18N&&I18N.lang)==='en'?'en-US':'de-DE'),
  lbSub:()=>window.__pinSub?window.__pinSub():'',lbSubName:()=>window.__pinSubName?window.__pinSubName():'',
  lbNote:'Punkte in einem Spiel mit 3 Kugeln, je Tisch.',
@@ -633,7 +646,7 @@ function afterBonus(){
   const n=P.length;let nx=(cur+1)%n;
   if(P.every(q=>q.ball>BALLS_N)){gameOver();return}
   if(P[nx].ball>BALLS_N)nx=cur;
-  if(n>1&&nx!==cur){cur=nx;G.setTurn(cur);st='wait';G.play(false);G.handOver(cur,()=>{G.play(true);newBall()},T_('{} ist dran!').replace('{}',me()),T_('Kugel {} von {}').replace('{}',P[cur].ball).replace('{}',BALLS_N)+' · '+nf(P[cur].score)+' '+T_('Punkte').toLowerCase());return}
+  if(n>1&&nx!==cur){cur=nx;G.setTurn(cur);st='wait';pf(false);G.handOver(cur,()=>{pf(true);newBall()},T_('{} ist dran!').replace('{}',me()),T_('Kugel {} von {}').replace('{}',P[cur].ball).replace('{}',BALLS_N)+' · '+nf(P[cur].score)+' '+T_('Punkte').toLowerCase());return}
   newBall();
 }
 function newBall(){
@@ -647,7 +660,7 @@ function add(v,x,y,quiet){v=Math.round(v);if(!P[cur])return;P[cur].score+=v;if(!
 function arp(fs,d){fs.forEach((f,i)=>setTimeout(()=>G.beep(f,.1,'triangle',.06),i*(d||.07)*1000))}
 let flashT=0,padL_=null;function flashAll(){flashT=.6}
 function gameOver(){
-  st='over';G.play(false);again=true;
+  st='over';pf(false);again=true;
   const n=P.length,names=P.map((p,i)=>G.name(i));let newT=[],newB=[];
   P.forEach((p,i)=>{const nm=names[i];prog[nm]=prog[nm]||{};const before=TABLES.map((t,k)=>unlocked(nm,k)),bb=BALLS.map(b=>ballOk(nm,b));
     if(p.score>(prog[nm][T.id]||0))prog[nm][T.id]=p.score;total[nm]=(total[nm]||0)+p.score;
@@ -676,7 +689,7 @@ function press(side,on){
 const ptrs=new Map();
 function sideOf(e){const r=$('brd').getBoundingClientRect();return e.clientX<r.left+r.width/2?'L':'R'}
 const stage=$('stage');
-stage.addEventListener('pointerdown',e=>{if(e.target.closest('.ov.show,.dlg,#lfBtn,a,select'))return;if(st!=='play')return;e.preventDefault();const s=sideOf(e);ptrs.set(e.pointerId,s);try{stage.setPointerCapture(e.pointerId)}catch(_){}upd()});
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('.ov.show,.dlg,#lfBtn,a,select'))return;if(st!=='play'||paused)return;e.preventDefault();const s=sideOf(e);ptrs.set(e.pointerId,s);try{stage.setPointerCapture(e.pointerId)}catch(_){}upd()});
 const pend=e=>{if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);upd()};
 stage.addEventListener('pointerup',pend);stage.addEventListener('pointercancel',pend);
 stage.addEventListener('contextmenu',e=>e.preventDefault());
@@ -684,7 +697,7 @@ function upd(){const l=keys.L||[...ptrs.values()].includes('L'),r=keys.R||[...pt
   if(l!==fl[0].on)press('L',l);if(r!==(fl[1].on||plOn))press('R',r);
   $('padL').classList.toggle('on',l);$('padR').classList.toggle('on',r)}
 const KL=['ArrowLeft','KeyA','ShiftLeft','KeyZ'],KR=['ArrowRight','KeyL','ShiftRight','KeyM','Slash'],KP=['Space','ArrowDown','Enter'];
-addEventListener('keydown',e=>{if(document.querySelector('.dlg.show,.hand.show'))return;if(st!=='play')return;const c=e.code;
+addEventListener('keydown',e=>{if(document.querySelector('.dlg.show,.hand.show'))return;if(st!=='play'||paused)return;const c=e.code;
   if(KL.includes(c)){keys.L=true;e.preventDefault();upd()}else if(KR.includes(c)||KP.includes(c)){keys.R=true;e.preventDefault();upd()}});
 addEventListener('keyup',e=>{const c=e.code;if(KL.includes(c)){keys.L=false;upd()}else if(KR.includes(c)||KP.includes(c)){keys.R=false;upd()}});
 addEventListener('blur',()=>{keys.L=keys.R=false;ptrs.clear();upd()});
@@ -779,7 +792,7 @@ function dmdDraw(x){
   else if(st==='menu'||!p){x.font='900 24px Orbitron,sans-serif';x.fillText('NEON-FLIPPER',W/2,24);x.font='700 12px Orbitron,sans-serif';x.fillText(T.emo+' '+T_(T.name).toUpperCase(),W/2,46)}
   else{x.font='900 30px Orbitron,sans-serif';x.fillText(nf(p.score),W/2,26);x.font='700 11px Orbitron,sans-serif';
     x.textAlign='left';x.fillText(T_('KUGEL')+' '+Math.min(p.ball,BALLS_N)+'/'+BALLS_N+(p.extra?' +'+p.extra:''),10,50);
-    x.textAlign='right';x.fillText((mball?'MULTIBALL  ':'')+mult+'×',W-10,50);
+    x.textAlign='right';x.fillText((mball?'MULTIBALL  ':'')+mult+'×',W-62,50);
     x.textAlign='center';if(P.length>1){const o=P[1-cur];x.fillText(G.name(1-cur).toUpperCase().slice(0,8)+' '+nf(o.score),W/2,50)}
     else if(saveT>0&&Math.floor(tm*4)%2)x.fillText('BALL SAVE',W/2,50)}
   x.restore();
@@ -857,6 +870,7 @@ function draw(){
 }
 function loop(t){
   const dt=Math.min(.033,(t-(lastT||t))/1000);lastT=t;
+  if(paused){draw();requestAnimationFrame(loop);return}
   if(st==='play'){if(plOn&&balls.some(b=>b.pl&&b.auto<=0)){plC=Math.min(1,plC+dt/0.9);if(Math.random()<.2)G.beep(200+plC*400,.03,'sine',.02)}tick(dt)}
   if(st==='bonus'){bonusT+=dt;if(bonusT>1.3&&!bonusInfo.shown){bonusInfo.shown=1;msg(T_('BONUS {}').replace('{}',nf(bonusInfo.tot)),bonusInfo.mult>1?nf(bonusInfo.base)+' × '+bonusInfo.mult:'',1.4);G.beep(660,.1,'triangle',.06)}if(bonusT>2.8)afterBonus()}
   if(dmd.t>0)dmd.t-=dt;if(shake>0)shake-=dt;if(flashT>0)flashT-=dt;
@@ -866,9 +880,25 @@ function loop(t){
   draw();requestAnimationFrame(loop);
 }
 
+/* ---------- Hochformat-Vollbild beim Spielen (Seb 2026-12-17: Kopfzeile weg, Tisch nutzt den ganzen Bildschirm) ---------- */
+let paused=false;
+function pf(v){document.body.classList.toggle('pfull',!!v);stc=null;dispatchEvent(new Event('resize'))}
+function pause(on){
+  if(on===paused)return;if(on&&!(st==='play'||st==='bonus'))return;paused=on;fl.forEach(f=>f.on=false);plOn=false;ptrs.clear();keys.L=keys.R=false;
+  if(on){G.beep(400,.08,'triangle');$('ov').innerHTML=`<div class="ob pmenu"><b class="mt">⏸ ${T_('Pause')}</b><small class="md">${esc(T.emo+' '+T_(T.name))} · ${nf(P[cur]?P[cur].score:0)} ${T_('Punkte')}</small>
+    <button class="go" id="pzGo">▶ ${T_('Weiterspielen')}</button><div class="row" style="justify-content:center"><button class="chip" id="pzSet">⚙️ ${T_('Einstellungen')}</button><button class="chip" id="pzLb">🏅 ${T_('Bestenliste')}</button><button class="chip" id="pzHelp">❓</button></div><button class="chip" id="pzEnd">✕ ${T_('Spiel beenden')}</button></div>`;
+    $('ov').classList.add('show');
+    $('pzGo').onclick=()=>pause(false);$('pzEnd').onclick=()=>{paused=false;pf(false);menu()};
+    $('pzSet').onclick=()=>$('setBtn').click();$('pzLb').onclick=()=>$('lbBtn').click();$('pzHelp').onclick=()=>$('helpBtn').click();}
+  else{$('ov').classList.remove('show');lastT=0;G.beep(600,.06,'triangle')}
+}
+$('pzBtn').addEventListener('pointerdown',e=>e.stopPropagation());
+$('pzBtn').onclick=e=>{e.stopPropagation();pause(true)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(true)});
+addEventListener('keydown',e=>{if((e.key==='p'||e.key==='Escape')&&!document.querySelector('.dlg.show')){if(paused)pause(false);else pause(true)}});
 /* ---------- Menü ---------- */
 function menu(){
-  st='menu';G.play(false);balls=[];P=[];fl.forEach(f=>f.on=false);
+  paused=false;st='menu';pf(false);balls=[];P=[];fl.forEach(f=>f.on=false);
   const n=G.name(0),ct=curTable(),cb=curBall(n);
   build(ct);
   const tb=TABLES.map((t,i)=>{const ok=unlocked(n,i),b=bestOn(n,t.id);
@@ -889,7 +919,7 @@ function menu(){
 function start(){
   $('ov').classList.remove('show');G.beep(523,.08,'triangle');G.beep(784,.12,'triangle');
   P=[];for(let i=0;i<G.players;i++)P.push({score:0,ball:1,extra:0});cur=0;G.setTurn(0);
-  build(curTable());G.play(true);newBall();
+  build(curTable());pf(true);newBall();
 }
 CFG.onLook=()=>{stc=null};CFG.onFull=()=>{stc=null};
 addEventListener('resize',()=>{stc=null});
