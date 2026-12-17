@@ -234,6 +234,9 @@ const GAMES=[
   {id:'slfo',name:'Stadt Land Fluss Online',url:'games/slfo/',
    text:'Mit Freunden auf ihren eigenen Handys: Raum aufmachen, Link schicken, gemeinsam spielen und auswerten.',
    tags:['🌐 Online','Bis 8 Spieler','Wörter'],color:'#ff4f8b',cyber:'#0b0d10',art:'slfo',added:'2026-12-15'},
+  {id:'spin',name:'Flaschendrehen',url:'games/spin/',
+   text:'Dreh die Flasche – auf wen sie zeigt, der muss eine verrückte Aufgabe machen! Über 160 Aufgaben von Schauspiel bis total absurd, Twists, eigene Ideen und Flaschen zum Freischalten.',
+   tags:['Party','2–12 Spieler','Verrückt'],color:'#ff4f8b',cyber:'#0b0d10',art:'spin',added:'2026-12-17'},
   {id:'bowl',name:'Neon-Bowling',url:'games/bowl/',
    text:'3D-Bowling mit Wisch-Wurf und Effet: Strike, Spare und echte Wertung. 30 Level auf 5 Bahnen von der Disco übers Piratenschiff bis ins Weltall, dazu 10 Kugeln zum Freischalten.',
    tags:['Sport','3D','30 Level','Zu zweit'],color:'#2f6df6',cyber:'#0b0d10',art:'bowl',added:'2026-12-17'},
@@ -356,6 +359,16 @@ function card(x,y,r,inner,cy){
 }
 const GRID='<path d="M0 40h320M0 80h320M0 120h320M0 160h320M40 0v200M80 0v200M120 0v200M160 0v200M200 0v200M240 0v200M280 0v200" stroke="#ffffff0d"/>';
 const ART={
+  spin(cy){
+    const bg=cy?'<rect width="320" height="200" fill="#050607"/>'+GRID:'<defs><radialGradient id="spB" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#ff7ab0"/><stop offset="1" stop-color="#c2185b"/></radialGradient></defs><rect width="320" height="200" fill="url(#spB)"/>';
+    const cs=cy?['#00f0ff','#ff2bd6','#39ff88','#ffe600']:['#ffcc1f','#2fd6a3','#2f6df6','#ff7a1a'];
+    const sec=[0,1,2,3].map(i=>{const a0=(i*90-45)*Math.PI/180,a1=(i*90+45)*Math.PI/180;return `<path d="M160 104L${160+70*Math.cos(a0)} ${104+70*Math.sin(a0)}A70 70 0 0 1 ${160+70*Math.cos(a1)} ${104+70*Math.sin(a1)}Z" fill="${cs[i]}" opacity="${cy?.18:.45}"/>`}).join('');
+    const tbl=`<circle cx="160" cy="108" r="76" fill="${cy?'#00f0ff22':'#0003'}"/><circle cx="160" cy="104" r="76" fill="${cy?'#0b0d10':'#c98a4b'}" ${cy?'stroke="#00f0ff" stroke-width="3"':''}/><circle cx="160" cy="104" r="70" fill="${cy?'#07090b':'#fff3d6'}"/>${sec}`;
+    const seat=(x,y,c,l)=>`<circle cx="${x}" cy="${y}" r="15" fill="${cy?'#0d0f12':c}" stroke="${cy?c:'#fff'}" stroke-width="3"/><text x="${x}" y="${y+6}" text-anchor="middle" font-family="${cy?'Orbitron,sans-serif':'Baloo 2,sans-serif'}" font-weight="800" font-size="16" fill="${cy?c:'#fff'}">${l}</text>`;
+    const bot=`<g transform="translate(160 104) rotate(-28)"><path d="M-48-13H6Q18-13 22-5H46V5H22Q18 13 6 13H-48Q-52 13-52 9V-9Q-52-13-48-13Z" fill="${cy?'#14161c':'#2e9e5b'}" stroke="${cy?'#00f0ff':'#14562f'}" stroke-width="2"/><rect x="-36" y="-13" width="28" height="26" fill="${cy?'#ff2bd6':'#f4e7c5'}"/><rect x="-36" y="-3" width="28" height="6" fill="${cy?'#00f0ff':'#c0392b'}"/><rect x="42" y="-6" width="8" height="12" fill="${cy?'#ff2bd6':'#ff4757'}"/><path d="M-44-8H4" stroke="#fff8" stroke-width="3" stroke-linecap="round"/></g>`;
+    const swish=`<path d="M232 60A90 70 0 0 1 238 150" fill="none" stroke="${cy?'#ff2bd6':'#fff'}" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round"/><path d="M231 156l10-4-2 11z" fill="${cy?'#ff2bd6':'#fff'}"/>`;
+    return `<svg viewBox="0 0 320 200" role="img" aria-label="Flasche dreht sich auf einem runden Tisch, vier Spieler sitzen drumherum">${bg}${tbl}${swish}${bot}${seat(160,20,cs[0],'D')}${seat(246,104,cs[1],'P')}${seat(160,188,cs[2],'M')}${seat(74,104,cs[3],'L')}<text x="16" y="36" font-family="${cy?'Orbitron,sans-serif':'Baloo 2,sans-serif'}" font-weight="900" font-size="${cy?15:20}" fill="${cy?'#00f0ff':'#fff'}" ${cy?'':'stroke="#14204a" stroke-width="1.2" paint-order="stroke"'}>Du bist</text><text x="16" y="58" font-family="${cy?'Orbitron,sans-serif':'Baloo 2,sans-serif'}" font-weight="900" font-size="${cy?15:20}" fill="${cy?'#00f0ff':'#ffcc1f'}" ${cy?'':'stroke="#14204a" stroke-width="1.2" paint-order="stroke"'}>dran! 🤪</text></svg>`;
+  },
   bowl(cy){
     const bg=cy?'<rect width="320" height="200" fill="#050607"/>'+GRID:'<defs><linearGradient id="bwB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22346e"/><stop offset="1" stop-color="#16224d"/></linearGradient><linearGradient id="bwL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d99c55"/><stop offset="1" stop-color="#f0c27e"/></linearGradient></defs><rect width="320" height="200" fill="url(#bwB)"/><path d="M0 60Q80 40 160 58T320 50" stroke="#ff4f8b" stroke-width="7" fill="none" opacity=".6"/><path d="M0 78Q90 60 170 76T320 70" stroke="#ffcc1f" stroke-width="7" fill="none" opacity=".6"/>';
     const lane=cy?'<path d="M134 84H186L250 200H70Z" fill="#0d1014"/><path d="M134 84L70 200M186 84L250 200" stroke="#00f0ff" stroke-width="3"/><path d="M160 84V200" stroke="#00f0ff33" stroke-width="1"/>':'<path d="M120 84H200L270 200H50Z" fill="#2a3140"/><path d="M134 84H186L250 200H70Z" fill="url(#bwL)"/><path d="M146 84L118 200M160 84V200M174 84L202 200" stroke="#8a5a2a33" stroke-width="2"/>';
