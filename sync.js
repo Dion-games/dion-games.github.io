@@ -37,7 +37,7 @@ const dec=k=>{try{return decodeURIComponent(k)}catch(e){return k}};
 function classOf(k){const p=pre(k),s=k.slice(p.length+1);
   if(s==='best'||s.startsWith('best-'))return LB[p]==='count'?'cnt':'best';
   if(s==='log')return'log';
-  if(s==='wins'||(p==='pin'&&s==='total')||(p==='strike'&&s==='goals')||(p==='footy'&&s==='goals')||(p==='kar'&&s==='stats'))return'cnt';
+  if(s==='wins'||(p==='pin'&&s==='total')||(p==='strike'&&s==='goals')||(p==='footy'&&s==='goals')||(p==='sball'&&(s==='goals'||s==='siege'))||(p==='kar'&&s==='stats'))return'cnt';
   if(s==='names'||s==='matelist')return'set';
   if(/^(prog|belt|arc|own|sol|v)$/.test(s))return'max';
   if(s==='troph'||(p==='hr'&&s==='cups'))return'min';
