@@ -5,14 +5,14 @@
 <script src="../../sync.js?v=e1243d39" data-k="strike"></script>
 <script src="../../i18n.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Strikeball</title>
-<meta name="claude:search" content="Strikeball: Dions eigene Sportart fürs Handy. 16 gegen 16, drei Tore pro Seite (Mitte 2 Punkte, Seiten 1 Punkt), Guards, Protectors und Striker mit eigenen Zonen, Gegner abwerfen wie beim Völkerball, Interceptions, Liga mit 10 Gegnern, freischaltbare Formationen und Bälle, allein oder zu zweit.">
+<title>Strikeball Go!</title>
+<meta name="claude:search" content="Strikeball Go!: Dions eigene Sportart fürs Handy. 16 gegen 16, drei Tore pro Seite (Mitte 2 Punkte, Seiten 1 Punkt), Guards, Protectors und Striker mit eigenen Zonen, Gegner abwerfen wie beim Völkerball, Interceptions, Liga mit 10 Gegnern, freischaltbare Formationen und Bälle, allein oder zu zweit.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="../../icon.svg">
 <link rel="apple-touch-icon" href="../../icon-180.png">
 <meta name="theme-color" content="#2f6df6">
-<meta name="apple-mobile-web-app-title" content="Strikeball">
+<meta name="apple-mobile-web-app-title" content="Strikeball Go!">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Orbitron:wght@600;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -351,7 +351,7 @@ html.cyber .vsline span{border-radius:0;background:#14171b}
 <header>
   <div class="top">
     <a class="ic home" href="../../" aria-label="Alle Spiele" title="Alle Spiele">🏠</a>
-    <h1>Strikeball</h1>
+    <h1>Strikeball Go!</h1>
     <button class="ic" id="vsBtn" aria-label="Online gegen Freunde" title="Online spielen">🌐</button>
     <button class="ic" id="lbBtn" aria-label="Bestenliste">🏅</button>
     <button class="ic" id="setBtn" aria-label="Einstellungen">⚙️</button>
@@ -380,13 +380,13 @@ html.cyber .vsline span{border-radius:0;background:#14171b}
   <div class="ctl c0" id="c0"><div class="joy"><div class="knob"></div></div><div class="info" id="info"></div><button class="bd" type="button" hidden>⚽ Dribbeln</button><div class="btns"><button class="ba" type="button">Pass</button><button class="bb" type="button">Schuss</button></div></div>
 </div>
 <div class="dlg" id="helpDlg"><div class="box help" role="dialog" aria-labelledby="helpT">
-  <div data-hl="de"><h2 id="helpT">❓ So geht's: Strikeball</h2><p class="hgoal">🎯 Erfunden von Dion! Wer zuerst die Ziel-Punktzahl hat (Standard 25), gewinnt.</p>
+  <div data-hl="de"><h2 id="helpT">❓ So geht's: Strikeball Go!</h2><p class="hgoal">🎯 Erfunden von Dion! Wer zuerst die Ziel-Punktzahl hat (Standard 25), gewinnt.</p>
   <h3>Tore</h3><ul><li>Jedes Team hat <b>3 Tore</b>. Das mittlere bringt <b>2 Punkte</b>, die Seiten-Tore je <b>1 Punkt</b>.</li><li>Vor jedem Tor ist eine <b>Guard Box</b> mit <b>Back Guard Box</b>.</li></ul>
   <h3>Die Rollen</h3><ul><li>■ <b>Guards</b> bleiben in ihrer Guard Box.</li><li>○ <b>Protectors</b> bleiben in der Protector-Zone (bis zur gestrichelten Linie).</li><li>★ <b>Striker</b> dürfen überall hin und greifen an.</li></ul>
   <h3>Steuerung</h3><ul><li>🕹️ Joystick: deinen Spieler bewegen (gelber Ring).</li><li>🤝 <b>Pass</b> in Joystick-Richtung, ⚽ <b>Schuss</b> / 🤾 <b>Wurf</b> aufs Tor oder auf einen Gegner.</li><li>Ohne Ball: 🔄 <b>Wechsel</b> zum nächsten Spieler, 💥 <b>Tackle</b> klaut den Ball.</li><li>Tastatur: WASD/Pfeile, Leertaste = Schuss, Shift = Pass, E = Dribbeln (zu zweit: WASD+J/K und Pfeile+Komma/Punkt).</li></ul>
   <h3>Die Regeln</h3><ul><li>🎯 <b>Abwerfen:</b> Trifft ein schneller Ball einen Gegner und er fängt ihn nicht, muss er raus.</li><li>🙌 <b>Interception:</b> Fängt er den Ball, bekommt sein Team den Ball, ein Spieler darf zurück und alle Striker müssen in ihre Protector-Zone.</li><li>⬆️ Bei einem Tor kommen alle Spieler des Teams zurück ins Spiel.</li><li>🚪 Sind alle Striker raus, dürfen die Protectors überall hin. Sind auch alle Protectors raus, dürfen die Guards raus.</li><li>💥 Ist das ganze Team raus, bekommt das andere Team <b>8 Punkte</b>.</li><li>🤾 Gefangene Bälle hältst du in der Hand: höchstens <b>3 Schritte</b> (gelbe Punkte), sonst bekommt der Gegner den Ball. Mit <b>⚽ Dribbeln</b> legst du den Ball auf den Boden und dribbelst so lange du willst.</li><li>🚫 Mit Ball darfst du nicht in die gegnerische Guard Box, sonst gibt es einen <b>Trebuche</b>: Ein Guard kickt den Ball über das Feld.</li><li>✅ Ohne Ball darfst du rein! Fängst du dort einen Pass, müssen die Guards in die Back Guard Box und du bist frei zum Schuss.</li></ul>
   <h3>👑 Kapitän-Modus</h3><ul><li>Jedes Team hat einen <b>Kapitän</b> mit Krone. Er ist etwas schneller und fängt Bälle besser.</li><li>Mit Interceptions, Treffern, Tackles und Toren lädt sich sein <b>Super-Schuss</b> auf (gelber Balken). Ist er voll (⚡), wird der nächste Schuss oder Wurf vom Kapitän superschnell: Wer getroffen wird, ist sicher raus.</li><li>Fliegt der Kapitän raus, ist die Ladung weg. Er kommt wie alle über ein Tor zurück, bei einer Interception sogar als Erster.</li><li>An/aus in ⚙️ Einstellungen.</li></ul><h3>🌐 Online zu zweit</h3><ul><li>Auf der Website: 🌐 tippen, Raum erstellen und den Link oder QR-Code an deinen Freund schicken. Jeder wählt sein Team und tippt „Bereit! ✅“ – jeder spielt auf seinem eigenen Gerät.</li></ul><h3>Freischalten</h3><ul><li>Gewinne die Liga Stufe für Stufe: neue Gegner, Teams, Formationen und Stadien.</li><li>Mit deinen Punkten schaltest du neue Bälle frei.</li></ul></div>
-  <div data-hl="en" data-notr hidden><h2>❓ How to play: Strikeball</h2><p class="hgoal">🎯 Invented by Dion! First to the target score (default 25) wins.</p>
+  <div data-hl="en" data-notr hidden><h2>❓ How to play: Strikeball Go!</h2><p class="hgoal">🎯 Invented by Dion! First to the target score (default 25) wins.</p>
   <h3>Goals</h3><ul><li>Each team has <b>3 goals</b>. The middle one is worth <b>2 points</b>, the side goals <b>1 point</b> each.</li><li>In front of each goal is a <b>Guard Box</b> with a <b>Back Guard Box</b>.</li></ul>
   <h3>Roles</h3><ul><li>■ <b>Guards</b> stay in their Guard Box.</li><li>○ <b>Protectors</b> stay in the Protector Zone (up to the dashed line).</li><li>★ <b>Strikers</b> can go anywhere and attack.</li></ul>
   <h3>Controls</h3><ul><li>🕹️ Joystick: move your player (yellow ring).</li><li>🤝 <b>Pass</b> in joystick direction, ⚽ <b>Shoot</b> / 🤾 <b>Throw</b> at a goal or at an opponent.</li><li>Without the ball: 🔄 <b>Switch</b> to the nearest player, 💥 <b>Tackle</b> steals the ball.</li><li>Keyboard: WASD/arrows, Space = shoot, Shift = pass, E = dribble (two players: WASD+J/K and arrows+comma/period).</li></ul>
@@ -970,7 +970,7 @@ function contacts(){
     if(p.cap)c+=.2;
     if(k.sup&&k.fast)c=0;
     if(rnd()<c){intercept(p);return true}
-    if(k.fast){if(k.sup)ST.supko=(ST.supko||0)+1;knockOut(p,k.by);const v0=ball.vx,w0=ball.vy;deflect(p,.6);ball.vx=ball.vx*.4+v0*.45;ball.vy=ball.vy*.4+w0*.45;ball.kick.fast=false;return true}
+    if(k.fast){if(k.sup)ST.supko=(ST.supko||0)+1;knockOut(p,k.by);const v0=ball.vx,w0=ball.vy;deflect(p,.6);ball.vx=ball.vx*.4+v0*.45;ball.vy=ball.vy*.4+w0*.45;if(ball.kick)ball.kick.fast=false;return true}
     deflect(p,.5);return false;
   }
   /* eigener oder freier Ball */
@@ -1317,7 +1317,7 @@ function menu(){
   const fChips=i=>{const n=G.name(i),cur=myForm(i).id;return `<div class="chips" data-fi="${i}">`+FORMS.map(f=>{const lock=f.lv>lvOf(n);return `<button class="fc${f.id===cur?' on':''}${lock?' lock':''}" data-f="${f.id}"><b>${lock?'🔒 ':''}${esc(f.n)}</b><small>${f.g}·${f.p}·${f.s}${lock?` · Stufe ${f.lv}`:''}</small></button>`}).join('')+'</div>'};
   const sChips=()=>{const cur=myStad().id;return '<div class="chips stads">'+STADS.map(x=>{const lock=x.lv>lv;return `<button class="sc${x.id===cur?' on':''}${lock?' lock':''}" data-s="${x.id}" style="--f:${x.f[0]};--o:${x.o}"><span>${lock?'🔒':x.e}</span><small>${lock?'Stufe '+x.lv:esc(x.n)}</small></button>`}).join('')+'</div>'};
   const bChips=()=>{const tot=goalsTot[n0]||0,cur=myBall().id;return '<div class="chips balls">'+BALLS.map(b=>{const lock=b.g>tot;return `<button class="bc${b.id===cur?' on':''}${lock?' lock':''}" data-b="${b.id}"><span>${lock?'🔒':b.e}</span><small>${lock?b.g+' P':esc(b.n)}</small></button>`}).join('')+'</div>'};
-  let h=`<div class="ob"><div class="tt">⚡ Strikeball</div>`;
+  let h=`<div class="ob"><div class="tt">⚡ Strikeball Go!</div>`;
   if(!two){h+=`<div class="lbl">Liga – wähle deinen Gegner</div><div class="ladder">`+OP.map((T,i)=>{const lock=i>lv,done=i<lv;return `<button class="lt${i===L?' on':''}${lock?' lock':''}" data-l="${i}" style="--tc:${T.c}"><span>${lock?'🔒':T.e}</span><small>${i+1}</small>${done?'<em>✓</em>':''}</button>`}).join('')+`</div>
     <div class="opp"><span style="--tc:${OP[L].c}">${OP[L].e}</span><div><b>Stufe ${L+1}: <i data-notr>${esc(OP[L].n)}</i></b><small>${LVNAME[L]} · Formation ${fById(OP[L].f).g}·${fById(OP[L].f).p}·${fById(OP[L].f).s}</small></div></div>`;
     h+=`<div class="lbl">Dein Team</div>${tChips(0)}<div class="lbl">Formation <small>(Guards · Protectors · Striker)</small></div>${fChips(0)}`;}
@@ -1376,7 +1376,7 @@ function oMenu(){
   const tc=i=>{const cur=myTeam(i).id;return `<div class="chips teams" data-ti="${i}">`+TEAMS.map(T=>`<button class="tc${T.id===cur?' on':''}" data-t="${T.id}" style="--tc:${T.c}"><span>${T.e}</span><small data-notr>${esc(T.n)}</small></button>`).join('')+'</div>'};
   const fc=i=>{const cur=myForm(i).id;return `<div class="chips" data-fi="${i}">`+FORMS.map(f=>{const lock=f.lv>lvOf(G.name(i));return `<button class="fc${f.id===cur?' on':''}${lock?' lock':''}" data-f="${f.id}"><b>${lock?'🔒 ':''}${esc(f.n)}</b><small>${f.g}·${f.p}·${f.s}</small></button>`}).join('')+'</div>'};
   const sc=()=>{const cur=myStad().id,lv=lvOf(G.name(0));return '<div class="chips stads">'+STADS.map(x=>{const lock=x.lv>lv;return `<button class="sc${x.id===cur?' on':''}${lock?' lock':''}" data-s="${x.id}" style="--f:${x.f[0]};--o:${x.o}"><span>${lock?'🔒':x.e}</span><small>${lock?'Stufe '+x.lv:esc(x.n)}</small></button>`}).join('')+'</div>'};
-  let h=`<div class="ob"><div class="tt">🌐 Strikeball online</div><div class="opp"><span style="--tc:#ff4f6d">🔴</span><div><b><span data-notr>${esc(G.name(0))}</span> gegen <span data-notr>${esc(G.name(1))}</span></b><small>Zuerst ${ZIEL()} Punkte gewinnt · jeder auf seinem Gerät</small></div></div>`;
+  let h=`<div class="ob"><div class="tt">🌐 Strikeball Go! online</div><div class="opp"><span style="--tc:#ff4f6d">🔴</span><div><b><span data-notr>${esc(G.name(0))}</span> gegen <span data-notr>${esc(G.name(1))}</span></b><small>Zuerst ${ZIEL()} Punkte gewinnt · jeder auf seinem Gerät</small></div></div>`;
   if(s<0)h+=`<small class="rule">Du schaust zu 👀 Gleich geht's los …</small>`;
   else if(oReadySent)h+=`<small class="rule">✅ Bereit! Warte auf <b data-notr>${esc(other)}</b> …</small>`;
   else{h+=`<div class="lbl">Dein Team</div>${tc(s)}<div class="lbl">Formation <small>(Guards · Protectors · Striker)</small></div>${fc(s)}`;
@@ -1393,7 +1393,7 @@ window.__VS={apply(mv){if(!G.vs||!mv)return;
 }};
 CFG.vsSt=()=>({ziel:G.opt('ziel'),kap:+G.opt('kap')});
 CFG.vsRT=true;
-CFG.vsLobby=()=>'<p class="odim osmall">Strikeball live: Jeder steuert sein Team auf dem eigenen Handy.</p>';
+CFG.vsLobby=()=>'<p class="odim osmall">Strikeball Go! live: Jeder steuert sein Team auf dem eigenen Handy.</p>';
 /* Sitz 0: Eingaben von Sitz 1 lesen */
 function oHostIn(){
   const r=ON.room(),L=r&&r.g&&r.g.li;if(!L||L.g!==G.vs.g||!OGO)return;
