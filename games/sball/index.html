@@ -288,6 +288,26 @@ body.lfull .kbtn{top:62px;right:8px}
 .kpan .kx{min-height:44px;border-radius:14px;background:var(--mint);color:#08372a}
 html.cyber .kbtn,html.cyber .kpan,html.cyber .kpan button{border-radius:0}html.cyber .kbtn{background:#000;border-color:#ff2bd6}
 
+/* Weg zum GOAT */
+.modes{flex-wrap:wrap}
+.goat{display:grid;gap:8px}.goat .gh{text-align:center}.goat .gh b{font-size:20px;display:block}.goat .gh small{opacity:.7;font-weight:700}
+.goat .gnew,.goat .gcard{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center}
+.gav{position:relative;width:96px;height:122px}.gav svg{position:absolute}.gav svg:first-child{top:0;z-index:2;width:60px;left:18px}.gav .kit{top:22px;width:88px;height:100px;left:4px}
+.modes .md[data-m="goat"]{grid-column:1/-1}
+.goat input{font:inherit;font-weight:700;font-size:16px;padding:8px 10px;border-radius:12px;border:2px solid rgba(0,0,0,.15);background:#fff;color:#14204a;width:100%;box-sizing:border-box}
+.goat .sw{display:flex;gap:8px}.goat .sw button{width:38px;height:38px;border-radius:50%;padding:0;min-height:0;background:var(--c);box-shadow:inset 0 0 0 2px rgba(0,0,0,.18)}.goat .sw button.on{box-shadow:0 0 0 3px var(--panel),0 0 0 6px var(--ink)}
+.ginfo{display:grid;gap:2px;font-size:13px;font-weight:700}.ginfo>b{font-size:19px}.ginfo>b small{opacity:.6}.ginfo .gt{font-size:15px}
+.gbar,.gst i{display:block;height:9px;border-radius:9px;background:rgba(0,0,0,.1);overflow:hidden}.gbar b,.gst i b{display:block;height:100%;background:linear-gradient(90deg,#ffcc1f,#ff7a1a);border-radius:9px}
+.gsts{display:grid;gap:5px;background:rgba(0,0,0,.05);border-radius:14px;padding:8px 10px}
+.gst{display:grid;grid-template-columns:86px 1fr 22px 36px;gap:8px;align-items:center;font-weight:800;font-size:13px}.gst i b{background:linear-gradient(90deg,#2fd6a3,#3d7bff)}.gst em{font-style:normal;text-align:right}
+.gst button{width:34px;height:30px;min-height:0;padding:0;border-radius:10px;background:var(--mint);color:#08372a;font-size:18px;font-weight:900}
+.gmini{display:flex;flex-wrap:wrap;gap:6px}.gmini span{font-size:12px;font-weight:800;background:rgba(0,0,0,.06);padding:4px 9px;border-radius:10px}
+.glast{display:grid;gap:2px;font-size:12.5px;font-weight:700;background:rgba(47,214,163,.14);border-radius:14px;padding:8px 10px}.glast b{font-size:14px}
+.gking{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:center;background:rgba(255,204,31,.18);border-radius:14px;padding:8px 10px;font-size:13px;font-weight:700}.gking .gk{font-size:32px;text-align:center}.gking b{display:block;font-size:14px}
+.gdec{display:grid;gap:8px;background:rgba(61,123,255,.14);border:2px solid #3d7bff;border-radius:16px;padding:10px;text-align:center}.gdec>b{font-size:15px}.gdec div{display:grid;gap:6px}.gdec button{min-height:46px;border-radius:14px;font-size:15px;background:var(--panel);color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.gfoot{text-align:right}.gfoot button{font-size:12px;padding:5px 10px;min-height:0;border-radius:10px;background:rgba(0,0,0,.06);color:var(--ink);box-shadow:none}
+html.cyber .gsts,html.cyber .glast,html.cyber .gking,html.cyber .gdec,html.cyber .gmini span,html.cyber .goat input,html.cyber .gdec button{border-radius:0}html.cyber .goat input{background:#0b0e12;color:#e8f6ff}
+
 /* ===== Online-Kern ===== */
 [hidden]{display:none!important}
 .ocard{display:grid;gap:10px;padding:18px;width:100%;max-width:560px;margin:0 auto;position:relative}
@@ -439,13 +459,13 @@ html.cyber .vsline span{border-radius:0;background:#14171b}
   <h3>Die Rollen</h3><ul><li>■ <b>Guards</b> bleiben in ihrer Guard Box.</li><li>○ <b>Protectors</b> bleiben in der Protector-Zone (bis zur gestrichelten Linie).</li><li>★ <b>Striker</b> dürfen überall hin und greifen an.</li></ul>
   <h3>Steuerung</h3><ul><li>🕹️ Joystick: deinen Spieler bewegen (gelber Ring).</li><li>🤝 <b>Pass</b> in Joystick-Richtung, ⚽ <b>Schuss</b> / 🤾 <b>Wurf</b> aufs Tor oder auf einen Gegner.</li><li>Ohne Ball: 🔄 <b>Wechsel</b> zum nächsten Spieler, 💥 <b>Tackle</b> klaut den Ball.</li><li>Tastatur: WASD/Pfeile, Leertaste = Schuss, Shift = Pass, E = Dribbeln (zu zweit: WASD+J/K und Pfeile+Komma/Punkt).</li></ul>
   <h3>Die Regeln</h3><ul><li>🎯 <b>Abwerfen:</b> Trifft ein schneller Ball einen Gegner und er fängt ihn nicht, muss er raus.</li><li>🙌 <b>Interception:</b> Fängt er den Ball, bekommt sein Team den Ball, ein Spieler darf zurück und alle Striker müssen in ihre Protector-Zone.</li><li>⬆️ Bei einem Tor kommen alle Spieler des Teams zurück ins Spiel.</li><li>🚪 Sind alle Striker raus, dürfen die Protectors überall hin. Sind auch alle Protectors raus, dürfen die Guards raus.</li><li>💥 Ist das ganze Team raus, bekommt das andere Team <b>8 Punkte</b>.</li><li>🤾 Gefangene Bälle hältst du in der Hand: höchstens <b>3 Schritte</b> (gelbe Punkte), sonst bekommt der Gegner den Ball. Mit <b>⚽ Dribbeln</b> legst du den Ball auf den Boden und dribbelst so lange du willst.</li><li>🚫 Mit Ball darfst du nicht in die gegnerische Guard Box, sonst gibt es einen <b>Trebuche</b>: Ein Guard kickt den Ball über das Feld.</li><li>✅ Ohne Ball darfst du rein! Fängst du dort einen Pass, müssen die Guards in die Back Guard Box und du bist frei zum Schuss.</li></ul>
-  <h3>👑 Kapitän-Modus</h3><ul><li>Jedes Team hat einen <b>Kapitän</b> mit Krone. Er ist etwas schneller und fängt Bälle besser.</li><li>Mit Interceptions, Treffern, Tackles und Toren lädt sich sein <b>Super-Schuss</b> auf (gelber Balken). Ist er voll (⚡), wird der nächste Schuss oder Wurf vom Kapitän superschnell: Wer getroffen wird, ist sicher raus.</li><li>Fliegt der Kapitän raus, ist die Ladung weg. Er kommt wie alle über ein Tor zurück, bei einer Interception sogar als Erster.</li><li>An/aus in ⚙️ Einstellungen.</li></ul><h3>🌐 Online zu zweit</h3><ul><li>Auf der Website: 🌐 tippen, Raum erstellen und den Link oder QR-Code an deinen Freund schicken. Jeder wählt sein Team und tippt „Bereit! ✅“ – jeder spielt auf seinem eigenen Gerät.</li></ul><h3>📊 Liga, 🌍 WM und 🏆 Pokal</h3><ul><li><b>Liga:</b> 8 Teams, jeder gegen jeden, mit Tabelle. Platz 1–2 steigt auf (3. Liga → 2. Liga → 1. Liga), die letzten zwei steigen ab. Meister der 1. Liga = Titel!</li><li><b>Turnier:</b> 8 Teams im K.-o.: Viertelfinale, Halbfinale, Finale. Mit einem Nationalteam ist es die Weltmeisterschaft, mit einem Verein der Pokal.</li><li><b>Testspiel:</b> gegen ein Team deiner Wahl.</li><li>Teams: 🌍 Nationen oder 🛡️ Vereine (Dions Farben-Klubs).</li></ul><h3>🌦️ Wetter und Wind</h3><ul><li>☀️ Sonne, 🌧️ Regen, ❄️ Schnee (Ball und Spieler langsamer), 💨 Wind und ⛈️ Sturm.</li><li>Bei 🌧️ Regen und ⛈️ Sturm ist der Platz nass: Der Ball ist langsamer und schwerer zu fangen, es gibt Pfützen (dort bremst der Ball stark) und Nebel. Wer scharf abbiegt oder durch Pfützen rennt, kann <b>ausrutschen</b> 💦 – mit Ball verliert man ihn dabei!</li><li>Der Wind schiebt fliegende Bälle, hohe Bälle besonders. Der Pfeil im Feld zeigt, wohin er weht.</li></ul><h3>👑 Kings (Manager)</h3><ul><li>Jedes Team hat einen King am Spielfeldrand. In deinem Team bist <b>du</b> der King!</li><li>Vor dem Spiel und im Spiel (👑-Knopf oben rechts) wählst du die Taktik: 🛡️ Verteidigen, ⚖️ Ausgewogen oder ⚔️ Angriff. Deine Computer-Mitspieler laufen dann weiter nach hinten oder nach vorne.</li><li>📣 <b>Ansprache</b> (1× pro Spiel): Dein Team ist 15 Sekunden lang schneller.</li><li>Der gegnerische King stellt auch um: Liegt sein Team hinten, greift es an!</li></ul><h3>🛠️ Team-Baukasten</h3><ul><li>Bei „Dein Team“ auf ➕ tippen: eigenes Land oder eigenen Verein bauen – Name, Wappen, Trikot-Muster, Farben, King (Trainer) und alle 16 Spielernamen.</li><li>„✏️ Team bearbeiten“ ändert dein Team, bei normalen Teams kannst du mit „✏️ Spielernamen“ die Namen ändern.</li><li>Eigene Teams spielen in Liga, WM/Pokal und Testspiel mit (nicht online).</li></ul><h3>🎯 Zielen</h3><ul><li>Hast du den Ball, leg den Finger aufs Feld und zieh den Ring dahin, wo der Ball hin soll. Die Zeit läuft langsamer. Loslassen = Schuss!</li><li>Ring auf einem Mitspieler = 🤝 Pass. Ring im Tor zeigt die Punkte (Mitte 2, Seite 1). Je weiter weg, desto ungenauer.</li><li>Die Knöpfe Pass/Schuss gehen weiterhin. Zielen ausschalten: ⚙️ „Zielen“.</li></ul><h3>🎥 Kamera</h3><ul><li>In ⚙️ unter „Kamera“: 🔄 Auto, ↕️ Vertikal, ↔️ Horizontal, ⚽ Ball-Kamera oder 🏃 Spieler-Kamera (hinter deinem Spieler). Nach jedem Tor gibt es eine Wiederholung, tippen überspringt sie.</li></ul><h3>📺 Strikeball TV</h3><ul><li>Das Spiel läuft wie im Fernsehen: Spielstand-Leiste, Uhr und LIVE. Vor dem Anpfiff fliegt die TV-Kamera übers ganze Stadion mit Stadt, Wald, Straßen, Autos und Fans davor und zeigt dann Fans und Teams, nach einem Tor gibt es eine Jubel-Nahaufnahme. Manchmal schaltet die Kamera bei Aus oder Trebuche kurz zu einem Spieler, zu den Fans oder zum 👑 King (Trainer am Spielfeldrand). Am Ende jubeln Sieger-Team, Fans und King. Tippen überspringt.</li><li>In ⚙️: Strikeball TV an/aus, TV-Intro an/aus und Kamera „📺 TV“ (Tribünen-Kamera).</li></ul><h3>🎙️ Kommentator</h3><ul><li>Der Kommentator spricht beim Spiel mit. In ⚙️ kannst du ihn auf „Text“ oder „Aus“ stellen, eine andere Stimme wählen (Normal, Tief, Hell, Andere) und einstellen, wie oft er spricht (Selten, Normal, Oft).</li></ul><h3>Freischalten</h3><ul><li>Je 2 Siege schalten neue Formationen und Stadien frei.</li><li>Mit deinen Punkten schaltest du neue Bälle frei.</li></ul></div>
+  <h3>👑 Kapitän-Modus</h3><ul><li>Jedes Team hat einen <b>Kapitän</b> mit Krone. Er ist etwas schneller und fängt Bälle besser.</li><li>Mit Interceptions, Treffern, Tackles und Toren lädt sich sein <b>Super-Schuss</b> auf (gelber Balken). Ist er voll (⚡), wird der nächste Schuss oder Wurf vom Kapitän superschnell: Wer getroffen wird, ist sicher raus.</li><li>Fliegt der Kapitän raus, ist die Ladung weg. Er kommt wie alle über ein Tor zurück, bei einer Interception sogar als Erster.</li><li>An/aus in ⚙️ Einstellungen.</li></ul><h3>🌐 Online zu zweit</h3><ul><li>Auf der Website: 🌐 tippen, Raum erstellen und den Link oder QR-Code an deinen Freund schicken. Jeder wählt sein Team und tippt „Bereit! ✅“ – jeder spielt auf seinem eigenen Gerät.</li></ul><h3>📊 Liga, 🌍 WM und 🏆 Pokal</h3><ul><li><b>Liga:</b> 8 Teams, jeder gegen jeden, mit Tabelle. Platz 1–2 steigt auf (3. Liga → 2. Liga → 1. Liga), die letzten zwei steigen ab. Meister der 1. Liga = Titel!</li><li><b>Turnier:</b> 8 Teams im K.-o.: Viertelfinale, Halbfinale, Finale. Mit einem Nationalteam ist es die Weltmeisterschaft, mit einem Verein der Pokal.</li><li><b>Testspiel:</b> gegen ein Team deiner Wahl.</li><li>Teams: 🌍 Nationen oder 🛡️ Vereine (Dions Farben-Klubs).</li></ul><h3>🌦️ Wetter und Wind</h3><ul><li>☀️ Sonne, 🌧️ Regen, ❄️ Schnee (Ball und Spieler langsamer), 💨 Wind und ⛈️ Sturm.</li><li>Bei 🌧️ Regen und ⛈️ Sturm ist der Platz nass: Der Ball ist langsamer und schwerer zu fangen, es gibt Pfützen (dort bremst der Ball stark) und Nebel. Wer scharf abbiegt oder durch Pfützen rennt, kann <b>ausrutschen</b> 💦 – mit Ball verliert man ihn dabei!</li><li>Der Wind schiebt fliegende Bälle, hohe Bälle besonders. Der Pfeil im Feld zeigt, wohin er weht.</li></ul><h3>🐐 Weg zum GOAT</h3><ul><li>Im Menü „🐐 Weg zum GOAT“ baust du deinen eigenen Spieler: Name, Nummer, Position, Aussehen und erster (kleiner) Verein.</li><li>Im Spiel steuerst du <b>nur deinen Spieler</b>. „🙋 Pass zu mir“ ruft den Ball von einem Mitspieler. Bist du raus, musst du auf ein Tor deines Teams warten.</li><li>Vor jedem Spiel sagt dir dein King die Taktik und deine <b>Aufgabe</b> (z. B. „Fang 2 Bälle“). Danach gibt es eine Note, XP und Ruhm.</li><li>Level-Ups geben Skill-Punkte für 🏃 Tempo, 🎯 Schuss und 🧤 Fangen – die machen deinen Spieler im Spiel wirklich besser.</li><li>Alle 2 Spiele triffst du eine <b>Entscheidung</b>: Training, Interviews, Wechsel zu größeren Vereinen, Kapitän werden, Position wechseln, Nationalmannschaft …</li><li>Saison = 8 Spiele, mit 6 Siegen bist du Meister. Ab 150 Ruhm spielst du Länderspiele. Ruhm-Stufen: 🌱 Talent → ⚽ Stammspieler → ⭐ Star → 🌟 Weltstar → 🏆 Legende → 🐐 GOAT.</li></ul><h3>👑 Kings (Manager)</h3><ul><li>Jedes Team hat einen King am Spielfeldrand. In deinem Team bist <b>du</b> der King!</li><li>Vor dem Spiel und im Spiel (👑-Knopf oben rechts) wählst du die Taktik: 🛡️ Verteidigen, ⚖️ Ausgewogen oder ⚔️ Angriff. Deine Computer-Mitspieler laufen dann weiter nach hinten oder nach vorne.</li><li>📣 <b>Ansprache</b> (1× pro Spiel): Dein Team ist 15 Sekunden lang schneller.</li><li>Der gegnerische King stellt auch um: Liegt sein Team hinten, greift es an!</li></ul><h3>🛠️ Team-Baukasten</h3><ul><li>Bei „Dein Team“ auf ➕ tippen: eigenes Land oder eigenen Verein bauen – Name, Wappen, Trikot-Muster, Farben, King (Trainer) und alle 16 Spielernamen.</li><li>„✏️ Team bearbeiten“ ändert dein Team, bei normalen Teams kannst du mit „✏️ Spielernamen“ die Namen ändern.</li><li>Eigene Teams spielen in Liga, WM/Pokal und Testspiel mit (nicht online).</li></ul><h3>🎯 Zielen</h3><ul><li>Hast du den Ball, leg den Finger aufs Feld und zieh den Ring dahin, wo der Ball hin soll. Die Zeit läuft langsamer. Loslassen = Schuss!</li><li>Ring auf einem Mitspieler = 🤝 Pass. Ring im Tor zeigt die Punkte (Mitte 2, Seite 1). Je weiter weg, desto ungenauer.</li><li>Die Knöpfe Pass/Schuss gehen weiterhin. Zielen ausschalten: ⚙️ „Zielen“.</li></ul><h3>🎥 Kamera</h3><ul><li>In ⚙️ unter „Kamera“: 🔄 Auto, ↕️ Vertikal, ↔️ Horizontal, ⚽ Ball-Kamera oder 🏃 Spieler-Kamera (hinter deinem Spieler). Nach jedem Tor gibt es eine Wiederholung, tippen überspringt sie.</li></ul><h3>📺 Strikeball TV</h3><ul><li>Das Spiel läuft wie im Fernsehen: Spielstand-Leiste, Uhr und LIVE. Vor dem Anpfiff fliegt die TV-Kamera übers ganze Stadion mit Stadt, Wald, Straßen, Autos und Fans davor und zeigt dann Fans und Teams, nach einem Tor gibt es eine Jubel-Nahaufnahme. Manchmal schaltet die Kamera bei Aus oder Trebuche kurz zu einem Spieler, zu den Fans oder zum 👑 King (Trainer am Spielfeldrand). Am Ende jubeln Sieger-Team, Fans und King. Tippen überspringt.</li><li>In ⚙️: Strikeball TV an/aus, TV-Intro an/aus und Kamera „📺 TV“ (Tribünen-Kamera).</li></ul><h3>🎙️ Kommentator</h3><ul><li>Der Kommentator spricht beim Spiel mit. In ⚙️ kannst du ihn auf „Text“ oder „Aus“ stellen, eine andere Stimme wählen (Normal, Tief, Hell, Andere) und einstellen, wie oft er spricht (Selten, Normal, Oft).</li></ul><h3>Freischalten</h3><ul><li>Je 2 Siege schalten neue Formationen und Stadien frei.</li><li>Mit deinen Punkten schaltest du neue Bälle frei.</li></ul></div>
   <div data-hl="en" data-notr hidden><h2>❓ How to play: Strikeball</h2><p class="hgoal">🎯 Invented by Dion! First to the target score (default 15) wins.</p>
   <h3>Goals</h3><ul><li>Each team has <b>3 goals</b>. The middle one is worth <b>2 points</b>, the side goals <b>1 point</b> each.</li><li>In front of each goal is a <b>Guard Box</b> with a <b>Back Guard Box</b>.</li></ul>
   <h3>Roles</h3><ul><li>■ <b>Guards</b> stay in their Guard Box.</li><li>○ <b>Protectors</b> stay in the Protector Zone (up to the dashed line).</li><li>★ <b>Strikers</b> can go anywhere and attack.</li></ul>
   <h3>Controls</h3><ul><li>🕹️ Joystick: move your player (yellow ring).</li><li>🤝 <b>Pass</b> in joystick direction, ⚽ <b>Shoot</b> / 🤾 <b>Throw</b> at a goal or at an opponent.</li><li>Without the ball: 🔄 <b>Switch</b> to the nearest player, 💥 <b>Tackle</b> steals the ball.</li><li>Keyboard: WASD/arrows, Space = shoot, Shift = pass, E = dribble (two players: WASD+J/K and arrows+comma/period).</li></ul>
   <h3>Rules</h3><ul><li>🎯 <b>Hit out:</b> if a fast ball hits an opponent and they don't catch it, they're out.</li><li>🙌 <b>Interception:</b> if they catch it, their team gets the ball, one player comes back and all strikers must return to their Protector Zone.</li><li>⬆️ When a team scores, all of its players come back.</li><li>🚪 If all strikers are out, the protectors may go anywhere. If all protectors are out too, the guards may leave their box.</li><li>💥 If a whole team is out, the other team gets <b>8 points</b>.</li><li>🤾 A caught ball is held in your hands: at most <b>3 steps</b> (yellow dots), otherwise the other team gets the ball. Tap <b>⚽ Dribble</b> to put the ball down and dribble as long as you like.</li><li>🚫 You may not enter the opponent's Guard Box with the ball, or it's a <b>Trebuche</b>: a guard kicks the ball across the pitch.</li><li>✅ Without the ball you may go in! Catch a pass there and the guards must move to the Back Guard Box, so you're free to shoot.</li></ul>
-  <h3>👑 Captain mode</h3><ul><li>Each team has a <b>captain</b> with a crown. They are a bit faster and catch better.</li><li>Interceptions, hits, tackles and goals charge their <b>Super Shot</b> (yellow bar). When full (⚡), the captain's next shot or throw is super fast: whoever it hits is out for sure.</li><li>If the captain is knocked out, the charge is lost. They come back like everyone else after a goal, and first on an interception.</li><li>On/off in ⚙️ Settings.</li></ul><h3>🌐 Online for two</h3><ul><li>On the website: tap 🌐, create a room and send the link or QR code to your friend. Each picks a team and taps “Ready! ✅” – everyone plays on their own device.</li></ul><h3>📊 League, 🌍 World Cup and 🏆 Cup</h3><ul><li><b>League:</b> 8 teams, everyone plays everyone, with a table. Top 2 are promoted (3rd → 2nd → 1st league), the bottom two are relegated. Win the 1st league for a title!</li><li><b>Tournament:</b> 8 teams, knockout: quarter-final, semi-final, final. With a national team it is the World Cup, with a club the Cup.</li><li><b>Friendly:</b> against a team of your choice.</li><li>Teams: 🌍 Nations or 🛡️ Clubs (Dion's colour clubs).</li></ul><h3>🌦️ Weather and wind</h3><ul><li>☀️ Sun, 🌧️ Rain, ❄️ Snow (ball and players slower), 💨 Wind and ⛈️ Storm.</li><li>In 🌧️ rain and ⛈️ storm the pitch is wet: the ball is slower and harder to catch, there are puddles (the ball slows down a lot there) and mist. Turn sharply or run through puddles and you may <b>slip</b> 💦 – with the ball you lose it!</li><li>Wind pushes flying balls, high balls even more. The arrow on the pitch shows where it blows.</li></ul><h3>👑 Kings (managers)</h3><ul><li>Every team has a King at the sideline. In your team <b>you</b> are the King!</li><li>Before and during the match (👑 button top right) you pick the tactic: 🛡️ Defend, ⚖️ Balanced or ⚔️ Attack. Your computer teammates then play deeper or further forward.</li><li>📣 <b>Team talk</b> (once per match): your team is faster for 15 seconds.</li><li>The other King changes tactics too: if his team is behind, it attacks!</li></ul><h3>🛠️ Team builder</h3><ul><li>Under “Your team” tap ➕: build your own country or club – name, crest, kit pattern, colours, King (coach) and all 16 player names.</li><li>“✏️ Edit team” changes your team; for normal teams “✏️ Player names” lets you rename the players.</li><li>Your own teams play in league, World Cup/Cup and friendlies (not online).</li></ul><h3>🎯 Aiming</h3><ul><li>When you have the ball, put your finger on the pitch and drag the ring to where the ball should go. Time slows down. Let go = shot!</li><li>Ring on a teammate = 🤝 pass. Ring in a goal shows the points (middle 2, side 1). The further away, the less accurate.</li><li>The Pass/Shot buttons still work. Turn aiming off: ⚙️ “Aiming”.</li></ul><h3>🎥 Camera</h3><ul><li>In ⚙️ under “Camera”: 🔄 Auto, ↕️ Vertical, ↔️ Horizontal, ⚽ Ball cam or 🏃 Player cam (behind your player). After every goal there is a replay, tap to skip.</li></ul><h3>📺 Strikeball TV</h3><ul><li>The match looks like on TV: score bar, clock and LIVE. Before kick-off the TV camera flies over the whole stadium with the city, forest, roads, cars and fans outside, then shows the fans and teams, after a goal there is a celebration close-up. Sometimes after an out or a Trebuche the camera cuts to a player, the fans or the 👑 King (coach at the sideline). At the end the winning team, fans and King celebrate. Tap to skip.</li><li>In ⚙️: Strikeball TV on/off, TV intro on/off and camera “📺 TV” (stand camera).</li></ul><h3>🎙️ Commentator</h3><ul><li>The commentator talks during the match. In ⚙️ you can set it to “Text” or “Off”. In ⚙️ you can also pick another voice (Normal, Deep, High, Other) and how often he talks (Rarely, Normal, Often).</li></ul><h3>Unlocks</h3><ul><li>Every 2 wins unlock new formations and stadiums.</li><li>Your points unlock new balls.</li></ul></div>
+  <h3>👑 Captain mode</h3><ul><li>Each team has a <b>captain</b> with a crown. They are a bit faster and catch better.</li><li>Interceptions, hits, tackles and goals charge their <b>Super Shot</b> (yellow bar). When full (⚡), the captain's next shot or throw is super fast: whoever it hits is out for sure.</li><li>If the captain is knocked out, the charge is lost. They come back like everyone else after a goal, and first on an interception.</li><li>On/off in ⚙️ Settings.</li></ul><h3>🌐 Online for two</h3><ul><li>On the website: tap 🌐, create a room and send the link or QR code to your friend. Each picks a team and taps “Ready! ✅” – everyone plays on their own device.</li></ul><h3>📊 League, 🌍 World Cup and 🏆 Cup</h3><ul><li><b>League:</b> 8 teams, everyone plays everyone, with a table. Top 2 are promoted (3rd → 2nd → 1st league), the bottom two are relegated. Win the 1st league for a title!</li><li><b>Tournament:</b> 8 teams, knockout: quarter-final, semi-final, final. With a national team it is the World Cup, with a club the Cup.</li><li><b>Friendly:</b> against a team of your choice.</li><li>Teams: 🌍 Nations or 🛡️ Clubs (Dion's colour clubs).</li></ul><h3>🌦️ Weather and wind</h3><ul><li>☀️ Sun, 🌧️ Rain, ❄️ Snow (ball and players slower), 💨 Wind and ⛈️ Storm.</li><li>In 🌧️ rain and ⛈️ storm the pitch is wet: the ball is slower and harder to catch, there are puddles (the ball slows down a lot there) and mist. Turn sharply or run through puddles and you may <b>slip</b> 💦 – with the ball you lose it!</li><li>Wind pushes flying balls, high balls even more. The arrow on the pitch shows where it blows.</li></ul><h3>🐐 Road to GOAT</h3><ul><li>In the menu “🐐 Weg zum GOAT” you create your own player: name, number, position, look and first (small) club.</li><li>In the match you control <b>only your player</b>. “🙋 Pass zu mir” calls for the ball. If you are out, wait for your team to score.</li><li>Before every match your King tells you the tactic and your <b>task</b> (e.g. “catch 2 balls”). Afterwards you get a rating, XP and fame.</li><li>Level-ups give skill points for 🏃 speed, 🎯 shot and 🧤 catching – they really make your player better.</li><li>Every 2 matches you make a <b>decision</b>: training, interviews, transfers to bigger clubs, becoming captain, changing position, national team …</li><li>A season is 8 matches, 6 wins make you champion. From 150 fame you play internationals. Fame levels: 🌱 Talent → ⚽ Regular → ⭐ Star → 🌟 World star → 🏆 Legend → 🐐 GOAT.</li></ul><h3>👑 Kings (managers)</h3><ul><li>Every team has a King at the sideline. In your team <b>you</b> are the King!</li><li>Before and during the match (👑 button top right) you pick the tactic: 🛡️ Defend, ⚖️ Balanced or ⚔️ Attack. Your computer teammates then play deeper or further forward.</li><li>📣 <b>Team talk</b> (once per match): your team is faster for 15 seconds.</li><li>The other King changes tactics too: if his team is behind, it attacks!</li></ul><h3>🛠️ Team builder</h3><ul><li>Under “Your team” tap ➕: build your own country or club – name, crest, kit pattern, colours, King (coach) and all 16 player names.</li><li>“✏️ Edit team” changes your team; for normal teams “✏️ Player names” lets you rename the players.</li><li>Your own teams play in league, World Cup/Cup and friendlies (not online).</li></ul><h3>🎯 Aiming</h3><ul><li>When you have the ball, put your finger on the pitch and drag the ring to where the ball should go. Time slows down. Let go = shot!</li><li>Ring on a teammate = 🤝 pass. Ring in a goal shows the points (middle 2, side 1). The further away, the less accurate.</li><li>The Pass/Shot buttons still work. Turn aiming off: ⚙️ “Aiming”.</li></ul><h3>🎥 Camera</h3><ul><li>In ⚙️ under “Camera”: 🔄 Auto, ↕️ Vertical, ↔️ Horizontal, ⚽ Ball cam or 🏃 Player cam (behind your player). After every goal there is a replay, tap to skip.</li></ul><h3>📺 Strikeball TV</h3><ul><li>The match looks like on TV: score bar, clock and LIVE. Before kick-off the TV camera flies over the whole stadium with the city, forest, roads, cars and fans outside, then shows the fans and teams, after a goal there is a celebration close-up. Sometimes after an out or a Trebuche the camera cuts to a player, the fans or the 👑 King (coach at the sideline). At the end the winning team, fans and King celebrate. Tap to skip.</li><li>In ⚙️: Strikeball TV on/off, TV intro on/off and camera “📺 TV” (stand camera).</li></ul><h3>🎙️ Commentator</h3><ul><li>The commentator talks during the match. In ⚙️ you can set it to “Text” or “Off”. In ⚙️ you can also pick another voice (Normal, Deep, High, Other) and how often he talks (Rarely, Normal, Often).</li></ul><h3>Unlocks</h3><ul><li>Every 2 wins unlock new formations and stadiums.</li><li>Your points unlock new balls.</li></ul></div>
   <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="go" data-hclose>Los geht's! 🚀</button></div>
 </div></div>
 
@@ -752,6 +772,146 @@ const WX=[
   {id:'wind',n:'Wind',e:'💨',w:[55,85]},
   {id:'sturm',n:'Sturm',e:'⛈️',w:[95,135],r:1}
 ];
+/* ---------- ⚽🐐 Weg zum GOAT – Spieler-Karriere (Dion 17.12.) ----------
+   Du spielst NUR deinen eigenen Spieler. Dein King (Trainer) gibt Taktik, Position und Aufgabe vor.
+   Nach jedem Spiel: Note, XP, Ruhm; Level-Ups geben Skill-Punkte (Tempo/Schuss/Fangen). Alle 2 Spiele eine Entscheidung.
+   Key goat {Spielername: Karriere}. Felder nie umbenennen. */
+const GSKIN=['#f1c7a5','#e3b08a','#c68a5e','#8d5a3b','#5e3a25'],GHAIR=['#2b1d14','#4a2e19','#8a5a2b','#d8b45a','#151515','#b5492a'];
+const GTIT=[[0,'🌱','Talent'],[60,'⚽','Stammspieler'],[180,'⭐','Star'],[400,'🌟','Weltstar'],[750,'🏆','Legende'],[1200,'🐐','GOAT']];
+const GPOS={s:['⚡','Striker','Greift an und schießt Tore'],p:['🛡️','Protector','Fängt Bälle und stoppt Striker'],g:['🧤','Guard','Verteidigt die Tore']};
+/* Vereins-Sterne (1–5): wer gut spielt, bekommt Angebote von größeren Vereinen */
+const GSTARS={bandits:1,snakes:1,bears:1,foxes:2,mustangs:2,vikings:2,dolphins:2,wolves:3,pirates:3,valkyries:3,sharks:3,tigers:4,eagles:4,lions:4,dragons:5,hamster:5};
+const gStars=id=>GSTARS[id]||2;
+let goatAll=null,GS=null,ME=null;
+const goatLoad=()=>{if(!goatAll)goatAll=load('goat',{});return goatAll};
+const goatCur=()=>goatLoad()[G.name(0)]||null;
+const goatSave=()=>save('goat',goatAll);
+const GOATON=()=>!G.vs&&G.players!==2&&typeof myMode==='function'&&myMode()==='goat'&&!!goatCur();
+const gTitle=f=>{let r=GTIT[0];for(const t of GTIT)if(f>=t[0])r=t;return r};
+const gNextT=f=>GTIT.find(t=>t[0]>f);
+const gXpNeed=l=>100+l*40;
+function goatNew(o){goatLoad();const C={nm:o.nm,pos:o.pos,no:o.no,skin:o.skin,hair:o.hair,club:o.club,lvl:1,xp:0,pts:3,st:{spd:5,sch:5,fang:5},fame:0,trust:50,
+  games:0,goals:0,kos:0,ics:0,wins:0,sg:0,sw:0,season:1,titles:[],natT:'ger',natN:0,cap:false,task:null,dec:null,last:null,hist:[],seen:{}};
+  goatAll[G.name(0)]=C;goatPrep(C);goatSave();return C}
+/* Aufgabe + Taktik für das nächste Spiel vom King */
+const GTASK={s:[['g',1,'Schieß 1 Tor'],['g',2,'Schieß 2 Tore'],['ko',2,'Triff 2 Gegner'],['ko',3,'Triff 3 Gegner']],
+  p:[['ic',2,'Fang 2 Bälle'],['tk',2,'Gewinne 2 Tackles'],['ko',1,'Triff 1 Gegner'],['pa',3,'Spiel 3 Pässe']],
+  g:[['ic',2,'Fang 2 Bälle'],['ic',3,'Fang 3 Bälle'],['tk',1,'Gewinne 1 Tackle'],['pa',2,'Spiel 2 Pässe']]};
+function goatPrep(C){const L=GTASK[C.pos],t=L[Math.min(L.length-1,Math.floor(Math.random()*Math.min(L.length,1+Math.floor(C.lvl/2))))];
+  C.task={k:t[0],n:t[1],txt:t[2]};C.tac=Math.random()<.4?0:Math.random()<.5?1:-1;
+  /* Länderspiel: ab 150 Ruhm jedes 4. Spiel */
+  C.natGame=C.fame>=150&&C.games%4===3;
+  const pool=(C.natGame?NATS:CLUBS).filter(T=>!T.my&&T.id!==(C.natGame?C.natT:C.club));C.opp=pool[Math.floor(Math.random()*pool.length)].id;
+  C.oppD=clamp(.22+C.lvl*.035+(C.natGame?.1:0)+(gStars(C.club)-2)*.03,.2,.92)}
+function goatTeam(){const C=goatCur();return tById(C.natGame?C.natT:C.club)}
+function goatOpp(){const C=goatCur();return {T:tById(C.opp),d:C.oppD,f:OPPFORM[Math.min(14,2+C.lvl)]||'ausgewogen'}}
+/* Formation: der King wählt eine, in der deine Position vorkommt */
+const goatForm=()=>FORMS[goatCur().lvl>=6?1:0];
+/* Nach mkTeams: deinen Spieler festlegen */
+function goatAttach(){const C=goatCur();if(!C)return;GS={g:0,ko:0,ic:0,tk:0,pa:0,call:0};
+  const mine=P.filter(p=>p.t===0&&p.role===C.pos);ME=mine[Math.floor(mine.length/2)]||P.find(p=>p.t===0);
+  ME.me=true;ME.nm=C.nm;ME.no=C.no;ME.sk=GSKIN[C.skin];ME.hr=GHAIR[C.hair];if(C.cap&&KAP()){for(const p of P)if(p.t===0)p.cap=false;ME.cap=true;teams[0].cap=ME}
+  teams[0].ctrl=ME;teams[0].goat=true}
+/* Werte wirken im Spiel: Tempo, Schusskraft, Fangen */
+const gSpd=p=>p.me&&GOATON()?1+(goatCur().st.spd-5)*.035:1;
+const gSch=p=>p&&p.me&&GOATON()?1+(goatCur().st.sch-5)*.035:1;
+const gFang=p=>p.me&&GOATON()?(goatCur().st.fang-5)*.035:0;
+/* „Pass zu mir!“ – ein Mitspieler mit Ball spielt dich an */
+function goatCall(){if(!ME||ME.out||ME.ret)return;const o=ball.owner;if(GS.call>0){G.beep(260,.05,'triangle',.05);return}
+  if(!o||o.t!==0||o===ME){pop(ME.x,ME.y,'🙋','#fff');GS.call=1;return}
+  const d=hyp(ME.x-o.x,ME.y-o.y);if(d>620){pop(ME.x,ME.y,'🙋 zu weit','#fff');GS.call=1;return}
+  ME.recv=1.4;release(o,ME.x+ME.vx*d/430,ME.y+ME.vy*d/430,clamp(d*1.3+180,300,520),false,'pass');GS.call=2.5;G.beep(520,.06,'triangle',.08);pop(o.x,o.y,'👍','#fff')}
+function goatTick(dt){if(!GS)return;if(GS.call>0)GS.call-=dt;const T=teams[0];T.ctrl=ME&&!ME.out&&!ME.ret?ME:null}
+/* Auswertung nach dem Spiel */
+function goatAfter(s0,s1){const C=goatCur();if(!C||!GS)return '';const win=s0>s1,k=C.task.k,got=GS[k]||0,done=got>=C.task.n;
+  let r=5+GS.g*1.1+GS.ko*.6+GS.ic*.5+GS.tk*.4+GS.pa*.12+(win?1:-.6)+(done?1:0)+(ME&&!ME.out?.3:-.3);r=Math.round(clamp(r,1,10)*10)/10;
+  const xp=Math.round(20+r*8+(win?20:0)+(done?40:0)),fm=Math.round(r*2+GS.g*3+GS.ko+(win?5:0)+(C.natGame?8:0)+(done?4:0));
+  const t0=gTitle(C.fame);C.games++;C.sg++;if(win){C.wins++;C.sw++}C.goals+=GS.g;C.kos+=GS.ko;C.ics+=GS.ic;C.fame+=fm;C.trust=clamp(C.trust+(done?8:-4)+(win?2:-1)+(r>=8?3:0),0,100);if(C.natGame)C.natN++;
+  C.xp+=xp;let up=0;while(C.xp>=gXpNeed(C.lvl)){C.xp-=gXpNeed(C.lvl);C.lvl++;C.pts+=2;up++}
+  const t1=gTitle(C.fame);let msg=`⭐ Note ${String(r).replace('.',',')} · +${xp} XP · +${fm} Ruhm`;if(done)msg+=' · ✅ Aufgabe geschafft';if(up)msg+=` · ⬆️ Level ${C.lvl}!`;if(t1!==t0)msg+=` · ${t1[1]} Du bist jetzt ${t1[2]}!`;
+  C.last={r,xp,fm,win,s:[s0,s1],opp:C.opp,nat:C.natGame,task:C.task.txt,got,done,up,st:{...GS},title:t1!==t0?t1[2]:null};
+  C.hist.unshift({r,w:win,s:s0+':'+s1,o:C.opp});C.hist=C.hist.slice(0,8);
+  /* Saison: 8 Spiele (ohne Länderspiele) */
+  if(!C.natGame&&C.sg>=8){const champ=C.sw>=6;if(champ){C.titles.push({k:'liga',s:C.season,club:C.club});C.fame+=40;msg+=' · 🏆 MEISTER!'}C.last.season={w:C.sw,champ};C.season++;C.sg=0;C.sw=0}
+  if(C.natGame&&C.sg>=8){C.sg=7}
+  /* Entscheidung alle 2 Spiele */
+  if(C.games%2===0)C.dec=goatDecision(C);
+  goatPrep(C);goatSave();GS=null;return msg}
+/* ---------- Entscheidungen ---------- */
+function goatDecision(C){const L=[];const club=tById(C.club),bigger=CLUBS.filter(T=>!T.my&&gStars(T.id)>gStars(C.club)&&T.id!==C.club);
+  if(bigger.length&&C.fame>=40+gStars(C.club)*60&&Math.random()<.7){const T=bigger[Math.floor(Math.random()*bigger.length)];
+    L.push({id:'tr',q:`📞 ${T.e} ${T.n} (${'⭐'.repeat(gStars(T.id))}) will dich holen!`,a:[['✈️ Wechseln','tr',T.id],['🏠 Bei '+club.n+' bleiben','stay']]})}
+  if(!C.cap&&C.trust>=75&&C.games>=4)L.push({id:'cap',q:`👑 King ${kingOfId(C.club)}: „Willst du unser Kapitän werden?“`,a:[['🧢 Ja, gerne!','cap'],['🙅 Noch nicht','nocap']]});
+  if(C.games>=6&&Math.random()<.25){const np=C.pos==='s'?'p':C.pos==='p'?'s':'p';L.push({id:'pos',q:`👑 King ${kingOfId(C.club)}: „Ich will dich als ${GPOS[np][1]} ausprobieren.“`,a:[[`${GPOS[np][0]} Ja, ${GPOS[np][1]}!`,'pos',np],[`${GPOS[C.pos][0]} Lieber ${GPOS[C.pos][1]} bleiben`,'nopos']]})}
+  if(C.fame>=150&&!C.seen.nat){L.length=0;L.push({id:'nat',q:'🌍 Die Nationalmannschaft ruft! Für welches Land willst du spielen?',a:NATS.filter(T=>!T.my).slice(0,4).map(T=>[`${T.e} ${T.n}`,'nat',T.id])})}
+  const gen=[{q:'🏋️ Freier Tag! Was machst du?',a:[['💪 Extra-Training (+1 Punkt)','train'],['🎮 Mit Fans zocken (+Ruhm)','fans']]},
+    {q:'🎤 Interview nach dem Spiel. Was sagst du?',a:[['🙏 „Das Team war super!“','humble'],['😎 „Ich bin der Beste!“','brag']]},
+    {q:'🌧️ Training im Regen. Was machst du?',a:[['🏃 Durchziehen!','rain'],['☕ Lieber drinnen bleiben','skip']]},
+    {q:'📸 Ein Fan will ein Selfie, aber der Bus fährt gleich!',a:[['🤳 Selfie machen','selfie'],['🚌 Schnell zum Bus','bus']]},
+    {q:'🍕 Teamabend: Pizza oder früh schlafen?',a:[['🍕 Pizza mit dem Team','pizza'],['😴 Früh schlafen (+Tempo)','sleep']]},
+    {q:'🎯 Der King zeigt dir einen Trick-Schuss. Üben?',a:[['🎯 Ja, Schuss üben (+Schuss)','shot'],['🧤 Lieber Fangen üben (+Fangen)','catch']]}];
+  if(!L.length){const g=gen[Math.floor(Math.random()*gen.length)];L.push(g)}
+  return L[0]}
+const kingOfId=id=>{const T=tById(id);return T.king||teamNames(id,17)[16]};
+function goatChoose(i){const C=goatCur(),D=C.dec;if(!D)return;const a=D.a[i];if(!a)return;let t='';const st=C.st;
+  switch(a[1]){
+    case 'tr':C.club=a[2];C.fame+=10;C.trust=55;t=`✈️ Willkommen bei ${tById(a[2]).n}!`;C.sg=0;C.sw=0;break;
+    case 'stay':C.trust=clamp(C.trust+10,0,100);t='🏠 Der King freut sich: Vertrauen +10';break;
+    case 'cap':C.cap=true;C.fame+=15;t='👑 Du bist jetzt Kapitän!';break;
+    case 'nocap':C.trust=clamp(C.trust+3,0,100);t='Okay! Vielleicht später.';break;
+    case 'pos':C.pos=a[2];C.trust=clamp(C.trust+6,0,100);t=`Du spielst jetzt als ${GPOS[a[2]][1]}!`;break;
+    case 'nopos':C.trust=clamp(C.trust-4,0,100);t='Der King ist ein bisschen enttäuscht …';break;
+    case 'nat':C.natT=a[2];C.seen.nat=1;C.fame+=20;t=`🌍 Du spielst jetzt für ${tById(a[2]).n}!`;break;
+    case 'train':C.pts++;t='💪 +1 Skill-Punkt';break;
+    case 'fans':C.fame+=12;t='🎮 Die Fans lieben dich! +12 Ruhm';break;
+    case 'humble':C.trust=clamp(C.trust+8,0,100);C.fame+=4;t='🙏 Das Team mag dich: Vertrauen +8';break;
+    case 'brag':C.fame+=14;C.trust=clamp(C.trust-6,0,100);t='😎 +14 Ruhm, aber der King runzelt die Stirn …';break;
+    case 'rain':st.spd=Math.min(10,st.spd+(st.spd<10?1:0));t='🏃 Tempo +1';break;
+    case 'skip':C.trust=clamp(C.trust-3,0,100);t='☕ Gemütlich … Vertrauen −3';break;
+    case 'selfie':C.fame+=8;C.trust=clamp(C.trust-2,0,100);t='🤳 Der Fan ist überglücklich! +8 Ruhm';break;
+    case 'bus':C.trust=clamp(C.trust+4,0,100);t='🚌 Pünktlich! Vertrauen +4';break;
+    case 'pizza':C.trust=clamp(C.trust+6,0,100);t='🍕 Super Teamgeist: Vertrauen +6';break;
+    case 'sleep':st.spd=Math.min(10,st.spd+1);t='😴 Ausgeschlafen: Tempo +1';break;
+    case 'shot':st.sch=Math.min(10,st.sch+1);t='🎯 Schuss +1';break;
+    case 'catch':st.fang=Math.min(10,st.fang+1);t='🧤 Fangen +1';break}
+  C.dec=null;goatPrep(C);goatSave();G.status(t);G.beep(700,.06,'triangle',.08)}
+/* ---------- Menü-Bausteine ---------- */
+let GNEW=null;
+function goatAvatar(C,club){const T=tById(club||C.club),k=kitOf(T);
+  return `<div class="gav"><svg viewBox="0 0 120 64"><circle cx="60" cy="34" r="24" fill="${GSKIN[C.skin]}"/><path d="M36 30 Q38 6 60 8 Q84 8 84 30 Q72 18 60 20 Q46 18 36 30Z" fill="${GHAIR[C.hair]}"/><circle cx="52" cy="36" r="2.6" fill="#1d2433"/><circle cx="68" cy="36" r="2.6" fill="#1d2433"/><path d="M52 46 Q60 52 68 46" stroke="#1d2433" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>${kitSvg(k)}</div>`}
+function goatCreateHtml(){const n0=G.name(0);if(!GNEW)GNEW={nm:n0,pos:'s',no:10,skin:0,hair:0,club:'bandits'};const N=GNEW;
+  const starters=CLUBS.filter(T=>!T.my&&gStars(T.id)<=2);
+  return `<div class="goat"><div class="gh"><b>🐐 Weg zum GOAT</b><small>Erstelle deinen eigenen Spieler!</small></div>
+  <div class="gnew">${goatAvatar(N,N.club)}<div class="edf"><label class="lbl">Name</label><input id="gnN" maxlength="14" value="${esc(N.nm)}" data-notr><label class="lbl">Nummer</label><input id="gnNo" type="number" min="1" max="99" value="${N.no}"></div></div>
+  <div class="lbl">Position</div><div class="chips">${Object.entries(GPOS).map(([k,v])=>`<button class="fc${N.pos===k?' on':''}" data-gpos="${k}"><b>${v[0]} ${v[1]}</b><small>${v[2]}</small></button>`).join('')}</div>
+  <div class="lbl">Haut</div><div class="sw" data-gk="skin">${GSKIN.map((c,i)=>`<button class="${N.skin===i?'on':''}" data-gi="${i}" style="--c:${c}"></button>`).join('')}</div>
+  <div class="lbl">Haare</div><div class="sw" data-gk="hair">${GHAIR.map((c,i)=>`<button class="${N.hair===i?'on':''}" data-gi="${i}" style="--c:${c}"></button>`).join('')}</div>
+  <div class="lbl">Dein erster Verein <small>(kleine Vereine – die großen kommen später!)</small></div><div class="chips teams">${starters.map(T=>`<button class="tc${N.club===T.id?' on':''}" data-gclub="${T.id}" style="--tc:${uiCol(kitOf(T))}"><span>${T.e}</span><small data-notr>${esc(T.n)}</small></button>`).join('')}</div>
+  <small class="rule">Du spielst nur deinen Spieler. Dein King sagt dir Taktik und Aufgabe. Werde vom Talent zum 🐐 GOAT!</small></div>`}
+function goatHubHtml(C){const T=goatTeam(),club=tById(C.club),t=gTitle(C.fame),nx=gNextT(C.fame),o=goatOpp(),st=C.st,pr=nx?Math.round((C.fame-t[0])/(nx[0]-t[0])*100):100;
+  const bar=(k,e,n)=>`<div class="gst"><span>${e} ${n}</span><i><b style="width:${st[k]*10}%"></b></i><em>${st[k]}</em>${C.pts&&st[k]<10?`<button data-gup="${k}">+</button>`:''}</div>`;
+  let h=`<div class="goat"><div class="gcard">${goatAvatar(C)}<div class="ginfo"><b data-notr>${esc(C.nm)} <small>#${C.no}</small></b><span>${GPOS[C.pos][0]} ${GPOS[C.pos][1]} · ${club.e} <i data-notr>${esc(club.n)}</i> ${'⭐'.repeat(gStars(C.club))}${C.cap?' · 🧢 Kapitän':''}</span>
+    <span class="gt">${t[1]} <b>${t[2]}</b> · Level ${C.lvl}</span><i class="gbar"><b style="width:${pr}%"></b></i><small>${nx?`${C.fame}/${nx[0]} Ruhm bis ${nx[1]} ${nx[2]}`:'🐐 Du bist der GOAT!'}</small></div></div>
+    <div class="gsts">${bar('spd','🏃','Tempo')}${bar('sch','🎯','Schuss')}${bar('fang','🧤','Fangen')}${C.pts?`<small class="rule">✨ ${C.pts} Skill-Punkt${C.pts>1?'e':''} verteilen!</small>`:''}</div>
+    <div class="gmini"><span>🗓️ Saison ${C.season}: Spiel ${Math.min(8,C.sg+1)}/8 · ${C.sw} Siege</span><span>⚽ ${C.goals} · 💥 ${C.kos} · 🧤 ${C.ics}</span><span>🤝 Vertrauen ${C.trust}%</span>${C.titles.length?`<span>🏆 ${C.titles.length}× Meister</span>`:''}${C.natN?`<span>🌍 ${C.natN} Länderspiele</span>`:''}</div>`;
+  if(C.last){const L=C.last;h+=`<div class="glast"><b>Letztes Spiel: ${L.win?'✅ Sieg':'❌ Niederlage'} ${L.s[0]}:${L.s[1]} gegen ${tById(L.opp).e}</b><span>⭐ Note <b>${String(L.r).replace('.',',')}</b> · ⚽ ${L.st.g} · 💥 ${L.st.ko} · 🧤 ${L.st.ic} · 💪 ${L.st.tk} · 🤝 ${L.st.pa}</span><span>${L.done?'✅':'❌'} Aufgabe: ${esc(L.task)} (${L.got})${L.up?' · ⬆️ Level-Up!':''}${L.title?` · 🎉 Jetzt ${L.title}!`:''}${L.season?` · Saison vorbei: ${L.season.w}/8 Siege${L.season.champ?' 🏆 MEISTER!':''}`:''}</span></div>`}
+  if(C.dec){h+=`<div class="gdec"><b>${esc(C.dec.q)}</b><div>${C.dec.a.map((a,i)=>`<button data-gdec="${i}">${esc(a[0])}</button>`).join('')}</div></div>`}
+  else{const tc=TACS.find(x=>x[0]===C.tac);h+=`<div class="gking"><span class="gk">👑</span><div><b>King ${esc(kingOfId(C.natGame?C.natT:C.club))}${C.natGame?' (Nationaltrainer)':''}</b><span>„${C.natGame?`Länderspiel für ${T.e} ${T.n}! `:''}Taktik: ${tc[1]} ${tc[2]}. Du spielst ${GPOS[C.pos][1]}. Deine Aufgabe: <b>${esc(C.task.txt)}</b>!“</span></div></div>
+    <div class="opp"><span style="--tc:${uiCol(kitOf(o.T))}">${o.T.e}</span><div><b>Gegner: <i data-notr>${esc(o.T.n)}</i></b><small>Stärke ${Math.round(o.d*10)}/10${C.natGame?' · 🌍 Länderspiel':''}</small></div></div>`}
+  h+=`<div class="gfoot"><button data-gdel>${GNEW&&GNEW.del?'Wirklich neu anfangen?':'🔄 Neue Karriere'}</button></div></div>`;return h}
+function goatClick(e){const C=goatCur(),q=s=>e.target.closest(s);let r;
+  if(!C){const N=GNEW;if(!N)return false;const rd=()=>{const a=$('gnN'),b=$('gnNo');if(a)N.nm=a.value.trim()||N.nm;if(b)N.no=clamp(parseInt(b.value)||N.no,1,99)};
+    if(r=q('[data-gpos]')){rd();N.pos=r.dataset.gpos;G.beep(620,.05,'triangle');menu();return true}
+    if(r=q('[data-gi]')){rd();N[r.parentElement.dataset.gk]=+r.dataset.gi;G.beep(700,.04,'triangle');menu();return true}
+    if(r=q('[data-gclub]')){rd();N.club=r.dataset.gclub;G.beep(620,.05,'triangle');menu();return true}
+    if(q('#goBtn')){rd();goatNew(N);GNEW=null;G.fanfare&&G.fanfare();G.status(`🐐 Willkommen, ${N.nm}! Dein Weg zum GOAT beginnt!`);pick();return true}
+    return false}
+  if(r=q('[data-gup]')){const k=r.dataset.gup;if(C.pts>0&&C.st[k]<10){C.st[k]++;C.pts--;goatSave();G.beep(880,.06,'triangle',.08);menu()}return true}
+  if(r=q('[data-gdec]')){goatChoose(+r.dataset.gdec);pick();return true}
+  if(q('[data-gdel]')){if(!GNEW||!GNEW.del){GNEW={nm:C.nm,pos:C.pos,no:C.no,skin:C.skin,hair:C.hair,club:'bandits',del:1};menu();return true}
+    delete goatAll[G.name(0)];goatSave();GNEW=null;pick();return true}
+  if(q('#goBtn')&&C.dec){G.status('👆 Triff zuerst deine Entscheidung!');G.beep(260,.08,'triangle');return true}
+  return false}
 /* ---------- Strikeball: Liga mit Tabelle + Turniere (Dion 17.12.) ----------
    Liga: 8 Teams aus der Kategorie des eigenen Teams (Nationen oder Vereine), jeder gegen jeden (7 Spieltage).
    3 Ligen: 3. Liga (leicht) → 2. Liga → 1. Liga (schwer). Platz 1–2 steigt auf, Meister der 1. Liga = Titel.
@@ -905,9 +1065,9 @@ const lvOf=n=>Math.floor((siege[n]||0)/2);/* Freischalten: je 2 Siege eine Stufe
 let wxSel=load('wx',{}),modeSel=load('mode',{}),catView=null;
 const myMode=()=>G.players===2?'friendly':(modeSel[G.name(0)]||'liga');
 const fById=id=>FORMS.find(f=>f.id===id)||FORMS[0];
-const myForm=i=>{const f=fById(formSel[G.name(i)]);return f.lv<=lvOf(G.name(i))?f:FORMS[0]};
+const myForm=i=>{if(i===0&&GOATON())return goatForm();const f=fById(formSel[G.name(i)]);return f.lv<=lvOf(G.name(i))?f:FORMS[0]};
 const myBall=()=>{if(G.vs&&OGO)return BALLS.find(x=>x.id===OGO.ball)||BALLS[0];const n=G.name(0),b=BALLS.find(x=>x.id===ballSel[n])||BALLS[0];return b.g<=(goalsTot[n]||0)?b:BALLS[0]};
-const myTeam=i=>{const n=G.name(i);return TEAMS.find(x=>x.id===teamSel[n])||TEAMS[i===1?1:0]};
+const myTeam=i=>{if(i===0&&GOATON())return goatTeam();const n=G.name(i);return TEAMS.find(x=>x.id===teamSel[n])||TEAMS[i===1?1:0]};
 /* ---------- 🛠️ Team-Baukasten (Dion 17.12.): eigene Nationalteams + Farben-Klubs, Spielernamen ----------
    Key myteams: Liste {id:'my<n>',my:1,kind:'nat'|'club',n,e,c,c2,p,p2,fl,names,del}. IDs nie neu vergeben (gelöschte bleiben mit del:true). Key pnames {teamId:[16 Namen]} für normale Teams. */
 let myTeams=load('myteams',[]),pNames=load('pnames',{});const MYALL=[];
@@ -917,7 +1077,7 @@ regMy();
 const namesOf=(id,n)=>{const T=TEAMS.find(x=>x.id===id)||MYALL.find(x=>x.id===id),own=(T&&T.names)||pNames[id],base=teamNames(id,n);return base.map((b,i)=>own&&own[i]&&own[i].trim()?own[i].trim():b)};
 /* Gegner für das nächste Spiel je nach Modus */
 let friendOpp=load('fopp',{});
-function curOpp(){const n=G.name(0),me=myTeam(0);
+function curOpp(){if(GOATON())return goatOpp();const n=G.name(0),me=myTeam(0);
   if(myMode()==='liga'){const s=getSeason(n);if(s&&!s.done){const id=seasonOpp(s);if(id)return {T:tById(id),d:s.dd[id]??.5,f:s.fm[id]||'klassik'}}}
   if(myMode()==='cup'){const c=getCup(n);if(c&&!c.out&&!c.won){const id=cupOpp(c);if(id)return {T:tById(id),d:cupOppD(c,id),f:OPPFORM[Math.min(14,3+c.r*4+((c.dd[id]*4)|0))]}}}
   let T=tById(friendOpp[n]);if(!friendOpp[n]||T.id===me.id)T=sameCat(me).find(x=>x.id!==me.id);return {T,d:.5,f:'ausgewogen'}}
@@ -974,7 +1134,9 @@ function mkTeams(){
   P=[];let id=0;
   teams.forEach((T,t)=>{for(const h of homes(T.form))P.push({id:id++,t,role:h.role,box:h.box,hu:h.u,hv:h.v,x:X(t,h.u),y:h.v,vx:0,vy:0,fx:t?-1:1,fy:0,out:false,stun:0,prot:0,ret:false,ko:0,cap:false,ch:0})});
   teams.forEach((T,t)=>{const nm=namesOf(T.id,P.filter(p=>p.t===t).length);let i=0;for(const p of P)if(p.t===t){p.nm=nm[i];p.no=i+1;i++}});
+  ME=null;
   teams.forEach((T,t)=>{T.cap=null;if(!KAP())return;const c=P.filter(p=>p.t===t&&p.role==='s').sort((a,b)=>Math.abs(a.hv-FW/2)-Math.abs(b.hv-FW/2))[0]||P.find(p=>p.t===t);if(c){c.cap=true;T.cap=c}});
+  if(GOATON())goatAttach();
 }
 function colDist(a,b){const p=h=>{const n=parseInt(h.slice(1),16);return [n>>16,n>>8&255,n&255]},x=p(a),y=p(b);return hyp(x[0]-y[0],x[1]-y[1],x[2]-y[2])}
 function kickoff(t){
@@ -997,7 +1159,7 @@ function active(t){return P.filter(p=>p.t===t&&!p.out)}
 /* ---------- Aktionen ---------- */
 function release(p,tx,ty,sp,fast,kind){
   const dx=tx-p.x,dy=ty-p.y,d=hyp(dx,dy)||1;
-  sp*=1-WET()*.08;ball.owner=null;ball.x=p.x+dx/d*(PR+BR+1);ball.y=p.y+dy/d*(PR+BR+1);ball.vx=dx/d*sp;ball.vy=dy/d*sp;
+  sp*=1-WET()*.08;if(kind!=='pass')sp*=gSch(p);ball.owner=null;ball.x=p.x+dx/d*(PR+BR+1);ball.y=p.y+dy/d*(PR+BR+1);ball.vx=dx/d*sp;ball.vy=dy/d*sp;
   ball.kick={t:p.t,by:p,fast,hit:new Set([p.id]),kind,age:0};ball.sup=false;ball.hand=false;ball.last=p.t;ball.inb=false;ball.lob=0;ball.inBox=false;p.fx=dx/d;p.fy=dy/d;
 }
 function bestPass(p,dir){
@@ -1010,7 +1172,7 @@ function bestPass(p,dir){
   return best;
 }
 function segDist(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy||1;const t=clamp(((px-ax)*dx+(py-ay)*dy)/l,0,1);return hyp(px-ax-dx*t,py-ay-dy*t)}
-function doPass(p,dir){
+function doPass(p,dir){if(p.me&&GS)GS.pa++;
   const q=bestPass(p,dir);let tx,ty;
   if(q){const d=hyp(q.x-p.x,q.y-p.y),lead=d/430;tx=q.x+q.vx*lead;ty=q.y+q.vy*lead;q.recv=1.2}
   else{const f=dir||{x:p.fx,y:p.fy};tx=p.x+f.x*260;ty=p.y+f.y*260}
@@ -1041,13 +1203,13 @@ function dribble(p){if(ball.owner!==p||!ball.hand||ball.inb)return false;ball.ha
 function tackle(p){
   const o=ball.owner;if(!o||o.t===p.t||o.prot>0)return false;
   if(hyp(o.x-p.x,o.y-p.y)>PR*2+12)return false;
-  ST.tk++;o.stun=.55;give(p,false);chg(p,.15);G.beep(180,.1,'sawtooth',.08);G.vibe(25);pop(p.x,p.y,'💥');return true;
+  ST.tk++;if(p.me&&GS)GS.tk++;o.stun=.55;give(p,false);chg(p,.15);G.beep(180,.1,'sawtooth',.08);G.vibe(25);pop(p.x,p.y,'💥');return true;
 }
 
 /* ---------- Ereignisse ---------- */
 function pop(x,y,t,c){fx.push({x,y,t,c,age:0});if(G.vs&&G.vs.seat===0)oEv({k:'p',x:x|0,y:y|0,t,c:c||''})}
 function banner(t,c,sub){banners.push({t,c,sub,age:0});if(G.vs&&G.vs.seat===0)oEv({k:'b',t,c,s:sub||''})}
-function knockOut(p,by){ST.ko++;
+function knockOut(p,by){ST.ko++;if(by&&by.me&&GS&&by.t!==p.t)GS.ko++;
   p.out=true;p.ko=1;fx.push({x:p.x,y:p.y,ko:p.t,age:0});if(ball.owner===p)ball.owner=null;
   const T=teams[p.t];if(T.ctrl===p)T.ctrl=null;
   if(by&&by.t!==p.t)chg(capOf(by.t),.2);
@@ -1063,7 +1225,7 @@ function revive(t,all){
   for(const p of list){p.out=false;p.x=X(t,p.hu);p.y=p.hv;p.vx=p.vy=0;pop(p.x,p.y,'⬆️')}
   return list.length;
 }
-function intercept(p,title){ST.ic++;if(!title)say(p.nm?'icp':'ic',{a:teams[p.t].name,p:p.nm},0);
+function intercept(p,title){ST.ic++;if(p.me&&GS&&!title)GS.ic++;if(!title)say(p.nm?'icp':'ic',{a:teams[p.t].name,p:p.nm},0);
   give(p,true);chg(capOf(p.t),.25);if(p.cap)chg(p,.1);
   const n=revive(p.t,false);banner(title||'INTERCEPTION!',teams[p.t].c,n?`${teams[p.t].name}: 1 Spieler kommt zurück`:'Striker zurück!');
   for(const q of P)if(q.role==='s'&&!q.out&&q!==p){const u=q.t?FL-q.x:q.x;if(u>PL)q.ret=true}
@@ -1113,7 +1275,7 @@ function teamWiped(l){
   phase='goal';freeze=1.8;setTimeout(()=>{if(phase==='goal'){kickoff(l);phase='play'}},1800);
 }
 function goal(t,b){ST.goal++;
-  const pts=b===1?2:1,T=teams[t];T.score+=pts;{const sc=ball.kick&&ball.kick.by&&ball.kick.by.t===t?ball.kick.by:null;say((b===1?'goal2':'goal1')+(sc?'p':''),{a:T.name,p:sc&&sc.nm},2)}{const r=ZIEL()-T.score;if(r>0&&r<=4)setTimeout(()=>say('close',{a:T.name,n:r},1),3400)}
+  const pts=b===1?2:1,T=teams[t];T.score+=pts;if(GS&&ball.kick&&ball.kick.by&&ball.kick.by.me&&t===0)GS.g+=1;{const sc=ball.kick&&ball.kick.by&&ball.kick.by.t===t?ball.kick.by:null;say((b===1?'goal2':'goal1')+(sc?'p':''),{a:T.name,p:sc&&sc.nm},2)}{const r=ZIEL()-T.score;if(r>0&&r<=4)setTimeout(()=>say('close',{a:T.name,n:r},1),3400)}
   const n=revive(t,true);chg(capOf(t),.3);
   banner(`TOR! +${pts}`,T.c,`${T.name}${n?` · ${n} zurück im Spiel`:''}`);
   G.noise(.6,.25);G.fanfare();G.vibe([50,30,80]);
@@ -1141,7 +1303,7 @@ function step(dt){
     const T=teams[p.t];let tx,ty,spd=({g:136,p:172,s:194})[p.role];
     if(!T.human)spd*=.84+.3*T.d;else if(T.ctrl!==p)spd*=.95;
     if(p.cap)spd*=1.12;
-    if(T.boost>0)spd*=1.1;
+    if(T.boost>0)spd*=1.1;if(p.me)spd*=gSpd(p);
     if(W.id==='schnee')spd*=.9;else if(WET())spd*=.96;
     if(ball.owner===p)spd*=ball.hand?.95:.86;
     if(p.ret){const u=p.t?FL-p.x:p.x;if(u<PL-6)p.ret=false}
@@ -1221,7 +1383,7 @@ function contacts(){
     let c=k.fast?(p.role==='g'?.3:.2):.8;
     if(!T.human)c+=k.fast?T.d*.2:T.d*.1;else if(T.ctrl===p)c+=.12;else c+=.06;
     if(k.fast&&v>700&&!k.sup)c-=.08;
-    if(p.cap)c+=.2;
+    if(p.cap)c+=.2;if(p.me)c+=gFang(p);
     if(WX.find(x=>x.id===W.id).r)c-=.06;
     if(k.sup&&k.fast)c=0;
     if(rnd()<c){intercept(p);return true}
@@ -1236,7 +1398,7 @@ function deflect(p,f){const dx=ball.x-p.x,dy=ball.y-p.y,d=hyp(dx,dy)||1,v=hyp(ba
 
 /* ---------- Menschen: Spieler wechseln ---------- */
 function autoSwitch(t,dt){
-  const T=teams[t];
+  const T=teams[t];if(t===0&&T.goat){goatTick(dt);return}
   if(ball.owner&&ball.owner.t===t){T.ctrl=ball.owner;return}
   if(T.ctrl&&(T.ctrl.out||T.ctrl.ret))T.ctrl=null;
   if(T.ctrl&&T.ctrl.recv&&!ball.owner)return;
@@ -1244,7 +1406,7 @@ function autoSwitch(t,dt){
   const c=bestChaser(t,null);if(!c)return;
   if(!T.ctrl)T.ctrl=c;else if(c!==T.ctrl&&chaseCost(c)+70<chaseCost(T.ctrl))T.ctrl=c;
 }
-function manualSwitch(t){const T=teams[t];const list=active(t).filter(p=>!p.ret&&p!==T.ctrl).sort((a,b)=>chaseCost(a)-chaseCost(b));if(list[0]){T.ctrl=list[0];switchT[t]=1.2;G.beep(700,.05,'triangle',.07)}}
+function manualSwitch(t){const T=teams[t];if(t===0&&T.goat){goatCall();return}const list=active(t).filter(p=>!p.ret&&p!==T.ctrl).sort((a,b)=>chaseCost(a)-chaseCost(b));if(list[0]){T.ctrl=list[0];switchT[t]=1.2;G.beep(700,.05,'triangle',.07)}}
 function chaseCost(p){const tx=ball.owner?ball.owner.x:ball.x,ty=ball.owner?ball.owner.y:ball.y;const c=clampZ(p,tx,ty);return hyp(c[0]-p.x,c[1]-p.y)+hyp(c[0]-tx,c[1]-ty)*3}
 function bestChaser(t,ex){let b=null,bc=1e9;for(const p of active(t)){if(p===ex||p.ret)continue;const c=chaseCost(p);if(c<bc){bc=c;b=p}}return b}
 
@@ -1488,7 +1650,7 @@ function draw(dt){
     const Z=1.32,fx_=p.fx,fy_=p.fy,sx_=-p.fy,sy_=p.fx,at=(f,s_)=>[p.x+(fx_*f+sx_*s_)*Z,p.y+(fy_*f+sy_*s_)*Z];
     const B=(f,s_,y,l,h,w,col,em)=>{const q=at(f,s_);R3.lit(M.box,m(q[0],y*Z,q[1],l*Z,h*Z,w*Z,-ry),col,em??e)};
     const Sp=(f,s_,y,a,b_,c_,col,em)=>{const q=at(f,s_);R3.lit(M.sph,m(q[0],y*Z,q[1],a*Z,b_*Z,c_*Z),col,em??0)};
-    const kc=hx(K.c),k2=hx(K.c2),kp=hx(K.p2||K.c2),skin=hx(SKIN[(p.id*7+p.t*3)%5]),hair=hx(HAIR[(p.id*5+p.t)%6]);
+    const kc=hx(K.c),k2=hx(K.c2),kp=hx(K.p2||K.c2),skin=hx(p.sk||SKIN[(p.id*7+p.t*3)%5]),hair=hx(p.hr||HAIR[(p.id*5+p.t)%6]);
     const boot=hx(p.role==='s'?(cy?'#39ff88':'#ff3b6b'):'#1d2433');
     for(const sd of [-1,1]){const f=sw*sd*5;B(f,sd*3.2,bob+2.5,4.6,12,4.6,skin,0);B(f*.6,sd*3.2,bob+11,5,4,5,kc);B(f+1,sd*3.2,bob,7,3,5,boot,0)}
     B(0,0,bob+13,8.6,6,12.6,k2);
@@ -1578,13 +1740,14 @@ function hud(){
 function btns(){
   for(const e of [0,1]){const el=$('c'+e);if(!el||el.hidden)continue;const t=G.vs?MYT():e,T=teams[t];if(!T)continue;
     const own=ball&&ball.owner&&ball.owner.t===t,a=el.querySelector('.ba'),b=el.querySelector('.bb');
-    const inb=own&&ball.inb,sup=own&&!inb&&ball.owner.cap&&ball.owner.ch>=1,la=inb?'🤾 Einwurf':own?'🤝 Pass':'🔄 Wechsel',lb=inb?'⚽ Einkick':sup?'💥 Super':own?(ball.hand?'🤾 Wurf':'⚽ Schuss'):'💥 Tackle';
+    const inb=own&&ball.inb,sup=own&&!inb&&ball.owner.cap&&ball.owner.ch>=1,la=inb?'🤾 Einwurf':own?'🤝 Pass':T.goat?'🙋 Pass zu mir':'🔄 Wechsel',lb=inb?'⚽ Einkick':sup?'💥 Super':own?(ball.hand?'🤾 Wurf':'⚽ Schuss'):'💥 Tackle';
     if(a.textContent!==la)a.textContent=la;if(b.textContent!==lb)b.textContent=lb;
     b.classList.toggle('hot',own);b.classList.toggle('sup',!!sup);
   }
   for(const e of [0,1]){const el=$('c'+e);if(!el||el.hidden)continue;const t=G.vs?MYT():e,d=el.querySelector('.bd'),T=teams[t],show=!!(T&&ball&&ball.owner&&ball.owner===T.ctrl&&ball.hand&&!ball.inb);if(d.hidden===show){d.hidden=!show;el.classList.toggle('hasd',show)}}
   const inf=$('info');if(inf){const mt=G.vs?MYT():0,T=teams[mt];let s='';
     if(ball&&ball.owner&&T&&ball.owner.t===mt&&T.ctrl===ball.owner){s=`${ball.owner.cap?'👑 ':''}${ball.owner.nm||''} · ${ROLE[ball.owner.role]}${ball.hand?` · ${Math.max(0,3-Math.floor(ball.steps/22))} Schritte`:' · dribbelt'}`}
+    else if(T&&T.goat&&(!ME||ME.out||ME.ret))s=ME&&ME.ret?'🏃 Zurück in deine Zone …':'😵 Du bist raus! Dein Team braucht ein Tor.';
     else if(T&&T.ctrl)s=(T.ctrl.cap?'👑 ':'')+(T.ctrl.nm?T.ctrl.nm+' · ':'')+ROLE[T.ctrl.role];
     if(inf.textContent!==s)inf.textContent=s}
 }
@@ -1719,8 +1882,9 @@ function menu(){
   const wChips=()=>{const cur=wxSel[n0]||'zufall';return '<div class="chips wx">'+WX.map(w=>`<button class="wc${w.id===cur?' on':''}" data-w="${w.id}"><span>${w.e}</span><small>${esc(w.n)}</small></button>`).join('')+'</div>'};
   const oppCard=(o,sub)=>`<div class="opp"><span style="--tc:${uiCol(kitOf(o.T))}">${o.T.e}</span><div><b>Gegner: <i data-notr>${esc(o.T.n)}</i></b><small>${sub} · Formation ${fById(o.f).g}·${fById(o.f).p}·${fById(o.f).s}</small></div></div>`;
   let h=`<div class="ob"><div class="tt">⚽ Strikeball</div>`,go='Anpfiff! 📣';
-  if(!two){h+=`<div class="modes">${[['liga','📊 Liga'],['cup',catOf(myTeam(0))==='nat'?'🌍 WM':'🏆 Pokal'],['friendly','🤝 Testspiel']].map(([k,t])=>`<button class="md${k===mode?' on':''}" data-m="${k}">${t}</button>`).join('')}</div>`;
-    if(mode==='liga'){const s=getSeason(n0);
+  if(!two){h+=`<div class="modes">${[['liga','📊 Liga'],['cup',catOf(myTeam(0))==='nat'?'🌍 WM':'🏆 Pokal'],['friendly','🤝 Testspiel'],['goat','🐐 Weg zum GOAT']].map(([k,t])=>`<button class="md${k===mode?' on':''}" data-m="${k}">${t}</button>`).join('')}</div>`;
+    if(mode==='goat'){const C=goatCur();h+=C?goatHubHtml(C):goatCreateHtml();go=C?(C.dec?'👆 Erst entscheiden':`Anpfiff! ${C.natGame?'🌍 Länderspiel':'⚽'} 📣`):'🐐 Karriere starten!'}
+    else if(mode==='liga'){const s=getSeason(n0);
       if(!s){const old=seasons[SK(n0)],dv=old&&old.my===myTeam(0).id?nextDiv(old):old?old.div:2;h+=`<div class="info">${DIVS[dv].e} <b>${DIVS[dv].n}</b> · 8 Teams, jeder gegen jeden. Platz 1–2 steigt auf!</div>`;go=`Saison starten! ${DIVS[dv].e}`}
       else if(s.done){const dv=nextDiv(s);h+=`<div class="info">${DIVS[s.div].e} <b>${DIVS[s.div].n}</b> · Saison vorbei: <b>Platz ${s.place}</b>${s.place===1&&s.div===0?' 🏆 Meister!':dv<s.div?' ⬆️ Aufstieg!':dv>s.div?' ⬇️ Abstieg':''}</div>${tableHtml(s)}`;go=`Neue Saison: ${DIVS[dv].n} ${DIVS[dv].e}`}
       else{const o=curOpp();h+=`<div class="info">${DIVS[s.div].e} <b>${DIVS[s.div].n}</b> · Spieltag ${s.md+1}/${s.sched.length}</div>${tableHtml(s)}${oppCard(o,`Stärke ${Math.round(o.d*10)}/10`)}`;go=`Anpfiff! Spieltag ${s.md+1} 📣`}}
@@ -1729,7 +1893,7 @@ function menu(){
       else if(c.out||c.won){h+=`<div class="info"><b>${cupName(c)}</b> · ${c.won?'🏆 Du hast gewonnen!':`Sieger: ${tById(c.alive[0]).e} ${esc(tById(c.alive[0]).n)}`}</div>${cupHtml(c)}`;go='Neues Turnier! 🏆'}
       else{const o=curOpp();h+=`<div class="info"><b>${cupName(c)}</b> · ${RND_N[c.r]}</div>${cupHtml(c)}${oppCard(o,RND_N[c.r])}`;go=`Anpfiff! ${RND_N[c.r]} 📣`}}
     else{const o=curOpp(),cat=catOf(o.T),L=cat==='nat'?NATS:CLUBS;h+=`<div class="lbl">Gegner</div><div class="chips teams opps">`+TEAMS.filter(T=>T.id!==myTeam(0).id).map(T=>`<button class="tc${T.id===o.T.id?' on':''}" data-o="${T.id}" style="--tc:${uiCol(kitOf(T))}"><span>${T.e}</span><small data-notr>${esc(T.n)}</small></button>`).join('')+'</div>'}
-    h+=`<div class="lbl">Dein Team</div>${tChips(0)}<div class="lbl">Formation <small>(Guards · Protectors · Striker)</small></div>${fChips(0)}<div class="lbl">👑 Taktik <small>(du bist der King von ${esc(myTeam(0).n)})</small></div><div class="chips tacs">${TACS.map(([v,e,n])=>`<button class="fc${v===(+(tacSel[n0]??0))?' on':''}" data-mtac="${v}"><b>${e} ${n}</b></button>`).join('')}</div>`;}
+    if(mode!=='goat')h+=`<div class="lbl">Dein Team</div>${tChips(0)}<div class="lbl">Formation <small>(Guards · Protectors · Striker)</small></div>${fChips(0)}<div class="lbl">👑 Taktik <small>(du bist der King von ${esc(myTeam(0).n)})</small></div><div class="chips tacs">${TACS.map(([v,e,n])=>`<button class="fc${v===(+(tacSel[n0]??0))?' on':''}" data-mtac="${v}"><b>${e} ${n}</b></button>`).join('')}</div>`;}
   else{h+=`<div class="lbl">${esc(G.name(0))}: Team</div>${tChips(0)}${fChips(0)}<div class="lbl">${esc(G.name(1))}: Team</div>${tChips(1)}${fChips(1)}`}
   h+=`<div class="lbl">Wetter</div>${wChips()}<div class="lbl">Stadion</div>${sChips()}${stadPick()==='heim'?`<small class="rule">🏠 ${esc(myStad().hn)}${myStad().home.id!==myTeam(0).id?' (Auswärtsspiel)':''}</small>`:''}<div class="lbl">Ball</div>${bChips()}`;
   h+=`<small class="rule">Zuerst ${ZIEL()} Punkte gewinnt · Mitte-Tor 2, Seiten-Tore 1 · Abwerfen wie Völkerball</small><button class="go" id="goBtn">${go}</button></div>`;
@@ -1795,6 +1959,7 @@ function denied(t){G.beep(200,.08,'triangle');G.status(t)}
 function pick(){G.beep(620,.05,'triangle');mkTeams();kickoff(0);texDirty=true;menu()}
 $('ov').addEventListener('click',e=>{
   if(ED){edClick(e);return}
+  if(!G.vs&&G.players!==2&&myMode()==='goat'&&goatClick(e))return;
   const n0=G.name(0),lk=x=>x.classList.contains('lock');
   const mt=e.target.closest('[data-mtac]');if(mt){tacSel[n0]=+mt.dataset.mtac;save('tac',tacSel);G.beep(620,.05,'triangle');return menu()}
   const nw=e.target.closest('[data-new]');if(nw){G.beep(620,.05,'triangle');return teamEd(null,nw.dataset.new)}
@@ -1849,7 +2014,8 @@ function endGame(){
   const wn=G.name(w),lv0=lvOf(wn);if(!two&&w===0||two){siege[wn]=(siege[wn]||0)+1;save('siege',siege)}
   if(!two&&w===0)score=siege[n];
   const lv1=lvOf(wn);if(lv1>lv0){const nf=FORMS.filter(f=>f.lv===lv1),ns=STADS.filter(f=>f.lv===lv1);if(nf.length)msg+=` · 🔓 Formation: ${nf.map(f=>f.n).join(', ')}`;if(ns.length)msg+=` · 🔓 Stadion: ${ns.map(f=>f.e+' '+f.n).join(', ')}`}
-  if(!two){const m=myMode();if(m==='liga')msg+=seasonPlayed(n,s0,s1);else if(m==='cup'){msg+=cupPlayed(n,s0,s1);const c=getCup(n);if(c&&c.out){cupFinish(c);save('cup',cups)}}}
+  if(!two&&GOATON()){msg+=' · '+goatAfter(s0,s1)}
+  else if(!two){const m=myMode();if(m==='liga')msg+=seasonPlayed(n,s0,s1);else if(m==='cup'){msg+=cupPlayed(n,s0,s1);const c=getCup(n);if(c&&c.out){cupFinish(c);save('cup',cups)}}}
   if(newB.length)msg+=` · 🔓 Neuer Ball: ${newB.map(b=>b.e+' '+b.n).join(', ')}`;
   G.finish(two?w:(w===0?0:1),score,msg);
 }
@@ -2049,19 +2215,19 @@ function tvCut(kind,pl,t){if(!TVON()||G.vs||phase!=='play'||clock-tvCutT<14||rnd
 /* ---------- 👑 Kings als Manager (Dion 17.12.): Taktik + Ansprache. Im eigenen Team bist du der King. ---------- */
 const TACS=[[-1,'🛡️','Verteidigen'],[0,'⚖️','Ausgewogen'],[1,'⚔️','Angriff']];
 let tacSel=load('tac',{}),KP=false;
-const kingOf=t=>{const T=teams[t];if(!T)return '';const S=tById(T.id);if(T.human)return S.king||T.pl||G.name(t);return S.king||teamNames(T.id||'x',17)[16]};
-function kingInit(){teams.forEach((T,t)=>{T.tac=T.human?(+(tacSel[T.pl||G.name(t)]??0)):0;T.boost=0;T.talk=1;T.kt=20+t*7})}
+const kingOf=t=>{const T=teams[t];if(!T)return '';const S=tById(T.id);if(T.goat)return kingOfId(T.id);if(T.human)return S.king||T.pl||G.name(t);return S.king||teamNames(T.id||'x',17)[16]};
+function kingInit(){teams.forEach((T,t)=>{T.tac=T.goat?(goatCur().tac||0):T.human?(+(tacSel[T.pl||G.name(t)]??0)):0;T.boost=0;T.talk=1;T.kt=20+t*7})}
 function setTac(t,v,show){const T=teams[t];if(!T||T.tac===v)return;T.tac=v;const a=TACS.find(x=>x[0]===v);KCEL[t]=1.4;
   if(show){banner(`👑 ${a[1]} ${a[2]}!`,T.c,`King ${kingOf(t)} · ${T.name}`);say('ktac',{k:kingOf(t),a:T.name,x:a[2]},1)}}
 function kingTalk(t){const T=teams[t];if(!T||!T.talk)return false;T.talk=0;T.boost=15;KCEL[t]=2.5;CHEER=Math.max(CHEER,1.5);
   banner('👑 KING-ANSPRACHE!',T.c,`${T.name} ist 15 Sekunden schneller!`);say('ktalk',{k:kingOf(t),a:T.name},1);G.beep(660,.12,'triangle',.08);G.vibe([30,20,30]);
   if(TVON()&&!G.vs&&phase==='play'){const kp=kPos(t),fr=freeze;tvRun([{d:1.8,lt:[`👑 King ${kingOf(t)}`,'„Los jetzt, mehr Tempo!“'],cam:k=>{R3.camera([kp.x-40+k*30,66,kp.y-190],[kp.x,44,kp.y],34*Math.PI/180)}}],()=>{phase='play';freeze=Math.max(fr,.3)})}
   return true}
-function kingTick(dt){teams.forEach((T,t)=>{if(T.boost>0)T.boost-=dt;if(T.human)return;
+function kingTick(dt){teams.forEach((T,t)=>{if(T.boost>0)T.boost-=dt;if(T.human&&!T.goat)return;
   T.kt-=dt;if(T.kt>0)return;T.kt=24+rnd()*12;const d=teams[1-t].score-T.score;
   /* Computer-King: hinten → Angriff, klar vorne → Verteidigen; Ansprache, wenn's knapp wird */
   setTac(t,d>=3?1:d<=-5?-1:0,true);if(T.talk&&(d>=4||teams[1-t].score>=ZIEL()-4&&d>=0))kingTalk(t)})}
-function kbDraw(){const b=$('kbtn');if(!b)return;const show=phase==='play'&&!G.vs&&G.players!==2&&!!teams[0]&&!!teams[0].human;if(b.hidden===show)b.hidden=!show;if(!show){kpClose();return}
+function kbDraw(){const b=$('kbtn');if(!b)return;const show=phase==='play'&&!G.vs&&G.players!==2&&!!teams[0]&&!!teams[0].human&&!teams[0].goat;if(b.hidden===show)b.hidden=!show;if(!show){kpClose();return}
   const T=teams[0],a=TACS.find(x=>x[0]===(T.tac||0));const t=`👑${a[1]}`;if(b.textContent!==t)b.textContent=t;b.classList.toggle('boost',T.boost>0)}
 function kpOpen(){if(phase!=='play'||KP)return;KP=true;freeze=Math.max(freeze,9999);const T=teams[0],p=$('kpan');
   p.innerHTML=`<b>👑 King ${esc(kingOf(0))}</b><small>Taktik für ${esc(T.name)}</small><div class="kt">${TACS.map(([v,e,n])=>`<button type="button" data-tac="${v}" class="${v===(T.tac||0)?'on':''}"><span>${e}</span>${n}</button>`).join('')}</div><button type="button" class="ktalk" data-talk ${T.talk?'':'disabled'}>📣 Ansprache ${T.talk?'(1× pro Spiel)':'✓ benutzt'}</button><button type="button" class="kx" data-kx>▶ Weiter</button>`;
