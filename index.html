@@ -150,8 +150,9 @@ html.cyber .game .art::after{border-radius:0;background:#0d0f12;box-shadow:0 0 0
 .onl{display:inline-flex;align-items:center;gap:6px;margin:2px 0 4px;padding:6px 14px;min-height:44px;border-radius:999px;background:#fff;color:#14204a;font-weight:800;text-decoration:none;box-shadow:0 4px 0 rgba(0,0,0,.15);position:relative;z-index:1}
 html.cyber .onl{border-radius:0;background:#0d0f12;color:#00f0ff;box-shadow:0 0 0 2px #00f0ff;font-family:Orbitron,sans-serif;font-size:13px;text-transform:uppercase}
 .lsw{display:flex;gap:2px;padding:3px;border-radius:16px;background:rgba(255,255,255,.18);flex:none}.lsw button{border:0;background:transparent;font-size:20px;line-height:1;min-width:40px;min-height:38px;border-radius:13px;cursor:pointer;opacity:.45;filter:grayscale(.6);transition:.15s;padding:0}.lsw button.on{background:#fff;opacity:1;filter:none;box-shadow:0 2px 0 rgba(0,0,0,.15)}html.cyber .lsw,html.cyber .lsw button{border-radius:0}html.cyber .lsw{background:#14171b;box-shadow:inset 0 0 0 2px #2c3138}html.cyber .lsw button.on{background:#00f0ff}
-button.onl{border:0;font:inherit;font-weight:800;cursor:pointer;margin-right:6px}
-html.cyber button.onl{font-family:Orbitron,sans-serif;font-size:13px}
+a.ic.hlp{display:grid;place-items:center;text-decoration:none;border-radius:16px;min-height:44px;box-sizing:border-box}html.cyber a.ic.hlp{border-radius:0}
+.syb{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;margin:4px 0;padding:8px 14px;border:0;border-radius:14px;background:var(--soft);color:var(--ink);font:inherit;font-weight:800;font-size:17px;text-decoration:none;cursor:pointer;box-sizing:border-box}
+html.cyber .syb{border-radius:0;background:#1c2026;color:var(--sun);box-shadow:inset 0 0 0 2px var(--line)}
 </style>
 </head>
 <body>
@@ -160,11 +161,10 @@ html.cyber button.onl{font-family:Orbitron,sans-serif;font-size:13px}
   <div class="top">
     <h1>Dions Spiele</h1>
     <div class="lsw" id="langSw" data-notr role="group" aria-label="Sprache · Language"><button data-l="de" aria-label="Deutsch">🇩🇪</button><button data-l="en" aria-label="English">🇬🇧</button></div>
+    <a class="ic hlp" href="online.html" aria-label="Hilfe: So geht's" title="Hilfe">❓</a>
     <button class="ic" id="setBtn" aria-label="Einstellungen">⚙️</button>
   </div>
   <p class="hi" id="hi">Tipp auf ein Spiel und los geht's!</p>
-  <button class="onl" data-sync-open>🔄 <span data-sync-st>Geräte verbinden</span></button>
-  <a class="onl" href="online.html">🌐 Mit Freunden online spielen – so geht's</a>
 </header>
 
 <main>
@@ -176,6 +176,11 @@ html.cyber button.onl{font-family:Orbitron,sans-serif;font-size:13px}
   <h2 id="setT">Einstellungen</h2>
   <h3>Stil</h3>
   <div class="seg" id="lookSeg"></div>
+  <h3>Geräte-Abgleich</h3>
+  <p>Spieler, Rekorde und Freischaltungen auf Handy, Tablet und Computer gleich halten.</p>
+  <button class="syb" data-sync-open>🔄 <span data-sync-st>Geräte verbinden</span></button>
+  <h3>Hilfe</h3>
+  <a class="syb" href="online.html">❓ So geht's · Online mit Freunden</a>
   <h3>Auf den Startbildschirm</h3>
   <p>Öffne diese Seite im Browser. iPhone: Teilen-Knopf, dann „Zum Home-Bildschirm“. Android: Menü ⋮, dann „Zum Startbildschirm hinzufügen“.</p>
   <div class="end"><button class="go" id="setOk">Fertig</button></div>
