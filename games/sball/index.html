@@ -2263,8 +2263,8 @@ function drawEnv(now,dt,cy,St,M,m,hx){if(!ENV||ENV.id!==St.id)ENV=envBuild(St);c
 }
 const SKY={rasen:'#8fd3ff',halle:'#3a3f4b',strand:'#7fdcff',schnee:'#cfe6f7',vulkan:'#3b1410',weltall:'#05061a'};
 /* 🙌 3D-Fans auf den Tribünen (Dion 18.12.): springen, Fahnen hochhalten oder still sitzen. 4 Gruppen = 4 Meshes mit Vertex-Farben */
-let FANM=[];
-function fansBuild(St,cy){const gl=R3.gl;for(const M of FANM)for(const b of [M.p,M.n,M.k,M.i])gl&&gl.deleteBuffer(b);FANM=[];
+let FANM=[],FANPOS=[];
+function fansBuild(St,cy){const gl=R3.gl;for(const M of FANM)for(const b of [M.p,M.n,M.k,M.i])gl&&gl.deleteBuffer(b);FANM=[];FANPOS=[];
   const Gp=[0,1,2,3].map(()=>({p:[],n:[],k:[],i:[]})),sc=St.sc||1,emp=St.empty??.1,r=(sd=>()=>(sd=(sd*16807)%2147483647)/2147483647)(77+(St.cap||5)%97);
   const rgb=h=>R3.hex(h);
   const face=(g,cx,cy_,cz,w,h,d,col)=>{const F=[[0,1,0],[1,0,0],[-1,0,0],[0,0,1],[0,0,-1]];for(const f of F){const o=g.p.length/3,[a,b]=f[0]?[[0,1,0],[0,0,1]]:f[1]?[[1,0,0],[0,0,1]]:[[1,0,0],[0,1,0]];
@@ -2272,7 +2272,7 @@ function fansBuild(St,cy){const gl=R3.gl;for(const M of FANM)for(const b of [M.p
   const kp=T=>{if(!T)return ['#ff4f6d','#3d7bff','#ffcc1f'];const k=T.kit||kitOf(T);return [k.c,k.c,k.c2,k.p2||k.c2]};
   const palH=cy?['#00f0ff','#ff2bd6','#39ff88']:kp(teams[homeT]||teams[0]),palA=cy?['#ff2bd6','#ffffff']:kp(teams[1-homeT]||teams[1]);
   const SK=['#f1c7a5','#c68a5e','#8d5a3b','#e3b08a','#ffd8b8'];
-  const fan=(x,y,z,away,nx,nz)=>{if(r()<emp)return;const pal=away?palA:palH,c=rgb(pal[(r()*pal.length)|0]),sk=rgb(cy?'#9aa7b8':SK[(r()*5)|0]),q=r(),g=Gp[q<.4?0:q<.62?1:q<.84?2:3];
+  const fan=(x,y,z,away,nx,nz)=>{if(r()<emp)return;const pal=away?palA:palH,ch=pal[(r()*pal.length)|0],c=rgb(ch),skh=cy?'#9aa7b8':SK[(r()*5)|0],sk=rgb(skh),q=r(),g=Gp[q<.4?0:q<.62?1:q<.84?2:3];if(q<.4)FANPOS.push({x,y,z,nx,nz,c:ch,sk:skh,away});
     face(g,x,y,z,9,13,8,c);face(g,x,y+13,z,7,7,7,sk);
     if(g===Gp[1]||g===Gp[2]){face(g,x-6,y+12,z,2.5,10,2.5,sk);face(g,x+6,y+12,z,2.5,10,2.5,sk)}
     if(g===Gp[3]){const T=away?teams[1-homeT]:teams[homeT],k=T&&(T.kit||kitOf(T)),f1=rgb(cy?'#00f0ff':k?k.c:'#e63946'),f2=rgb(cy?'#ff2bd6':k?(k.c2||'#fff'):'#fff');face(g,x+5,y+12,z,1.4,30,1.4,rgb('#dddddd'));
@@ -2281,7 +2281,27 @@ function fansBuild(St,cy){const gl=R3.gl;for(const M of FANM)for(const b of [M.p
     for(let x=-50;x<=FL+50;x+=22+r()*4){fan(x,y,-dz,false,0,1);fan(x+11,y,FW+dz,!St.home,0,-1)}
     for(let z=-50;z<=FW+50;z+=22+r()*4){fan(-40-dz,y,z,!St.home,1,0);fan(FL+40+dz,y,z,true,-1,0)}}
   for(const g of Gp)if(g.i.length)FANM.push(R3.mkC(g.p,g.n,g.k,g.i));else FANM.push(null)}
-function fansDraw(now,cy,m){if(!FANM.length)return;const ch=CHEER>0,A=ch?10:3,e=cy?.25:0;
+/* Fan-Cam: der gezeigte Fan bewegt sich nach seinem Gefühl, Effekte als Bildschirm-Overlay */
+function fanPose(f,t){const e=f.e;return {y:e==='jubel'?Math.abs(Math.sin(t*9))*7:e==='schreck'?(t<.5?t*10:5-Math.min(5,(t-.5)*6)):0,sx:e==='wut'?Math.sin(t*38)*1.2:0,head:e==='traurig'||e==='weint'?-2.5:0}}
+function fanCopy(cy,m){const sh=TVS&&phase==='tv'?TVS.shots[TVS.i]:null;if(!sh||!sh.fan||!sh.fan.P)return;const f=sh.fan,F=f.P,t=TVS.t,po=fanPose(f,t),M=R3.M,hx=R3.hex,x=F.x+F.nx*1.2+po.sx,z=F.z+F.nz*1.2,y=F.y+po.y,sk=hx(F.sk),e=f.e;
+  R3.lit(M.box,m(x,y-.2,z,9.8,13.6,8.8),hx(F.c),cy?.3:0);R3.lit(M.box,m(x,y+13+po.head,z,7.6,7.6,7.6),e==='wut'?hx('#ff9a8a'):sk,0);R3.lit(M.box,m(x-F.nx*.4,y+20+po.head,z-F.nz*.4,8,1.8,8),hx(['#3a2414','#c9902a','#111','#8a3a12'][Math.abs(Math.round(F.x+F.z))%4]),0);
+  /* Augen (+ Mund) zur Feldseite, beim Weinen blaue Tränen (Dion 18.12.) */
+  const hy=y+13+po.head+4,fx=F.nx*3.95,fz=F.nz*3.95,lx=-F.nz,lz=F.nx,ey=e==='genervt'?1.1:e==='schreck'?2.2:1.6,dk=hx('#1a1410');
+  for(const sd of [-1,1]){const ex=x+fx+lx*sd*1.8,ez=z+fz+lz*sd*1.8;if(e==='schreck'){R3.lit(M.box,m(ex,hy+.6-ey/2,ez,2.4,2.4,.4+Math.abs(F.nz)*0),hx('#ffffff'),.4)}R3.lit(M.box,m(ex+F.nx*.2,hy+.9-ey/2,ez+F.nz*.2,1.1,ey*(e==='weint'||e==='traurig'?.5:.8),1.1),dk,0);
+    if(e==='weint')for(let i=0;i<3;i++){const k=(t*1.5+i/3+(sd>0?.15:0))%1;R3.lit(M.sph,m(ex+F.nx*.7,hy-.6-k*5.5,ez+F.nz*.7,.38+k*.12,.5+k*.2,.38+k*.12),hx('#3aa8ff'),.6)}}
+  const mo=e==='jubel'||e==='schreck'?[2.6,2]:e==='wut'?[3,.9]:[2.2,.6];R3.lit(M.box,m(x+fx*1.02,hy-3.6,z+fz*1.02,mo[0],mo[1],.6),hx(e==='jubel'||e==='schreck'?'#6a1a1a':'#3a1a12'),0);
+  const arm=(sx,up,dy)=>R3.lit(M.box,m(x+sx*6.3,y+(up?12:4)+dy,z,2.6,up?11:9,2.6),sk,0);
+  if(e==='jubel')for(const sx of [-1,1])arm(sx,1,Math.sin(t*14+sx)*2);else if(e==='wut')arm(1,1,Math.sin(t*20)*3),arm(-1,0,0);else if(e==='schreck')for(const sx of [-1,1])arm(sx*.6,1,0);else if(e==='genervt')arm(1,1,-1),arm(-1,0,0);else{arm(1,0,0);arm(-1,0,0)}}
+function fanFx(f,t,cy){const F=f.P,po=fanPose(f,t),h=project(F.x,F.y+po.y+19,F.z);if(!h||h[2]<=0)return;const sc=clamp(4200/Math.max(60,h[2]),18,54),x=h[0],y=Math.max(h[1],sc*1.6+40),e=f.e,a=Math.min(1,t/.3);
+  ctx.save();ctx.globalAlpha=a;ctx.textAlign='center';ctx.textBaseline='middle';const em=(s,ex,ey,sz,r)=>{ctx.save();ctx.translate(ex,ey);ctx.rotate(r||0);ctx.font=`${sz}px system-ui,sans-serif`;ctx.fillText(s,0,0);ctx.restore()};
+  if(e==='jubel'){for(let i=0;i<22;i++){const k=(t*.7+i/22)%1;ctx.fillStyle=['#ffcc1f','#ff4f6d','#3d7bff','#2fd6a3','#fff'][i%5];ctx.fillRect(x+Math.sin(i*2.3)*sc*2.4,y-sc*1.4+k*sc*3.2,sc*.12,sc*.2)}em('🎉',x+sc*.9,y-sc*.5,sc*.9,Math.sin(t*6)*.3);em('🥳',x-sc*.9,y-sc*.7,sc*.7)}
+  else if(e==='wut'){em('💢',x+sc*.7,y-sc*.6,sc*.8,Math.sin(t*20)*.2);ctx.fillStyle='rgba(255,255,255,.75)';for(const sx of [-1,1]){const k=(t*1.3+(sx>0?.5:0))%1;ctx.globalAlpha=a*(1-k);ctx.beginPath();ctx.arc(x+sx*sc*(.5+k*.4),y-sc*(.2+k*1.1),sc*(.12+k*.25),0,7);ctx.fill()}ctx.globalAlpha=a;em('😡',x-sc*.9,y-sc*.8,sc*.6)}
+  else if(e==='genervt'){em('🙄',x+sc*.8,y-sc*.6,sc*.7);ctx.font=`900 ${sc*.45|0}px system-ui,sans-serif`;ctx.fillStyle='#fff';ctx.strokeStyle='rgba(0,0,0,.5)';ctx.lineWidth=4;const d='.'.repeat(1+Math.floor(t*2.5)%3);ctx.strokeText('seufz'+d,x,y-sc*1.2);ctx.fillText('seufz'+d,x,y-sc*1.2)}
+  else if(e==='weint'){em('😭',x+sc*1.3,y-sc*.6,sc*.7)}
+  else if(e==='traurig'){em('🌧️',x,y-sc*1.1+Math.sin(t*2)*3,sc*.95);ctx.strokeStyle='#8fd0ff';ctx.lineWidth=2;for(let i=0;i<6;i++){const k=(t*2+i/6)%1,rx=x-sc*.35+i*sc*.14;ctx.beginPath();ctx.moveTo(rx,y-sc*.7+k*sc*.8);ctx.lineTo(rx-2,y-sc*.6+k*sc*.8);ctx.stroke()}em('😢',x+sc*.9,y-sc*.3,sc*.55)}
+  else if(e==='schreck'){em('❗',x,y-sc*1.2-Math.abs(Math.sin(t*12))*6,sc*.9);em('😱',x+sc*.9,y-sc*.5,sc*.65);ctx.strokeStyle='#fff';ctx.lineWidth=3;for(let i=0;i<8;i++){const a2=i/8*Math.PI*2,r1=sc*.7,r2=sc*(.9+.15*Math.sin(t*20));ctx.beginPath();ctx.moveTo(x+Math.cos(a2)*r1,y+sc*.3+Math.sin(a2)*r1);ctx.lineTo(x+Math.cos(a2)*r2,y+sc*.3+Math.sin(a2)*r2);ctx.stroke()}}
+  ctx.restore();ctx.save();ctx.font='900 13px system-ui,sans-serif';ctx.fillStyle='#ff2b4f';ctx.globalAlpha=.5+.5*Math.abs(Math.sin(t*5));ctx.beginPath();ctx.arc(Wd-92,80,5,0,7);ctx.fill();ctx.globalAlpha=1;ctx.fillStyle='#fff';ctx.textBaseline='middle';ctx.fillText('FAN-CAM',Wd-82,81);ctx.restore()}
+function fansDraw(now,cy,m){fanCopy(cy,m);if(!FANM.length)return;const ch=CHEER>0,A=ch?10:3,e=cy?.25:0;
   const ys=[0,Math.abs(Math.sin(now*(ch?9:6)))*A,Math.abs(Math.sin(now*(ch?9:6)+1.6))*A,(Math.sin(now*2.2)*.5+.5)*(ch?9:5)];
   FANM.forEach((M,i)=>{if(M)R3.litC(M,m(0,ys[i],0,1,1,1),e)})}
 /* 😂 Flitzer (Dion 18.12.): ganz selten rennt ein Zuschauer aufs Feld, zwei Ordner jagen ihn */
@@ -2298,7 +2318,7 @@ function flzDraw(dt,now,cy,M,m,hx){flzTick(dt);if(!FLZ)return;const T=FLZ.t,run=
   fig(px,py,FLZ.c,'#2a2a3a',now*16,!caught);
   for(const k of [0,1]){const lag=caught?0:1.1+k*.4,gx=caught?px-FLZ.dir*14+k*8:(FLZ.dir>0?-60+Math.max(0,run-lag)*230:FL+60-Math.max(0,run-lag)*230),gy=caught?py+(k?14:-14):FLZ.ty+Math.sin(Math.max(0,T-lag)*2.4)*220;
     fig(gx,clamp(gy,-20,FW+20),'#ffe14a','#23262e',now*15+k,false)}}
-if(location.hash==='#simtest')window.__FLZ=()=>flzStart();
+if(location.hash==='#simtest'){window.__FLZ=()=>flzStart();window.__FAN=(e,i)=>{const L=FANPOS.filter(f=>Math.abs(f.nz)>.5&&f.y>45),F=L[i||50];tvRun([{d:9,fan:{e,P:F},lt:['📹 Fan-Cam',e],cam:k=>{R3.camera([F.x+F.nx*60+8,F.y+25,F.z+F.nz*60],[F.x,F.y+15,F.z],30*Math.PI/180)}}],()=>{})}}
 /* 📢 Werbebanden + Ordner, Helfer, Kameraleute am Feldrand (Dion 18.12.) – Marken sind ausgedacht (ADS) */
 let BOARD=null,BTEX=[null,null],BTK='';
 function boardTex(cy,k){const c=document.createElement('canvas');c.width=1024;c.height=64;const x=c.getContext('2d');
@@ -3043,7 +3063,8 @@ function winSeq(){if(SIM){simEnd();return}const s0=teams[0].score,s1=teams[1].sc
 function tvCut(kind,pl,t){if(!TVON()||G.vs||phase!=='play'||clock-tvCutT<12||rnd()>.55)return;tvCutT=clock;
   const r=rnd(),T=teams[t],kp=kPos(t),fr=freeze,fx0=FL*.2+(t?FL*.35:0);let sh;
   if(r<.3&&pl)sh={d:1.7,lt:[`🎥 ${pl.no||''} ${pl.nm||''}`,`${teams[pl.t].name} · ${ROLE[pl.role]}`],cam:k=>{const a=-.6+k*.5+(pl.t?Math.PI:0);R3.camera([pl.x+Math.cos(a)*175,62,pl.y+Math.sin(a)*175],[pl.x,30,pl.y],36*Math.PI/180)}};
-  else if(r<.62){const ft=rnd()<.5?0:1,FT=teams[ft],em=FANEMO[(rnd()*FANEMO.length)|0],fx_=FL*(.15+rnd()*.7);sh={d:2.4,fan:{e:em[0],t:ft,seed:(rnd()*1000)|0,c:FT.kit?FT.kit.c:FT.c,c2:FT.kit?(FT.kit.c2||'#fff'):'#fff'},lt:['📹 Fan-Cam · '+FT.name,em[1]],cam:k=>{R3.camera([fx_,60,120-k*60],[fx_+20,90,-170],(40-k*14)*Math.PI/180)}};}
+  else if(r<.62){const em=FANEMO[(rnd()*FANEMO.length)|0],L=FANPOS.filter(f=>Math.abs(f.nz)>.5&&f.y>45),F=L[(rnd()*L.length)|0];if(!F)return;const FT=teams[F.away?1-homeT:homeT]||teams[0];
+    sh={d:2.8,fan:{e:em[0],P:F},lt:['📹 Fan-Cam · '+FT.name,em[1]],cam:k=>{const e=1-Math.pow(1-Math.min(1,k*1.6),3),D=230-e*170;R3.camera([F.x+F.nx*D+8,F.y+18+D*.12,F.z+F.nz*D],[F.x,F.y+15,F.z],(34-e*4)*Math.PI/180)}};}
   else if(r<.78)sh={d:1.6,lt:[kind==='treb'?'😱 Die Fans pfeifen!':'📣 Die Fans singen!',''],cam:k=>{const x=fx0+k*FL*.15;R3.camera([x,55,140],[x+30,80,-160],44*Math.PI/180)}};
   else{if(kind==='out')KCEL[t]=1.6;sh={d:1.7,lt:[`👑 King ${kName(t)}`,kind==='treb'?'ist gar nicht zufrieden …':`Trainer von ${T.name}`],cam:k=>{R3.camera([kp.x-60+k*40,70,kp.y-200],[kp.x,44,kp.y],34*Math.PI/180)}}}
   tvRun([sh],()=>{phase='play';freeze=Math.max(fr,.35)})}
@@ -3115,7 +3136,7 @@ function tvDraw(dt){if(!TVON()||phase==='menu'||!teams.length)return;const cy=G.
   /* LIVE */
   const lv=.6+.4*Math.abs(Math.sin(performance.now()/500));ctx.fillStyle=`rgba(255,59,59,${lv})`;ctx.beginPath();ctx.arc(x+9,y0+h/2,4,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.font=`900 10px ${f1},sans-serif`;ctx.strokeStyle='rgba(0,0,0,.5)';ctx.lineWidth=3;ctx.strokeText('LIVE',x+16,y0+h/2+1);ctx.fillText('LIVE',x+16,y0+h/2+1);
   /* Bauchbinde in TV-Szenen */
-  if(phase==='tv'&&TVS&&TVS.shots[TVS.i].fan){const f=TVS.shots[TVS.i].fan,fw=Math.min(Wd*.78,340),fh=fw*.78,a=Math.min(1,TVS.t/.2);ctx.save();ctx.globalAlpha=a;fanDraw(ctx,(Wd-fw)/2,Hd*.4-fh/2-(1-a)*20,fw,fh,f.e,TVS.t,f.c,f.c2,f.seed,cy);ctx.restore()}
+  if(phase==='tv'&&TVS&&TVS.shots[TVS.i].fan&&TVS.shots[TVS.i].fan.P)fanFx(TVS.shots[TVS.i].fan,TVS.t,cy);
   if(phase==='tv'&&TVS){const sh=TVS.shots[TVS.i];if(sh&&sh.lt){const a=Math.min(1,TVS.t/.25,(sh.d-TVS.t)/.25);ctx.globalAlpha=Math.max(0,a);
     const yb=Hd-(lf?110:84),fs=Math.round(clamp(Wd*.045,15,22));ctx.font=`900 ${fs}px ${f1},sans-serif`;const w1=ctx.measureText(sh.lt[0]).width;ctx.font=`700 ${Math.round(fs*.7)}px ${cy?'Rajdhani':'"Baloo 2"'},sans-serif`;const w2=ctx.measureText(sh.lt[1]).width;
     const W_=Math.max(w1,w2)+34,sl=(1-Math.min(1,TVS.t/.3))*-60;
