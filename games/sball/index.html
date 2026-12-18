@@ -388,6 +388,7 @@ html.cyber .cbtn,html.cyber .cblbl{border-radius:0;background:#000;border-color:
 .adbar{width:200px;height:6px;border-radius:9px;background:rgba(0,0,0,.3);overflow:hidden}.adbar i{display:block;height:100%;width:0;background:#fff}
 .adx{min-height:44px;padding:0 22px;border-radius:14px;font-weight:900;font-size:16px;background:#fff;color:var(--b);border:0;box-shadow:0 4px 0 rgba(0,0,0,.3)}
 html.cyber .adov{background:#000;border:2px solid #ff2bd6}html.cyber .adcard{border-radius:0;background:#0b0f14;color:#00f0ff;border:2px solid #00f0ff;transform:none}html.cyber .adcard p{color:#ddd}html.cyber .adx,html.cyber .adtag{border-radius:0}
+.adbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.adx.ads{background:rgba(0,0,0,.35);color:#fff;font-size:14px}
 
 /* ===== Online-Kern ===== */
 [hidden]{display:none!important}
@@ -1673,14 +1674,18 @@ const ADS=[
  ['🧃','Hamster-Saft','Frisch gepresste Sonnenblumenkerne. Hamster-Kraft für alle!','#ffe08a','#6a4000','Hamster empfehlen ihn 10 von 10.'],
  ['🎒','Ersatzbank-Sofa','So bequem, dass deine Einwechselspieler gar nicht mehr rein wollen.','#b0c4ff','#1a2a6a','Mit eingebautem Popcorn-Fach.'],
  ['⏰','Viertel-Uhr','Klingelt immer genau dann, wenn du gerade ein Tor schießen willst.','#ffd0a0','#5a2a00','Schlummertaste kaputt.']]
-let adLast=-1,adT=0;
-function adShow(ht){let i;do i=(Math.random()*ADS.length)|0;while(i===adLast&&ADS.length>1);adLast=i;const a=ADS[i];QHOLD=ht?6.5:5;adT=QHOLD;
-  let d=$('adov');if(!d){d=document.createElement('div');d.id='adov';d.className='adov';$('kpan').insertAdjacentElement('afterend',d);
-    d.addEventListener('click',e=>{if(e.target.closest('[data-adx]')){QHOLD=0;d.hidden=true;G.beep(660,.05,'triangle',.06)}})}
+let adLast=[],adT=0,adQ=[],adHT=false;
+/* Dion 18.12.: mehrere Werbungen pro Pause – 3 hintereinander, in der Halbzeit 4 */
+function adPick(){let i,n=0;do i=(Math.random()*ADS.length)|0;while(adLast.includes(i)&&++n<50);adLast.push(i);if(adLast.length>8)adLast.shift();return i}
+function adShow(ht){adHT=ht;adQ=[];for(let k=0;k<(ht?4:3);k++)adQ.push(adPick());adN=adQ.length;adNext()}
+let adN=0;
+function adNext(){const d0=$('adov');if(!adQ.length){QHOLD=0;if(d0)d0.hidden=true;return}const a=ADS[adQ.shift()],nr=adN-adQ.length;QHOLD=4;adT=4;
+  let d=d0;if(!d){d=document.createElement('div');d.id='adov';d.className='adov';$('kpan').insertAdjacentElement('afterend',d);
+    d.addEventListener('click',e=>{if(e.target.closest('[data-adx]')){adNext();G.beep(660,.05,'triangle',.06)}else if(e.target.closest('[data-adall]')){adQ=[];adNext();G.beep(440,.05,'triangle',.06)}})}
   d.style.setProperty('--a',a[3]);d.style.setProperty('--b',a[4]);
-  d.innerHTML=`<div class="adtag">📺 ${ht?'HALBZEIT-WERBUNG':'WERBEPAUSE'} · ${teams[0].score} : ${teams[1].score}</div><div class="adcard"><div class="ade">${a[0]}</div><b>${a[1]}</b><p>${a[2]}</p><small>${a[5]}</small></div><div class="adbar"><i></i></div><button type="button" class="adx" data-adx>Weiter ▶</button>`;
+  d.innerHTML=`<div class="adtag">📺 ${adHT?'HALBZEIT-WERBUNG':'WERBEPAUSE'} ${nr}/${adN} · ${teams[0].score} : ${teams[1].score}</div><div class="adcard"><div class="ade">${a[0]}</div><b>${a[1]}</b><p>${a[2]}</p><small>${a[5]}</small></div><div class="adbar"><i></i></div><div class="adbtns"><button type="button" class="adx" data-adx>${adQ.length?'Nächste ▶':'Weiter ▶'}</button>${adQ.length?'<button type="button" class="adx ads" data-adall>⏭️ Alle überspringen</button>':''}</div>`;
   d.hidden=false;G.beep(523,.08,'triangle',.06);setTimeout(()=>G.beep(784,.1,'triangle',.06),120)}
-function adTick(){const d=$('adov');if(!d||d.hidden)return;if(QHOLD<=0||phase!=='play'&&phase!=='goal'){d.hidden=true;return}const b=d.querySelector('.adbar i');if(b)b.style.width=(100*(1-QHOLD/adT))+'%'}
+function adTick(){const d=$('adov');if(!d||d.hidden)return;if(phase!=='play'&&phase!=='goal'){d.hidden=true;adQ=[];return}if(QHOLD<=0){if(adQ.length){adNext();return}d.hidden=true;return}const b=d.querySelector('.adbar i');if(b)b.style.width=(100*(1-QHOLD/adT))+'%'}
 function qLabel(){return QUART()?`${QTR+1}. ${QW()}`:`bis ${ZIEL()}`}
 function kickoff(t){
   for(const p of P){p.x=X(p.t,p.hu);p.y=p.hv;p.vx=p.vy=0;p.ret=false;p.stun=0;p.fx=p.t?-1:1;p.fy=0}
