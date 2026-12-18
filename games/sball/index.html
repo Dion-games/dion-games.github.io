@@ -2282,16 +2282,25 @@ function fansBuild(St,cy){const gl=R3.gl;for(const M of FANM)for(const b of [M.p
     for(let z=-50;z<=FW+50;z+=22+r()*4){fan(-40-dz,y,z,!St.home,1,0);fan(FL+40+dz,y,z,true,-1,0)}}
   for(const g of Gp)if(g.i.length)FANM.push(R3.mkC(g.p,g.n,g.k,g.i));else FANM.push(null)}
 /* Fan-Cam: der gezeigte Fan bewegt sich nach seinem Gefühl, Effekte als Bildschirm-Overlay */
-function fanPose(f,t){const e=f.e;return {y:e==='jubel'?Math.abs(Math.sin(t*9))*7:e==='schreck'?(t<.5?t*10:5-Math.min(5,(t-.5)*6)):0,sx:e==='wut'?Math.sin(t*38)*1.2:0,head:e==='traurig'||e==='weint'?-2.5:0}}
-function fanCopy(cy,m){const sh=TVS&&phase==='tv'?TVS.shots[TVS.i]:null;if(!sh||!sh.fan||!sh.fan.P)return;const f=sh.fan,F=f.P,t=TVS.t,po=fanPose(f,t),M=R3.M,hx=R3.hex,x=F.x+F.nx*1.2+po.sx,z=F.z+F.nz*1.2,y=F.y+po.y,sk=hx(F.sk),e=f.e;
-  R3.lit(M.box,m(x,y-.2,z,9.8,13.6,8.8),hx(F.c),cy?.3:0);R3.lit(M.box,m(x,y+13+po.head,z,7.6,7.6,7.6),e==='wut'?hx('#ff9a8a'):sk,0);R3.lit(M.box,m(x-F.nx*.4,y+20+po.head,z-F.nz*.4,8,1.8,8),hx(['#3a2414','#c9902a','#111','#8a3a12'][Math.abs(Math.round(F.x+F.z))%4]),0);
-  /* Augen (+ Mund) zur Feldseite, beim Weinen blaue Tränen (Dion 18.12.) */
-  const hy=y+13+po.head+4,fx=F.nx*3.95,fz=F.nz*3.95,lx=-F.nz,lz=F.nx,ey=e==='genervt'?1.1:e==='schreck'?2.2:1.6,dk=hx('#1a1410');
-  for(const sd of [-1,1]){const ex=x+fx+lx*sd*1.8,ez=z+fz+lz*sd*1.8;if(e==='schreck'){R3.lit(M.box,m(ex,hy+.6-ey/2,ez,2.4,2.4,.4+Math.abs(F.nz)*0),hx('#ffffff'),.4)}R3.lit(M.box,m(ex+F.nx*.2,hy+.9-ey/2,ez+F.nz*.2,1.1,ey*(e==='weint'||e==='traurig'?.5:.8),1.1),dk,0);
-    if(e==='weint')for(let i=0;i<3;i++){const k=(t*1.5+i/3+(sd>0?.15:0))%1;R3.lit(M.sph,m(ex+F.nx*.7,hy-.6-k*5.5,ez+F.nz*.7,.38+k*.12,.5+k*.2,.38+k*.12),hx('#3aa8ff'),.6)}}
-  const mo=e==='jubel'||e==='schreck'?[2.6,2]:e==='wut'?[3,.9]:[2.2,.6];R3.lit(M.box,m(x+fx*1.02,hy-3.6,z+fz*1.02,mo[0],mo[1],.6),hx(e==='jubel'||e==='schreck'?'#6a1a1a':'#3a1a12'),0);
-  const arm=(sx,up,dy)=>R3.lit(M.box,m(x+sx*6.3,y+(up?12:4)+dy,z,2.6,up?11:9,2.6),sk,0);
-  if(e==='jubel')for(const sx of [-1,1])arm(sx,1,Math.sin(t*14+sx)*2);else if(e==='wut')arm(1,1,Math.sin(t*20)*3),arm(-1,0,0);else if(e==='schreck')for(const sx of [-1,1])arm(sx*.6,1,0);else if(e==='genervt')arm(1,1,-1),arm(-1,0,0);else{arm(1,0,0);arm(-1,0,0)}}
+function fanPose(f,t){const e=f.e;return {y:e==='jubel'?Math.abs(Math.sin(t*8))*13:e==='schreck'?(t<.4?t*22:Math.max(0,8.8-(t-.4)*14)):0,sx:e==='wut'?Math.sin(t*42)*1.4:e==='genervt'?Math.sin(t*2.2)*1.2:0,head:e==='traurig'||e==='weint'?-.8:0}}
+function fanCopy(cy,m){const sh=TVS&&phase==='tv'?TVS.shots[TVS.i]:null;if(!sh||!sh.fan||!sh.fan.P)return;const f=sh.fan,F=f.P,t=TVS.t,po=fanPose(f,t),M=R3.M,hx=R3.hex,x=F.x+F.nx*1.2+po.sx,z=F.z+F.nz*1.2,y=F.y+po.y,e=f.e;
+  /* Gesichtsfarbe: wütend = rot (pulsiert), erschrocken = blass */
+  const red=e==='wut'?.55+.25*Math.abs(Math.sin(t*6)):0,skin=e==='wut'?`rgb(${255},${Math.round(150-red*90)},${Math.round(130-red*90)})`:e==='schreck'?'#f4e6dc':F.sk,sk=e==='wut'?[1,(150-red*90)/255,(130-red*90)/255]:hx(skin);
+  R3.lit(M.box,m(x,y-.2,z,9.8,13.6,8.8),hx(F.c),cy?.3:0);R3.lit(M.box,m(x,y+13+po.head,z,7.6,7.6,7.6),sk,0);R3.lit(M.box,m(x-F.nx*.4,y+20+po.head+(e==='schreck'?1.2:0),z-F.nz*.4,8,e==='schreck'?3.6:1.8,8),hx(['#3a2414','#c9902a','#111','#8a3a12'][Math.abs(Math.round(F.x+F.z))%4]),0);
+  /* Gesicht: kleine Teile auf der Vorderseite. pc(seitlich, Höhe, Breite, Höhe, Farbe) */
+  const hy=y+13+po.head+4,fx=F.nx*3.95,fz=F.nz*3.95,lx=-F.nz,lz=F.nx,dk=hx('#1a1410'),W_=hx('#ffffff');
+  const pc=(l,dy,w,h,c,em)=>R3.lit(M.box,m(x+fx+F.nx*.15+lx*l,hy+dy-h/2,z+fz+F.nz*.15+lz*l,Math.abs(lz)>.5?.6:w,h,Math.abs(lz)>.5?w:.6),c,em||0);
+  for(const sd of [-1,1]){const l=sd*1.8;
+    if(e==='jubel'){pc(l-sd*.5*0-.55,-.6,.6,.6,dk);pc(l,-.1,.7,.6,dk);pc(l+.55,-.6,.6,.6,dk)}/* ^ ^ frohe Augen */
+    else if(e==='wut'){pc(l,-1.1,1.3,.9,dk);pc(l-sd*.6,.35,.9,.6,dk);pc(l+sd*.3,-.1,.9,.6,dk)}/* kleine Augen + V-Brauen */
+    else if(e==='weint'){pc(l,-1.3,1.5,.45,dk);for(let i=0;i<3;i++){const k=(t*1.5+i/3+(sd>0?.15:0))%1;R3.lit(M.sph,m(x+fx+F.nx*.7+lx*l,hy-1.6-k*4.5,z+fz+F.nz*.7+lz*l,.38+k*.12,.5+k*.2,.38+k*.12),hx('#3aa8ff'),.6)}}
+    else if(e==='traurig'){pc(l,-1.4,.9,.8,dk);pc(l+sd*.6,.1,.9,.5,dk);pc(l-sd*.3,.5,.9,.5,dk)}/* traurige Brauen / \ */
+    else if(e==='schreck'){pc(l,-.4,2.4,2.4,W_,.4);pc(l,-.9,.8,.8,dk);pc(l,1.6,1.8,.5,dk)}
+    else{pc(l,-1,1.6,.5,dk);pc(l,-.55,1.6,.4,hx(skin))}}/* genervt: halb zu */
+  if(e==='jubel')pc(0,-3,3,2.2,hx('#6a1a1a'));else if(e==='wut'){pc(0,-3.2,3.2,1.2,W_);pc(0,-3.2,.25,1.2,dk);pc(-.8,-3.2,.25,1.2,dk);pc(.8,-3.2,.25,1.2,dk)}
+  else if(e==='schreck')pc(0,-3,1.6,2.2,hx('#6a1a1a'));else if(e==='weint')pc(0,-2.6,2,1+.4*Math.abs(Math.sin(t*12)),hx('#6a1a1a'));else if(e==='traurig'){pc(0,-2.6,1.6,.5,dk);pc(-1,-3,.6,.5,dk);pc(1,-3,.6,.5,dk)}else pc(.3,-3.4,2,.45,dk);
+  const arm=(sx,up,dy)=>R3.lit(M.box,m(x+lx*sx*6.3,y+(up?12:4)+dy,z+lz*sx*6.3,2.6,up?11:9,2.6),sk,0);
+  if(e==='jubel')for(const sx of [-1,1])arm(sx,1,Math.sin(t*16+sx)*2.5);else if(e==='wut')arm(1,1,Math.sin(t*22)*3.5),arm(-1,1,Math.sin(t*22+1.5)*3.5);else if(e==='schreck')for(const sx of [-1,1])arm(sx*.65,1,0);else if(e==='genervt')arm(1,1,-1),arm(-1,0,0);else{arm(1,0,0);arm(-1,0,0)}}
 function fanFx(f,t,cy){const F=f.P,po=fanPose(f,t),h=project(F.x,F.y+po.y+19,F.z);if(!h||h[2]<=0)return;const sc=clamp(4200/Math.max(60,h[2]),18,54),x=h[0],y=Math.max(h[1],sc*1.6+40),e=f.e,a=Math.min(1,t/.3);
   ctx.save();ctx.globalAlpha=a;ctx.textAlign='center';ctx.textBaseline='middle';const em=(s,ex,ey,sz,r)=>{ctx.save();ctx.translate(ex,ey);ctx.rotate(r||0);ctx.font=`${sz}px system-ui,sans-serif`;ctx.fillText(s,0,0);ctx.restore()};
   if(e==='jubel'){for(let i=0;i<22;i++){const k=(t*.7+i/22)%1;ctx.fillStyle=['#ffcc1f','#ff4f6d','#3d7bff','#2fd6a3','#fff'][i%5];ctx.fillRect(x+Math.sin(i*2.3)*sc*2.4,y-sc*1.4+k*sc*3.2,sc*.12,sc*.2)}em('🎉',x+sc*.9,y-sc*.5,sc*.9,Math.sin(t*6)*.3);em('🥳',x-sc*.9,y-sc*.7,sc*.7)}
