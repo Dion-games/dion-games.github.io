@@ -1623,7 +1623,7 @@ function breakShow(){if(G.vs||SIM||phase!=='play'){BRK=false;return}const sh=[];
   if(IVN<3&&(QTR%2===1||Math.random()<.5)){const R_=motmRank().filter(x=>!x.p.out);if(R_.length){IVN++;sh.push(...ivShots(R_[Math.min(R_.length-1,(Math.random()*3)|0)].p))}}
   const home=P.map(p=>({p,x:p.x,y:p.y,fx:p.fx,fy:p.fy})),back=()=>home.forEach(h=>{const p=h.p;p.x=h.x;p.y=h.y;p.vx=p.vy=0;p.fx=h.fx;p.fy=h.fy;p.cel=0});
   sh.push(...breakStadShots(home,back));const fr=freeze;
-  tvRun(sh,()=>{back();phase='play';freeze=Math.max(fr,.5);BRK=false;setTimeout(()=>fanCam(null,true),300)})}
+  tvRun(sh,()=>{back();phase='play';freeze=Math.max(fr,.5);BRK=false;REFILL=1;setTimeout(()=>fanCam(null,true),300)})}
 function breakStadShots(home,back){const St=myStad(),T0=teams[0],T1=teams[1];
   return [{d:2.6,lt:[`🏟️ ${St.hn||St.n}`,`Pause · ${T0.name} ${T0.score} : ${T1.score} ${T1.name}`],cam:k=>{back();const a=2.2+k*.9,D=(Wd<Hd?3400:2900)-k*500;R3.camera([FL/2+Math.cos(a)*D*1.1,(Wd<Hd?1500:1200)-k*250,FW/2+Math.sin(a)*D],[FL/2,0,FW/2],46*Math.PI/180)}},
     {d:3,lt:['🏃 Die Spieler halten sich warm','Sprints, Dehnen und Passübungen'],cam:k=>{home.forEach((h,i)=>{const p=h.p;if(p.out)return;const m=i%4,a=k*Math.PI*3+i;
@@ -1648,8 +1648,9 @@ function motmPrevShot(){const mo=G.load('motm',null);if(!mo||!mo.nm)return null;
 let WLK=null;
 function walkersDraw(now,dt,cy,M,m,hx){const St=myStad();if(!WLK||WLK.k!==(St.sid||St.id)){const r=(sd=>()=>(sd=(sd*16807)%2147483647)/2147483647)(5);WLK={k:St.sid||St.id,w:[]};
     for(let i=0;i<70;i++){const side=i%2,t=(1+((r()*4)|0)+.05)/6;WLK.w.push({side,t,x:r()*FL,v:(r()<.5?-1:1)*(28+r()*24),food:r()<.5,c:['#e63946','#2f6df6','#ffcc1f','#2fbf71','#ffffff','#ff7a1a'][(r()*6)|0],sk:['#f1c7a5','#c68a5e','#8d5a3b','#e3b08a'][(r()*4)|0],wait:0})}}
-  const sc=St.sc||1;for(const w of WLK.w.slice(0,BRK?70:18)){if(w.wait>0){w.wait-=dt}else{w.x+=w.v*dt;if(w.x<-40||w.x>FL+40){w.v=-w.v;w.x=clamp(w.x,-40,FL+40);w.food=!w.food;w.wait=1.5+Math.random()*3}}
-    const y=130*w.t*sc,dz=70+170*w.t,z=w.side?FW+dz:-dz,b=w.wait>0?0:Math.abs(Math.sin(now*9+w.x))*1.6,x=w.x;
+  const sc=St.sc||1;if(!BRK&&REFILL>0&&phase==='play')REFILL=Math.max(0,REFILL-dt/28);/* Dion: nach der Pause kommen die Fans langsam zurück und setzen sich */const nW=BRK?70:18+52*REFILL;
+  for(const [wi,w] of WLK.w.entries()){if(wi>=Math.ceil(nW))break;const sit=wi>=18&&!BRK?Math.max(0,1-(nW-wi)):0;if(sit>0){w.wait=1}if(w.wait>0){w.wait-=dt}else{w.x+=w.v*dt;if(w.x<-40||w.x>FL+40){w.v=-w.v;w.x=clamp(w.x,-40,FL+40);w.food=!w.food;w.wait=1.5+Math.random()*3}}
+    const y=130*w.t*sc-sit*7,dz=70+170*w.t,z=w.side?FW+dz:-dz,b=w.wait>0?0:Math.abs(Math.sin(now*9+w.x))*1.6,x=w.x;
     R3.lit(M.box,m(x,y+b,z,7,13,7),hx(cy?'#1d2433':'#2a3346'),0);R3.lit(M.box,m(x,y+13+b,z,9,13,8),hx(cy?'#00f0ff':w.c),cy?.4:0);R3.lit(M.sph,m(x,y+30+b,z,5,5,5),hx(w.sk),0);
     if(w.food){const fz=z+(w.side?-6:6);R3.lit(M.box,m(x+5,y+17+b,fz,6,5,5),hx('#ffcc1f'),.2);R3.lit(M.box,m(x+5,y+22+b,fz,3,4,3),hx('#ff4f6d'),.2)}}}
 function introOrder(MP,arr){return [arr[0],...introShots(),...(MP||[]),...arr.slice(1)]}
@@ -1877,7 +1878,7 @@ function colDist(a,b){const p=h=>{const n=parseInt(h.slice(1),16);return [n>>16,
 /* ⏱️ Spielabschnitte (Dion 18.12.): alle 5 Punkte endet ein Abschnitt – 10 = 2 Hälften, 15 = 3 Drittel, 20 = 4 Viertel, 25 = 5 Fünftel, 30 = 6 Sechstel */
 let QTR=0,QHOLD=0;const QN=()=>Math.round(+ZIEL()/5),QUART=()=>QN()>=2&&+ZIEL()%5===0;
 const QW=()=>({2:'Hälfte',3:'Drittel',4:'Viertel',5:'Fünftel',6:'Sechstel'})[QN()]||'Abschnitt';
-let BRK=false;
+let BRK=false,REFILL=0;
 function qCheck(){if(!QUART()||!teams.length)return;const N=QN(),q=Math.min(N-1,Math.floor(Math.max(teams[0].score,teams[1].score)/5));if(q<=QTR)return;QTR=q;
   texDirty=true;if(SIM)return;BRK=true;const ht=q*2===N;QHOLD=ht?3.2:2.2;if(!G.vs&&+(G.opt('werb')??1))adShow(ht);else setTimeout(breakShow,QHOLD*1000+150);
   banner(ht?'⏸️ HALBZEIT!':`⏱️ Ende ${q}. ${QW()}`,'#ffd23f',`${teams[0].score} : ${teams[1].score} · ${q+1}. ${QW()}${q+1===N?' – das letzte!':''}`);
@@ -2373,7 +2374,7 @@ function drawEnv(now,dt,cy,St,M,m,hx){if(!ENV||ENV.id!==St.id)ENV=envBuild(St);c
     for(let j=0;j<4;j++){const o=(j-1.5)*15;R3.lit(M.box,m(p[0]+tx*o,40,p[1]+tz*o,15,5,36,-a),hx(j%2?(cy?'#0d0f12':'#ffffff'):(cy?St.cy:f.c)),cy?.6:.05)}
     for(const o of [-24,24])R3.lit(M.cyl,m(p[0]+tx*o,0,p[1]+tz*o,2,40,2),hx('#cfcfcf'),0);
     R3.lit(M.sph,m(p[0],56+Math.sin(now*2+f.s*9)*2,p[1],9,9,9),hx(['#ffcc1f','#ff7a1a','#ff4f6d','#c98a5a'][f.k]),cy?.5:.2);
-    for(let j=0;j<f.q+(BRK?8:0);j++){const qp=ringPos(PB,f.s+(j-.3)*.0035,158-j*4),bob=Math.abs(Math.sin(now*3+j+f.s*20))*1.5,kc=['#e63946','#2f6df6','#ffcc1f','#2fbf71','#ffffff'][(j+f.k)%5];
+    for(let j=0;j<f.q+Math.round((BRK?1:REFILL)*8);j++){const qp=ringPos(PB,f.s+(j-.3)*.0035,158-j*4),bob=Math.abs(Math.sin(now*3+j+f.s*20))*1.5,kc=['#e63946','#2f6df6','#ffcc1f','#2fbf71','#ffffff'][(j+f.k)%5];
       R3.lit(M.box,m(qp[0],bob,qp[1],7,14,7),hx(cy?'#1d2433':'#2a3346'),0);R3.lit(M.box,m(qp[0],14+bob,qp[1],9,14,9),hx(kc),cy?.4:0);R3.lit(M.sph,m(qp[0],32+bob,qp[1],5,5,5),hx(['#f1c7a5','#c68a5e','#8d5a3b','#e3b08a'][(j+f.k)%4]),0)}}
   for(const q of E.ppl){q.s+=q.v*dt*.25;const p=ringPos(PB,q.s,-q.o),bob=q.v?Math.abs(Math.sin(now*9+q.c))*2:Math.abs(Math.sin(now*2+q.c))*1.2,T=teams[q.c%3===0?1-homeT:homeT],kc=T&&T.kit?T.kit.c:'#e63946';if(!envVis(p[0],20,p[1],20))continue;
     R3.lit(M.box,m(p[0],bob,p[1],7,14,7),hx(cy?'#1d2433':'#2a3346'),0);R3.lit(M.box,m(p[0],14+bob,p[1],9,14,9),hx(kc),cy?.4:0);R3.lit(M.sph,m(p[0],32+bob,p[1],5,5,5),hx(['#f1c7a5','#c68a5e','#8d5a3b','#e3b08a'][q.c%4]),0)}
@@ -2429,7 +2430,7 @@ function fanFx(f,t,cy){const F=f.P,po=fanPose(f,t),h=project(F.x,F.y+po.y+19,F.z
   ctx.restore();ctx.save();ctx.font='900 13px system-ui,sans-serif';ctx.fillStyle='#ff2b4f';ctx.globalAlpha=.5+.5*Math.abs(Math.sin(t*5));ctx.beginPath();ctx.arc(Wd-92,80,5,0,7);ctx.fill();ctx.globalAlpha=1;ctx.fillStyle='#fff';ctx.textBaseline='middle';ctx.fillText('FAN-CAM',Wd-82,81);ctx.restore()}
 function fansDraw(now,cy,m){fanCopy(cy,m);if(!FANM.length)return;const ch=CHEER>0,A=ch?10:3,e=cy?.25:0;
   const ys=[0,Math.abs(Math.sin(now*(ch?9:6)))*A,Math.abs(Math.sin(now*(ch?9:6)+1.6))*A,(Math.sin(now*2.2)*.5+.5)*(ch?9:5)];
-  FANM.forEach((M,i)=>{if(M&&!(BRK&&(i===1||i===2)))/* Pause: viele Plätze leer (Dion) */R3.litC(M,m(0,ys[i],0,1,1,1),e)})}
+  FANM.forEach((M,i)=>{if(M&&!((BRK||REFILL>.5)&&i===1||(BRK||REFILL>0)&&i===2))/* Pause: viele Plätze leer (Dion) */R3.litC(M,m(0,ys[i],0,1,1,1),e)})}
 /* 😂 Flitzer (Dion 18.12.): ganz selten rennt ein Zuschauer aufs Feld, zwei Ordner jagen ihn */
 let FLZ=null;
 function flzStart(){const top=Math.random()<.5;FLZ={t:0,x:-60,y:top?-30:FW+30,ty:Math.random()*FW,dir:1,c:['#ff4f6d','#3d7bff','#ffcc1f','#2fbf71'][(Math.random()*4)|0]};
@@ -3032,7 +3033,7 @@ function endGame(){
   G.finish(two?w:(w===0?0:1),score,msg);
 }
 if(location.hash==='#simtest')window.__SK={crb:()=>CRB,crowdBall,fr:v=>{if(v!==undefined)FREE=v;return FREE},tackle,outBall,give,ST,clock:()=>clock,teams:()=>teams,P:()=>P,ball:()=>ball,step,pickChasers,ownerMove,phase:()=>phase,setPhase:v=>phase=v,freeze:()=>freeze,start,project,aim:()=>AIM,goal,winSeq,tvCut,rs:()=>{tvCutT=-99}};
-const GAME={start(){cancelAnimationFrame(raf);QTR=0;QHOLD=0;IVN=0;BRK=false;CRB=null;texDirty=true;WALK=null;if($('adov'))$('adov').hidden=true;commStop();sqReset();KVIEW=null;KP=false;$('kpan').hidden=true;RP=null;RB=[];TVS=null;AIM=null;SPR=[];CHEER=0;KCEL=[0,0];tvCutT=-99;lastT=0;banners=[];fx=[];mkTeams();kickoff(0);phase='menu';hud();
+const GAME={start(){cancelAnimationFrame(raf);QTR=0;QHOLD=0;IVN=0;BRK=false;REFILL=0;CRB=null;texDirty=true;WALK=null;if($('adov'))$('adov').hidden=true;commStop();sqReset();KVIEW=null;KP=false;$('kpan').hidden=true;RP=null;RB=[];TVS=null;AIM=null;SPR=[];CHEER=0;KCEL=[0,0];tvCutT=-99;lastT=0;banners=[];fx=[];mkTeams();kickoff(0);phase='menu';hud();
   $('c1').hidden=!LOCAL2();wr.classList.toggle('two',LOCAL2());OGO=null;oFin=false;OM={};oLastN=-1;oEvSeen=0;oEvs=[];requestAnimationFrame(()=>{layout();menu();raf=requestAnimationFrame(loop)})}};
 CFG.onClose=()=>{GAME.start()};
 CFG.onLook=()=>{texDirty=true};
