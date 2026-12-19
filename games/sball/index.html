@@ -2001,9 +2001,9 @@ function foul(p,o){o.stun=.6;p.stun=1.2;give(o,true);ball.steps=0;ball.hold=0;re
   FREE={p:o,t:o.t,n:3,x:o.x,y:o.y,w:0,fz:P.filter(q=>q.t!==o.t&&!q.out).map(q=>[q,q.x,q.y])};say&&0;setTimeout(()=>fanCam(o.t),300)}
 function freeTick(dt){if(!FREE)return;const F=FREE,o=F.p;if(o.out||phase!=='play'&&phase!=='goal'){FREE=null;return}
   for(const [q,x,y] of F.fz){q.x=x;q.y=y;q.vx=q.vy=0}
-  if(ball.owner===o){o.x=F.x;o.y=F.y;o.vx=o.vy=0;ball.steps=0;ball.hold=0;F.w=0;return}
-  const other=ball.owner&&ball.owner!==o;/* Dion: geht es schief und ein anderer bekommt den Ball, darf er nochmal */
-  F.w+=dt;const bv=hyp(ball.vx,ball.vy);if(other||F.w>2.2||F.w>.6&&bv<40){if(other&&F.n>1)pop(ball.owner.x,ball.owner.y,'↩️ Nochmal!','#ffd23f');F.n--;if(F.n<=0){FREE=null;banner('▶️ Weiter geht\'s','#2fd6a3','Trebuche Strike vorbei');return}
+  if(ball.owner===o&&!F.rel){o.x=F.x;o.y=F.y;o.vx=o.vy=0;ball.steps=0;F.w=0;return}if(ball.owner!==o)F.rel=1;
+  const other=ball.owner&&ball.owner!==o,back=ball.owner===o;/* Dion: geht es schief und ein anderer bekommt den Ball, darf er nochmal */
+  F.w+=dt;const bv=hyp(ball.vx,ball.vy);if(other||back||F.w>2.2||F.w>.6&&bv<40){F.rel=0;if(other&&F.n>1)pop(ball.owner.x,ball.owner.y,'↩️ Nochmal!','#ffd23f');F.n--;if(F.n<=0){FREE=null;banner('▶️ Weiter geht\'s','#2fd6a3','Trebuche Strike vorbei');return}
     o.x=F.x;o.y=F.y;give(o,true);ball.steps=0;banner(`🎯 Trebuche Strike ${4-F.n}/3`,teams[o.t].c,'');G.beep(660,.06,'triangle',.06)}}
 
 /* ---------- Ereignisse ---------- */
@@ -2267,6 +2267,8 @@ function pickChasers(){
 function aiOwner(o,dt){
   const T=teams[o.t],d=T.human?.5:T.d,react=T.human?.3:.55-.35*d;
   if(ball.hold<react)return;
+  if(FREE&&FREE.p===o){/* Trebuche Strike: Computer wirft aufs Tor (oder auf einen Gegner) */if(ball.hold<.9)return;let best=null,bv=-1;for(let b=0;b<3;b++){const ap=aimPoint(o,1-o.t,b),v=(b===1?1.5:1)*(1-Math.min(.9,ap.bl*.35));if(v>bv){bv=v;best=ap}}
+    const opp=active(1-o.t).filter(q=>{const dd=hyp(q.x-o.x,q.y-o.y);return dd<320&&q.role!=='g'}),tg=hyp(X(1-o.t,0)-o.x,FW/2-o.y)>620&&opp.length&&rnd()<.6?opp[(rnd()*opp.length)|0]:best;const dir={x:tg.x-o.x,y:tg.y-o.y},l=hyp(dir.x,dir.y)||1;dir.x/=l;dir.y/=l;doShoot(o,dir,(1-d)*.25+.04);return}
   if(o.aiT==null||o.aiT<0){o.aiT=.18+rnd()*.15}else{o.aiT-=dt;if(!(ball.hand&&ball.steps>=60))return}
   const opp=active(1-o.t),u=o.t?FL-o.x:o.x;
   if(ball.inBox){const bx=boxAt(1-o.t,o.x,o.y);if(bx>=0){const dir={x:X(1-o.t,0)-o.x,y:GY[bx]+(rnd()-.5)*GM-o.y},l=hyp(dir.x,dir.y);dir.x/=l;dir.y/=l;doShoot(o,dir,(1-d)*.2);return}}
