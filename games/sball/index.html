@@ -1373,7 +1373,7 @@ const FACH=[['erst','🎟️','Erstes Spiel','Schau dein erstes Spiel',R=>(R.gam
  ['klau','⚽','Ball-Dieb','Klau dir beim Flitzen den Ball',R=>(R.stole||0)>=1],['fang','🙌','Glückspilz','Der Ball fliegt in deine Hände',R=>(R.caught||0)>=1],
  ['wc','🚻','Muss mal!','Geh im Stadion auf Toilette',R=>(R.wc||0)>=1],
  ['spend100','💶','Großzügig','Gib über 100 € aus',R=>(R.spent||0)>=100],['spend1000','💰','Mega-Spender','Gib über 1000 € aus',R=>(R.spent||0)>=1000],
- ['vip','🥂','VIP','Schleich dich in die VIP-Lounge',R=>(R.vip||0)>=1],['kabine','👕','Kabinen-Spion','Schleich dich in die Umkleide',R=>(R.kab||0)>=1],['erwischt','🚨','Erwischt!','Von der Security erwischt',R=>(R.busted||0)>=1],['rasen','🌱','Rasen-Fan','Fass in der Pause den Rasen an',R=>(R.gras||0)>=1]];
+ ['vip','🥂','VIP','Schleich dich in die VIP-Lounge',R=>(R.vip||0)>=1],['kabine','👕','Kabinen-Spion','Schleich dich in die Umkleide',R=>(R.kab||0)>=1],['erwischt','🚨','Erwischt!','Von der Security erwischt',R=>(R.busted||0)>=1],['rasen','🌱','Rasen-Fan','Fass in der Pause den Rasen an',R=>(R.gras||0)>=1],['tier','🐕','Tier-Flitzer','Sieh ein Tier übers Feld flitzen',R=>(R.tier||0)>=1]];
 function fanAch(){const R=fanRec();R.ach=R.ach||[];const nw=FACH.filter(a=>!R.ach.includes(a[0])&&a[4](R));if(!nw.length)return;for(const a of nw)R.ach.push(a[0]);fanSave[G.name(0)]=R;localStorage.setItem&&0;
   nw.forEach((a,i)=>setTimeout(()=>{banner(`🏅 ERFOLG: ${a[1]} ${a[2]}`,'#ffcc1f',a[3]);G.beep(880,.1,'triangle',.08);setTimeout(()=>G.beep(1180,.14,'triangle',.08),110);G.vibe([20,20,40])},400+i*2200));fanSv(1)}
 function achHtml(){const R=fanRec(),got=R.ach||[];return `<div class="achs"><b>🏅 Erfolge ${got.length}/${FACH.length}</b><div>${FACH.map(a=>`<span class="${got.includes(a[0])?'on':''}" title="${esc(a[2]+': '+a[3])}">${a[1]}</span>`).join('')}</div></div>`}
@@ -1897,6 +1897,20 @@ function rezPan(){let d=$('foodpan');if(d)d.remove();const S=myStad(),R=fanRec()
     else if(k==='vip'){if(FAN.pass){pop2('🔑 Du hast schon einen VIP-Ausweis!');return}if((S.cap||0)<30000){pop2('🙁 Hier gibt es keine VIP-Lounge – nur in großen Stadien.');return}
       if(R.coins<40){pop2('💸 Nicht genug Geld (40 €)!');G.beep(200,.1,'square',.05);return}R.coins-=40;R.spent=(R.spent||0)+40;FAN.pass=1;fanSv();banner('🔑 VIP-Ausweis!','#ffcc1f','Jetzt lässt dich die Security in die VIP-Lounge (Ost-Seite) – ganz offiziell 😎');G.beep(880,.1,'triangle',.07)}
     else banner('💬 Plaudern','#2fbf71',['„Heute ist ganz schön was los!“','„Der King war vorhin auch hier – sehr nett!“','„Probier mal die Bratwurst, die ist super!“','„Hast du schon ein Autogramm? Vorne an der Absperrung klappt es manchmal!“'][(Math.random()*4)|0])})}
+/* 🐕 Tier-Flitzer (Dion 20.12.): selten rennt ein Tier aufs Feld – je nach Umgebung */
+const TIERE={hund:['🐕','Hund','Ein Hund ist ausgebüxt und jagt dem Ball hinterher!','Der Hund ist zurück bei seinem Herrchen 🐕❤️'],katze:['🐈','Katze','Eine Katze spaziert gemütlich übers Feld!','Die Katze lässt sich raustragen – miau 😼'],
+  fuchs:['🦊','Fuchs','Ein Fuchs aus dem Wald schaut beim Spiel vorbei!','Der Fuchs ist zurück im Wald 🌲'],reh:['🦌','Reh','Ein Reh hüpft über den Rasen!','Das Reh springt zurück in den Wald 🌲'],
+  taube:['🕊️','Taube','Eine Taube landet mitten auf dem Spielfeld!','Die Taube fliegt davon 🕊️'],hoernchen:['🐿️','Eichhörnchen','Ein Eichhörnchen flitzt übers Feld!','Das Eichhörnchen klettert auf die Flutlicht-Masten 🐿️'],
+  moewe:['🐦','Möwe','Eine freche Möwe will Pommes klauen!','Die Möwe fliegt zurück zum Strand 🌊'],pingu:['🐧','Pinguin','Ein Pinguin watschelt aufs Feld!','Der Pinguin rutscht zurück in den Schnee ❄️']};
+function tierPick(){const id=myStad().id,th=ENV&&ENV.th,L=['hund','katze','taube'];if(th==='wald'||th==='feld'||th==='stadtwald'||th==='stadtfeld')L.push('fuchs','reh','hoernchen','reh');if(id==='strand'||th==='kueste')L.push('moewe','moewe');if(id==='schnee'||id==='eis')L.push('pingu','pingu');return L[(Math.random()*L.length)|0]}
+function tierDraw(a,x,z,dir,now,caught,cy,M,m,hx){const ry=dir>0?0:Math.PI,ca=dir>0?1:-1,B=(o,y,q,sx,sy,sz,c,g)=>R3.lit(M.box,m(x+ca*o,y,z+q,sx,sy,sz,ry),hx(c),g||0),b=caught?0:Math.abs(Math.sin(now*14))*3;
+  if(a==='taube'||a==='moewe'){const fy=caught?40+(now%3)*30:6+Math.abs(Math.sin(now*3))*20,fl=Math.sin(now*18)*4,c=a==='taube'?'#9aa3b5':'#ffffff';B(0,fy,0,12,7,7,c);B(7,fy+5,0,6,6,6,c);B(10,fy+6,0,3,2,2,'#ffb000');B(0,fy+5+fl,0,6,1.5,22,a==='taube'?'#7d8698':'#dfe3ea');return}
+  if(a==='pingu'){const w=Math.sin(now*10)*.15;R3.lit(M.box,m(x,b,z,12,22,10,ry+w),hx('#1d1d24'),0);R3.lit(M.box,m(x+ca*4,3+b,z,6,16,8,ry+w),hx('#ffffff'),0);R3.lit(M.sph,m(x,26+b,z,7,7,7),hx('#1d1d24'),0);B(6,25+b,0,4,2,3,'#ffb000');return}
+  const S=({hund:1,katze:.7,fuchs:.85,reh:1.5,hoernchen:.45}[a]||1)*1.4,c={hund:'#c48a4a',katze:'#7a7a80',fuchs:'#d9661f',reh:'#8a5a33',hoernchen:'#b5651d'}[a];const hop=a==='reh'||a==='hoernchen'?Math.abs(Math.sin(now*7))*10*S:b;
+  B(0,10*S+hop,0,20*S,9*S,8*S,c);for(const [o,q] of [[7,3],[7,-3],[-7,3],[-7,-3]])B(o*S,hop*.4,q*S,2.5*S,11*S+(caught?0:Math.sin(now*16+o)*2),2.5*S,c);
+  B(12*S,17*S+hop,0,8*S,8*S,7*S,c);B(16*S,18*S+hop,0,5*S,4*S,4*S,a==='hund'?'#3a2a1a':c);
+  if(a==='katze'||a==='fuchs')for(const q of [-2,2])B(11*S,25*S+hop,q*S,2*S,4*S,2*S,c);if(a==='hund')for(const q of [-4,4])B(11*S,20*S+hop,q*S,2*S,7*S,1.5*S,'#7a4a20');
+  B(-13*S,(a==='hoernchen'?16:13)*S+hop,0,a==='hoernchen'?6*S:9*S,a==='hoernchen'?16*S:3*S,a==='fuchs'||a==='hoernchen'?6*S:2.5*S,a==='fuchs'?'#fff1e0':c);if(a==='reh')for(const q of [-2,2])B(13*S,26*S+hop,q,1,7,1,'#5a3a20')}
 /* ---------- 👑 Weg zum GOAT – King (Manager-Karriere, Dion 17.12.) ----------
    Du bist King (Manager) eines Teams: Liga mit Auf-/Abstieg (league.js, eigener Saison-Schlüssel '👑'+Name),
    Kasse 💰, Training (Team wird besser) und dein EIGENES STADION, das du ausbaust (Größe, Dach, Farben, Name).
@@ -3408,19 +3422,19 @@ function fansDraw(now,cy,m){fanCopy(cy,m);if(!FANM.length)return;const ch=CHEER>
   FANM.forEach((M,i)=>{if(M&&!(EXIT&&i>0)&&!((BRK||REFILL>.5)&&i===1||(BRK||REFILL>0)&&i===2))/* Pause: viele Plätze leer (Dion) */R3.litC(M,m(0,ys[i],0,1,1,1),e)})}
 /* 😂 Flitzer (Dion 18.12.): ganz selten rennt ein Zuschauer aufs Feld, zwei Ordner jagen ihn */
 let FLZ=null;
-function flzStart(){const top=Math.random()<.5;FLZ={t:0,x:-60,y:top?-30:FW+30,ty:Math.random()*FW,dir:1,c:['#ff4f6d','#3d7bff','#ffcc1f','#2fbf71'][(Math.random()*4)|0]};
-  if(Math.random()<.5){FLZ.x=FL+60;FLZ.dir=-1}banner('😂 FLITZER!','#ff7a1a','Ein Fan rennt aufs Feld!');CHEER=Math.max(CHEER,3);G.beep(880,.1,'square',.05);setTimeout(()=>G.beep(990,.1,'square',.05),150);G.vibe([30,30,30])}
-function flzTick(dt){if(SIM||G.vs||LOCAL2()&&false)return;if(!FLZ){if(phase==='play'&&freeze<=0&&Math.random()<dt*.00022)flzStart();return}
-  FLZ.t+=dt;freeze=Math.max(freeze,.25);const T=FLZ.t;if(T>7.5){FLZ=null;banner('👮 Erwischt!','#2fd6a3','Die Ordner bringen ihn raus');return}}
+function flzStart(ani){const top=Math.random()<.5;FLZ={ani:ani||null,t:0,x:-60,y:top?-30:FW+30,ty:Math.random()*FW,dir:1,c:['#ff4f6d','#3d7bff','#ffcc1f','#2fbf71'][(Math.random()*4)|0]};
+  if(Math.random()<.5){FLZ.x=FL+60;FLZ.dir=-1}if(ani){const A=TIERE[ani];banner(`${A[0]} TIER-FLITZER!`,'#ff7a1a',A[2]);if(FAN){const R=fanRec();R.tier=(R.tier||0)+1;fanSv()}}else banner('😂 FLITZER!','#ff7a1a','Ein Fan rennt aufs Feld!');CHEER=Math.max(CHEER,3);G.beep(880,.1,'square',.05);setTimeout(()=>G.beep(990,.1,'square',.05),150);G.vibe([30,30,30])}
+function flzTick(dt){if(SIM||G.vs||LOCAL2()&&false)return;if(!FLZ){if(phase==='play'&&freeze<=0&&Math.random()<dt*.00022)flzStart();else if(phase==='play'&&freeze<=0&&Math.random()<dt*.00002)flzStart(tierPick());return}
+  FLZ.t+=dt;freeze=Math.max(freeze,.25);const T=FLZ.t;if(T>7.5){const a=FLZ.ani;FLZ=null;banner('👮 Erwischt!','#2fd6a3',a?TIERE[a][3]:'Die Ordner bringen ihn raus');return}}
 function flzDraw(dt,now,cy,M,m,hx){flzTick(dt);if(!FLZ)return;const T=FLZ.t,run=Math.min(T,6.2);
   const fx=FLZ.dir>0?-60+run*230:FL+60-run*230,fy=FLZ.ty+Math.sin(T*2.4)*220,fy2=clamp(fy,-20,FW+20);
   const caught=T>6.2,px=caught?(FLZ.dir>0?-60+6.2*230:FL+60-6.2*230)-FLZ.dir*(T-6.2)*120:fx,py=caught?fy2:fy2;
   const fig=(x,y,body,legs,ph,arms)=>{const b=Math.abs(Math.sin(ph))*4;R3.lit(M.box,m(x,b,y,10,16,8),hx(legs),0);R3.lit(M.box,m(x,16+b,y,12,18,9),hx(body),cy?.3:0);R3.lit(M.sph,m(x,40+b,y,7,7,7),hx('#f1c7a5'),0);
     if(arms){R3.lit(M.box,m(x-8,30+b,y,3,16,3),hx('#f1c7a5'),0);R3.lit(M.box,m(x+8,30+b,y,3,16,3),hx('#f1c7a5'),0)}};
-  fig(px,py,FLZ.c,'#2a2a3a',now*16,!caught);
+  if(FLZ.ani)tierDraw(FLZ.ani,px,py,FLZ.dir,now,caught,cy,M,m,hx);else fig(px,py,FLZ.c,'#2a2a3a',now*16,!caught);
   for(const k of [0,1]){const lag=caught?0:1.1+k*.4,gx=caught?px-FLZ.dir*14+k*8:(FLZ.dir>0?-60+Math.max(0,run-lag)*230:FL+60-Math.max(0,run-lag)*230),gy=caught?py+(k?14:-14):FLZ.ty+Math.sin(Math.max(0,T-lag)*2.4)*220;
     fig(gx,clamp(gy,-20,FW+20),'#ffe14a','#23262e',now*15+k,false)}}
-if(location.hash==='#simtest'){window.__FLZ=()=>flzStart();window.__FAN=(e,i)=>{const L=FANPOS.filter(f=>Math.abs(f.nz)>.5&&f.y>45),F=L[i||50];tvRun([{d:9,fan:{e,P:F},lt:['📹 Fan-Cam',e],cam:k=>{R3.camera([F.x+F.nx*60+8,F.y+25,F.z+F.nz*60],[F.x,F.y+15,F.z],30*Math.PI/180)}}],()=>{})}}
+if(location.hash==='#simtest'){window.__FLZ=a=>flzStart(a);window.__FAN=(e,i)=>{const L=FANPOS.filter(f=>Math.abs(f.nz)>.5&&f.y>45),F=L[i||50];tvRun([{d:9,fan:{e,P:F},lt:['📹 Fan-Cam',e],cam:k=>{R3.camera([F.x+F.nx*60+8,F.y+25,F.z+F.nz*60],[F.x,F.y+15,F.z],30*Math.PI/180)}}],()=>{})}}
 /* 📢 Werbebanden + Ordner, Helfer, Kameraleute am Feldrand (Dion 18.12.) – Marken sind ausgedacht (ADS) */
 let BOARD=null,BTEX=[null,null],BTK='';
 function boardTex(cy,k){const c=document.createElement('canvas');c.width=1024;c.height=64;const x=c.getContext('2d');
