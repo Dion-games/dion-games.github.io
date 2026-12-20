@@ -2486,7 +2486,7 @@ function moveBall(dt){
     for(const side of [0,1]){const out=side?ball.x>FL:ball.x<0;if(!out)continue;
       const b=GY.findIndex(c=>Math.abs(ball.y-c)<GM);if(b>=0&&inMouth&&lobHt()<GBAR){goal(1-side,b);return}}
     if((ball.x<0||ball.x>FL)&&lobHt()>=WALLH&&(!inMouth||lobHt()>=GBAR)&&!FREE){overWall(ball.x<0?0:1);return}
-    if(!inMouth||lobHt()>=GBAR){if(ball.x<BR){ball.x=BR;ball.vx=Math.abs(ball.vx)*(myBall().bou??.65);G.beep(140,.05,'square',.04)}if(ball.x>FL-BR){ball.x=FL-BR;ball.vx=-Math.abs(ball.vx)*(myBall().bou??.65);G.beep(140,.05,'square',.04)}}
+    if((!inMouth||lobHt()>=GBAR)&&lobHt()<WALLH){if(ball.x<BR){ball.x=BR;ball.vx=Math.abs(ball.vx)*(myBall().bou??.65);G.beep(140,.05,'square',.04)}if(ball.x>FL-BR){ball.x=FL-BR;ball.vx=-Math.abs(ball.vx)*(myBall().bou??.65);G.beep(140,.05,'square',.04)}}
     if(ball.lob>0&&lobHt()>36)continue;if(contacts())return;
   }
   if(ball.lob>0)ball.lob-=dt;
@@ -3169,7 +3169,7 @@ let AIM=null;
 function unproj(sx,sy,gx,gy){let x=gx,y=gy;for(let i=0;i<8;i++){const a=project(x,0,y),b=project(x+6,0,y),c=project(x,0,y+6);if(!a||!b||!c)break;
   const j00=(b[0]-a[0])/6,j10=(b[1]-a[1])/6,j01=(c[0]-a[0])/6,j11=(c[1]-a[1])/6,det=j00*j11-j01*j10;if(Math.abs(det)<1e-6)break;
   const ex=sx-a[0],ey=sy-a[1];let dx=(j11*ex-j01*ey)/det,dy=(-j10*ex+j00*ey)/det;const m=hyp(dx,dy);if(m>600){dx*=600/m;dy*=600/m}
-  x=clamp(x+dx,-20,FL+20);y=clamp(y+dy,-40,FW+40);if(m<.5)break}return {x,y}}
+  x=clamp(x+dx,AIMHI?-320:-20,AIMHI?FL+320:FL+20);y=clamp(y+dy,-40,FW+40);if(m<.5)break}return {x,y}}
 function aimMate(p,x,y){let best=null,bd=48;for(const q of active(p.t)){if(q===p)continue;const d=hyp(q.x-x,q.y-y);if(d<bd){bd=d;best=q}}return best}
 function aimInfo(){const p=AIM.p,q=aimMate(p,AIM.x,AIM.y);if(q)return {q,txt:'🤝 Pass',c:'#7dffb0'};
   const T=1-p.t,gx=X(T,0);if(Math.abs(AIM.x-gx)<90){for(let b=0;b<3;b++)if(Math.abs(AIM.y-GY[b])<GM)return {goal:b,txt:b===1?'🎯 2 Punkte':'🎯 1 Punkt',c:'#ffd23f'}}
@@ -3423,7 +3423,7 @@ function endGame(){
   {const mo=motmSave();if(mo)msg+=` · ⭐ Man of the Match: ${mo.no} ${mo.nm} (${msTxt(mo)})`}
   G.finish(two?w:(w===0?0:1),score,msg);
 }
-if(location.hash==='#simtest')window.__SK={st:()=>myStad(),wall:(side,h)=>{ball.owner=null;ball.last=1-side;ball.x=side?FL+5:-5;ball.y=300;ball.vx=side?300:-300;ball.vy=0;overWall(side)},mode:t=>teams[t].mode,fan:(e,i)=>{const L=FANPOS.filter(f=>Math.abs(f.nz)>.5&&f.y>45);tvRun([fanShot(L[i||7],e,8)],()=>{phase='play'})},shot:(e,t,f)=>tvRun([{d:999,cam:()=>R3.camera(e,t,(f||46)*Math.PI/180)}],()=>{}),crb:()=>CRB,crowdBall,fr:v=>{if(v!==undefined)FREE=v;return FREE},tackle,outBall,give,ST,clock:()=>clock,teams:()=>teams,P:()=>P,ball:()=>ball,step,pickChasers,ownerMove,phase:()=>phase,setPhase:v=>phase=v,freeze:()=>freeze,start,project,aim:()=>AIM,goal,winSeq,tvCut,rs:()=>{tvCutT=-99}};
+if(location.hash==='#simtest')window.__SK={st:()=>myStad(),lob:(t,x,y,tx,ty)=>{const p=active(t).find(q=>q.role==='s')||active(t)[0];p.x=x;p.y=y;ball.owner=p;ball.hand=true;ball.x=x;ball.y=y;AIMHI=true;AIM={p,t:p.t,x:tx,y:ty};aimFire();return [p.t,p.role]},bx:()=>[ball.x,ball.y,lobHt(),!!WALLP,teams.map(T=>T.mode||'')],wall:(side,h)=>{ball.owner=null;ball.last=1-side;ball.x=side?FL+5:-5;ball.y=300;ball.vx=side?300:-300;ball.vy=0;overWall(side)},mode:t=>teams[t].mode,fan:(e,i)=>{const L=FANPOS.filter(f=>Math.abs(f.nz)>.5&&f.y>45);tvRun([fanShot(L[i||7],e,8)],()=>{phase='play'})},shot:(e,t,f)=>tvRun([{d:999,cam:()=>R3.camera(e,t,(f||46)*Math.PI/180)}],()=>{}),crb:()=>CRB,crowdBall,fr:v=>{if(v!==undefined)FREE=v;return FREE},tackle,outBall,give,ST,clock:()=>clock,teams:()=>teams,P:()=>P,ball:()=>ball,step,pickChasers,ownerMove,phase:()=>phase,setPhase:v=>phase=v,freeze:()=>freeze,start,project,aim:()=>AIM,goal,winSeq,tvCut,rs:()=>{tvCutT=-99}};
 const GAME={start(){cancelAnimationFrame(raf);wallPanOff();TRSTAD=null;document.body.classList.remove('trview');QTR=0;QHOLD=0;IVN=0;BRK=false;REFILL=0;CRB=null;texDirty=true;GHL=[];ENDQ=null;EXIT=false;roomOff();FCH=[];PZ=null;if($('pzov'))$('pzov').hidden=true;WALK=null;if($('adov'))$('adov').hidden=true;commStop();sqReset();KVIEW=null;KP=false;$('kpan').hidden=true;RP=null;RB=[];TVS=null;AIM=null;SPR=[];CHEER=0;KCEL=[0,0];tvCutT=-99;lastT=0;banners=[];fx=[];mkTeams();kickoff(0);phase='menu';hud();
   $('c1').hidden=!LOCAL2();wr.classList.toggle('two',LOCAL2());OGO=null;oFin=false;OM={};oLastN=-1;oEvSeen=0;oEvs=[];requestAnimationFrame(()=>{layout();menu();raf=requestAnimationFrame(loop)})}};
 CFG.onClose=()=>{GAME.start()};
