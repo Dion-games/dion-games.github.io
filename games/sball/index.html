@@ -3056,9 +3056,9 @@ function draw(dt){
     R3.flat(M.disc,m(bx,.9,bz,9,1,9),[0,0,0,.3]);if(cy&&B.id==='klassik')R3.flat(M.disc,m(bx,1.1,bz,20,1,20),[.22,1,.53,.28]);
     const su=ball.sup&&!o;if(!o){const tr=ball.trail;for(let i=0;i<tr.length;i+=su?1:2){const a=i/tr.length,z=su?10:7;R3.flat(M.sph,m(tr[i][0],8+(lob?lob*130:0),tr[i][1],z*a,z*a,z*a),[...hx(su?(i%2?'#ff3b30':'#ffcc1f'):trailCol(B,i,now)),a*(su?.8:.5)])}}
     if(su)R3.flat(M.disc,m(bx,1.2,bz,24,1,24),[1,.6,.1,.35]);
-    const sq_=B.id==='flick'&&!su,rot_=sq_?(hyp(ball.vx,ball.vy)>20?now*9:1):0;if(sq_){/* 🥔 verformter Dorf-Ball: eiförmig, eiert beim Rollen, Flicken */const r_=BR*1.3,wb=Math.sin(rot_*2)*.12;R3.lit(M.box,m(bx+Math.cos(rot_)*r_*.6,by+r_*.45,bz-Math.sin(rot_)*r_*.6,4,3,4,rot_),hx('#d8c8a0'),0);R3.lit(M.box,m(bx-Math.cos(rot_+1)*r_*.7,by-r_*.2,bz+Math.sin(rot_+1)*r_*.7,3.5,4,3,rot_),hx('#6a5030'),0)}
-    R3.lit(M.sph,sq_?m(bx,by+Math.abs(Math.sin(rot_*2))*1.2,bz,BR*1.3*(1.28+Math.sin(rot_*2)*.12),BR*1.3*(.82-Math.sin(rot_*2)*.06),BR*1.3*1.05,rot_):m(bx,by,bz,BR*(su?1.5:1.3),BR*(su?1.5:1.3),BR*(su?1.5:1.3)),hx(su?'#ffd23a':ballCol(B,now)),su?1:B.id==='klassik'?(cy?1:.1):B.band||B.wob||B.bou?.15:.7);
-    if(B.band&&!su){const rr=BR*1.34;R3.lit(M.cyl,m(bx,by-1.2,bz,rr,2.4,rr),hx(B.band),.2);R3.lit(M.cyl,m(bx,by-rr,bz,1.2,rr*2,1.2),hx(B.band),.2)}}
+    const sq_=B.id==='flick'&&!su,rot_=sq_?(hyp(ball.vx,ball.vy)>20?now*9:1):0;if(sq_){/* 🥔 verformter Dorf-Ball: eiförmig, eiert beim Rollen, Flicken */const r_=BR*1.12,wb=Math.sin(rot_*2)*.12;R3.lit(M.box,m(bx+Math.cos(rot_)*r_*.6,by+r_*.45,bz-Math.sin(rot_)*r_*.6,4,3,4,rot_),hx('#d8c8a0'),0);R3.lit(M.box,m(bx-Math.cos(rot_+1)*r_*.7,by-r_*.2,bz+Math.sin(rot_+1)*r_*.7,3.5,4,3,rot_),hx('#6a5030'),0)}
+    R3.lit(M.sph,sq_?m(bx,by+Math.abs(Math.sin(rot_*2))*1.2,bz,BR*1.12*(1.28+Math.sin(rot_*2)*.12),BR*1.12*(.82-Math.sin(rot_*2)*.06),BR*1.12*1.05,rot_):m(bx,by,bz,BR*(su?1.3:1.12),BR*(su?1.3:1.12),BR*(su?1.3:1.12)),hx(su?'#ffd23a':ballCol(B,now)),su?1:B.id==='klassik'?(cy?1:.1):B.band||B.wob||B.bou?.15:.7);
+    if(B.band&&!su){const rr=BR*1.16;R3.lit(M.cyl,m(bx,by-1.2,bz,rr,2.4,rr),hx(B.band),.2);R3.lit(M.cyl,m(bx,by-rr,bz,1.2,rr*2,1.2),hx(B.band),.2)}}
   /* Netze (durchsichtig, zuletzt) */
   const gl=R3.gl;gl.depthMask(false);
   for(const t of [0,1])for(let b=0;b<3;b++){const g=GY[b];R3.flat(M.box,m(X(t,-12),0,g,24,42,GM*2),[1,1,1,cy?.08:.22])}
