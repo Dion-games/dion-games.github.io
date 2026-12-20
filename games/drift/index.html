@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<script src="../../sync.js?v=e1243d39m" data-k="drift"></script>
+<script src="../../sync.js?v=33909fc5" data-k="drift"></script>
 <script src="../../i18n.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Neon-Drift</title>
@@ -272,6 +272,16 @@ html.cyber .dlist li{border-radius:0;background:#14171b;font-family:Orbitron,san
 html.cyber .dlist li:first-child{background:#101317;color:var(--sun);box-shadow:inset 0 0 0 2px var(--sun)}
 html.cyber .dh{font-family:Orbitron,sans-serif;color:var(--sun);text-transform:uppercase;font-size:20px}
 
+/* Neu laden (Dion 2026-12-20): Knopf in ⚙️ + Hilfe-Pille nach Absturz */
+#rldPill{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:90;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 16px;border-radius:999px;background:#14204a;color:#fff;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,1.4,.4,1);max-width:calc(100vw - 20px)}
+#rldPill.show{transform:translate(-50%,0)}
+#rldPill span{flex:1}
+#rldPill button{flex:none;min-height:44px;padding:6px 14px;border-radius:999px;background:var(--sun);color:#14204a;white-space:nowrap}
+#rldPill button.x{background:transparent;color:#fff;padding:6px 10px;opacity:.7}
+[data-reload].busy{opacity:.7;pointer-events:none}
+html.cyber #rldPill{border-radius:0;background:#0b0d10;box-shadow:inset 0 0 0 2px var(--pink),0 0 18px rgba(255,43,214,.35);font-family:Rajdhani,sans-serif}
+html.cyber #rldPill button{border-radius:0;background:#14171b;color:var(--sun);box-shadow:inset 0 0 0 2px var(--sun)}
+html.cyber #rldPill button.x{box-shadow:none;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -322,6 +332,7 @@ html.cyber .dh{font-family:Orbitron,sans-serif;color:var(--sun);text-transform:u
   <div class="set" data-notr style="margin-top:12px"><span>🌍 Sprache · Language</span><div class="seg" id="langSeg"><button data-l="de">🇩🇪 Deutsch</button><button data-l="en">🇬🇧 English</button></div></div>
   <script>(()=>{const s=document.getElementById('langSeg');if(!s||!window.I18N)return;for(const b of s.children)b.classList.toggle('on',b.dataset.l===I18N.lang);s.onclick=e=>{const b=e.target.closest('[data-l]');if(b&&b.dataset.l!==I18N.lang)I18N.set(b.dataset.l)}})()</script>
   <div class="set" style="margin-top:12px"><span>🔄 Geräte-Abgleich</span><button class="chip" data-sync-open style="justify-self:start">🔄 <span data-sync-st>Geräte verbinden</span></button></div>
+  <div class="set rld" style="margin-top:12px"><span>🔄 Neu laden</span><button class="chip" data-reload style="justify-self:start">🔄 Spiel neu laden</button><small>Wenn etwas hängt oder schwarz bleibt. Rekorde und Spielstände bleiben gespeichert.</small></div>
   <div class="row" style="margin-top:16px;justify-content:space-between"><button class="chip" id="setHelp" hidden>❓ So geht's</button><button class="go" id="setOk" style="margin-left:auto">Fertig</button></div>
 </div></div>
 
@@ -352,6 +363,31 @@ html.cyber .dh{font-family:Orbitron,sans-serif;color:var(--sun);text-transform:u
 
 <div class="hand" id="hand"><div><h2 id="handT"></h2><p id="handP">Nicht gucken! 🙈</p><button class="go" id="handGo">Ich bin bereit</button></div></div>
 
+<script>
+/* Neu laden: eigener Block, damit es auch klappt, wenn das Spiel abstürzt. Löscht nichts – Spielstände liegen in localStorage.
+   Website: holt die neueste Version (Cache umgehen, ?v=Zeit); claude.ai: normales Neuladen. */
+(()=>{let busy=false;
+const site=/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+window.ngReload=async btn=>{if(busy)return;busy=true;
+  if(btn){btn.classList.add('busy');btn.textContent='⏳ …'}
+  try{window.dispatchEvent(new Event('ng-reload'))}catch(e){}
+  if(site){
+    const urls=[location.href.split('#')[0],...[...document.scripts].map(s=>s.src),...[...document.querySelectorAll('link[rel=stylesheet]')].map(l=>l.href)].filter(u=>u&&u.startsWith(location.origin));
+    try{await Promise.race([Promise.all(urls.map(u=>fetch(u,{cache:'reload'}).catch(()=>{}))),new Promise(r=>setTimeout(r,3000))])}catch(e){}
+    try{const u=new URL(location.href);u.searchParams.set('v',Date.now().toString(36));location.replace(u.href);return}catch(e){}
+  }
+  location.reload()};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-reload]');if(b){e.preventDefault();window.ngReload(b)}});
+let shown=false;
+addEventListener('error',e=>{if(shown||!e||!e.message||/^Script error|ResizeObserver/.test(e.message))return;
+  if(e.filename&&!e.filename.startsWith(location.origin)&&!e.filename.startsWith('blob:'))return;
+  shown=true;const go=()=>{if(!document.body)return setTimeout(go,200);
+    const p=document.createElement('div');p.id='rldPill';p.setAttribute('role','alert');
+    p.innerHTML='<span>😵 Da hakt was!</span><button data-reload>🔄 Neu laden</button><button class="x" aria-label="Schließen">✕</button>';
+    p.querySelector('.x').onclick=()=>p.classList.remove('show');document.body.appendChild(p);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.add('show')))};go()});
+})();
+</script>
 <script>
 {
 const $=id=>document.getElementById(id);

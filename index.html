@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<script src="sync.js?v=e1243d39m" data-k="ng"></script>
+<script src="sync.js?v=33909fc5" data-k="ng"></script>
 <script src="i18n.js"></script>
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -207,6 +207,17 @@ html.cyber .pbtn{border-radius:0;background:#14171b;box-shadow:inset 0 0 0 1px v
 html.cyber .pbtn.on{background:#0d0f12;color:var(--sun);box-shadow:inset 0 0 0 2px var(--sun),0 0 16px #00f0ff55}
 html.cyber .padd input{border-radius:0;border-color:var(--line);background:#0d0f12}
 @keyframes glitch{0%,92%,100%{transform:none}93%{transform:translate(2px,-1px) skewX(-6deg)}95%{transform:translate(-3px,1px)}97%{transform:translate(1px,0) skewX(4deg)}}
+/* Neu laden (Dion 2026-12-20): Knopf in ⚙️ + Hilfe-Pille nach Absturz */
+#rldPill{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:90;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 16px;border-radius:999px;background:#14204a;color:#fff;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,1.4,.4,1);max-width:calc(100vw - 20px)}
+#rldPill.show{transform:translate(-50%,0)}
+#rldPill span{flex:1}
+#rldPill button{flex:none;min-height:44px;padding:6px 14px;border-radius:999px;background:var(--sun);color:#14204a;white-space:nowrap}
+#rldPill button.x{background:transparent;color:#fff;padding:6px 10px;opacity:.7}
+[data-reload].busy{opacity:.7;pointer-events:none}
+html.cyber #rldPill{border-radius:0;background:#0b0d10;box-shadow:inset 0 0 0 2px var(--pink),0 0 18px rgba(255,43,214,.35);font-family:Rajdhani,sans-serif}
+html.cyber #rldPill button{border-radius:0;background:#14171b;color:var(--sun);box-shadow:inset 0 0 0 2px var(--sun)}
+html.cyber #rldPill button.x{box-shadow:none;color:#fff}
+.rldb{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;margin:4px 0;padding:8px 16px;border:0;border-radius:16px;background:var(--soft,#eef2ff);color:inherit;font:inherit;font-weight:800;cursor:pointer}html.cyber .rldb{border-radius:0;background:#14171b;color:var(--sun,#00f0ff);box-shadow:inset 0 0 0 2px currentColor}
 .game .art{position:relative}
 .game[data-id="slfo"] .art::after,.game[data-id="aim"] .art::after,.game[data-id="bridge"] .art::after,.game[data-id="chess"] .art::after,.game[data-id="drift"] .art::after,.game[data-id="freekick"] .art::after,.game[data-id="gflip"] .art::after,.game[data-id="hrace"] .art::after,.game[data-id="karate"] .art::after,.game[data-id="lab"] .art::after,.game[data-id="penalty"] .art::after,.game[data-id="runner"] .art::after,.game[data-id="sball"] .art::after,.game[data-id="strike"] .art::after,.game[data-id="tower"] .art::after,.game[data-id="ttt"] .art::after,.game[data-id="wire"] .art::after{content:"🌐";position:absolute;top:8px;left:8px;width:30px;height:30px;display:grid;place-items:center;font-size:17px;background:#fff;border-radius:50%;box-shadow:0 2px 0 rgba(0,0,0,.2)}
 html.cyber .game .art::after{border-radius:0;background:#0d0f12;box-shadow:0 0 0 2px #00f0ff}
@@ -255,6 +266,9 @@ html.cyber .syb{border-radius:0;background:#1c2026;color:var(--sun);box-shadow:i
   <a class="syb" href="online.html">❓ So geht's · Online mit Freunden</a>
   <h3>Auf den Startbildschirm</h3>
   <p>Öffne diese Seite im Browser. iPhone: Teilen-Knopf, dann „Zum Home-Bildschirm“. Android: Menü ⋮, dann „Zum Startbildschirm hinzufügen“.</p>
+  <h3>🔄 Neu laden</h3>
+  <p>Wenn etwas hängt oder ein neues Spiel fehlt. Rekorde und Spielstände bleiben gespeichert.</p>
+  <button class="rldb" data-reload>🔄 Seite neu laden</button>
   <div class="end"><button class="go" id="setOk">Fertig</button></div>
 </div></div>
 
@@ -757,6 +771,32 @@ $('lookSeg').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;look=
 sky();applyLook();
 }
 </script>
+<script>
+/* Neu laden: eigener Block, damit es auch klappt, wenn das Spiel abstürzt. Löscht nichts – Spielstände liegen in localStorage.
+   Website: holt die neueste Version (Cache umgehen, ?v=Zeit); claude.ai: normales Neuladen. */
+(()=>{let busy=false;
+const site=/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+window.ngReload=async btn=>{if(busy)return;busy=true;
+  if(btn){btn.classList.add('busy');btn.textContent='⏳ …'}
+  try{window.dispatchEvent(new Event('ng-reload'))}catch(e){}
+  if(site){
+    const urls=[location.href.split('#')[0],...[...document.scripts].map(s=>s.src),...[...document.querySelectorAll('link[rel=stylesheet]')].map(l=>l.href)].filter(u=>u&&u.startsWith(location.origin));
+    try{await Promise.race([Promise.all(urls.map(u=>fetch(u,{cache:'reload'}).catch(()=>{}))),new Promise(r=>setTimeout(r,3000))])}catch(e){}
+    try{const u=new URL(location.href);u.searchParams.set('v',Date.now().toString(36));location.replace(u.href);return}catch(e){}
+  }
+  location.reload()};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-reload]');if(b){e.preventDefault();window.ngReload(b)}});
+let shown=false;
+addEventListener('error',e=>{if(shown||!e||!e.message||/^Script error|ResizeObserver/.test(e.message))return;
+  if(e.filename&&!e.filename.startsWith(location.origin)&&!e.filename.startsWith('blob:'))return;
+  shown=true;const go=()=>{if(!document.body)return setTimeout(go,200);
+    const p=document.createElement('div');p.id='rldPill';p.setAttribute('role','alert');
+    p.innerHTML='<span>😵 Da hakt was!</span><button data-reload>🔄 Neu laden</button><button class="x" aria-label="Schließen">✕</button>';
+    p.querySelector('.x').onclick=()=>p.classList.remove('show');document.body.appendChild(p);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.add('show')))};go()});
+})();
+</script>
+
 <script>(()=>{const w=document.getElementById('langSw');for(const b of w.children){b.classList.toggle('on',b.dataset.l===I18N.lang);b.setAttribute('aria-pressed',b.dataset.l===I18N.lang)}w.onclick=e=>{const b=e.target.closest('[data-l]');if(b&&b.dataset.l!==I18N.lang)I18N.set(b.dataset.l)}})()</script>
 <script type="module" src="likes.js?v=1842b447"></script>
 </body>
