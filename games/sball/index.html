@@ -916,7 +916,7 @@ function adFilm(cv,name){cancelAnimationFrame(adRaf);const f=ADFILM[name];if(!cv
   const fr=()=>{if(!cv.isConnected)return;const t=(performance.now()-t0)/1000;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);try{f(c,t,W,H)}catch(e){}adRaf=requestAnimationFrame(fr)};fr()}
 if(location.hash==='#simtest')window.__AD=ADFILM;
 /* 📹 Fan-Cam (Dion 18.12.): Zoom auf einen zufälligen Zuschauer – jubelt, wütend, genervt, weint, traurig, erschrocken */
-const FANEMO=[['jubel','🥳 Dieser Fan rastet aus vor Freude!'],['wut','😡 Der ist richtig sauer!'],['genervt','🙄 Ach nööö … genervt!'],['weint','😭 Hier fließen Tränen …'],['traurig','😢 Ganz traurig …'],['schreck','😱 Huch! Erschrocken!'],['fluester','🤫 Psst … die zwei haben ein Geheimnis!'],['diskut','😬 Ganz nervös: die zwei diskutieren übers Spiel'],['meckern','🙄 „Wie nervig war DAS denn?!“'],['winken','👋 Hallo Mama! Grinsen und winken!'],['tv','📺 „Wir sind im Fernsehen!“'],['superfans','🚩 Echte Super-Fans! „WIR SIND DIE BESTEN!“']];
+const FANEMO=[['jubel','🥳 Dieser Fan rastet aus vor Freude!'],['wut','😡 Der ist richtig sauer!'],['genervt','🙄 Ach nööö … genervt!'],['weint','😭 Hier fließen Tränen …'],['traurig','😢 Ganz traurig …'],['schreck','😱 Huch! Erschrocken!'],['fluester','🤫 Psst … die zwei haben ein Geheimnis!'],['diskut','😬 Ganz nervös: die zwei diskutieren übers Spiel'],['meckern','🙄 „Wie nervig war DAS denn?!“'],['winken','👋 Hallo Mama! Grinsen und winken!'],['tv','📺 „Wir sind im Fernsehen!“'],['superfans','🚩 Echte Super-Fans! „WIR SIND DIE BESTEN!“'],['mix','⚽ Einer jubelt – sein Kumpel weint!']];
 function fanDraw(c,x,y,w,h,emo,t,col,col2,seed,cy){
   c.save();c.beginPath();c.roundRect(x,y,w,h,cy?0:18);c.clip();
   const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,cy?'#0a0c10':'#2a3550');g.addColorStop(1,cy?'#14181e':'#11182a');c.fillStyle=g;c.fillRect(x,y,w,h);
@@ -2913,7 +2913,7 @@ function tackle(p){
 }
 function foul(p,o){o.stun=.6;p.stun=1.2;give(o,true);ball.steps=0;ball.hold=0;refWhistle();banner('🚫 FOUL!','#ff2b3a',`Kopf berührt – ${o.nm||teams[o.t].name} bekommt einen Trebuche Strike!`);G.vibe([40,30,40]);
   /* Dion: alle Gegner mind. 3 m (≈90) Abstand */for(const q of P){if(q.t===o.t||q.out)continue;const d=hyp(q.x-o.x,q.y-o.y);if(d<FREED){const k=d||1,z=clampZ(q,o.x+(q.x-o.x)/k*FREED,o.y+(q.y-o.y)/k*FREED);q.x=z[0];q.y=z[1];if(hyp(q.x-o.x,q.y-o.y)<FREED){const a=Math.atan2(q.y-o.y,q.x-o.x)+Math.PI;q.x=clamp(o.x+Math.cos(a)*FREED,8,FL-8);q.y=clamp(o.y+Math.sin(a)*FREED,8,FW-8)}}}
-  FREE={p:o,t:o.t,n:3,x:o.x,y:o.y,w:0,fz:P.filter(q=>q.t!==o.t&&!q.out).map(q=>[q,q.x,q.y])};say&&0;setTimeout(()=>fanCam(o.t),300)}
+  FREE={p:o,t:o.t,n:3,x:o.x,y:o.y,w:0,fz:P.filter(q=>q.t!==o.t&&!q.out).map(q=>[q,q.x,q.y])};say&&0;setTimeout(()=>fanCam(o.t,false,'foul'),300)}
 /* Dion: beim Trebuche Strike entweder 💪 weit werfen (hoher Bogen) oder 🦶 weit schießen (flach + schnell) */
 function aiOver(p){const ex=p.t?-200-rnd()*120:FL+200+rnd()*120,ty=clamp(p.y+(rnd()-.5)*400,60,FW-60),d=hyp(ex-p.x,ty-p.y);release(p,ex,ty,clamp(d*.75+280,420,1000),false,ball.hand?'throw':'shot');setLob(d);pop(p.x,p.y-20,'⬆️ Hoch!','#9fe0ff');G.noise(.08,.25)}
 function freeLong(p,kind,dir){let tx,ty;if(dir){tx=clamp(p.x+dir.x*760,20,FL-20);ty=clamp(p.y+dir.y*760,20,FW-20)}else{let bv=-1;for(let b=0;b<3;b++){const ap=aimPoint(p,1-p.t,b),v=(b===1?1.5:1)*(1-Math.min(.9,ap.bl*.35));if(v>bv){bv=v;tx=ap.x;ty=ap.y}}}
@@ -3021,7 +3021,7 @@ function goal(t,b){ST.goal++;if(Math.random()<.006||window.__HSF)setTimeout(hamS
   if(tvGoal(t,b,T.score>=ZIEL()))return;
   if(rpStart(t,b,T.score>=ZIEL()))return;
   if(T.score>=ZIEL()){winSeq();return}
-  phase='goal';freeze=1.5;setTimeout(()=>{if(phase==='goal'){kickoff(1-t);phase='play';if(Math.random()<.75)setTimeout(()=>fanCam(t),200)}},1500);
+  phase='goal';freeze=1.5;setTimeout(()=>{if(phase==='goal'){kickoff(1-t);phase='play';if(Math.random()<.75)setTimeout(()=>fanCam(t,false,'goal'),200)}},1500);
 }
 
 /* ---------- Spiel-Logik ---------- */
@@ -3383,8 +3383,14 @@ function fansBuild(St,cy){const gl=R3.gl;for(const M of FANM)if(M)for(const b of
   for(const g of Gp)if(g.i.length)FANM.push(R3.mkC(g.p,g.n,g.k,g.i));else FANM.push(null)}
 /* Fan-Cam: der gezeigte Fan bewegt sich nach seinem Gefühl, Effekte als Bildschirm-Overlay */
 /* Fan-Reaktionen. Neu (Dion 20.12.): Paare – fluester (flüstern + grinsen), diskut (nervös diskutieren), meckern (genervt erzählen), tv („Wir sind im Fernsehen!“ + winken) und winken (grinst + winkt in die Kamera) */
-const FANPAIR={fluester:1,diskut:1,meckern:1,tv:1};
-function fanPose(f,t){const e=f.e;return {y:e==='superfans'?(t>1?Math.abs(Math.sin(t*9))*5:0):e==='jubel'?Math.abs(Math.sin(t*8))*13:e==='schreck'?(t<.4?t*22:Math.max(0,8.8-(t-.4)*14)):(e==='tv'&&t>1.1)||(e==='fluester'&&t>1.4)?Math.abs(Math.sin(t*9))*2:0,sx:e==='wut'?Math.sin(t*42)*1.4:e==='genervt'?Math.sin(t*2.2)*1.2:e==='diskut'?Math.sin(t*15)*.35:0,head:e==='traurig'||e==='weint'?-.8:0}}
+const FANPAIR={fluester:1,diskut:1,meckern:1,tv:1,mix:1};
+/* Dion: Fan-Reaktionen müssen Sinn machen → passend zur Lage (Tor, Foul, Spielstand) – aber nicht immer dieselbe */
+function fanMood(ft,goodT,kind){const s0=(teams[ft]||{}).score||0,s1=(teams[1-ft]||{}).score||0;
+  if(kind==='goal')return goodT===ft?['jubel','jubel','superfans','tv','winken']:['weint','traurig','wut','genervt','meckern'];
+  if(goodT!=null)return goodT===ft?['jubel','fluester','winken','tv']:['wut','genervt','meckern','diskut'];
+  return s0>s1?['winken','tv','fluester','superfans']:s0<s1?['diskut','genervt','traurig','meckern']:['diskut','tv','winken','fluester']}
+function fanPickE(pool){const rec=FCH.slice(-3).map(x=>x.e),ok=pool.filter(e=>!rec.includes(e)),L=ok.length?ok:pool;return L[(Math.random()*L.length)|0]}
+function fanPose(f,t){const e=f.e;return {y:e==='superfans'?(t>1?Math.abs(Math.sin(t*9))*5:0):e==='jubel'||e==='mix'?Math.abs(Math.sin(t*8))*13:e==='schreck'?(t<.4?t*22:Math.max(0,8.8-(t-.4)*14)):(e==='tv'&&t>1.1)||(e==='fluester'&&t>1.4)?Math.abs(Math.sin(t*9))*2:0,sx:e==='wut'?Math.sin(t*42)*1.4:e==='genervt'?Math.sin(t*2.2)*1.2:e==='diskut'?Math.sin(t*15)*.35:0,head:e==='traurig'||e==='weint'?-.8:0}}
 /* Gesicht + Arme je Person: A = gefilmter Fan, B = Freund daneben */
 function fanLook(e,t,who){const talk=k=>Math.sin(t*14+k)>0;
   if(e==='fluester')return who?(t<1.4?{f:'smile',a:'down',lean:-1}:{f:'grin',a:'down',lean:-.4}):(t<1.4?{f:'talk',a:'mouth',lean:1,mo:talk(0)}:{f:'grin',a:'down',lean:.4});
@@ -3392,13 +3398,16 @@ function fanLook(e,t,who){const talk=k=>Math.sin(t*14+k)>0;
   if(e==='meckern')return who?{f:'genervt',a:'down',lean:-.5,nod:1}:{f:'genervt',a:'gest',lean:.6,mo:talk(0)};
   if(e==='tv')return t<1.1?(who?{f:'smile',a:'down',lean:-1}:{f:'talk',a:'point',lean:1,mo:talk(0)}):{f:'lach',a:'wave',lean:0};
   if(e==='winken')return {f:'grin',a:'wave',lean:0};
-  if(e==='superfans')return t<1?(who===0?{f:'talk',a:'point',lean:1,mo:talk(0)}:{f:'smile',a:'flag',lean:0}):{f:'zunge',a:'flag',lean:0,v:who%4};
+  if(e==='mix')return who?{f:'weint',a:'weint',lean:-.3}:{f:'jubel',a:'jubel',lean:.2};/* ⚽ Tor: A jubelt, Kumpel vom anderen Team weint */
+  if(e==='superfans'){/* Dion: 1 komischer Team-Hut, 2 Fahnen, 1 Schal schwenken */const it=who===0?'hut':who===3?'schal':'flag';return t<1?(who===0?{f:'talk',a:'point',lean:1,mo:talk(0),hut:1}:{f:'smile',a:it==='hut'?'down':it,lean:0}):{f:'zunge',a:it==='hut'?'jubel':it,lean:0,v:who%4,hut:who===0}}
   return {f:e,a:e,lean:0}}
 function fanPerson(cy,m,F,x,y,z,L,t,po,skc,shirt){const M=R3.M,hx=R3.hex,e=L.f;
   /* Gesichtsfarbe: wütend = rot (pulsiert), erschrocken = blass */
   const red=e==='wut'?.55+.25*Math.abs(Math.sin(t*6)):0,skin=e==='wut'?`rgb(${255},${Math.round(150-red*90)},${Math.round(130-red*90)})`:e==='schreck'?'#f4e6dc':skc,sk=e==='wut'?[1,(150-red*90)/255,(130-red*90)/255]:hx(skin);
   const lx=-F.nz,lz=F.nx,ln=(L.lean||0)*1.6,nod=L.nod?Math.max(0,Math.sin(t*7))*.8:0,hx_=x+lx*ln,hz_=z+lz*ln,hd=po.head-nod;
   R3.lit(M.box,m(x,y-.2,z,9.8,13.6,8.8),hx(shirt),cy?.3:0);R3.lit(M.box,m(hx_,y+13+hd,hz_,7.6,7.6,7.6),sk,0);R3.lit(M.box,m(hx_-F.nx*.4,y+20+hd+(e==='schreck'?1.2:0),hz_-F.nz*.4,8,e==='schreck'?3.6:1.8,8),hx(['#3a2414','#c9902a','#111','#8a3a12'][Math.abs(Math.round(x+z))%4]),0);
+  if(L.hut){const fc=L.fc||['#e63946','#ffffff'],wb=Math.sin(t*8)*.8;R3.lit(M.box,m(hx_,y+21+hd,hz_,9.4,2,9.4),hx(fc[0]),cy?.3:0);for(let i=0;i<3;i++)R3.lit(M.box,m(hx_+lx*wb*i,y+23+hd+i*3.4,hz_+lz*wb*i,6.4-i*1.7,3.4,6.4-i*1.7),hx(fc[(i+1)%fc.length]),cy?.3:0);
+    for(const s_ of [-1,1])R3.lit(M.box,m(hx_+lx*(s_*5.5+wb),y+24+hd,hz_+lz*(s_*5.5+wb),2,6,2),hx(fc[1]),0);R3.lit(M.sph,m(hx_+lx*wb*3,y+34+hd,hz_+lz*wb*3,1.8,1.8,1.8),hx('#ffcc1f'),.6)}/* 🎩 komischer Team-Hut mit Hörnern + Bommel */
   /* Gesicht: kleine Teile auf der Vorderseite. pc(seitlich, Höhe, Breite, Höhe, Farbe) */
   const hy=y+13+hd+4,fx=F.nx*3.95,fz=F.nz*3.95,dk=hx('#1a1410'),W_=hx('#ffffff');
   const pc=(l,dy,w,h,c,em)=>R3.lit(M.box,m(hx_+fx+F.nx*.15+lx*l,hy+dy-h/2,hz_+fz+F.nz*.15+lz*l,Math.abs(lz)>.5?.6:w,h,Math.abs(lz)>.5?w:.6),c,em||0);
@@ -3425,13 +3434,14 @@ function fanPerson(cy,m,F,x,y,z,L,t,po,skc,shirt){const M=R3.M,hx=R3.hex,e=L.f;
   else if(a==='mouth'){arm(toB*.55,1,1.5,2.4);arm(-toB,0,0)}/* Hand am Mund beim Flüstern */
   else if(a==='gest'){arm(1,1,Math.sin(t*9)*3-2,2+Math.sin(t*9)*1.5);arm(-1,1,Math.sin(t*9+2)*3-3,2)}/* gestikuliert */
   else if(a==='point'){arm(-toB,1,3,4.5);arm(toB,0,0)}/* zeigt zur Kamera */
+  else if(a==='schal'){const fc=L.fc||['#e63946','#ffffff'],r_=t*7;arm(1,1,4);arm(-1,1,4);for(let i=-3;i<=3;i++){const ox=Math.cos(r_)*i*3.2,oz=Math.sin(r_)*i*3.2;R3.lit(M.box,m(x+ox,y+29+Math.abs(i)*.4,z+oz,3.2,2.6,3.2),hx(fc[(i+3)%fc.length]),cy?.4:0)}}/* 🧣 Schal über dem Kopf kreisen */
   else if(a==='flag'){const sw=Math.sin(t*7+x*.3)*.6,fc=L.fc||['#e63946','#ffffff'];arm(1,1,3);arm(-1,0,0);const px=x+lx*7,pz=z+lz*7;R3.lit(M.box,m(px+lx*sw*4,y+14,pz+lz*sw*4,1,26,1),hx('#dddddd'),0);
-    for(let i=0;i<4;i++){const wv=Math.sin(t*9-i*.9)*1.6;R3.lit(M.box,m(px+lx*(sw*4+2.5+i*3.2)+F.nx*wv,y+33,pz+lz*(sw*4+2.5+i*3.2)+F.nz*wv,Math.abs(lz)>.5?1:3.3,9,Math.abs(lz)>.5?3.3:1),hx(i%2?fc[1]:fc[0]),cy?.4:0)}}/* 🚩 schwenkt die Teamfahne */
+    for(let i=0;i<4;i++){const wv=Math.sin(t*9-i*.9)*1.6;for(let r=0;r<3;r++)R3.lit(M.box,m(px+lx*(sw*4+2.5+i*3.2)+F.nx*wv,y+37-r*3.2,pz+lz*(sw*4+2.5+i*3.2)+F.nz*wv,Math.abs(lz)>.5?1:3.3,3.2,Math.abs(lz)>.5?3.3:1),hx(fc[r%fc.length]),cy?.4:0)}}/* 🚩 schwenkt die Teamfahne */
   else{arm(1,0,0);arm(-1,0,0)}}
 function fanCopy(cy,m){const sh=TVS&&phase==='tv'?TVS.shots[TVS.i]:null;if(!sh||!sh.fan||!sh.fan.P)return;const f=sh.fan,F=f.P,t=TVS.t,po=fanPose(f,t),e=f.e;
   fanPerson(cy,m,F,F.x+F.nx*1.2+po.sx,F.y+po.y,F.z+F.nz*1.2,Object.assign(fanLook(e,t,0),{fc:f.fc}),t,po,F.sk,F.c);
   if(f.Gr)f.Gr.forEach((Q,i)=>{const pQ=fanPose({e},t+.11*(i+1)),L_=fanLook(e,t,i+1);L_.fc=f.fc;fanPerson(cy,m,F,Q.x,Q.y+pQ.y,Q.z,L_,t+.11*(i+1),pQ,Q.sk,Q.c)});
-  if(f.B){const B=f.B,pB=fanPose({e},t+.13);fanPerson(cy,m,F,B.x-pB.sx,B.y+pB.y,B.z,fanLook(e,t,1),t+.13,pB,B.sk,B.c)}}
+  if(f.B){const B=f.B,pB=fanPose({e:e==='mix'?'weint':e},t+.13);fanPerson(cy,m,F,B.x-pB.sx,B.y+pB.y,B.z,fanLook(e,t,1),t+.13,pB,B.sk,B.c)}}
 function fanFx(f,t,cy){const F=f.P,po=fanPose(f,t),h=project(F.x,F.y+po.y+19,F.z);if(!h||h[2]<=0)return;const sc=clamp(4200/Math.max(60,h[2]),18,54),x=h[0],y=Math.max(h[1],sc*1.6+40),e=f.e,a=Math.min(1,t/.3);
   ctx.save();ctx.globalAlpha=a;ctx.textAlign='center';ctx.textBaseline='middle';const em=(s,ex,ey,sz,r)=>{ctx.save();ctx.translate(ex,ey);ctx.rotate(r||0);ctx.font=`${sz}px system-ui,sans-serif`;ctx.fillText(s,0,0);ctx.restore()};
   if(e==='superfans'){if(t<1){em('👉',x-sc*.4,y-sc*1.3,sc*.7,Math.sin(t*10)*.15);ctx.font=`900 ${sc*.42|0}px system-ui,sans-serif`;ctx.fillStyle='#fff';ctx.strokeStyle='rgba(0,0,0,.55)';ctx.lineWidth=4;ctx.strokeText('Da! Die Kamera!',x,y-sc*1.9);ctx.fillText('Da! Die Kamera!',x,y-sc*1.9)}
@@ -3449,6 +3459,7 @@ function fanFx(f,t,cy){const F=f.P,po=fanPose(f,t),h=project(F.x,F.y+po.y+19,F.z
       ctx.fillStyle='#8fd0ff';for(const [px,py] of [[x,y],[bx,by]]){const k=(t*1.6)%1;ctx.globalAlpha=a*(1-k);ctx.beginPath();ctx.arc(px+sc*.55,py-sc*.4+k*sc*.6,sc*.09,0,7);ctx.fill()}ctx.globalAlpha=a;em('😬',x-sc*.9,y-sc*.7,sc*.5)}
     else if(e==='meckern'){bub(['So nervig!','Das gibt\u2019s doch nicht!','Immer dasselbe …'][Math.floor(t/1.3)%3],x,y-sc*1.3);em('🙄',bx+sc*.6,by-sc*.9,sc*.55);em('😤',x-sc*.9,y-sc*.6,sc*.55)}
     else if(e==='tv'){if(t<1.1){bub('Wir sind im Fernsehen!',x,y-sc*1.3);em('📺',x-sc*1,y-sc*.6,sc*.6)}else{em('😂',x,y-sc*1.2,sc*.65);em('😆',bx,by-sc*1.2,sc*.65);em('👋',x+sc*.8,y-sc*.6+Math.sin(t*12)*3,sc*.6);em('👋',bx+sc*.8,by-sc*.6+Math.sin(t*12+1)*3,sc*.6)}}
+    else if(e==='mix'){bub('TOOOR!',x,y-sc*1.35,'#ffe066');em('🎉',x+sc*.9,y-sc*.6,sc*.6,Math.sin(t*6)*.3);bub('Neeein …',bx,by-sc*1.35);em('😭',bx+sc*.9,by-sc*.6,sc*.6)}
     else if(e==='winken'){em('👋',x+sc*.9,y-sc*.7+Math.sin(t*12)*4,sc*.75,Math.sin(t*12)*.3);em('😁',x-sc*.8,y-sc*.8,sc*.55);bub('Hallo!',x,y-sc*1.35)}}
   ctx.restore();ctx.save();ctx.font='900 13px system-ui,sans-serif';ctx.fillStyle='#ff2b4f';ctx.globalAlpha=.5+.5*Math.abs(Math.sin(t*5));ctx.beginPath();ctx.arc(Wd-92,80,5,0,7);ctx.fill();ctx.globalAlpha=1;ctx.fillStyle='#fff';ctx.textBaseline='middle';ctx.fillText('FAN-CAM',Wd-82,81);ctx.restore()}
 function fansDraw(now,cy,m){fanCopy(cy,m);if(!FANM.length)return;const ch=CHEER>0,A=ch?10:3,e=cy?.25:0;
@@ -4064,7 +4075,7 @@ function endGame(){
   {const mo=motmSave();if(mo)msg+=` · ⭐ Man of the Match: ${mo.no} ${mo.nm} (${msTxt(mo)})`}
   G.finish(two?w:(w===0?0:1),score,msg);
 }
-if(location.hash==='#simtest')window.__SK={st:()=>myStad(),stalls:()=>(ENV&&ENV.food||[]).map(f=>{const p=ringPos([-300,FL+300,-262,FW+262],f.s,190);return [p[0],p[1],f.shop]}),fanS:()=>FAN&&{x:FAN.x,z:FAN.z,y:FAN.y,seat:FAN.seat,near:FAN.near,food:FAN.food,zone:FAN.zone,streak:!!FAN.streak,star:!!fanStar()},joy:(x,y)=>{JOYR={x,y}},fanTo:(x,z,yaw)=>{FAN.x=x;FAN.z=z;FAN.y=fanH(x,z);if(yaw!=null)FAN.yaw=yaw},fanBtn:k=>fanBtn(k),ham:o=>{if(o)HAM=o;return HAM},fbrk:ht=>{fanBreakStart(ht);BRK=true},fbrkS:()=>FBRK&&{ph:FBRK.ph,t:FBRK.t,k:FBRK.k},fanSet:o=>Object.assign(FAN,o),fanStreak:()=>fanStreak(),fanRec:()=>fanRec(),hshot:(x,y)=>{const T=teams[0];const p=active(0).find(q=>q.role==='s');p.x=x;p.y=y;ball.owner=p;ball.hand=false;ball.x=x;ball.y=y;T.ctrl=p;AIMHI=true;doShoot(p);return T.human},lob:(t,x,y,tx,ty)=>{const p=active(t).find(q=>q.role==='s')||active(t)[0];p.x=x;p.y=y;ball.owner=p;ball.hand=true;ball.x=x;ball.y=y;AIMHI=true;AIM={p,t:p.t,x:tx,y:ty};aimFire();return [p.t,p.role]},bx:()=>[ball.x,ball.y,lobHt(),!!WALLP,teams.map(T=>T.mode||'')],wall:(side,h)=>{ball.owner=null;ball.last=1-side;ball.x=side?FL+5:-5;ball.y=300;ball.vx=side?300:-300;ball.vy=0;overWall(side)},mode:t=>teams[t].mode,fan:(e,i)=>{const L=FANPOS.filter(f=>Math.abs(f.nz)>.5&&f.y>45);tvRun([fanShot(L[i||7],e,8)],()=>{phase='play'})},shot:(e,t,f)=>tvRun([{d:999,cam:()=>R3.camera(e,t,(f||46)*Math.PI/180)}],()=>{}),crb:()=>CRB,crowdBall,fr:v=>{if(v!==undefined)FREE=v;return FREE},tackle,outBall,give,ST,clock:()=>clock,teams:()=>teams,P:()=>P,ball:()=>ball,step,pickChasers,ownerMove,phase:()=>phase,setPhase:v=>phase=v,freeze:()=>freeze,start,project,aim:()=>AIM,goal,winSeq,tvCut,rs:()=>{tvCutT=-99}};
+if(location.hash==='#simtest')window.__SK={fcam:(g,k)=>{if(phase==='tv')phase='play';const ok=fanCam(g,true,k);return ok&&TVS?TVS.shots.map(x=>x.fan&&x.fan.e+'|'+x.lt[1]).join(' + '):ok},st:()=>myStad(),stalls:()=>(ENV&&ENV.food||[]).map(f=>{const p=ringPos([-300,FL+300,-262,FW+262],f.s,190);return [p[0],p[1],f.shop]}),fanS:()=>FAN&&{x:FAN.x,z:FAN.z,y:FAN.y,seat:FAN.seat,near:FAN.near,food:FAN.food,zone:FAN.zone,streak:!!FAN.streak,star:!!fanStar()},joy:(x,y)=>{JOYR={x,y}},fanTo:(x,z,yaw)=>{FAN.x=x;FAN.z=z;FAN.y=fanH(x,z);if(yaw!=null)FAN.yaw=yaw},fanBtn:k=>fanBtn(k),ham:o=>{if(o)HAM=o;return HAM},fbrk:ht=>{fanBreakStart(ht);BRK=true},fbrkS:()=>FBRK&&{ph:FBRK.ph,t:FBRK.t,k:FBRK.k},fanSet:o=>Object.assign(FAN,o),fanStreak:()=>fanStreak(),fanRec:()=>fanRec(),hshot:(x,y)=>{const T=teams[0];const p=active(0).find(q=>q.role==='s');p.x=x;p.y=y;ball.owner=p;ball.hand=false;ball.x=x;ball.y=y;T.ctrl=p;AIMHI=true;doShoot(p);return T.human},lob:(t,x,y,tx,ty)=>{const p=active(t).find(q=>q.role==='s')||active(t)[0];p.x=x;p.y=y;ball.owner=p;ball.hand=true;ball.x=x;ball.y=y;AIMHI=true;AIM={p,t:p.t,x:tx,y:ty};aimFire();return [p.t,p.role]},bx:()=>[ball.x,ball.y,lobHt(),!!WALLP,teams.map(T=>T.mode||'')],wall:(side,h)=>{ball.owner=null;ball.last=1-side;ball.x=side?FL+5:-5;ball.y=300;ball.vx=side?300:-300;ball.vy=0;overWall(side)},mode:t=>teams[t].mode,fan:(e,i)=>{const L=FANPOS.filter(f=>Math.abs(f.nz)>.5&&f.y>45);tvRun([fanShot(L[i||7],e,8)],()=>{phase='play'})},shot:(e,t,f)=>tvRun([{d:999,cam:()=>R3.camera(e,t,(f||46)*Math.PI/180)}],()=>{}),crb:()=>CRB,crowdBall,fr:v=>{if(v!==undefined)FREE=v;return FREE},tackle,outBall,give,ST,clock:()=>clock,teams:()=>teams,P:()=>P,ball:()=>ball,step,pickChasers,ownerMove,phase:()=>phase,setPhase:v=>phase=v,freeze:()=>freeze,start,project,aim:()=>AIM,goal,winSeq,tvCut,rs:()=>{tvCutT=-99}};
 const GAME={start(){cancelAnimationFrame(raf);wallPanOff();TRSTAD=null;document.body.classList.remove('trview');QTR=0;QHOLD=0;IVN=0;BRK=false;FBRK=null;hamInit();REFILL=0;CRB=null;texDirty=true;GHL=[];ENDQ=null;EXIT=false;roomOff();FCH=[];PZ=null;if($('pzov'))$('pzov').hidden=true;WALK=null;if($('adov'))$('adov').hidden=true;commStop();sqReset();KVIEW=null;KP=false;$('kpan').hidden=true;RP=null;RB=[];TVS=null;AIM=null;SPR=[];CHEER=0;KCEL=[0,0];tvCutT=-99;lastT=0;banners=[];fx=[];mkTeams();kickoff(0);phase='menu';hud();
   $('c1').hidden=!LOCAL2();wr.classList.toggle('two',LOCAL2());OGO=null;oFin=false;OM={};oLastN=-1;oEvSeen=0;oEvs=[];requestAnimationFrame(()=>{layout();menu();raf=requestAnimationFrame(loop)})}};
 CFG.onClose=()=>{GAME.start()};
@@ -4211,7 +4222,7 @@ function rpEnd(){if(!RP)return;const R_=RP;RP=null;
   R_.save.forEach((k,j)=>Object.assign(P[j],k));Object.assign(ball,R_.bs);ball.vx=ball.vy=0;ball.kick=null;
   if(R_.hl!=null){hlPlay(R_.hl+1);return}
   if(R_.pz!=null){R_.cb(R_.pz+1);return}
-  if(R_.fin){winSeq()}else{kickoff(1-R_.team);phase='play';freeze=.4;if(Math.random()<.75)setTimeout(()=>fanCam(R_.team),200)}}
+  if(R_.fin){winSeq()}else{kickoff(1-R_.team);phase='play';freeze=.4;if(Math.random()<.75)setTimeout(()=>fanCam(R_.team,false,'goal'),200)}}
 function rpCam(){const gx=X(RP.side,0),gy=GY[RP.b],d=RP.side?1:-1,bx=ball.x,by=ball.y;
   if(RP.cam===0)R3.camera([gx+d*95,112,gy+(by-gy)*.25],[(bx+gx)/2,14,(by+gy)/2],52*Math.PI/180);
   else R3.camera([bx-d*120,95,by+(by>FW/2?-320:320)],[bx+d*40,16,by],44*Math.PI/180)}
@@ -4258,21 +4269,22 @@ function winSeq(){if(SIM){simEnd();return}const s0=teams[0].score,s1=teams[1].sc
 let fanT=-99;
 function fanPick(wantA){const LS=FANPOS.filter(f=>Math.abs(f.nz)>.5&&f.y>45),L0=LS.filter(f=>!!f.away===wantA);let F=(L0.length?L0:LS)[(Math.random()*(L0.length||LS.length))|0];if(!F)return null;
   if(!!F.away!==wantA){/* Gäste-Block nur hinter den Toren: Fan auf der Längsseite im Gäste-Trikot zeigen */const T_=teams[1-homeT],k_=T_&&(T_.kit||kitOf(T_));F={...F,away:true,c:G.look()==='cyber'?'#ff2bd6':k_?k_.c:F.c}}return F}
-function fanShot(F,e,d){const ft=F.away?1-homeT:homeT,FT=teams[ft]||teams[0],em=FANEMO.find(x=>x[0]===e)||FANEMO[0];
-  let B=null,cx=F.x,cz=F.z,D1=60;if(FANPAIR[e]){const lx=-F.nz,lz=F.nx,sd=F.x>FL/2?-1:1,cs=['#e63946','#2f6df6','#ffcc1f','#2fbf71','#ffffff','#ff7a1a'];B={x:F.x+F.nx*1.2+lx*12*sd,y:F.y,z:F.z+F.nz*1.2+lz*12*sd,sk:['#f1c7a5','#c68a5e','#8d5a3b','#e3b08a'][Math.abs(Math.round(F.x))%4],c:Math.random()<.6?F.c:cs[(Math.random()*6)|0]};cx=(F.x+B.x)/2;cz=(F.z+B.z)/2;D1=82}
-  let Gr=null;if(e==='superfans'){const lx=-F.nz,lz=F.nx,sk=['#f1c7a5','#c68a5e','#8d5a3b','#e3b08a'];Gr=[-1,1,2].map((o,i)=>({x:F.x+F.nx*1.2+lx*12*o,y:F.y,z:F.z+F.nz*1.2+lz*12*o,sk:sk[(i+Math.abs(Math.round(F.x)))%4],c:F.c}));cx=F.x+lx*6;cz=F.z+lz*6;D1=104}
-  return {d:e==='superfans'?3.8:d||(FANPAIR[e]?3.4:2.6),fan:{e,P:F,B,Gr,fc:[(FT.kit||kitOf(FT)).c,(FT.kit||kitOf(FT)).c2||'#ffffff']},lt:['📹 Fan-Cam · '+FT.name,em[1]],cam:k=>{const q=1-Math.pow(1-Math.min(1,k*1.6),3),D=230-q*(230-D1);R3.camera([cx+F.nx*D+8,F.y+18+D*.12,cz+F.nz*D],[cx,F.y+15,cz],(34-q*4)*Math.PI/180)}}}
+function fanShot(F,e,d){const ft=F.away?1-homeT:homeT,FT=teams[ft]||teams[0],OT=teams[1-ft],em0=FANEMO.find(x=>x[0]===e)||FANEMO[0],em=e==='mix'&&OT?[e,`⚽ ${FT.name}-Fan jubelt – sein Kumpel (${OT.name}) weint 😭`]:em0;
+  let B=null,cx=F.x,cz=F.z,D1=60;if(FANPAIR[e]){const lx=-F.nz,lz=F.nx,sd=F.x>FL/2?-1:1,cs=['#e63946','#2f6df6','#ffcc1f','#2fbf71','#ffffff','#ff7a1a'];B={x:F.x+F.nx*1.2+lx*12*sd,y:F.y,z:F.z+F.nz*1.2+lz*12*sd,sk:['#f1c7a5','#c68a5e','#8d5a3b','#e3b08a'][Math.abs(Math.round(F.x))%4],c:Math.random()<.6?F.c:cs[(Math.random()*6)|0]};if(e==='mix'&&OT)B.c=((typeof tById==='function'&&tById(OT.id))||OT.kit||kitOf(OT)).c||'#ffffff';cx=(F.x+B.x)/2;cz=(F.z+B.z)/2;D1=82}
+  let Gr=null;if(e==='superfans'){const lx=-F.nz,lz=F.nx,sk=['#f1c7a5','#c68a5e','#8d5a3b','#e3b08a'];Gr=[-1,1,2].map((o,i)=>({x:F.x+F.nx*1.2+lx*12*o,y:F.y,z:F.z+F.nz*1.2+lz*12*o,sk:sk[(i+Math.abs(Math.round(F.x)))%4],c:F.c}));cx=F.x+lx*6;cz=F.z+lz*6;D1=150}
+  return {d:e==='superfans'?3.8:d||(FANPAIR[e]?3.4:2.6),fan:{e,P:F,B,Gr,fc:(()=>{const fl=((typeof tById==='function'&&tById(FT.id))||{}).fl||(FT.kit||{}).fl;return fl&&fl.length>2?fl.slice(0,3):null})()||[(FT.kit||kitOf(FT)).c,(FT.kit||kitOf(FT)).c2||'#ffffff',(FT.kit||kitOf(FT)).c]},lt:['📹 Fan-Cam · '+FT.name,em[1]],cam:k=>{const q=1-Math.pow(1-Math.min(1,k*1.6),3),D=230-q*(230-D1);R3.camera([cx+F.nx*D+8,F.y+18+D*.12,cz+F.nz*D],[cx,F.y+(Gr?24:15),cz],(34-q*4)*Math.PI/180)}}}
 let FCH=[];
-function fanCam(goodT,force){if(FAN||WALLP||G.vs||SIM||phase!=='play'||!FANPOS.length||(BRK||clock-fanT<16)&&!force||KP)return false;
+function fanCam(goodT,force,kind){if(FAN||WALLP||G.vs||SIM||phase!=='play'||!FANPOS.length||(BRK||clock-fanT<16)&&!force||KP)return false;
   /* Dion: Heim- und Gäste-Fans, manchmal mehrere hintereinander */const n=Math.random()<.5?2:1,a0=Math.random()<.5,sh=[];
-  for(let i=0;i<n;i++){const F=fanPick(i?!a0:a0);if(!F)continue;const ft=F.away?1-homeT:homeT,happy=goodT==null?Math.random()<.5:goodT===ft,pool=happy?['jubel','jubel','schreck','fluester','tv','winken']:['wut','weint','traurig','genervt','schreck','diskut','meckern','diskut'],e=pool[(Math.random()*pool.length)|0];
-    FCH.push({F,e});if(FCH.length>20)FCH.shift();sh.push(fanShot(F,e,FANPAIR[e]?3.4:n>1?2.2:2.8))}
+  if(kind==='goal'&&goodT!=null&&Math.random()<.35&&!FCH.slice(-2).some(x=>x.e==='mix')){const F=fanPick(goodT!==homeT);if(F){FCH.push({F,e:'mix'});if(FCH.length>20)FCH.shift();sh.push(fanShot(F,'mix',3.6))}}
+  else for(let i=0;i<n;i++){/* bei Tor zuerst die Fans des Torschützen-Teams */const F=fanPick(kind==='goal'&&goodT!=null?(i?goodT===homeT:goodT!==homeT):(i?!a0:a0));if(!F)continue;const ft=F.away?1-homeT:homeT,e=fanPickE(fanMood(ft,goodT,kind));
+    FCH.push({F,e});if(FCH.length>20)FCH.shift();sh.push(fanShot(F,e,e==='superfans'?3.8:FANPAIR[e]?3.4:n>1?2.2:2.8))}
   if(!sh.length)return false;fanT=clock;tvCutT=clock;const fr=freeze;
   tvRun(sh,()=>{phase='play';freeze=Math.max(fr,.35)});return true}
-function tvCut(kind,pl,t){if(WALLP)return;if(Math.random()<.4&&fanCam(kind==='treb'?1-t:null))return;if(!TVON()||G.vs||phase!=='play'||clock-tvCutT<12||rnd()>.55)return;tvCutT=clock;
+function tvCut(kind,pl,t){if(WALLP)return;if(Math.random()<.4&&fanCam(kind==='treb'?1-t:null,false,kind))return;if(!TVON()||G.vs||phase!=='play'||clock-tvCutT<12||rnd()>.55)return;tvCutT=clock;
   const r=rnd(),T=teams[t],kp=kPos(t),fr=freeze,fx0=FL*.2+(t?FL*.35:0);let sh;
   if(r<.3&&pl)sh={d:1.7,lt:[`🎥 ${pl.no||''} ${pl.nm||''}`,`${teams[pl.t].name} · ${ROLE[pl.role]}`],cam:k=>{const a=-.6+k*.5+(pl.t?Math.PI:0);R3.camera([pl.x+Math.cos(a)*175,62,pl.y+Math.sin(a)*175],[pl.x,30,pl.y],36*Math.PI/180)}};
-  else if(r<.62){const em=FANEMO[(rnd()*FANEMO.length)|0],L=FANPOS.filter(f=>Math.abs(f.nz)>.5&&f.y>45),F=L[(rnd()*L.length)|0];if(!F)return;sh=fanShot(F,em[0],FANPAIR[em[0]]?3.4:2.8)}
+  else if(r<.62){const L=FANPOS.filter(f=>Math.abs(f.nz)>.5&&f.y>45),F=L[(rnd()*L.length)|0];if(!F)return;const e_=fanPickE(fanMood(F.away?1-homeT:homeT,kind==='treb'?1-t:null,kind));FCH.push({F,e:e_});if(FCH.length>20)FCH.shift();sh=fanShot(F,e_,e_==='superfans'?3.8:FANPAIR[e_]?3.4:2.8)}
   else if(r<.78)sh={d:1.6,lt:[kind==='treb'?'😱 Die Fans pfeifen!':'📣 Die Fans singen!',''],cam:k=>{const x=fx0+k*FL*.15;R3.camera([x,55,140],[x+30,80,-160],44*Math.PI/180)}};
   else{if(kind==='out')KCEL[t]=1.6;sh={d:1.7,lt:[`👑 King ${kName(t)}`,kind==='treb'?'ist gar nicht zufrieden …':`Trainer von ${T.name}`],cam:k=>{R3.camera([kp.x-60+k*40,70,kp.y-200],[kp.x,44,kp.y],34*Math.PI/180)}}}
   tvRun([sh],()=>{phase='play';freeze=Math.max(fr,.35)})}
@@ -4321,7 +4333,7 @@ function tvGoal(t,b,fin){if(!TVON()||G.vs)return false;
   const T=teams[t],tgt=()=>[sc.x,30,sc.y];
   tvRun([{d:2.3,lt:[`⚽ TOR! ${sc.nm||''}`,`${T.name} · ${teams[0].score}:${teams[1].score}`],cam:k=>{const a=k*1.6+(t?Math.PI:0);R3.camera([sc.x+Math.cos(a)*120,55+k*15,sc.y+Math.sin(a)*120],tgt(),40*Math.PI/180)}},
     {d:1.5,lt:['📣 Die Fans jubeln!',''],cam:k=>{const x=FL*(.25+k*.2);R3.camera([x,55,140],[x+30,80,-160],44*Math.PI/180)}}],
-    ()=>{if(rpStart(t,b,fin))return;if(fin){winSeq()}else{kickoff(1-t);phase='play';freeze=.4;if(Math.random()<.75)setTimeout(()=>fanCam(t),200)}});
+    ()=>{if(rpStart(t,b,fin))return;if(fin){winSeq()}else{kickoff(1-t);phase='play';freeze=.4;if(Math.random()<.75)setTimeout(()=>fanCam(t,false,'goal'),200)}});
   return true}
 /* TV-Kamera: von der Haupttribüne wie im Fernsehen */
 let tvX=FL/2;
