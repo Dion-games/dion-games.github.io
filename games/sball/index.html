@@ -1317,7 +1317,7 @@ function goatClick(e){const C=goatCur(),q=s=>e.target.closest(s);let r;
 /* Sicherheitsnetz: kaputte Werte reparieren statt den GOAT-Knopf zu blockieren (Spielstand bleibt) */
 function goatFix(C){C.tp=C.tp||{};C.st=C.st||{};for(const k of ['spd','sch','fang']){C.tp[k]=clamp(C.tp[k]|0,0,3);C.st[k]=clamp(+C.st[k]||5,1,10)}
   if(!C.task)goatPrep(C);if(!TACS.find(x=>x[0]===C.tac))C.tac=0;if(!GPOS[C.pos])C.pos='s';C.titles=C.titles||[];C.hist=C.hist||[];C.mail=C.mail||[];if(C.lastTr&&!TRN[C.lastTr.k])C.lastTr=null;if(C.opp&&!tById(C.opp))goatPrep(C);goatSave()}
-function goatHubSafe(C){try{return goatHubHtml(C)}catch(e){console.error(e);try{goatFix(C);return goatHubHtml(C)}catch(e2){console.error(e2);return `<div class="goat"><div class="gmini"><span>😕 Kleiner Fehler beim Anzeigen – dein Spieler ist gespeichert.</span></div></div>`}}}
+function goatHubSafe(C){if(C.tp&&['spd','sch','fang'].some(k=>(C.tp[k]|0)>3)){for(const k of ['spd','sch','fang'])C.tp[k]=clamp(C.tp[k]|0,0,3);goatSave()}try{return goatHubHtml(C)}catch(e){console.error(e);try{goatFix(C);return goatHubHtml(C)}catch(e2){console.error(e2);return `<div class="goat"><div class="gmini"><span>😕 Kleiner Fehler beim Anzeigen – dein Spieler ist gespeichert.</span></div></div>`}}}
 /* ---------- 👑 Weg zum GOAT – King (Manager-Karriere, Dion 17.12.) ----------
    Du bist King (Manager) eines Teams: Liga mit Auf-/Abstieg (league.js, eigener Saison-Schlüssel '👑'+Name),
    Kasse 💰, Training (Team wird besser) und dein EIGENES STADION, das du ausbaust (Größe, Dach, Farben, Name).
