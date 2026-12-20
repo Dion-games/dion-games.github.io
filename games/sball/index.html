@@ -2317,6 +2317,7 @@ function foul(p,o){o.stun=.6;p.stun=1.2;give(o,true);ball.steps=0;ball.hold=0;re
   /* Dion: alle Gegner mind. 3 m (≈90) Abstand */for(const q of P){if(q.t===o.t||q.out)continue;const d=hyp(q.x-o.x,q.y-o.y);if(d<FREED){const k=d||1,z=clampZ(q,o.x+(q.x-o.x)/k*FREED,o.y+(q.y-o.y)/k*FREED);q.x=z[0];q.y=z[1];if(hyp(q.x-o.x,q.y-o.y)<FREED){const a=Math.atan2(q.y-o.y,q.x-o.x)+Math.PI;q.x=clamp(o.x+Math.cos(a)*FREED,8,FL-8);q.y=clamp(o.y+Math.sin(a)*FREED,8,FW-8)}}}
   FREE={p:o,t:o.t,n:3,x:o.x,y:o.y,w:0,fz:P.filter(q=>q.t!==o.t&&!q.out).map(q=>[q,q.x,q.y])};say&&0;setTimeout(()=>fanCam(o.t),300)}
 /* Dion: beim Trebuche Strike entweder 💪 weit werfen (hoher Bogen) oder 🦶 weit schießen (flach + schnell) */
+function aiOver(p){const ex=p.t?-200-rnd()*120:FL+200+rnd()*120,ty=clamp(p.y+(rnd()-.5)*400,60,FW-60),d=hyp(ex-p.x,ty-p.y);release(p,ex,ty,clamp(d*.75+280,420,1000),false,ball.hand?'throw':'shot');setLob(d);pop(p.x,p.y-20,'⬆️ Hoch!','#9fe0ff');G.noise(.08,.25)}
 function freeLong(p,kind,dir){let tx,ty;if(dir){tx=clamp(p.x+dir.x*760,20,FL-20);ty=clamp(p.y+dir.y*760,20,FW-20)}else{let bv=-1;for(let b=0;b<3;b++){const ap=aimPoint(p,1-p.t,b),v=(b===1?1.5:1)*(1-Math.min(.9,ap.bl*.35));if(v>bv){bv=v;tx=ap.x;ty=ap.y}}}
   const d=hyp(tx-p.x,ty-p.y)||1;
   if(kind==='wurf'){release(p,tx,ty,clamp(d*.95,440,800),false);setLob(d);ball.lobH=Math.max(ball.lobH*1.35,190);pop(p.x,p.y,'💪 Weit geworfen!','#9fe0ff');G.beep(520,.1,'triangle',.08)}
@@ -2593,6 +2594,8 @@ function aiOwner(o,dt){
   if(ball.hold<react)return;
   if(FREE&&FREE.p===o){/* Trebuche Strike: Computer wirft weit oder schießt weit aufs Tor */if(ball.hold<.9)return;freeLong(o,rnd()<.5?'wurf':'schuss',null);return}
   if(o.aiT==null||o.aiT<0){o.aiT=.18+rnd()*.15}else{o.aiT-=dt;if(!(ball.hand&&ball.steps>=60))return}
+  /* Dion 20.12.: KIs schießen manchmal absichtlich über die Wand (dann entscheidet der King des Gegners) – eher wenn sie hinten liegen; Defend-Trebuches fliegen manchmal zu weit */
+  {const uu=o.t?FL-o.x:o.x,behind=T.score<teams[1-o.t].score,ch=T.mode==='def'?.1:!T.mode&&uu>FL*.45&&!ball.inBox?(behind?.06:.025):0;if(ball.hold>.5&&!ball.inb&&!G.vs&&rnd()<ch){aiOver(o);return}}
   if(T.mode==='def'&&ball.hold>.7&&!ball.inb&&rnd()<.4){/* 🛡️ Defend: Trebuche aus der Abwehr */freeLong(o,ball.hand?'wurf':'schuss',null);pop(o.x,o.y-20,'🏰 Trebuche!','#ffd23f');return}
   const opp=active(1-o.t),u=o.t?FL-o.x:o.x;
   if(ball.inBox){const bx=boxAt(1-o.t,o.x,o.y);if(bx>=0){const dir={x:X(1-o.t,0)-o.x,y:GY[bx]+(rnd()-.5)*GM-o.y},l=hyp(dir.x,dir.y);dir.x/=l;dir.y/=l;doShoot(o,dir,(1-d)*.2);return}}
