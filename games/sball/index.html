@@ -1222,7 +1222,7 @@ const FCAMS=[['👁️','1. Person'],['🎥','3. Person'],['🪞','2. Person']];
 function fanCamera(){const F=FAN,wide=Wd/Hd>1.1,c=Math.cos(F.pitch),fx=Math.cos(F.yaw),fz=Math.sin(F.yaw);camYawJ=F.yaw;
   const eh=(F.seat?32:46)+Math.sin(F.bob)*1.2+(F.cheer>0?Math.abs(Math.sin(F.cheer*9))*9:0),hx_=F.x,hy=F.y+eh,hz=F.z;
   if(F.cam&&fanInside()){/* drinnen: Kamera bleibt im Raum */const bk=F.cam===1?-1:1,want=F.cam===1?40:62;let D=want;while(D>6&&!fanFreeAny(hx_+fx*bk*D,hz+fz*bk*D))D-=4;
-    const ey=hy+(F.cam===1?9:2);if(F.cam===1)R3.camera([hx_-fx*D,ey,hz-fz*D],[hx_+fx*c*220,hy-6+Math.sin(F.pitch)*220,hz+fz*c*220],(wide?64:74)*Math.PI/180);else R3.camera([hx_+fx*D,ey,hz+fz*D],[hx_,hy-10,hz],(wide?60:70)*Math.PI/180);return}
+    const ey=hy+(F.cam===1?14:2);if(F.cam===1)R3.camera([hx_-fx*D,ey,hz-fz*D],[hx_+fx*c*220,hy-30+Math.sin(F.pitch)*220,hz+fz*c*220],(wide?64:74)*Math.PI/180);else R3.camera([hx_+fx*D,ey,hz+fz*D],[hx_,hy-10,hz],(wide?60:70)*Math.PI/180);return}
   if(F.cam===1){const ex=hx_-fx*44,ez=hz-fz*44;R3.camera([ex,hy+40-Math.sin(F.pitch)*30,ez],[hx_+fx*c*220,hy+Math.sin(F.pitch)*220,hz+fz*c*220],(wide?60:70)*Math.PI/180);return}
   if(F.cam===2){R3.camera([hx_+fx*80,hy+6,hz+fz*80],[hx_,hy-10,hz],(wide?56:66)*Math.PI/180);return}
   R3.camera([hx_,hy,hz],[hx_+fx*c*300,hy+Math.sin(F.pitch)*300,hz+fz*c*300],(wide?62:74)*Math.PI/180)}
@@ -1412,7 +1412,7 @@ function fanMove(F,nx,nz){
     if(ais!=null&&d2>1){/* 🚪 Ausgang oben → Treppe hinter der Tribüne runter */F.auto={p:stExitPath(s,ais)};F.seat=false;G.beep(520,.06,'triangle',.05);pop2('🚪 Ausgang – die Treppe runter');return [F.x,F.z]}
     if(d2>1)d2=1;return fromSt(s,l2,d2)}
   if(w&&w.o){
-    const bn=bAt(nx,nz);if(bn&&bIn(bn,nx,nz)&&bFree(bn,nx,nz)){if(bn.t==='vip'&&fanGuardNear(bn)){fanBust('„Nur mit VIP-Ausweis!“ – Die Security bringt dich zurück auf die Tribüne. Tipp: Warte, bis keiner an der Tür steht! 👀');return [F.x,F.z]}
+    const bn=bAt(nx,nz);if(bn&&bIn(bn,nx,nz)&&bFree(bn,nx,nz)){if(bn.t==='vip'&&!FAN.pass&&fanGuardNear(bn)){fanBust('„Nur mit VIP-Ausweis!“ – Die Security bringt dich zurück auf die Tribüne. Tipp: Warte, bis keiner an der Tür steht! 👀');return [F.x,F.z]}
       if(bn.t==='vip'){const R=fanRec();R.vip=(R.vip||0)+1;fanSv();pop2('🥂 Du bist in der VIP-Lounge! Psst … 😎')}else pop2(`${ROOMN[bn.t][0]} ${ROOMN[bn.t][1]}`);return [nx,nz]}
     if(katFree(nx,nz)&&nz>FW+390){pop2('🚇 Treppe runter in die Katakomben … 🤫');return [nx,nz]}
     for(const s of FST){if(!stOn(s))continue;for(const A of stAis(s)){const [r]=stRun(s,A),o=stOut(s,A+r),[,d0]=toSt(s,F.x,F.z),[,d1]=toSt(s,nx,nz);
@@ -1431,15 +1431,15 @@ let FBLD=null;
 function fanBlds(){const k=myStad().sid||myStad().id;if(FBLD&&FBLD.k===k)return FBLD.L;const L=[],sd=myStad().sides||[1,1,1,1];
   const add=(s,l,t)=>{const D=60,W=110,o=stOut(s,l),n=s==='N'?[0,-1]:s==='S'?[0,1]:s==='W'?[-1,0]:[1,0],c=[o[0]+n[0]*(30+D/2+20),o[1]+n[1]*(30+D/2+20)],hor=s==='N'||s==='S';
     L.push({t,s,x:c[0],z:c[1],w:hor?W:D,d:hor?D:W,door:[c[0]-n[0]*(D/2+6),c[1]-n[1]*(D/2+6)],ry:hor?0:Math.PI/2})};
-  if(sd[0]){const A=stAis('N');add('N',(A[0]+A[1])/2,'wc');add('N',(A[2]+A[3])/2,'lounge');add('N',(A[4]+A[5])/2,'wc')}
+  if(sd[0]){const A=stAis('N');add('N',(A[0]+A[1])/2,'wc');add('N',(A[2]+A[3])/2,'lobby');add('N',(A[4]+A[5])/2,'wc')}
   if(sd[1]){const A=stAis('S');add('S',(A[0]+A[1])/2,'wc');add('S',(A[2]+A[3])/2,'hilfe');add('S',(A[4]+A[5])/2,'wc')}
-  if(sd[2]){const A=stAis('W');add('W',(A[0]+A[1])/2,'wc')}
+  if(sd[2]){const A=stAis('W');add('W',(A[0]+A[1])/2,'wc');add('W',(A[1]+A[2])/2,'lounge')}else if(sd[3]){const A=stAis('E');add('E',(A[1]+A[2])/2+90,'lounge')}
   if(sd[3]){const A=stAis('E');add('E',(A[1]+A[2])/2,'wc');if((myStad().cap||0)>=30000)add('E',(A[0]+A[1])/2,'vip')}
   FBLD={k,L};return L}
 function fanBlock(x,z){if(katOn()&&inR(kR(294,236,366,404),x,z))return {t:'kat'};if(tunOn()&&Math.abs(x-FL/2)<40&&z>FW+8&&z<FW+80)return {t:"tun"};for(const b of fanBlds())if(Math.abs(x-b.x)<b.w/2+8&&Math.abs(z-b.z)<b.d/2+8)return b;
   const PB=[-300,FL+300,-262,FW+262];for(const f of (ENV&&ENV.food||[])){const p=ringPos(PB,f.s,190);if(hyp(x-p[0],z-p[1])<30)return f}return null}
 function fanRoom(){return null}
-const ROOMN={wc:['🚻','Toilette'],lounge:['🛋️','Fan-Lounge'],hilfe:['⛑️','Erste Hilfe'],vip:['🥂','VIP-Lounge'],kabine:['👕','Umkleide']};
+const ROOMN={lobby:['🏨','Lobby'],wc:['🚻','Toilette'],lounge:['🛋️','Fan-Lounge'],hilfe:['⛑️','Erste Hilfe'],vip:['🥂','VIP-Lounge'],kabine:['👕','Umkleide']};
 function fanEnter(b){if((b.t==='vip'||b.t==='kabine')&&!b.ok){fanSneak(b);return}b.ok=0;const R=fanRec(),d=document.createElement('div');d.className='kpan foodpan';d.id='foodpan';const old=$('foodpan');if(old)old.remove();
   if(b.t==='wc'&&b.wash){d.innerHTML=`<b>🧼 Waschbecken</b><div class="wcan">🚰 … 🧼 … ✨</div><small>Hände gewaschen – blitzsauber!</small><button class="fclose" data-x>👍 Fertig</button>`;G.beep(500,.15,'sine',.05)}
   else if(b.t==='wc'){R.wc=(R.wc||0)+1;fanSv();d.innerHTML=`<b>🚻 Toilette</b><div class="wcan">🚽 … 🚿 … 🧼</div><small>Erledigt! Hände gewaschen 🧼✨ (${R.wc}× auf Toilette)</small><button class="fclose" data-x>🚪 Raus</button>`;G.beep(300,.2,'sine',.05);setTimeout(()=>G.beep(500,.15,'sine',.05),600)}
@@ -1450,16 +1450,16 @@ function fanEnter(b){if((b.t==='vip'||b.t==='kabine')&&!b.ok){fanSneak(b);return
   else{const A=R.autos.slice(-12).reverse(),M=R.merch.slice(-12),Fr=(R.friends||[]).slice(-10);d.innerHTML=`<b>🛋️ Fan-Lounge</b><small>Deine Sammlung</small><div class="lounge"><div><b>✍️ Autogramme (${R.autos.length})</b>${A.map(a=>`<span>${a[2]?'⭐':'✍️'} ${esc(a[0])} <i>${esc(a[1])}</i></span>`).join('')||'<span>– noch keine –</span>'}</div>
     <div><b>🛍️ Fan-Sachen (${R.merch.length})</b><span>${M.map(m=>m[0]).join(' ')||'–'}</span></div><div><b>🤝 Freunde (${(R.friends||[]).length})</b>${Fr.map(f=>`<span>👋 ${esc(f[0])} <i>${esc(f[1])}</i></span>`).join('')||'<span>–</span>'}</div></div>${achHtml()}<button class="fclose" data-x>🚪 Raus</button>`}
   $('fld').appendChild(d);d.addEventListener('pointerdown',e=>{if(e.target.closest('[data-vipfood]')){e.preventDefault();e.stopPropagation();d.remove();FAN.food='🍰';FAN.bites=4;pop2('🍰 Gratis-Kuchen aus der VIP-Lounge!');return}if(e.target.closest('[data-x]')){e.preventDefault();e.stopPropagation();d.remove()}})}
-function fanBldDraw(cy,M,m,hx){const now=performance.now()/1000;for(const b of fanBlds()){if(!envVis(b.x,30,b.z,90))continue;const wc=b.t==='wc',vip=b.t==='vip',kab=b.t==='kabine',col=hx(cy?'#14171c':wc?'#dfe6ee':b.t==='hilfe'?'#f4f4f4':vip?'#1d1d24':kab?(teams[homeT]&&teams[homeT].c||'#3a4a6a'):'#e8dcc8'),sg=hx(cy?'#ff2bd6':wc?'#2f6df6':b.t==='hilfe'?'#e63946':vip?'#ffcc1f':kab?'#ffffff':'#8e44ad');
+function fanBldDraw(cy,M,m,hx){const now=performance.now()/1000;for(const b of fanBlds()){if(!envVis(b.x,30,b.z,90))continue;const wc=b.t==='wc',vip=b.t==='vip',kab=b.t==='kabine',col=hx(cy?'#14171c':b.t==='lobby'?'#f3efe6':wc?'#dfe6ee':b.t==='hilfe'?'#f4f4f4':vip?'#1d1d24':kab?(teams[homeT]&&teams[homeT].c||'#3a4a6a'):'#e8dcc8'),sg=hx(cy?'#ff2bd6':b.t==='lobby'?(teams[homeT]&&teams[homeT].c||'#ffcc1f'):wc?'#2f6df6':b.t==='hilfe'?'#e63946':vip?'#ffcc1f':kab?'#ffffff':'#8e44ad');
   if(vip||kab){const g=fanGuard(b,now);for(const q of g){const w=Math.abs(Math.sin(now*7+q[0]))*2;R3.lit(M.box,m(q[0],w,q[1],8,13,7,0),hx('#1b1b22'),0);R3.lit(M.box,m(q[0],13+w,q[1],11,15,8,0),hx(q[2]?'#ffb000':'#1b1b22'),cy?.3:0);R3.lit(M.sph,m(q[0],33+w,q[1],6,6,6),hx('#d8a982'),0)}}
   /* Dion 20.12.: Räume sind hohl und begehbar – Wände, Tür, Dach, Möbel innen */
   const Wr=(u1,v1,u2,v2,y,h,c,g)=>{const r=bRect(b,u1,v1,u2,v2);R3.lit(M.box,m((r[0]+r[2])/2,y,(r[1]+r[3])/2,r[2]-r[0],h,r[3]-r[1]),c,g||0)};
   const wcol=vip?hx(cy?'#9fd8ff':'#bfe6ff'):col;Wr(-55,55,55,60,0,BH,col,cy?.15:0);Wr(-55,0,-50,60,0,BH,col,cy?.15:0);Wr(50,0,55,60,0,BH,col,cy?.15:0);
   Wr(-55,0,-13,5,0,BH,wcol,vip?.35:cy?.15:0);Wr(13,0,55,5,0,BH,wcol,vip?.35:cy?.15:0);Wr(-13,0,13,5,40,BH-40,col,0);Wr(-59,-4,59,64,BH,5,hx(cy?'#0b0d10':'#6a6f78'),0);
   Wr(-50,5,50,55,.2,.6,hx(cy?'#101418':wc?'#cfe3ef':vip?'#3a2a1a':'#b9a58a'),0);Wr(-30,28,30,31,BH-3,1.5,hx('#fff7d6'),.9);Wr(-16,-2,16,0,44,10,sg,.7);
-  const fc={wc:['#e8eef5','#ffffff'],lounge:['#8e44ad','#ffcc1f','#6b4a2b'],hilfe:['#ffffff'],vip:['#f4e2c0','#c41e3a']}[b.t]||['#888'];
+  const fc={lobby:['#6b4a2b','#c9a15a','#2e9e44','#2e9e44'],wc:['#e8eef5','#ffffff'],lounge:['#8e44ad','#ffcc1f','#6b4a2b'],hilfe:['#ffffff'],vip:['#f4e2c0','#c41e3a']}[b.t]||['#888'];
   (BFURN[b.t]||[]).forEach((f,k)=>Wr(...f,0,b.t==='wc'&&k===0?40:b.t==='lounge'&&k===1?44:14,hx(fc[k%fc.length]),b.t==='lounge'&&k===1?.4:0));
-  if(wc)for(const u of [-38,-17,4])Wr(u-1,38,u+1,55,0,40,hx('#9aa6b5'),0);if(b.t==='hilfe')Wr(-8,57,8,58,30,16,hx('#e63946'),.6);if(vip)for(const u of [-38,-24,-10,4])Wr(u-3,48,u+3,51,14,5,hx(['#ff7ad9','#ffcc1f','#e63946','#2fbf71'][(u+38)/14|0]),.3)}}
+  if(wc)for(const u of [-38,-17,4])Wr(u-1,38,u+1,55,0,40,hx('#9aa6b5'),0);if(b.t==='hilfe')Wr(-8,57,8,58,30,16,hx('#e63946'),.6);if(b.t==='lobby'){const Lc=bLoc(b),q=Lc(0,44),T=teams[homeT]||{c:'#e63946'};R3.lit(M.box,m(q[0],0,q[1],9,30,8),hx('#2a3346'),0);R3.lit(M.box,m(q[0],18,q[1],12,14,8),hx(T.c||'#e63946'),0);R3.lit(M.sph,m(q[0],38,q[1],6,6,6),hx('#e3b08a'),0);Wr(-14,18,14,26,.9,.4,hx(T.c||'#ffcc1f'),.4);Wr(-20,56,20,57,26,22,hx(T.c||'#ffcc1f'),.5)}if(vip)for(const u of [-38,-24,-10,4])Wr(u-3,48,u+3,51,14,5,hx(['#ff7ad9','#ffcc1f','#e63946','#2fbf71'][(u+38)/14|0]),.3)}}
 /* 🪑 Bequemlichkeit + 🔥 Stimmung (Dion 20.12.): hängt vom Stadion, Platz, Wetter, Dach und Spielstand ab */
 /* 🌡️ Temperatur (Dion 20.12.): Regen ohne Dach = nass, Schnee/Kälte = hoffentlich Heizung, Hitze = hoffentlich Kühlung */
 function fanWx(){const S=myStad(),F=FAN;if(!F)return {t:20,f:'',x:''};const k=(S.sid||S.id)+W.id;if(!F.wx||F.wx.k!==k){const id=S.id,rn=Math.random();
@@ -1811,8 +1811,8 @@ function stDraw(cy,M,m,hx){const cs=hx(cy?'#2a3140':'#b9bdc4'),rl=hx(cy?'#00f0ff
 const BH=66;
 function bLoc(b){const n=b.s==='N'?[0,-1]:b.s==='S'?[0,1]:b.s==='W'?[-1,0]:[1,0],t=b.s==='N'||b.s==='S'?[1,0]:[0,1],D=60;return (u,v)=>[b.x+t[0]*u+n[0]*(v-D/2),b.z+t[1]*u+n[1]*(v-D/2)]}
 function bRect(b,u1,v1,u2,v2){const L=bLoc(b),a=L(u1,v1),c=L(u2,v2);return [Math.min(a[0],c[0]),Math.min(a[1],c[1]),Math.max(a[0],c[0]),Math.max(a[1],c[1])]}
-const BFURN={wc:[[-52,38,8,55],[52,12,40,42]],lounge:[[-40,44,0,54],[14,48,48,55],[-30,20,-10,32]],hilfe:[[-45,36,-8,54]],vip:[[-46,44,10,54],[24,14,50,40]]};
-const BSPOT={wc:[[-22,28,'🚽 Aufs Klo','klo'],[34,28,'🧼 Hände waschen','wash']],lounge:[[30,38,'🏆 Deine Sammlung','samm'],[-20,36,'🛋️ Aufs Sofa','sofa']],hilfe:[[-26,26,'🩹 Pflaster holen','hilfe']],vip:[[-18,34,'🍰 Gratis-Buffet','buffet'],[16,26,'🛋️ VIP-Sessel','sofa']]};
+const BFURN={lobby:[[-28,30,28,38],[30,46,48,54],[-48,6,-42,12],[42,6,48,12]],wc:[[-52,38,8,55],[52,12,40,42]],lounge:[[-40,44,0,54],[14,48,48,55],[-30,20,-10,32]],hilfe:[[-45,36,-8,54]],vip:[[-46,44,10,54],[24,14,50,40]]};
+const BSPOT={lobby:[[0,24,'🛎️ Zur Rezeption','rez'],[38,40,'🏆 Pokal-Vitrine','vitr']],wc:[[-22,28,'🚽 Aufs Klo','klo'],[34,28,'🧼 Hände waschen','wash']],lounge:[[30,38,'🏆 Deine Sammlung','samm'],[-20,36,'🛋️ Aufs Sofa','sofa']],hilfe:[[-26,26,'🩹 Pflaster holen','hilfe']],vip:[[-18,34,'🍰 Gratis-Buffet','buffet'],[16,26,'🛋️ VIP-Sessel','sofa']]};
 function bIn(b,x,z){return inR(bRect(b,-50,5,50,55),x,z)||inR(bRect(b,-13,-7,13,8),x,z)}
 function bFree(b,x,z){if(!bIn(b,x,z))return false;for(const f of BFURN[b.t]||[])if(inR(bRect(b,...f),x,z,3))return false;return true}
 function bAt(x,z){for(const b of fanBlds())if(inR(bRect(b,-56,-8,56,62),x,z))return b;return null}
@@ -1826,6 +1826,8 @@ function fanSpotDo(s){const F=FAN,R=fanRec(),T=teams[homeT],TG=teams[1-homeT];
   if(s.a==='buffet'){F.food=['🍰','🍤','🍓','🧁'][(Math.random()*4)|0];F.bites=4;pop2(`${F.food} Gratis aus dem VIP-Buffet!`);G.beep(780,.08,'triangle',.06);return}
   if(s.a==='tafel'){banner('📋 Taktiktafel','#ffffff',`King ${kName(homeT)} hat aufgemalt: ${['„Alle Striker nach vorne!“','„Pässe über die Seite!“','„Trebuche auf das Main Gate!“','„Guards bleiben in der Box!“'][(Math.random()*4)|0]} 🤫`);return}
   if(s.a==='press'){banner('🎤 Pressekonferenz','#ffcc1f',`Du setzt dich ans Mikro: ${['„Wir gewinnen heute 25:0!“','„Ich bin nur ein Fan … aber ein großer!“','„Das Essen hier ist super!“','„Mein Lieblingsspieler? Alle!“'][(Math.random()*4)|0]} 📸 Die Journalisten sind verwirrt 😂`);CHEER=Math.max(CHEER,1);return}
+  if(s.a==='rez'){rezPan();return}
+  if(s.a==='vitr'){const T=teams[homeT];banner('🏆 Pokal-Vitrine',T.c||'#ffcc1f',`Hier stehen die Pokale von ${T.name}: ${'🏆'.repeat(1+((T.name||'').length%4))} Glänzt richtig! ✨`);return}
   if(s.a==='gras'){const R=fanRec();R.gras=(R.gras||0)+1;fanSv();pop2(['🌱 Der Rasen ist sooo weich!','🌱 Echter Stadion-Rasen – frisch gemäht!','🌱 Du streichelst den Rasen 😄'][(Math.random()*3)|0]);G.vibe(15);G.beep(520,.06,'triangle',.05);return}
   if(s.a==='eis'){pop2('🧊 Brrrr! Eiskalt!');G.vibe([20,20,20,20]);G.beep(1200,.05,'sine',.05);return}
   if(s.a==='shirt'||s.a==='shirt2'){const TT=s.a==='shirt'?T:TG,t=s.a==='shirt'?homeT:1-homeT,pl=P.filter(p=>p.t===t)[(Math.random()*16)|0]||{nm:'?',no:7};
@@ -1880,6 +1882,19 @@ function fanBreakTick(dt){const B=FBRK;let bt=$('fbrkbtn');if(!B){if(bt)bt.hidde
     if(B.k>=1){B.home.forEach(h=>{const p=h.p;p.x=h.x;p.y=h.y;p.vx=p.vy=0;p.fx=h.fx;p.fy=h.fy});FBRK=null;QHOLD=0;BRK=false;REFILL=1;freeze=Math.max(freeze,.6);bt.hidden=true;G.status('▶️ Weiter geht’s!');G.beep(660,.2,'square',.06);return}}
   const s=Math.max(0,Math.ceil(B.t));bt.innerHTML=B.ph==='out'?'🏃 Die Spieler kommen zurück …':B.ph==='in'?'🚇 Spieler gehen in die Kabinen · ⏭️ Überspringen':`⏸️ Pause ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} · ⏭️ Überspringen`}
 function fanOnField(){const F=FAN;return !!F&&!!FBRK&&F.z<FW+8&&F.z>-8&&F.x>-30&&F.x<FL+30}
+
+/* 🏨 Lobby mit Rezeption (Dion 20.12.): Wegweiser, Stadion-Info, VIP-Ausweis kaufen */
+function rezPan(){let d=$('foodpan');if(d)d.remove();const S=myStad(),R=fanRec(),T=teams[homeT];d=document.createElement('div');d.className='kpan foodpan';d.id='foodpan';
+  const yr=1900+((S.cap||1000)*7+(S.n||'').length*13)%120;
+  d.innerHTML=`<b>🛎️ Rezeption – ${esc(S.hn||S.n)}</b><small>„Herzlich willkommen! Wie kann ich helfen?“ 😊</small><div class="kt" style="grid-template-columns:1fr 1fr">
+    <button data-rz="weg"><span>🗺️</span>Wegweiser</button><button data-rz="info"><span>🏟️</span>Stadion-Info</button>
+    <button data-rz="vip"><span>🔑</span>${FAN.pass?'VIP-Ausweis ✅':(S.cap||0)>=30000?'VIP-Ausweis 40 €':'VIP-Ausweis'}</button><button data-rz="talk"><span>💬</span>Plaudern</button></div><button class="fclose" data-rz="x">👋 Tschüss</button>`;
+  $('fld').appendChild(d);d.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-rz]');if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.rz;d.remove();if(k==='x')return;
+    if(k==='weg')banner('🗺️ Wegweiser','#2f6df6',`🚇 Kabinen: vorne an der Süd-Tribüne durch den Spielertunnel (Psst, nur für Spieler!) · 🍔 Essen + 🛍️ Shop: im Umlauf · 🚻 WCs: an den Ecken${(S.cap||0)>=30000?' · 🥂 VIP-Lounge: Ost-Seite':''} · 🪜 Tribünen: über die Treppen hinten`);
+    else if(k==='info')banner(`🏟️ ${S.hn||S.n}`,T.c||'#ffcc1f',`Gebaut ${yr} · 💺 ${(S.cap||0).toLocaleString('de-DE')} Plätze · ⭐ ${S.r||3}/5 · ${S.roof||S.indoor||S.dome?'mit Dach':'ohne Dach'} · Heimteam: ${T.name}`);
+    else if(k==='vip'){if(FAN.pass){pop2('🔑 Du hast schon einen VIP-Ausweis!');return}if((S.cap||0)<30000){pop2('🙁 Hier gibt es keine VIP-Lounge – nur in großen Stadien.');return}
+      if(R.coins<40){pop2('💸 Nicht genug Geld (40 €)!');G.beep(200,.1,'square',.05);return}R.coins-=40;R.spent=(R.spent||0)+40;FAN.pass=1;fanSv();banner('🔑 VIP-Ausweis!','#ffcc1f','Jetzt lässt dich die Security in die VIP-Lounge (Ost-Seite) – ganz offiziell 😎');G.beep(880,.1,'triangle',.07)}
+    else banner('💬 Plaudern','#2fbf71',['„Heute ist ganz schön was los!“','„Der King war vorhin auch hier – sehr nett!“','„Probier mal die Bratwurst, die ist super!“','„Hast du schon ein Autogramm? Vorne an der Absperrung klappt es manchmal!“'][(Math.random()*4)|0])})}
 /* ---------- 👑 Weg zum GOAT – King (Manager-Karriere, Dion 17.12.) ----------
    Du bist King (Manager) eines Teams: Liga mit Auf-/Abstieg (league.js, eigener Saison-Schlüssel '👑'+Name),
    Kasse 💰, Training (Team wird besser) und dein EIGENES STADION, das du ausbaust (Größe, Dach, Farben, Name).
