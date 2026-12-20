@@ -1840,7 +1840,7 @@ function fanFreeAny(x,z){if(katOn()&&katAt(FAN.x,FAN.z))return katFree(x,z)||!!k
 function envLife(now,dt,cy,E,M,m,hx,snow){if(E.none)return;if(!E.life){let sd=(E.key||'x').split('').reduce((a,c)=>(a*31+c.charCodeAt(0))%2147483000,7)+3;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
     const L=E.life={flocks:[],deer:[],sq:[],roof:[],ped:[],smoke:[]};
     for(let i=0;i<5;i++)L.flocks.push({cx:-600+r()*(FL+1200),cz:(r()<.5?-1:1)*(700+r()*500)+(r()<.5?0:FW),R:160+r()*260,h:160+r()*140,v:(r()<.5?-1:1)*(.15+r()*.2),n:5+((r()*6)|0),p:r()*6});
-    const tr=E.trees.filter(t=>t.k!=='palm');for(let i=0;i<Math.min(9,tr.length/6|0);i++){const t=tr[(r()*tr.length)|0];L.deer.push({x:t.x+20,z:t.z+20,a:r()*6,t:r()*5,k:r()<.3?'fox':'deer'})}
+    const tr=E.trees.filter(t=>t.k!=='palm');const B_=E.box||[-560,FL+560,-520,FW+520],trF=tr.filter(t=>!(t.x>B_[0]-160&&t.x<B_[1]+160&&t.z>B_[2]-160&&t.z<B_[3]+160));for(let i=0;i<Math.min(9,trF.length/6|0);i++){const t=trF[(r()*trF.length)|0];L.deer.push({x:t.x+20,z:t.z+20,a:r()*6,t:r()*5,k:r()<.3?'fox':'deer'})}
     for(let i=0;i<Math.min(6,tr.length/8|0);i++){const t=tr[(r()*tr.length)|0];L.sq.push({t,p:r()*6})}
     for(const b of E.blds){const k=r();L.roof.push(k<.35?{b,k:'ac',u:(r()-.5)*.5,w:(r()-.5)*.5}:k<.55?{b,k:'ant'}:k<.72?{b,k:'tank'}:k<.82?{b,k:'garden'}:null);if(r()<.16)L.smoke.push({b,p:r()*4})}
     for(const b of E.blds)if(r()<.5)L.ped.push({b,s:r(),v:(r()<.5?-1:1)*(.04+r()*.05),c:['#e63946','#2f6df6','#ffcc1f','#2fbf71','#ffffff','#ff7a1a','#8e44ad'][(r()*7)|0]})}
@@ -1848,7 +1848,9 @@ function envLife(now,dt,cy,E,M,m,hx,snow){if(E.none)return;if(!E.life){let sd=(E
   /* 🐦 Vogelschwärme */for(const f of L.flocks){const a=now*f.v+f.p,cx=f.cx+Math.cos(a)*f.R,cz=f.cz+Math.sin(a)*f.R*.6;if(!envVis(cx,f.h,cz,120))continue;const dir=Math.atan2(Math.cos(a)*f.R*.6*f.v,-Math.sin(a)*f.R*f.v);
     for(let i=0;i<f.n;i++){const k=Math.ceil(i/2)*(i%2?1:-1),bx=cx-Math.cos(dir)*Math.abs(k)*14+(-Math.sin(dir))*k*12,bz=cz-Math.sin(dir)*Math.abs(k)*14+Math.cos(dir)*k*12,fl=Math.sin(now*12+i)*3;
       R3.lit(M.box,m(bx,f.h+fl+Math.sin(now+i)*4,bz,4,2,2,-dir),dk,cy?.5:0);R3.lit(M.box,m(bx,f.h+fl+Math.sin(now+i)*4+1,bz,1.5,1,11+Math.abs(fl)*1.5,-dir),dk,cy?.5:0)}}
-  /* 🦌 Rehe + 🦊 Füchse im Wald */for(const d of L.deer){d.t-=dt;if(d.t<0){d.t=3+Math.random()*6;d.a+=(Math.random()-.5)*2}const wk=d.t>2.5?1:0;if(wk){d.x+=Math.cos(d.a)*14*dt;d.z+=Math.sin(d.a)*14*dt}
+  /* 🦌 Rehe + 🦊 Füchse im Wald */for(const d of L.deer){d.t-=dt;if(d.t<0){d.t=3+Math.random()*6;d.a+=(Math.random()-.5)*2}if(d.hx==null){d.hx=d.x;d.hz=d.z}const wk=d.t>2.5?1:0;if(wk){/* Zaun: Tiere bleiben bei ihrem Baum und nie im Stadion-Gelände (Dion: „Ein Pferd läuft auf das Feld!?“) */
+      const nx=d.x+Math.cos(d.a)*14*dt,nz=d.z+Math.sin(d.a)*14*dt,B_=E.box||[-560,FL+560,-520,FW+520],inB=nx>B_[0]-100&&nx<B_[1]+100&&nz>B_[2]-100&&nz<B_[3]+100;
+      if(inB||hyp(nx-d.hx,nz-d.hz)>110){d.a=Math.atan2(d.hz-d.z,d.hx-d.x);d.t=2.6}else{d.x=nx;d.z=nz}}
     if(!envVis(d.x,12,d.z,30))continue;const fox=d.k==='fox',c=hx(cy?'#ff2bd6':fox?'#d9661f':'#8a5a33'),ca=Math.cos(d.a),sa=Math.sin(d.a),S=fox?.6:1,ry=-d.a,g=wk?0:Math.sin(now*2)*2-4;
     R3.lit(M.box,m(d.x,13*S,d.z,22*S,10*S,9*S,ry),c,0);for(const [o,q] of [[8,3],[8,-3],[-8,3],[-8,-3]])R3.lit(M.box,m(d.x+ca*o*S-sa*q*S,0,d.z+sa*o*S+ca*q*S,2.5*S,13*S+(wk?Math.sin(now*10+o)*1.5:0),2.5*S,ry),c,0);
     R3.lit(M.box,m(d.x+ca*13*S,(20+g)*S,d.z+sa*13*S,5*S,12*S,5*S,ry),c,0);R3.lit(M.box,m(d.x+ca*16*S,(29+g)*S,d.z+sa*16*S,9*S,6*S,6*S,ry),c,0);
