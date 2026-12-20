@@ -916,7 +916,7 @@ function adFilm(cv,name){cancelAnimationFrame(adRaf);const f=ADFILM[name];if(!cv
   const fr=()=>{if(!cv.isConnected)return;const t=(performance.now()-t0)/1000;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);try{f(c,t,W,H)}catch(e){}adRaf=requestAnimationFrame(fr)};fr()}
 if(location.hash==='#simtest')window.__AD=ADFILM;
 /* 📹 Fan-Cam (Dion 18.12.): Zoom auf einen zufälligen Zuschauer – jubelt, wütend, genervt, weint, traurig, erschrocken */
-const FANEMO=[['jubel','🥳 Dieser Fan rastet aus vor Freude!'],['wut','😡 Der ist richtig sauer!'],['genervt','🙄 Ach nööö … genervt!'],['weint','😭 Hier fließen Tränen …'],['traurig','😢 Ganz traurig …'],['schreck','😱 Huch! Erschrocken!'],['fluester','🤫 Psst … die zwei haben ein Geheimnis!'],['diskut','😬 Ganz nervös: die zwei diskutieren übers Spiel'],['meckern','🙄 „Wie nervig war DAS denn?!“'],['winken','👋 Hallo Mama! Grinsen und winken!'],['tv','📺 „Wir sind im Fernsehen!“']];
+const FANEMO=[['jubel','🥳 Dieser Fan rastet aus vor Freude!'],['wut','😡 Der ist richtig sauer!'],['genervt','🙄 Ach nööö … genervt!'],['weint','😭 Hier fließen Tränen …'],['traurig','😢 Ganz traurig …'],['schreck','😱 Huch! Erschrocken!'],['fluester','🤫 Psst … die zwei haben ein Geheimnis!'],['diskut','😬 Ganz nervös: die zwei diskutieren übers Spiel'],['meckern','🙄 „Wie nervig war DAS denn?!“'],['winken','👋 Hallo Mama! Grinsen und winken!'],['tv','📺 „Wir sind im Fernsehen!“'],['superfans','🚩 Echte Super-Fans! „WIR SIND DIE BESTEN!“']];
 function fanDraw(c,x,y,w,h,emo,t,col,col2,seed,cy){
   c.save();c.beginPath();c.roundRect(x,y,w,h,cy?0:18);c.clip();
   const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,cy?'#0a0c10':'#2a3550');g.addColorStop(1,cy?'#14181e':'#11182a');c.fillStyle=g;c.fillRect(x,y,w,h);
@@ -3384,7 +3384,7 @@ function fansBuild(St,cy){const gl=R3.gl;for(const M of FANM)if(M)for(const b of
 /* Fan-Cam: der gezeigte Fan bewegt sich nach seinem Gefühl, Effekte als Bildschirm-Overlay */
 /* Fan-Reaktionen. Neu (Dion 20.12.): Paare – fluester (flüstern + grinsen), diskut (nervös diskutieren), meckern (genervt erzählen), tv („Wir sind im Fernsehen!“ + winken) und winken (grinst + winkt in die Kamera) */
 const FANPAIR={fluester:1,diskut:1,meckern:1,tv:1};
-function fanPose(f,t){const e=f.e;return {y:e==='jubel'?Math.abs(Math.sin(t*8))*13:e==='schreck'?(t<.4?t*22:Math.max(0,8.8-(t-.4)*14)):(e==='tv'&&t>1.1)||(e==='fluester'&&t>1.4)?Math.abs(Math.sin(t*9))*2:0,sx:e==='wut'?Math.sin(t*42)*1.4:e==='genervt'?Math.sin(t*2.2)*1.2:e==='diskut'?Math.sin(t*15)*.35:0,head:e==='traurig'||e==='weint'?-.8:0}}
+function fanPose(f,t){const e=f.e;return {y:e==='superfans'?(t>1?Math.abs(Math.sin(t*9))*5:0):e==='jubel'?Math.abs(Math.sin(t*8))*13:e==='schreck'?(t<.4?t*22:Math.max(0,8.8-(t-.4)*14)):(e==='tv'&&t>1.1)||(e==='fluester'&&t>1.4)?Math.abs(Math.sin(t*9))*2:0,sx:e==='wut'?Math.sin(t*42)*1.4:e==='genervt'?Math.sin(t*2.2)*1.2:e==='diskut'?Math.sin(t*15)*.35:0,head:e==='traurig'||e==='weint'?-.8:0}}
 /* Gesicht + Arme je Person: A = gefilmter Fan, B = Freund daneben */
 function fanLook(e,t,who){const talk=k=>Math.sin(t*14+k)>0;
   if(e==='fluester')return who?(t<1.4?{f:'smile',a:'down',lean:-1}:{f:'grin',a:'down',lean:-.4}):(t<1.4?{f:'talk',a:'mouth',lean:1,mo:talk(0)}:{f:'grin',a:'down',lean:.4});
@@ -3392,6 +3392,7 @@ function fanLook(e,t,who){const talk=k=>Math.sin(t*14+k)>0;
   if(e==='meckern')return who?{f:'genervt',a:'down',lean:-.5,nod:1}:{f:'genervt',a:'gest',lean:.6,mo:talk(0)};
   if(e==='tv')return t<1.1?(who?{f:'smile',a:'down',lean:-1}:{f:'talk',a:'point',lean:1,mo:talk(0)}):{f:'lach',a:'wave',lean:0};
   if(e==='winken')return {f:'grin',a:'wave',lean:0};
+  if(e==='superfans')return t<1?(who===0?{f:'talk',a:'point',lean:1,mo:talk(0)}:{f:'smile',a:'flag',lean:0}):{f:'zunge',a:'flag',lean:0,v:who%4};
   return {f:e,a:e,lean:0}}
 function fanPerson(cy,m,F,x,y,z,L,t,po,skc,shirt){const M=R3.M,hx=R3.hex,e=L.f;
   /* Gesichtsfarbe: wütend = rot (pulsiert), erschrocken = blass */
@@ -3409,9 +3410,11 @@ function fanPerson(cy,m,F,x,y,z,L,t,po,skc,shirt){const M=R3.M,hx=R3.hex,e=L.f;
     else if(e==='schreck'){pc(l,-.4,2.4,2.4,W_,.4);pc(l,-.9,.8,.8,dk);pc(l,1.6,1.8,.5,dk)}
     else if(e==='ernst'){pc(l,-.9,1,1,dk);pc(l,.5,1.8,.45,dk);pc(l+sd*1.1,-.2,.5,.9,hx('#8fd0ff'),.5)}/* ernste Augen, gerade Brauen, Schweißtropfen */
     else if(e==='talk'||e==='smile'){pc(l,-.9,1,1,dk);pc(l,.6,1.4,.35,dk)}
+    else if(e==='zunge'){const v=L.v||0;if(v===0&&sd>0)pc(l,-.7,1.6,.45,dk);else if(v===2){pc(l-sd*.4,-.4,.9,.4,dk);pc(l-sd*.4,-1.2,.9,.4,dk);pc(l+sd*.2,-.8,.6,.45,dk)}else if(v===3)pc(l,-.9,sd>0?1.7:.8,sd>0?1.7:.8,dk);else pc(l,-.9,1.1,1.1,dk)}/* 😜😛😝🤪 */
     else{pc(l,-1,1.6,.5,dk);pc(l,-.55,1.6,.4,hx(skin))}}/* genervt: halb zu */
   const mo=L.mo;
-  if(e==='jubel'||e==='lach')pc(0,-3,3,2.2+(e==='lach'?.5*Math.abs(Math.sin(t*14)):0),hx('#6a1a1a'));else if(e==='grin'||e==='smile'){pc(0,-3.4,3.2,.6,dk);pc(-1.7,-3,.6,.6,dk);pc(1.7,-3,.6,.6,dk);if(e==='grin')pc(0,-3.1,2.6,.5,W_)}
+  if(e==='zunge'){pc(0,-2.8,3,2,hx('#6a1a1a'));pc(.4,-4,1.6,1.8,hx('#ff6f91'),.2)}
+  else if(e==='jubel'||e==='lach')pc(0,-3,3,2.2+(e==='lach'?.5*Math.abs(Math.sin(t*14)):0),hx('#6a1a1a'));else if(e==='grin'||e==='smile'){pc(0,-3.4,3.2,.6,dk);pc(-1.7,-3,.6,.6,dk);pc(1.7,-3,.6,.6,dk);if(e==='grin')pc(0,-3.1,2.6,.5,W_)}
   else if(e==='talk'||e==='ernst'||(e==='genervt'&&mo!==undefined))pc(0,-3,mo?1.8:2.2,mo?1.6:.45,mo?hx('#6a1a1a'):dk);
   else if(e==='wut'){pc(0,-3.2,3.2,1.2,W_);pc(0,-3.2,.25,1.2,dk);pc(-.8,-3.2,.25,1.2,dk);pc(.8,-3.2,.25,1.2,dk)}
   else if(e==='schreck')pc(0,-3,1.6,2.2,hx('#6a1a1a'));else if(e==='weint')pc(0,-2.6,2,1+.4*Math.abs(Math.sin(t*12)),hx('#6a1a1a'));else if(e==='traurig'){pc(0,-2.6,1.6,.5,dk);pc(-1,-3,.6,.5,dk);pc(1,-3,.6,.5,dk)}else pc(.3,-3.4,2,.45,dk);
@@ -3422,13 +3425,18 @@ function fanPerson(cy,m,F,x,y,z,L,t,po,skc,shirt){const M=R3.M,hx=R3.hex,e=L.f;
   else if(a==='mouth'){arm(toB*.55,1,1.5,2.4);arm(-toB,0,0)}/* Hand am Mund beim Flüstern */
   else if(a==='gest'){arm(1,1,Math.sin(t*9)*3-2,2+Math.sin(t*9)*1.5);arm(-1,1,Math.sin(t*9+2)*3-3,2)}/* gestikuliert */
   else if(a==='point'){arm(-toB,1,3,4.5);arm(toB,0,0)}/* zeigt zur Kamera */
+  else if(a==='flag'){const sw=Math.sin(t*7+x*.3)*.6,fc=L.fc||['#e63946','#ffffff'];arm(1,1,3);arm(-1,0,0);const px=x+lx*7,pz=z+lz*7;R3.lit(M.box,m(px+lx*sw*4,y+14,pz+lz*sw*4,1,26,1),hx('#dddddd'),0);
+    for(let i=0;i<4;i++){const wv=Math.sin(t*9-i*.9)*1.6;R3.lit(M.box,m(px+lx*(sw*4+2.5+i*3.2)+F.nx*wv,y+33,pz+lz*(sw*4+2.5+i*3.2)+F.nz*wv,Math.abs(lz)>.5?1:3.3,9,Math.abs(lz)>.5?3.3:1),hx(i%2?fc[1]:fc[0]),cy?.4:0)}}/* 🚩 schwenkt die Teamfahne */
   else{arm(1,0,0);arm(-1,0,0)}}
 function fanCopy(cy,m){const sh=TVS&&phase==='tv'?TVS.shots[TVS.i]:null;if(!sh||!sh.fan||!sh.fan.P)return;const f=sh.fan,F=f.P,t=TVS.t,po=fanPose(f,t),e=f.e;
-  fanPerson(cy,m,F,F.x+F.nx*1.2+po.sx,F.y+po.y,F.z+F.nz*1.2,fanLook(e,t,0),t,po,F.sk,F.c);
+  fanPerson(cy,m,F,F.x+F.nx*1.2+po.sx,F.y+po.y,F.z+F.nz*1.2,Object.assign(fanLook(e,t,0),{fc:f.fc}),t,po,F.sk,F.c);
+  if(f.Gr)f.Gr.forEach((Q,i)=>{const pQ=fanPose({e},t+.11*(i+1)),L_=fanLook(e,t,i+1);L_.fc=f.fc;fanPerson(cy,m,F,Q.x,Q.y+pQ.y,Q.z,L_,t+.11*(i+1),pQ,Q.sk,Q.c)});
   if(f.B){const B=f.B,pB=fanPose({e},t+.13);fanPerson(cy,m,F,B.x-pB.sx,B.y+pB.y,B.z,fanLook(e,t,1),t+.13,pB,B.sk,B.c)}}
 function fanFx(f,t,cy){const F=f.P,po=fanPose(f,t),h=project(F.x,F.y+po.y+19,F.z);if(!h||h[2]<=0)return;const sc=clamp(4200/Math.max(60,h[2]),18,54),x=h[0],y=Math.max(h[1],sc*1.6+40),e=f.e,a=Math.min(1,t/.3);
   ctx.save();ctx.globalAlpha=a;ctx.textAlign='center';ctx.textBaseline='middle';const em=(s,ex,ey,sz,r)=>{ctx.save();ctx.translate(ex,ey);ctx.rotate(r||0);ctx.font=`${sz}px system-ui,sans-serif`;ctx.fillText(s,0,0);ctx.restore()};
-  if(e==='jubel'){for(let i=0;i<22;i++){const k=(t*.7+i/22)%1;ctx.fillStyle=['#ffcc1f','#ff4f6d','#3d7bff','#2fd6a3','#fff'][i%5];ctx.fillRect(x+Math.sin(i*2.3)*sc*2.4,y-sc*1.4+k*sc*3.2,sc*.12,sc*.2)}em('🎉',x+sc*.9,y-sc*.5,sc*.9,Math.sin(t*6)*.3);em('🥳',x-sc*.9,y-sc*.7,sc*.7)}
+  if(e==='superfans'){if(t<1){em('👉',x-sc*.4,y-sc*1.3,sc*.7,Math.sin(t*10)*.15);ctx.font=`900 ${sc*.42|0}px system-ui,sans-serif`;ctx.fillStyle='#fff';ctx.strokeStyle='rgba(0,0,0,.55)';ctx.lineWidth=4;ctx.strokeText('Da! Die Kamera!',x,y-sc*1.9);ctx.fillText('Da! Die Kamera!',x,y-sc*1.9)}
+    else{['😜','😛','😝','🤪'].forEach((s,i)=>em(s,x+(i-1.2)*sc*.75,y-sc*(1.2+Math.abs(Math.sin(t*6+i))*.3),sc*.55,Math.sin(t*8+i)*.25));ctx.font=`900 ${sc*.5|0}px system-ui,sans-serif`;ctx.fillStyle='#ffcc1f';ctx.strokeStyle='rgba(0,0,0,.6)';ctx.lineWidth=5;ctx.strokeText('JAAAAA! 📣',x,y-sc*2.1);ctx.fillText('JAAAAA! 📣',x,y-sc*2.1)}}
+  else if(e==='jubel'){for(let i=0;i<22;i++){const k=(t*.7+i/22)%1;ctx.fillStyle=['#ffcc1f','#ff4f6d','#3d7bff','#2fd6a3','#fff'][i%5];ctx.fillRect(x+Math.sin(i*2.3)*sc*2.4,y-sc*1.4+k*sc*3.2,sc*.12,sc*.2)}em('🎉',x+sc*.9,y-sc*.5,sc*.9,Math.sin(t*6)*.3);em('🥳',x-sc*.9,y-sc*.7,sc*.7)}
   else if(e==='wut'){em('💢',x+sc*.7,y-sc*.6,sc*.8,Math.sin(t*20)*.2);ctx.fillStyle='rgba(255,255,255,.75)';for(const sx of [-1,1]){const k=(t*1.3+(sx>0?.5:0))%1;ctx.globalAlpha=a*(1-k);ctx.beginPath();ctx.arc(x+sx*sc*(.5+k*.4),y-sc*(.2+k*1.1),sc*(.12+k*.25),0,7);ctx.fill()}ctx.globalAlpha=a;em('😡',x-sc*.9,y-sc*.8,sc*.6)}
   else if(e==='genervt'){em('🙄',x+sc*.8,y-sc*.6,sc*.7);ctx.font=`900 ${sc*.45|0}px system-ui,sans-serif`;ctx.fillStyle='#fff';ctx.strokeStyle='rgba(0,0,0,.5)';ctx.lineWidth=4;const d='.'.repeat(1+Math.floor(t*2.5)%3);ctx.strokeText('seufz'+d,x,y-sc*1.2);ctx.fillText('seufz'+d,x,y-sc*1.2)}
   else if(e==='weint'){em('😭',x+sc*1.3,y-sc*.6,sc*.7)}
@@ -4252,7 +4260,8 @@ function fanPick(wantA){const LS=FANPOS.filter(f=>Math.abs(f.nz)>.5&&f.y>45),L0=
   if(!!F.away!==wantA){/* Gäste-Block nur hinter den Toren: Fan auf der Längsseite im Gäste-Trikot zeigen */const T_=teams[1-homeT],k_=T_&&(T_.kit||kitOf(T_));F={...F,away:true,c:G.look()==='cyber'?'#ff2bd6':k_?k_.c:F.c}}return F}
 function fanShot(F,e,d){const ft=F.away?1-homeT:homeT,FT=teams[ft]||teams[0],em=FANEMO.find(x=>x[0]===e)||FANEMO[0];
   let B=null,cx=F.x,cz=F.z,D1=60;if(FANPAIR[e]){const lx=-F.nz,lz=F.nx,sd=F.x>FL/2?-1:1,cs=['#e63946','#2f6df6','#ffcc1f','#2fbf71','#ffffff','#ff7a1a'];B={x:F.x+F.nx*1.2+lx*12*sd,y:F.y,z:F.z+F.nz*1.2+lz*12*sd,sk:['#f1c7a5','#c68a5e','#8d5a3b','#e3b08a'][Math.abs(Math.round(F.x))%4],c:Math.random()<.6?F.c:cs[(Math.random()*6)|0]};cx=(F.x+B.x)/2;cz=(F.z+B.z)/2;D1=82}
-  return {d:d||(FANPAIR[e]?3.4:2.6),fan:{e,P:F,B},lt:['📹 Fan-Cam · '+FT.name,em[1]],cam:k=>{const q=1-Math.pow(1-Math.min(1,k*1.6),3),D=230-q*(230-D1);R3.camera([cx+F.nx*D+8,F.y+18+D*.12,cz+F.nz*D],[cx,F.y+15,cz],(34-q*4)*Math.PI/180)}}}
+  let Gr=null;if(e==='superfans'){const lx=-F.nz,lz=F.nx,sk=['#f1c7a5','#c68a5e','#8d5a3b','#e3b08a'];Gr=[-1,1,2].map((o,i)=>({x:F.x+F.nx*1.2+lx*12*o,y:F.y,z:F.z+F.nz*1.2+lz*12*o,sk:sk[(i+Math.abs(Math.round(F.x)))%4],c:F.c}));cx=F.x+lx*6;cz=F.z+lz*6;D1=104}
+  return {d:e==='superfans'?3.8:d||(FANPAIR[e]?3.4:2.6),fan:{e,P:F,B,Gr,fc:[(FT.kit||kitOf(FT)).c,(FT.kit||kitOf(FT)).c2||'#ffffff']},lt:['📹 Fan-Cam · '+FT.name,em[1]],cam:k=>{const q=1-Math.pow(1-Math.min(1,k*1.6),3),D=230-q*(230-D1);R3.camera([cx+F.nx*D+8,F.y+18+D*.12,cz+F.nz*D],[cx,F.y+15,cz],(34-q*4)*Math.PI/180)}}}
 let FCH=[];
 function fanCam(goodT,force){if(FAN||WALLP||G.vs||SIM||phase!=='play'||!FANPOS.length||(BRK||clock-fanT<16)&&!force||KP)return false;
   /* Dion: Heim- und Gäste-Fans, manchmal mehrere hintereinander */const n=Math.random()<.5?2:1,a0=Math.random()<.5,sh=[];
