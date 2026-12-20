@@ -414,6 +414,23 @@ html.cyber .pztt{color:#00f0ff}html.cyber .pzsc{color:#ccc}html.cyber .pzbox but
 .mdbtn{top:90px;font-size:14px;font-weight:900;border-color:#9fe0ff}.mdbtn[hidden]{display:none}body.lfull .mdbtn{top:108px}
 .sglbl{font-weight:900;font-size:13px;margin:6px 2px 0;opacity:.85}.sglbl small{font-weight:700;opacity:.7}
 
+/* 🎟️ Zuschauer-Modus */
+body.fanmode #kbtn,body.fanmode #wbtn,body.fanmode #hibtn,body.fanmode #mdbtn,body.fanmode #cbtn{display:none!important}
+body.fanmode.watching #c0 .joy,body.fanmode.watching #c0 .btns{opacity:1;pointer-events:auto}body.fanmode #c0 .bd{display:none}
+#fhand{position:absolute;right:14px;bottom:10px;z-index:3;font-size:64px;transform:scale(var(--s,1)) rotate(-12deg);transform-origin:bottom right;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4));transition:transform .15s}#fhand[hidden]{display:none}
+.flzbtn{top:44px;font-size:14px;font-weight:900;border-color:#ff7a1a;background:rgba(120,40,0,.85)}.flzbtn[hidden]{display:none}
+.foodpan .kt button span{display:block;font-size:26px}.foodpan .fclose{margin-top:8px;width:100%}
+.ratebtn{top:90px;font-size:14px;font-weight:900}.ratebtn[hidden]{display:none}.rstars{display:flex;justify-content:center;gap:4px;margin:6px 0}.rstars button{font-size:30px;background:none;box-shadow:none;min-width:44px;padding:0}.chips.rch{flex-wrap:wrap}.chips.rch button{font-size:12px;padding:6px 8px}.chips.rch button.on{background:#ffcc1f;color:#1a1a1a}.sinfo .myrate{flex-basis:100%;font-weight:800}
+.fcambtn{top:44px;left:8px;right:auto;font-size:20px}.fcambtn[hidden]{display:none}
+.scrov{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;width:min(92%,380px);background:rgba(10,14,30,.92);color:#fff;border-radius:18px;padding:12px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.scrov b{display:block;margin-top:8px}.scrov small{display:block;opacity:.8;margin-bottom:6px}.scrov .kt{display:grid;gap:6px}.scrov .kt button{color:#1a1a2e;background:#fff;min-height:56px;border-radius:12px;font-weight:800;font-size:12px}.scrov .kt button span{display:block;font-size:24px}
+.jumbo{border:6px solid #222;outline:3px solid var(--jc);border-radius:10px;background:radial-gradient(circle at 50% 40%,#3a5a8a,#0b1530);padding:6px;position:relative;animation:jfl .25s steps(2) infinite}
+@keyframes jfl{50%{filter:brightness(1.12)}}.jl{position:absolute;left:8px;top:4px;font-size:11px;font-weight:900;color:#ff4f6d}.jf{font-size:64px;line-height:1.2}.jx{font-size:34px;vertical-align:bottom}.jt{font-size:12px;font-weight:800}
+.jme{display:inline-block}.jme.go0{animation:jw .3s ease-in-out infinite alternate}.jme.go2{animation:jd .35s ease-in-out infinite alternate}.jme.go1,.jme.go3,.jme.go4{animation:jb .3s infinite alternate}
+@keyframes jw{to{transform:rotate(-20deg)}}@keyframes jd{to{transform:translateY(-10px) rotate(12deg)}}@keyframes jb{to{transform:scale(1.2)}}
+html.cyber .scrov{border-radius:0;border:2px solid #00f0ff}
+.achs{margin-top:8px}.achs b{display:block;font-size:13px}.achs div{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:4px}.achs span{font-size:22px;filter:grayscale(1);opacity:.35}.achs span.on{filter:none;opacity:1}
+
 /* ===== Online-Kern ===== */
 [hidden]{display:none!important}
 .ocard{display:grid;gap:10px;padding:18px;width:100%;max-width:560px;margin:0 auto;position:relative}
@@ -580,7 +597,7 @@ html.cyber #rldPill button.x{box-shadow:none;color:var(--ink)}
   <h3>📋 Aufstellung, Bank und Wechsel (King)</h3><ul><li>Dein Kader hat <b>24 Spieler</b>: 16 spielen, 8 sitzen auf der <b>Ersatzbank</b>. Unter „📋 Aufstellung &amp; Bank“ tippst du zwei Spieler an, um sie zu tauschen. ⭐ = Stärke, Balken = Energie. Wer spielt, wird müde, die Bank erholt sich.</li><li>Bei einer <b>Interception</b> fragt das Spiel, wer reinkommt: ein Spieler, der raus war, oder ein Spieler von der Bank (5 Wechsel pro Spiel).</li></ul>
   <h3>👀 Zuschauen und ⏩ Simulieren</h3><ul><li><b>👀 Zuschauen</b>: der Computer spielt für dich. Mit <b>🎮 Reinspringen</b> übernimmst du jederzeit wieder (der 👀-Knopf oben wechselt hin und her).</li><li><b>⏩ Simulieren</b>: das Spiel läuft im Schnelldurchlauf. Danach siehst du alle Tore und kannst dir die <b>🎬 Highlights</b> ansehen. Du kannst auch mitten drin reinspringen.</li><li>Vor dem Anpfiff zeigt die <b>📋 Aufstellungs-Tafel</b> beide Teams mit Nummern, Bank und Werten (in ⚙️ abschaltbar).</li></ul>
   <h3>🐐 Spieler erstellen</h3><ul><li>Wähle Liga (Männer/Frauen), Alter, Start-Stufe (Beginner bis Weltklasse), Start-Level, Größe, Körperbau, starken Fuß, Frisur, Accessoires und Schuhe. Kleine Spieler sind schneller, große fangen besser. ✏️ Aussehen kannst du später ändern.</li><li>🌍 Jedes Land hat 8 eigene Vereine mit eigener Liga (unter 🛡️ Vereine die Flagge antippen). Eigene Vereine kannst du einem Land zuordnen. Dein GOAT-Spieler hat eine Nationalität.</li><li>📰 Nach jedem Spiel gibt es News. Kapitän wirst du nur, wenn dein King dich fragt.</li></ul>
-  <h3>🏰 Siege League & ⚔️ Brawl League</h3><ul><li>Unter <b>🛡️ Vereine</b> gibt es für Deutschland, England, Frankreich, Italien und Spanien je eine <b>Siege League</b> (Mittelalter: Kölner Kronen, Trierer Türme …) und eine <b>Brawl League</b> (Wikinger: Hamburger Hörner, Bremer Berserker …).</li><li>Siege-Teams spielen zu Hause im Burg-Stadion, Brawl-Teams im Eispalast.</li><li>Im <b>🏆 Pokal</b> spielen sie <b>Europas Best</b>: wie die Champions League treffen die besten Teams aller Länder aufeinander.</li></ul><h3>Freischalten</h3><ul><li>Je 2 Siege schalten neue Formationen und Stadien frei.</li><li>Mit deinen Punkten schaltest du neue Bälle frei.</li></ul></div>
+  <h3>🏰 Siege League & ⚔️ Brawl League</h3><ul><li>Unter <b>🛡️ Vereine</b> gibt es für Deutschland, England, Frankreich, Italien und Spanien je eine <b>Siege League</b> (Mittelalter: Kölner Kronen, Trierer Türme …) und eine <b>Brawl League</b> (Wikinger: Hamburger Hörner, Bremer Berserker …).</li><li>Siege-Teams spielen zu Hause im Burg-Stadion, Brawl-Teams im Eispalast.</li><li>Im <b>🏆 Pokal</b> spielen sie <b>Europas Best</b>: wie die Champions League treffen die besten Teams aller Länder aufeinander.</li></ul><h3>🎟️ Zuschauer</h3><ul><li>Im Modus <b>🎟️ Zuschauer</b> spielen beide Teams vom Computer – du bist ein Fan im Stadion!</li><li>🕹️ Laufen, 👆 Wischen = umschauen, 🎥 Kamera wechseln (1., 2. oder 3. Person).</li><li>🍔 Essen am Imbiss und 🛍️ Merch im Fan-Shop (hinter der Tribüne) mit deinem Geld (+25 € pro Spiel).</li><li>Vorne an der Absperrung: ✍️ Autogramme (Stars ⭐ sind seltener) und 🏃 Flitzen, bis die Ordner dich erwischen.</li><li>👋 Andere Fans ansprechen = neue Freunde, ⭐ Stadion bewerten, 📺 mit Glück auf den großen Bildschirm (kleine Stadien = größere Chance) und 🏅 Erfolge sammeln.</li></ul><h3>Freischalten</h3><ul><li>Je 2 Siege schalten neue Formationen und Stadien frei.</li><li>Mit deinen Punkten schaltest du neue Bälle frei.</li></ul></div>
   <div data-hl="en" data-notr hidden><h2>❓ How to play: Strikeball</h2><p class="hgoal">🎯 Invented by Dion! First to the target score (default 15) wins.</p>
   <h3>Goals</h3><ul><li>Each team has <b>3 goals</b>. The middle one is the <b>Main Gate</b> (<b>2 points</b>), the two side goals are <b>Gates</b> (<b>1 point</b> each).</li><li>In front of each goal is a <b>Guard Box</b> with a <b>Back Guard Box</b>.</li></ul>
   <h3>Roles</h3><ul><li>■ <b>Guards</b> stay in their Guard Box.</li><li>○ <b>Protectors</b> stay in the Protector Zone (up to the dashed line).</li><li>★ <b>Strikers</b> can go anywhere and attack.</li></ul>
@@ -591,7 +608,7 @@ html.cyber #rldPill button.x{box-shadow:none;color:var(--ink)}
   <h3>📋 Line-up, bench and subs (King)</h3><ul><li>Your squad has <b>24 players</b>: 16 play, 8 sit on the <b>bench</b>. In “📋 Line-up &amp; bench” tap two players to swap them. ⭐ = strength, bar = energy. Players who play get tired, the bench recovers.</li><li>After an <b>interception</b> you choose who comes in: a player who was out, or one from the bench (5 subs per match).</li></ul>
   <h3>👀 Watch and ⏩ Simulate</h3><ul><li><b>👀 Watch</b>: the computer plays for you. Tap <b>🎮 Jump in</b> to take over at any time.</li><li><b>⏩ Simulate</b>: the match runs fast-forward. Afterwards you see all goals and can watch the <b>🎬 highlights</b>. You can also jump in halfway.</li><li>Before kick-off the <b>📋 line-up board</b> shows both teams with numbers, bench and stats (can be turned off in ⚙️).</li></ul>
   <h3>🐐 Create your player</h3><ul><li>Pick league (men/women), age, starting tier (Beginner to World class), starting level, height, build, strong foot, hairstyle, accessories and boots. Small players are faster, tall ones catch better. ✏️ You can change the look later.</li><li>🌍 Every country has 8 clubs of its own with their own league (tap a flag under 🛡️ Clubs). You can give your own clubs a country. Your GOAT player has a nationality.</li><li>📰 News after every match. You only become captain if your King asks you.</li></ul>
-  <h3>🏰 Siege League & ⚔️ Brawl League</h3><ul><li>Under <b>🛡️ Clubs</b>, Germany, England, France, Italy and Spain each have a <b>Siege League</b> (medieval) and a <b>Brawl League</b> (Vikings).</li><li>Siege teams play at home in the Castle Stadium, Brawl teams in the Ice Palace.</li><li>In the <b>🏆 Cup</b> they play <b>Europe's Best</b>: like the Champions League, the best teams of all countries meet.</li></ul><h3>Unlocks</h3><ul><li>Every 2 wins unlock new formations and stadiums.</li><li>Your points unlock new balls.</li></ul></div>
+  <h3>🏰 Siege League & ⚔️ Brawl League</h3><ul><li>Under <b>🛡️ Clubs</b>, Germany, England, France, Italy and Spain each have a <b>Siege League</b> (medieval) and a <b>Brawl League</b> (Vikings).</li><li>Siege teams play at home in the Castle Stadium, Brawl teams in the Ice Palace.</li><li>In the <b>🏆 Cup</b> they play <b>Europe's Best</b>: like the Champions League, the best teams of all countries meet.</li></ul><h3>🎟️ Spectator</h3><ul><li>In <b>🎟️ Spectator</b> mode both teams are played by the computer – you are a fan in the stadium!</li><li>🕹️ Walk, 👆 swipe to look around, 🎥 switch camera.</li><li>🍔 Food and 🛍️ merch behind the stands, ✍️ autographs and 🏃 streaking at the front, 👋 make friends, ⭐ rate stadiums, 📺 get on the big screen and collect 🏅 achievements.</li></ul><h3>Unlocks</h3><ul><li>Every 2 wins unlock new formations and stadiums.</li><li>Your points unlock new balls.</li></ul></div>
   <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="go" data-hclose>Los geht's! 🚀</button></div>
 </div></div>
 
@@ -1152,6 +1169,154 @@ const WX=[
   {id:'wind',n:'Wind',e:'💨',w:[55,85]},
   {id:'sturm',n:'Sturm',e:'⛈️',w:[95,135],r:1}
 ];
+/* ---------- 🎟️ Zuschauer-Modus (Dion 20.12.) ----------
+   Du bist ein Fan auf der Tribüne: Joystick = laufen, Wischen = umschauen, 🍔 Essen holen am Stand,
+   🪑 hinsetzen, 📣 jubeln. Beide Teams spielt der Computer. Nur offline, 1 Spieler. */
+let FAN=null,JOYR={x:0,y:0},FLOOK=null;
+const FANMODE=()=>!G.vs&&G.players===1&&myMode()==='fan';
+const FOODS=[['🌭','Bratwurst'],['🍟','Pommes'],['🍿','Popcorn'],['🥨','Brezel'],['🍔','Burger'],['🍦','Eis'],['🥤','Limo'],['🍫','Schoko']];
+function fanStart(){FAN={cam:0,x:FL/2+60,z:-205,y:0,yaw:Math.PI/2,pitch:-.32,seat:true,food:null,bites:0,bob:0,cheer:0,near:-1,zone:''};FAN.y=fanH(FAN.x,FAN.z);fanLookInit();document.body.classList.add('fanmode');
+  banner('🎟️ Du bist Zuschauer!','#2fd6a3','🕹️ Laufen · 👆 Wischen = umschauen · 🍔 Essen am Stand')}
+function fanStop(){FAN=null;FLOOK=null;document.body.classList.remove('fanmode');const p=$('foodpan');if(p)p.remove();const h=$('fhand');if(h)h.remove()}
+/* Höhe des Bodens: Tribünen steigen nach hinten an, sonst Boden */
+function fanH(x,z){const St=myStad(),sc=St.sc||1,sd=St.sides||[1,1,1,1];
+  if(x>-70&&x<FL+70){if(sd[0]&&z<-70&&z>-240)return 130*sc*(-70-z)/170;if(sd[1]&&z>FW+70&&z<FW+240)return 130*sc*(z-FW-70)/170}
+  if(z>-70&&z<FW+70){if(sd[2]&&x<-110&&x>-280)return (ELIFT+130*(-110-x)/170)*sc;if(sd[3]&&x>FL+110&&x<FL+280)return (ELIFT+130*(x-FL-110)/170)*sc}
+  return 0}
+function fanZone(x,z){if(z<-70&&z>-240&&x>-70&&x<FL+70)return '🪑 Tribüne Nord';if(z>FW+70&&z<FW+240&&x>-70&&x<FL+70)return '🪑 Tribüne Süd';
+  if(x<-110&&x>-280&&z>-70&&z<FW+70)return '🪑 Kurve West (hinter den Gates)';if(x>FL+110&&x<FL+280&&z>-70&&z<FW+70)return '🪑 Kurve Ost (hinter den Gates)';
+  if(x>-320&&x<FL+320&&z>-290&&z<FW+290)return '🚶 Umlauf';return '🌳 Vorplatz'}
+function fanFood(){const PB=[-300,FL+300,-262,FW+262];let bi=-1,bd=1e9;(ENV&&ENV.food||[]).forEach((f,i)=>{const p=ringPos(PB,f.s,190),d=hyp(p[0]-FAN.x,p[1]-FAN.z);if(d<bd){bd=d;bi=i}});return bd<95?bi:-1}
+function fanTick(dt){if(!FAN)return;const F=FAN;flzBtnDraw();rateBtnDraw();fanCamBtn();if(F.streak){fanStreakTick(dt);fanHand();return}
+  if(phase==='play'||phase==='goal'){const sp=F.seat?0:125,jx=JOYR.x,jy=JOYR.y,m=hyp(jx,jy);
+    if(m>.15){if(F.seat){F.seat=false}const fx=Math.cos(F.yaw),fz=Math.sin(F.yaw),v=(F.seat?0:125)*Math.min(1,m);let nx=F.x+(fx*(-jy)-fz*jx)*v*dt,nz=F.z+(fz*(-jy)+fx*jx)*v*dt;
+      /* nicht aufs Spielfeld */if(nx>-100&&nx<FL+100&&nz>-62&&nz<FW+62){const dl=[nx+100,FL+100-nx,nz+62,FW+62-nz],k=dl.indexOf(Math.min(...dl));if(k===0)nx=-100;else if(k===1)nx=FL+100;else if(k===2)nz=-62;else nz=FW+62}
+      F.x=clamp(nx,-950,FL+950);F.z=clamp(nz,-850,FW+850);F.bob+=dt*9*Math.min(1,m)}
+    F.y+=(fanH(F.x,F.z)-F.y)*Math.min(1,dt*7);F.cheer=Math.max(0,F.cheer-dt);if(sp===0&&m<.15){}
+    if(phase==='play'&&Math.random()<dt/120)fanScreenTry('Die Kamera sucht Fans …');const z=fanZone(F.x,F.z);if(z!==F.zone){F.zone=z;if(phase==='play')G.status(z)}F.near=fanFood()}
+  fanHand()}
+/* 🎥 Kameras im Zuschauer-Modus (Dion 20.12.): 0 = 👁️ 1. Person, 1 = 🎥 3. Person (hinter dir), 2 = 🪞 2. Person (vor dir) */
+const FCAMS=[['👁️','1. Person'],['🎥','3. Person'],['🪞','2. Person']];
+function fanCamera(){const F=FAN,wide=Wd/Hd>1.1,c=Math.cos(F.pitch),fx=Math.cos(F.yaw),fz=Math.sin(F.yaw);camYawJ=F.yaw;
+  const eh=(F.seat?40:58)+Math.sin(F.bob)*1.2+(F.cheer>0?Math.abs(Math.sin(F.cheer*9))*9:0),hx_=F.x,hy=F.y+eh,hz=F.z;
+  if(F.cam===1){const ex=hx_-fx*48,ez=hz-fz*48;R3.camera([ex,hy+30-Math.sin(F.pitch)*30,ez],[hx_+fx*c*220,hy+Math.sin(F.pitch)*220,hz+fz*c*220],(wide?60:70)*Math.PI/180);return}
+  if(F.cam===2){R3.camera([hx_+fx*80,hy+6,hz+fz*80],[hx_,hy-10,hz],(wide?56:66)*Math.PI/180);return}
+  R3.camera([hx_,hy,hz],[hx_+fx*c*300,hy+Math.sin(F.pitch)*300,hz+fz*c*300],(wide?62:74)*Math.PI/180)}
+function fanCamBtn(){let b=$('fcambtn');if(!b){const k=$('kbtn');if(!k)return;b=document.createElement('button');b.id='fcambtn';b.type='button';b.className='kbtn fcambtn';k.insertAdjacentElement('afterend',b);
+    b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(!FAN)return;FAN.cam=((FAN.cam||0)+1)%3;const c=FCAMS[FAN.cam];pop2(`${c[0]} ${c[1]}`);G.beep(760,.05,'triangle',.07);G.vibe(8)})}
+  const show=!!FAN&&(phase==='play'||phase==='goal');if(b.hidden===show)b.hidden=!show;if(show){const t=FCAMS[FAN.cam||0][0];if(b.textContent!==t)b.textContent=t}}
+/* Deine Fan-Figur (sichtbar in 2./3. Person) */
+function fanMe(now,cy,M,m,hx){const F=FAN;if(!F.cam)return;const T=teams[homeT]||{c:'#e63946'},k=T.kit||{c:T.c,c2:T.c2},y=F.y-(F.seat?14:0),b=F.seat?0:Math.abs(Math.sin(F.bob))*3+(F.cheer>0?Math.abs(Math.sin(F.cheer*9))*9:0),ry=-F.yaw;
+  R3.lit(M.box,m(F.x,y+b,F.z,9,F.seat?8:18,8,ry),hx('#2a3346'),0);R3.lit(M.box,m(F.x,y+(F.seat?8:18)+b,F.z,13,19,10,ry),hx(cy?'#00f0ff':k.c||'#e63946'),cy?.4:0);
+  R3.lit(M.sph,m(F.x,y+(F.seat?35:45)+b,F.z,8,8,8),hx('#f1c7a5'),0);if(F.merch==='🧢'||F.merch==='🧣')R3.lit(F.merch==='🧢'?M.sph:M.box,F.merch==='🧢'?m(F.x,y+(F.seat?40:50)+b,F.z,8.6,5,8.6):m(F.x,y+(F.seat?28:38)+b,F.z,14,4,11,ry),hx(k.c2||'#ffffff'),0);
+  if(F.cheer>0||F.merch==='🚩'){const s=F.cheer>0?Math.sin(now*14)*4:0;R3.lit(M.box,m(F.x-8,y+(F.seat?32:42)+b,F.z,3,16+s,3,ry),hx('#f1c7a5'),0);R3.lit(M.box,m(F.x+8,y+(F.seat?32:42)+b,F.z,3,16-s,3,ry),hx('#f1c7a5'),0)}
+  if(F.merch==='🚩')R3.lit(M.box,m(F.x+8,y+(F.seat?52:62)+b,F.z,1.5,20,14,ry+Math.sin(now*5)*.3),hx(k.c||'#e63946'),0)}
+/* Knöpfe: A = Essen holen / essen / hinsetzen, B = jubeln */
+function fanBtn(k){const F=FAN;if(!F||F.streak)return;
+  if(k==='a'){if(F.near>=0&&ENV.food[F.near]&&ENV.food[F.near].shop){shopPan();return}if(F.near>=0&&!F.food){foodPan();return}const st=fanStar();if(st&&!F.food){fanAuto(st);return}const wk=F.food?null:fanWalker();if(wk!=null){fanMeet(wk);return}
+    if(F.food){F.bites--;G.beep(220+Math.random()*80,.05,'square',.05);G.vibe(12);pop2(F.bites>0?'😋 Mampf!':'😋 Lecker – alles aufgegessen!');if(F.bites<=0)F.food=null;return}
+    F.seat=!F.seat;pop2(F.seat?'🪑 Hingesetzt':'🚶 Aufgestanden');G.beep(F.seat?440:560,.05,'triangle',.05);return}
+  F.cheer=1.2;CHEER=Math.max(CHEER,1.5);G.vibe(25);G.beep(660,.08,'triangle',.07);setTimeout(()=>G.beep(880,.1,'triangle',.07),90);if(typeof crowdGoal==='function'&&Math.random()<.5)crowdGoal(Math.random()<.5?0:1);pop2(['📣 Los geht\'s!','👏 Super!','🙌 Jaaa!','📣 Auf geht\'s!'][(Math.random()*4)|0])}
+function pop2(t){G.status(t)}
+function fanLabels(){const F=FAN;if(!F)return null;return [F.streak?'🏃 Lauf!':F.near>=0&&ENV.food[F.near]&&ENV.food[F.near].shop?'🛍️ Fan-Shop':F.near>=0&&!F.food?'🍔 Essen holen':!F.food&&fanStar()?'✍️ Autogramm':!F.food&&fanWalker()!=null?'👋 Hallo sagen':F.food?`😋 Essen (${F.bites})`:F.seat?'🚶 Aufstehen':'🪑 Hinsetzen','📣 Jubeln']}
+function foodPan(){let d=$('foodpan');if(d)d.remove();d=document.createElement('div');d.className='kpan foodpan';d.id='foodpan';
+  d.innerHTML=`<b>🍔 Imbiss-Stand</b><small>Alles kostet 3 € · Du hast ${fanRec().coins} €</small><div class="kt" style="grid-template-columns:repeat(4,1fr)">${FOODS.map(([e,n],i)=>`<button data-food="${i}"><span>${e}</span>${n}</button>`).join('')}</div><button class="fclose" data-food="x">✕ Nichts</button>`;
+  $('fld').appendChild(d);d.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-food]');if(!b)return;e.preventDefault();e.stopPropagation();d.remove();if(b.dataset.food==='x')return;
+    const f=FOODS[+b.dataset.food],R_=fanRec();if(R_.coins<3){pop2('💸 Nicht genug Geld!');G.beep(200,.1,'square',.05);return}R_.coins-=3;R_.spent=(R_.spent||0)+3;FAN.food=f[0];FAN.bites=4;fanRec().food=(fanRec().food||0)+1;fanSv();G.beep(700,.06,'triangle',.07);setTimeout(()=>G.beep(940,.08,'triangle',.07),80);G.vibe(20);pop2(`${f[0]} ${f[1]} geholt! Tippe 😋 zum Essen`)})}
+function fanHand(){let h=$('fhand');const show=!!(FAN&&(FAN.food||FAN.merch))&&(phase==='play'||phase==='goal');if(!h){if(!show)return;h=document.createElement('div');h.id='fhand';$('fld').appendChild(h)}
+  h.hidden=!show;if(show){const t=FAN.food||FAN.merch;if(h.dataset.f!==t+FAN.bites){h.dataset.f=t+FAN.bites;h.textContent=t;h.style.setProperty('--s',FAN.food?(.55+FAN.bites*.12).toFixed(2):'.9')}}}
+/* Umschauen per Wischen über das Spielfeld */
+function fanLookInit(){const f=$('fld');if(!f||f.dataset.fl)return;f.dataset.fl=1;
+  f.addEventListener('pointerdown',e=>{if(!FAN||!(phase==='play'||phase==='goal'))return;if(e.target.closest('button,.kpan'))return;FLOOK={id:e.pointerId,x:e.clientX,y:e.clientY};e.stopPropagation()},true);
+  f.addEventListener('pointermove',e=>{if(!FAN||!FLOOK||e.pointerId!==FLOOK.id)return;const dx=e.clientX-FLOOK.x,dy=e.clientY-FLOOK.y;FLOOK.x=e.clientX;FLOOK.y=e.clientY;FAN.yaw-=dx*.006;FAN.pitch=clamp(FAN.pitch+dy*.005,-1.1,.6);e.stopPropagation()},true);
+  const up=e=>{if(FLOOK&&e.pointerId===FLOOK.id)FLOOK=null};f.addEventListener('pointerup',up,true);f.addEventListener('pointercancel',up,true)}
+/* Dion 20.12.: Stars treffen + ✍️ Autogramme (mit Glück), 🏃 selbst Flitzer sein. Key fan {Name:{autos:[[Spieler,Team,Star]],flitz,food}} (Felder nie umbenennen) */
+let fanSave=load('fan',{});
+function fanSv(noAch){save('fan',fanSave);if(!noAch&&typeof FACH!=='undefined')fanAch()}
+const fanRec=()=>{const n=G.name(0),R=fanSave[n]=fanSave[n]||{autos:[],flitz:0,food:0};if(R.coins==null)R.coins=50;R.merch=R.merch||[];R.rates=R.rates||{};return R};
+const fanFront=()=>FAN&&!FAN.streak&&FAN.y<14&&FAN.x>-60&&FAN.x<FL+60&&(FAN.z<-62&&FAN.z>-100||FAN.z>FW+62&&FAN.z<FW+100);
+function fanStar(){if(!fanFront())return null;let b=null,bd=150;for(const p of P){if(p.out)continue;const d=hyp(p.x-FAN.x,p.y-FAN.z);if(d<bd&&!(FAN.asked||[]).includes(p.id)){bd=d;b=p}}return b}
+function fanAuto(p){const F=FAN;F.asked=F.asked||[];F.asked.push(p.id);const T=teams[p.t],star=!!p.cap||(p.q||0)>=1.08,nm=p.nm||'Spieler',ok=Math.random()<(star?.3:.5);
+  if(!ok){G.beep(300,.1,'triangle',.05);pop2(`🙈 ${nm} hat gerade keine Zeit … Versuch's bei einem anderen!`);return}
+  const R=fanRec();R.autos.push([nm,T.name,star?1:0]);fanSv();G.vibe([20,30,40]);G.beep(760,.08,'triangle',.08);setTimeout(()=>G.beep(1020,.12,'triangle',.08),100);
+  banner(star?'⭐ STAR-AUTOGRAMM!':'✍️ AUTOGRAMM!',T.c,`${nm} (${T.name}) hat für dich unterschrieben! Du hast ${R.autos.length} Autogramm${R.autos.length===1?'':'e'}.`)}
+function fanStreak(){const F=FAN;if(!fanFront())return;const sgn=F.z<0?-1:1;F.streak={t:0,g:[{x:clamp(F.x-260,-60,FL+60),z:F.z<0?-30:FW+30},{x:clamp(F.x+260,-60,FL+60),z:F.z<0?-30:FW+30}]};F.seat=false;F.z=F.z<0?-40:FW+40;
+  banner('🏃 DU BIST DER FLITZER!','#ff7a1a','Lauf so lange du kannst – die Ordner kommen!');CHEER=Math.max(CHEER,3);G.vibe([30,30,30]);G.beep(880,.1,'square',.05);setTimeout(()=>G.beep(990,.1,'square',.05),150);
+  if(typeof refWhistle==='function')refWhistle()}
+function fanStreakTick(dt){const F=FAN,S=F&&F.streak;if(!S)return;S.t+=dt;freeze=Math.max(freeze,.3);CHEER=Math.max(CHEER,2);
+  const jx=JOYR.x,jy=JOYR.y,m=hyp(jx,jy);if(m>.15){const fx=Math.cos(F.yaw),fz=Math.sin(F.yaw),v=175*Math.min(1,m);F.x=clamp(F.x+(fx*(-jy)-fz*jx)*v*dt,-60,FL+60);F.z=clamp(F.z+(fz*(-jy)+fx*jx)*v*dt,-50,FW+50);F.bob+=dt*14}
+  F.y+=(0-F.y)*Math.min(1,dt*8);fanSteal();if(S.ball){ball.x=F.x+Math.cos(F.yaw)*14;ball.y=F.z+Math.sin(F.yaw)*14;ball.vx=ball.vy=0}let caught=false;for(const g of S.g){const v=135+S.t*9,dx=F.x-g.x,dz=F.z-g.z,d=hyp(dx,dz)||1;g.x+=dx/d*Math.min(d,v*dt);g.z+=dz/d*Math.min(d,v*dt);if(d<20)caught=true}
+  if(caught){if(S.ball){const bx=clamp(ball.x,30,FL-30),by=ball.y<FW/2?-5:FW+5;ball.x=bx;ball.y=by;try{outBall(bx,by)}catch(e){}}const sec=Math.round(S.t),R=fanRec();R.flitz=(R.flitz||0)+1;R.best=Math.max(R.best||0,sec);fanSv();F.streak=null;F.x=clamp(F.x,40,FL-40);F.z=F.z<FW/2?-150:FW+150;F.y=fanH(F.x,F.z);F.seat=true;F.yaw=F.z<0?Math.PI/2:-Math.PI/2;
+    banner('👮 ERWISCHT!','#2fd6a3',`Du bist ${sec} Sekunden geflitzt${R.best===sec&&R.flitz>1?' – neuer Rekord!':''} 😂 Die Ordner bringen dich zurück auf deinen Platz.`);G.beep(330,.2,'sawtooth',.05);freeze=1}}
+function fanDraw3D(now,cy,M,m,hx){if(!FAN)return;fanMe(now,cy,M,m,hx);const S=FAN.streak;if(!S)return;for(const g of S.g){const b=Math.abs(Math.sin(now*14+g.x))*3;R3.lit(M.box,m(g.x,b,g.z,10,16,8),hx('#2a2a3a'),0);R3.lit(M.box,m(g.x,16+b,g.z,13,18,9),hx('#ffb000'),cy?.3:0);R3.lit(M.sph,m(g.x,40+b,g.z,7,7,7),hx('#e3b08a'),0)}}
+function flzBtnDraw(){let b=$('flzbtn');if(!b){const k=$('kbtn');if(!k)return;b=document.createElement('button');b.id='flzbtn';b.type='button';b.className='kbtn flzbtn';k.insertAdjacentElement('afterend',b);b.textContent='🏃 Flitzen!';
+    b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();fanStreak()})}
+  const show=!!FAN&&phase==='play'&&fanFront();if(b.hidden===show)b.hidden=!show}
+
+/* 🛍️ Fan-Shop (Dion 20.12.): Merch der beiden Teams mit 🪙 Euron kaufen (pro geschautem Spiel +25) */
+const MERCH=[['🧣','Schal',10],['🧢','Mütze',8],['🚩','Fahne',12],['⚽','Ball',15],['🧸','Maskottchen',20],['👕','Trikot',25]];
+function shopPan(t){t=t??homeT;let d=$('foodpan');if(d)d.remove();const R=fanRec(),T=teams[t];d=document.createElement('div');d.className='kpan foodpan';d.id='foodpan';
+  d.innerHTML=`<b>🛍️ Fan-Shop</b><small>Du hast 💶 ${R.coins} €</small><div class="kt" style="grid-template-columns:1fr 1fr">${[0,1].map(i=>`<button class="${i===t?'on':''}" data-shopt="${i}" style="${i===t?`box-shadow:inset 0 0 0 3px ${teams[i].c}`:''}"><span>${esc(teams[i].e)}</span>${esc(teams[i].name)}</button>`).join('')}</div>
+  <div class="kt" style="grid-template-columns:repeat(3,1fr);margin-top:6px">${MERCH.map(([e,n,c],i)=>`<button data-merch="${i}" ${R.coins<c?'style="opacity:.45"':''}><span>${e}</span>${n}<br><small>${c} €</small></button>`).join('')}</div><button class="fclose" data-merch="x">✕ Zurück</button>`;
+  $('fld').appendChild(d);d.addEventListener('pointerdown',e=>{const s=e.target.closest('[data-shopt]');if(s){e.preventDefault();e.stopPropagation();shopPan(+s.dataset.shopt);return}
+    const b=e.target.closest('[data-merch]');if(!b)return;e.preventDefault();e.stopPropagation();if(b.dataset.merch==='x'){d.remove();return}
+    const [em,n,c]=MERCH[+b.dataset.merch];if(R.coins<c){pop2('💸 Nicht genug Geld – schau noch ein Spiel!');G.beep(200,.1,'square',.05);return}
+    R.coins-=c;R.spent=(R.spent||0)+c;R.merch.push([em,n,T.name]);fanSv();FAN.merch=em;d.remove();G.vibe([20,30]);G.beep(780,.08,'triangle',.08);setTimeout(()=>G.beep(1040,.1,'triangle',.08),90);
+    banner(`${em} ${n} gekauft!`,T.c,`${T.name}-Merch · Du hast jetzt ${R.merch.length} Fan-Sachen · ${R.coins} € übrig`)})}
+function fanEnd(){if(!FAN)return '';const R=fanRec();R.coins+=25;R.games=(R.games||0)+1;fanSv();return ' · 🎟️ +25 € Taschengeld'}
+/* ⭐ Stadion bewerten (Dion 20.12.: andere Stadien ausprobieren und deine eigene Meinung dazu) */
+const RATEC=['📣 Super Stimmung','👀 Gute Sicht','🍔 Leckeres Essen','🏰 Schön gebaut','🛍️ Toller Shop','🔊 Laute Fans','😴 Langweilig','🥶 Zu kalt','🥵 Zu heiß','🌧️ Nass','🪑 Unbequem','🤩 Mein Lieblingsstadion'];
+function rateKey(){const S=myStad();return S.mine?'king':S.sid||S.id}
+function ratePan(){let d=$('foodpan');if(d)d.remove();const R=fanRec(),k=rateKey(),S=myStad(),o=R.rates[k]||{s:0,c:[]},cur={s:o.s,c:o.c.slice()};d=document.createElement('div');d.className='kpan foodpan ratepan';d.id='foodpan';
+  const draw=()=>{d.innerHTML=`<b>⭐ ${esc(S.mine||S.home?S.hn:S.n)} bewerten</b><small>Deine eigene Meinung!</small><div class="rstars">${[1,2,3,4,5].map(i=>`<button data-rs="${i}">${i<=cur.s?'⭐':'☆'}</button>`).join('')}</div>
+    <div class="chips rch">${RATEC.map((c,i)=>`<button class="${cur.c.includes(i)?'on':''}" data-rc="${i}">${c}</button>`).join('')}</div><div class="kt" style="grid-template-columns:1fr 1fr;margin-top:6px"><button data-rsave>✅ Speichern</button><button data-rx>✕ Zurück</button></div>`};draw();
+  $('fld').appendChild(d);d.addEventListener('pointerdown',e=>{const t=e.target.closest('button');if(!t)return;e.preventDefault();e.stopPropagation();
+    if(t.dataset.rs){cur.s=+t.dataset.rs;G.beep(500+cur.s*80,.05,'triangle',.06);draw();return}
+    if(t.dataset.rc){const i=+t.dataset.rc,j=cur.c.indexOf(i);if(j>=0)cur.c.splice(j,1);else if(cur.c.length<3)cur.c.push(i);draw();return}
+    if(t.hasAttribute('data-rx')){d.remove();return}
+    if(t.hasAttribute('data-rsave')){if(!cur.s){pop2('⭐ Wähle zuerst die Sterne!');return}R.rates[k]={s:cur.s,c:cur.c};fanSv();d.remove();G.vibe(20);G.beep(880,.1,'triangle',.08);banner('⭐ Bewertung gespeichert!','#ffcc1f',`${'⭐'.repeat(cur.s)} ${cur.c.map(i=>RATEC[i]).join(' · ')}`)}})}
+function myRateLine(){const R=fanSave[G.name(0)],o=R&&R.rates&&R.rates[rateKey()];return o?`<span class="myrate">🗣️ Deine Meinung: ${'⭐'.repeat(o.s)}${o.c.length?' · '+o.c.map(i=>RATEC[i]).join(' · '):''}</span>`:''}
+function rateBtnDraw(){let b=$('ratebtn');if(!b){const k=$('kbtn');if(!k)return;b=document.createElement('button');b.id='ratebtn';b.type='button';b.className='kbtn ratebtn';k.insertAdjacentElement('afterend',b);b.textContent='⭐ Bewerten';
+    b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();ratePan()})}
+  const show=!!FAN&&phase==='play'&&!(FAN&&FAN.streak);if(b.hidden===show)b.hidden=!show}
+/* 🤝 Neue Freunde treffen (Dion 20.12.): andere Fans auf der Tribüne / im Umlauf ansprechen. Key fan.friends [[Name,Team]] */
+const FCHAT=['Hey! Für wen bist du?','Was für ein Spiel heute!','Hast du die Trebuche gesehen? Wahnsinn!','Ich komme jedes Spiel hierher!','Die Bratwurst hier ist die beste!','Wollen wir zusammen jubeln?','Ich sammle Autogramme – du auch?','Der King hat heute echt gute Taktik!','Mein Opa hat mich zum ersten Mal mitgenommen!','Ich hab mir gerade einen Schal gekauft!'];
+function fanWalker(){if(typeof WLK==='undefined'||!WLK)return null;const sc=myStad().sc||1;let b=null,bd=60;for(const [i,w] of WLK.w.entries()){if(i>=18)break;const dz=70+170*w.t,z=w.side?FW+dz:-dz,d=hyp(w.x-FAN.x,z-FAN.z);if(d<bd&&!(FAN.met||[]).includes(i)){bd=d;b=i}}return b}
+function fanMeet(i){const F=FAN;F.met=F.met||[];F.met.push(i);const pool=(typeof NAMES!=='undefined'&&NAMES[NLANG&&NLANG.ger||'de'])||['Max','Lena','Tom','Mia','Ben','Emma'];const full=pool[(Math.random()*pool.length)|0]||'Max',nm=String(full).split(' ')[0];
+  const T=teams[Math.random()<.6?homeT:1-homeT],R=fanRec();R.friends=R.friends||[];R.friends.push([nm,T.name]);fanSv();G.vibe(20);G.beep(620,.06,'triangle',.07);setTimeout(()=>G.beep(820,.08,'triangle',.07),80);
+  banner(`🤝 Neuer Freund: ${nm}!`,T.c,`„${FCHAT[(Math.random()*FCHAT.length)|0]}“ – ${nm} ist Fan von ${T.name}. Du hast ${R.friends.length} Freund${R.friends.length===1?'':'e'}.`)}
+/* 📺 Auf dem großen Bildschirm (Dion 20.12.): kleine Chance, je mehr Zuschauer, desto seltener. Dann wählst du deine Reaktion. */
+const SCRR=[['👋','Winken'],['😜','Grimasse'],['💃','Tanzen'],['💪','Muskeln'],['😘','Kusshand'],['🙈','Verstecken']];
+let SCRN=null;
+function fanScreenTry(why){if(!FAN||SCRN||FAN.streak||phase==='tv')return;const cap=myStad().cap||10000,ch=clamp(1200/cap,.03,.45);if(Math.random()>ch)return;fanScreen(why)}
+function fanScreen(why){const R=fanRec(),T=teams[homeT],k=(T.kit||{c:T.c}),d=document.createElement('div');d.id='scrov';d.className='scrov';SCRN={t:0};
+  const face=FAN.food||FAN.merch||'🙂';d.innerHTML=`<div class="jumbo" style="--jc:${k.c||'#e63946'}"><div class="jl">📺 FAN-CAM</div><div class="jf"><span class="jme">🧑</span><span class="jx">${face}</span></div><div class="jt">${why||'Du bist auf dem großen Bildschirm!'}</div></div>
+    <b>😲 DU BIST AUF DEM GROSSEN BILDSCHIRM!</b><small>Was machst du?</small><div class="kt" style="grid-template-columns:repeat(3,1fr)">${SCRR.map(([e,n],i)=>`<button data-scr="${i}"><span>${e}</span>${n}</button>`).join('')}</div>`;
+  $('fld').appendChild(d);G.vibe([30,40,30]);G.beep(980,.1,'triangle',.08);CHEER=Math.max(CHEER,2.5);
+  const to=setTimeout(()=>pickR(5),6000);
+  function pickR(i){clearTimeout(to);const [e,n]=SCRR[i],me=d.querySelector('.jme'),bx=d.querySelector('.kt');if(me){me.textContent=e;me.classList.add('go'+i)}if(bx)bx.remove();const bb=d.querySelector('b');if(bb)bb.textContent=i===5?'🙈 Ups, schnell versteckt!':`${e} ${n} – das ganze Stadion sieht dich!`;
+    const sm=d.querySelector('small');if(sm)sm.textContent=i===5?'Die Fans lachen 😂':'Die Fans jubeln dir zu! 🎉';CHEER=Math.max(CHEER,3);if(i!==5&&typeof crowdGoal==='function')crowdGoal(homeT);
+    R.screen=(R.screen||0)+1;fanSv();G.beep(660,.08,'triangle',.08);setTimeout(()=>G.beep(880,.1,'triangle',.08),100);setTimeout(()=>{d.remove();SCRN=null},2600)}
+  d.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-scr]');if(!b)return;e.preventDefault();e.stopPropagation();pickR(+b.dataset.scr)})}
+/* 🏅 Zuschauer-Erfolge (Dion 20.12.). IDs nie umbenennen, neue hinten anhängen. */
+const FACH=[['erst','🎟️','Erstes Spiel','Schau dein erstes Spiel',R=>(R.games||0)>=1],['wurst','🌭','Hungrig','Hol dir etwas zu essen',R=>R.food>=1],['feinschm','🍽️','Feinschmecker','10× gegessen',R=>R.food>=10],
+ ['auto1','✍️','Erstes Autogramm','Hol dir ein Autogramm',R=>R.autos.length>=1],['auto10','📒','Sammler','10 Autogramme',R=>R.autos.length>=10],['star','⭐','Star getroffen','Autogramm von einem Star',R=>R.autos.some(a=>a[2])],
+ ['flitz','🏃','Flitzer','Du flitzt über das Feld!',R=>(R.flitz||0)>=1],['flitz10','⏱️','Blitz-Flitzer','10 s flitzen ohne erwischt zu werden',R=>(R.best||0)>=10],
+ ['freund','🤝','Neuer Freund','Lerne einen Fan kennen',R=>(R.friends||[]).length>=1],['freund10','🎉','Beliebt','10 Freunde',R=>(R.friends||[]).length>=10],
+ ['merch','🧣','Fan-Ausrüstung','Kauf etwas im Fan-Shop',R=>R.merch.length>=1],['merch6','👕','Superfan','6 Fan-Sachen',R=>R.merch.length>=6],
+ ['tv','📺','Berühmt','Sei auf dem großen Bildschirm',R=>(R.screen||0)>=1],['tv5','🌟','TV-Star','5× auf dem Bildschirm',R=>(R.screen||0)>=5],
+ ['rate','📝','Kritiker','Bewerte ein Stadion',R=>Object.keys(R.rates).length>=1],['rate5','🏟️','Stadion-Tester','Bewerte 5 Stadien',R=>Object.keys(R.rates).length>=5],
+ ['games10','🎫','Dauerkarte','Schau 10 Spiele',R=>(R.games||0)>=10],
+ ['klau','⚽','Ball-Dieb','Klau dir beim Flitzen den Ball',R=>(R.stole||0)>=1],['fang','🙌','Glückspilz','Der Ball fliegt in deine Hände',R=>(R.caught||0)>=1],
+ ['spend100','💶','Großzügig','Gib über 100 € aus',R=>(R.spent||0)>=100],['spend1000','💰','Mega-Spender','Gib über 1000 € aus',R=>(R.spent||0)>=1000]];
+function fanAch(){const R=fanRec();R.ach=R.ach||[];const nw=FACH.filter(a=>!R.ach.includes(a[0])&&a[4](R));if(!nw.length)return;for(const a of nw)R.ach.push(a[0]);fanSave[G.name(0)]=R;localStorage.setItem&&0;
+  nw.forEach((a,i)=>setTimeout(()=>{banner(`🏅 ERFOLG: ${a[1]} ${a[2]}`,'#ffcc1f',a[3]);G.beep(880,.1,'triangle',.08);setTimeout(()=>G.beep(1180,.14,'triangle',.08),110);G.vibe([20,20,40])},400+i*2200));fanSv(1)}
+function achHtml(){const R=fanRec(),got=R.ach||[];return `<div class="achs"><b>🏅 Erfolge ${got.length}/${FACH.length}</b><div>${FACH.map(a=>`<span class="${got.includes(a[0])?'on':''}" title="${esc(a[2]+': '+a[3])}">${a[1]}</span>`).join('')}</div></div>`}
+
+/* 🙌 Ball gefangen + ⚽ Ball klauen beim Flitzen (Dion 20.12.) */
+function fanCatch(){const R=fanRec();R.caught=(R.caught||0)+1;fanSv();G.vibe([40,30,60]);banner('🙌 DER BALL FLIEGT IN DEINE HÄNDE!','#ffd23f',`Gefangen! Das ganze Stadion jubelt dir zu 🎉 (${R.caught}× gefangen)`);if(typeof fanScreenTry==='function')setTimeout(()=>{if(!SCRN)fanScreen('🙌 Dieser Fan hat den Ball gefangen!')},1600)}
+function fanSteal(){const S=FAN.streak;if(!S||S.ball||!ball||hyp(ball.x-FAN.x,ball.y-FAN.z)>28)return;S.ball=1;ball.owner=null;ball.vx=ball.vy=0;ball.lob=0;const R=fanRec();R.stole=(R.stole||0)+1;fanSv();
+  banner('⚽ DU HAST DEN BALL GEKLAUT!','#ff7a1a','Die Spieler schauen verdutzt – lauf weg! 😂');G.vibe([30,20,30]);G.beep(990,.1,'square',.05);CHEER=Math.max(CHEER,3)}
 /* ---------- ⚽🐐 Weg zum GOAT – Spieler-Karriere (Dion 17.12.) ----------
    Du spielst NUR deinen eigenen Spieler. Dein King (Trainer) gibt Taktik, Position und Aufgabe vor.
    Nach jedem Spiel: Note, XP, Ruhm; Level-Ups geben Skill-Punkte (Tempo/Schuss/Fangen). Alle 2 Spiele eine Entscheidung.
@@ -1758,7 +1923,7 @@ function walkersDraw(now,dt,cy,M,m,hx){const St=myStad();if(!WLK||WLK.k!==(St.si
   const sc=St.sc||1;if(!BRK&&REFILL>0&&phase==='play')REFILL=Math.max(0,REFILL-dt/28);/* Dion: nach der Pause kommen die Fans langsam zurück und setzen sich */const nW=BRK||EXIT?70:18+52*REFILL;
   for(const [wi,w] of WLK.w.entries()){if(wi>=Math.ceil(nW))break;const sit=wi>=18&&!BRK?Math.max(0,1-(nW-wi)):0;if(sit>0){w.wait=1}if(w.wait>0){w.wait-=dt}else{w.x+=w.v*dt;if(w.x<-40||w.x>FL+40){w.v=-w.v;w.x=clamp(w.x,-40,FL+40);w.food=!w.food;w.wait=1.5+Math.random()*3}}
     if(St.sides&&!St.sides[w.side?1:0])continue;const y=130*w.t*sc-sit*7,dz=70+170*w.t,z=w.side?FW+dz:-dz,b=w.wait>0?0:Math.abs(Math.sin(now*9+w.x))*1.6,x=w.x;
-    R3.lit(M.box,m(x,y+b,z,7,13,7),hx(cy?'#1d2433':'#2a3346'),0);R3.lit(M.box,m(x,y+13+b,z,9,13,8),hx(cy?'#00f0ff':w.c),cy?.4:0);R3.lit(M.sph,m(x,y+30+b,z,5,5,5),hx(w.sk),0);
+    if(FAN&&hyp(x-FAN.x,z-FAN.z)<45)continue;R3.lit(M.box,m(x,y+b,z,7,13,7),hx(cy?'#1d2433':'#2a3346'),0);R3.lit(M.box,m(x,y+13+b,z,9,13,8),hx(cy?'#00f0ff':w.c),cy?.4:0);R3.lit(M.sph,m(x,y+30+b,z,5,5,5),hx(w.sk),0);
     if(w.food){const fz=z+(w.side?-6:6);R3.lit(M.box,m(x+5,y+17+b,fz,6,5,5),hx('#ffcc1f'),.2);R3.lit(M.box,m(x+5,y+22+b,fz,3,4,3),hx('#ff4f6d'),.2)}}}
 function introOrder(MP,arr){return [arr[0],...introShots(),...(MP||[]),...arr.slice(1)]}
 function motmBanner(){if(G.vs)return;const mo=G.load('motm',null);if(!mo||!mo.nm)return;setTimeout(()=>banner(`⭐ Letzter Man of the Match: ${mo.no} ${mo.nm}`,'#ffcc1f',msTxt(mo)),900)}
@@ -2055,7 +2220,7 @@ document.addEventListener('pointerdown',e=>{const r=e.target.closest('#subpan [d
   if(r.dataset.sbench!=null)sqPick(0,+r.dataset.sbench);else sqPick(+r.dataset.sback,null);G.beep(880,.06,'triangle',.08)},true);
 /* ---------- 👀 Zuschauen (Computer spielt für dich) + 🎮 Reinspringen ---------- */
 let WATCH=false,STM=null;
-const watchOk=()=>!G.vs&&G.players===1&&!GOATON()&&teams[0];
+const watchOk=()=>!G.vs&&G.players===1&&!GOATON()&&!FAN&&teams[0];
 function watchSet(on){const T=teams[0];if(!T||T.goat)return;WATCH=on;T.w=on;T.human=!on;T.ctrl=null;
   T.d=on?clamp(.5+(T.kup?(T.kup.spd+T.kup.fang+T.kup.sch)*.012:0),.4,.8):.5;document.body.classList.toggle('watching',on);wbDraw(true)}
 function wbDraw(force){let b=$('wbtn');if(!b){b=document.createElement('button');b.id='wbtn';b.type='button';b.className='kbtn wbtn';$('kbtn').insertAdjacentElement('afterend',b);
@@ -2157,7 +2322,7 @@ const arenaName=T=>catOf(T)==='nat'?`${T.n}-Arena`:`${T.n} Stadium`;
 let homeT=0;
 let RSTAD=null;const stadRoll=()=>{const n=G.name(0),L=STADS.filter(x=>x.lv<=lvOf(n));RSTAD=L[Math.floor(Math.random()*L.length)].id;texDirty=true;ENV=null};
 const stadPick=()=>{if(G.vs&&OGO)return OGO.stad;const v=stadSel[G.name(0)]||'heim';if(v==='zufall'){if(!RSTAD)stadRoll();return RSTAD}return v};
-function stadLine(){const S=myStad(),i=stadInfo(S.mine?{r:[2,2.8,3.5,4.2,5][kCur().st.size]||3,cap:KSIZE[kCur().st.size].cap,roof:S.roof}:S);return `<div class="sinfo"><b>${esc(S.mine||S.home?S.hn:S.n)}</b><span class="sst">${i.stars}</span><span>⭐ ${i.r}/5</span><span>💺 ${i.cap} Plätze</span><span>${i.roof?'🏟️ mit Dach':'☀️ offen'}</span></div>`}
+function stadLine(){const S=myStad(),i=stadInfo(S.mine?{r:[2,2.8,3.5,4.2,5][kCur().st.size]||3,cap:KSIZE[kCur().st.size].cap,roof:S.roof}:S);return `<div class="sinfo"><b>${esc(S.mine||S.home?S.hn:S.n)}</b><span class="sst">${i.stars}</span><span>⭐ ${i.r}/5</span><span>💺 ${i.cap} Plätze</span><span>${i.roof?'🏟️ mit Dach':'☀️ offen'}</span>${typeof myRateLine==='function'?myRateLine():''}</div>`}
 const myStad=()=>{if(TRSTAD){const b=stadV(STADS.find(x=>x.id===TRSTAD)||STADS[0]);return Object.assign({},b)}const sp_=stadPick();const gt_=!G.vs&&G.players===1&&myMode()==='goat';if(sp_==='heim'||sp_==='gast'||KCON()||gt_){const ht_=sp_==='gast'&&!KCON()&&!gt_?1:homeT,T=teams[ht_]&&teams[ht_].id?tById(teams[ht_].id):myTeam(ht_);if(KCON()&&T.id===kCur().team)return kStad(T);if(catOf(T)==='nat'&&NSTAD[T.id]){const N=NSTAD[T.id];return Object.assign(stadV(Object.assign({id:'n_'+T.id,b:'rasen'},N)),{home:T,hn:N.n,nat:1})}const b=stadV(STADS.find(x=>x.id===(HOME[T.id]||(T.lg?(T.lg.startsWith('br')?'eis':'burg'):HOME[T.land])||'rasen')));return Object.assign({},b,{home:T,hn:arenaName(T)})}
   if(G.vs&&OGO)return stadV(STADS.find(x=>x.id===OGO.stad)||STADS[0]);const n=G.name(0),S_=STADS.find(x=>x.id===stadPick())||STADS[0];return stadV(S_.lv<=lvOf(n)?S_:STADS[0])};
 window.__skExtra=()=>{if(G.players!==1)return '';const t=titles[G.name(0)]||{},k=(t.liga||0)+(t.cup||0)+(t.wm||0);return `<div class="pl">✅ ${siege[G.name(0)]||0} Siege${k?` · 🏆 ${k}`:''}</div>`};
@@ -2386,9 +2551,10 @@ function intercept(p,title){if(FREE&&FREE.n>1&&p!==FREE.p){give(p,true);pop(p.x,
 let CRB=null;
 function crowdBall(){const sd=ball.y<0?-1:1,St=myStad(),k=1+((rnd()*4)|0),t=(k+.55)/6,dz=70+170*t,sc=St.sc||1;
   CRB={x0:ball.x,z0:ball.y,x1:clamp(ball.x+ball.vx*.22,-40,FL+40),z1:sd<0?-dz:FW+dz,y1:130*t*sc+22,t:0,T:.75,ox:ball.x,oy:clamp(ball.y,-BR*2,FW+BR*2),c:0};
+  if(FAN&&!FAN.streak&&(sd<0?FAN.z<-70:FAN.z>FW+70)&&Math.abs(CRB.x1-FAN.x)<260&&Math.random()<.25){/* 🙌 Dion: der Ball fliegt in deine Hände */CRB.x1=FAN.x;CRB.z1=FAN.z;CRB.y1=FAN.y+(FAN.seat?40:58);CRB.me=1}
   ball.owner=null;ball.vx=ball.vy=0;ball.lob=0;freeze=99;refWhistle();G.beep(500,.1,'triangle',.06)}
 function crowdTick(dt){if(!CRB)return;const C=CRB;C.t+=dt;
-  if(!C.c&&C.t>=C.T){C.c=1;CHEER=Math.max(CHEER,2.2);G.noise(.35,.25);G.beep(880,.08,'triangle',.07);banner('🏟️ Ball in den Fans!','#ffd23f','Ein Fan hat ihn gefangen – Souvenir! 🙌')}
+  if(!C.c&&C.t>=C.T){C.c=1;CHEER=Math.max(CHEER,2.2);G.noise(.35,.25);G.beep(880,.08,'triangle',.07);if(C.me)fanCatch();else banner('🏟️ Ball in den Fans!','#ffd23f','Ein Fan hat ihn gefangen – Souvenir! 🙌')}
   if(C.t>=C.T+1.6||phase!=='play'){CRB=null;freeze=0;if(phase==='play'){ball.x=clamp(C.ox,8,FL-8);ball.y=C.oy;outBall(C.ox,C.oy)}}}
 function crowdPos(now){const C=CRB,p=Math.min(1,C.t/C.T);if(p<1)return [C.x0+(C.x1-C.x0)*p,8+(C.y1-8)*p+Math.sin(p*Math.PI)*90,C.z0+(C.z1-C.z0)*p];
   /* Fan hält ihn hoch und hüpft */return [C.x1,C.y1+10+Math.abs(Math.sin(now*9))*6,C.z1]}
@@ -2436,7 +2602,7 @@ function teamWiped(l){
   if(T.score>=ZIEL()){winSeq();return}
   phase='goal';freeze=1.8;setTimeout(()=>{if(phase==='goal'){kickoff(l);phase='play'}},1800);
 }
-function goal(t,b){ST.goal++;refWhistle(true);if(teams[0].mode||teams[1].mode){teams[0].mode=teams[1].mode=null;wallPanOff();setTimeout(hud,50)}
+function goal(t,b){ST.goal++;if(FAN)setTimeout(()=>fanScreenTry('⚽ TOR! Die Kamera zeigt die Fans …'),2200);refWhistle(true);if(teams[0].mode||teams[1].mode){teams[0].mode=teams[1].mode=null;wallPanOff();setTimeout(hud,50)}
   const pts=b===1?2:1,T=teams[t];T.score+=pts;if(ball.kick&&ball.kick.by&&ball.kick.by.t===t)MS(ball.kick.by).g+=pts;if(GS&&ball.kick&&ball.kick.by&&ball.kick.by.me&&t===0)GS.g+=1;{const sc=ball.kick&&ball.kick.by&&ball.kick.by.t===t?ball.kick.by:null;LASTSC=sc&&sc.nm?`${sc.no} ${sc.nm}`:null;say((b===1?'goal2':'goal1')+(sc?'p':''),{a:T.name,p:sc&&sc.nm},2)}{const r=ZIEL()-T.score;if(r>0&&r<=4)setTimeout(()=>say('close',{a:T.name,n:r},1),3400)}
   const n=revive(t,true)+revive(1-t,true);chg(capOf(t),.3);
   ghlPush(t,b);banner(`TOR! +${pts}`,T.c,`${T.name}${n?` · Beide Teams wieder komplett`:''}`);
@@ -2708,7 +2874,7 @@ function envBuild(St){const id=St.id,key=envKey(St),th=envTheme(St);let hs=13;fo
   /* Menschen auf dem Vorplatz */
   if(!E.none)for(let i=0;i<90;i++)E.ppl.push({s:r(),o:-100+r()*-150,v:r()<.22?0:(r()<.5?-1:1)*(.003+r()*.007),c:i});
   /* 🍔 Essensstände mit Warteschlange (Dion 18.12.: „so dass es lebendig aussieht“) */
-  E.food=[];if(!E.none)for(let i=0;i<14;i++){if(r()<.2)continue;E.food.push({s:i/14+r()*.02,c:['#e63946','#2f6df6','#f7c815','#2fbf71','#ff7a1a','#9b5de5'][(r()*6)|0],q:1+((r()*4)|0),k:(r()*4)|0})}
+  E.food=[];if(!E.none)for(let i=0;i<14;i++){if(r()<.2)continue;E.food.push({shop:i%3===2,s:i/14+r()*.02,c:['#e63946','#2f6df6','#f7c815','#2fbf71','#ff7a1a','#9b5de5'][(r()*6)|0],q:1+((r()*4)|0),k:(r()*4)|0})}
   return E}
 function ringPos(R,s,off){/* Punkt auf Rechteck-Umfang (s 0..1), off = Abstand nach außen */const w=R[1]-R[0],h=R[3]-R[2],L=2*(w+h);let d=((s%1)+1)%1*L;
   if(d<w)return [R[0]+d,R[2]-off,0];d-=w;if(d<h)return [R[1]+off,R[2]+d,Math.PI/2];d-=h;if(d<w)return [R[1]-d,R[3]+off,Math.PI];d-=w;return [R[0]-off,R[3]-d,-Math.PI/2]}
@@ -2771,10 +2937,10 @@ function drawEnv(now,dt,cy,St,M,m,hx){if(!ENV||ENV.key!==envKey(St))ENV=envBuild
   const PB=[-300,FL+300,-262,FW+262];
   for(const f of E.food||[]){const p=ringPos(PB,f.s,190),a=p[2],tx=Math.cos(a),tz=Math.sin(a);if(!envVis(p[0],20,p[1],60))continue;
     R3.lit(M.box,m(p[0],0,p[1],56,26,28,-a),hx(cy?'#1a1f26':'#f4ead8'),cy?.1:0);R3.lit(M.box,m(p[0],26,p[1],56,4,28,-a),hx(cy?'#0d0f12':'#8a5a2a'),0);
-    for(let j=0;j<4;j++){const o=(j-1.5)*15;R3.lit(M.box,m(p[0]+tx*o,40,p[1]+tz*o,15,5,36,-a),hx(j%2?(cy?'#0d0f12':'#ffffff'):(cy?St.cy:f.c)),cy?.6:.05)}
+    for(let j=0;j<4;j++){const o=(j-1.5)*15;R3.lit(M.box,m(p[0]+tx*o,40,p[1]+tz*o,15,5,36,-a),hx(j%2?(cy?'#0d0f12':f.shop&&teams[homeT]?teams[homeT].c2||'#ffffff':'#ffffff'):(cy?St.cy:f.shop&&teams[homeT]?teams[homeT].c:f.c)),cy?.6:.05)}
     for(const o of [-24,24])R3.lit(M.cyl,m(p[0]+tx*o,0,p[1]+tz*o,2,40,2),hx('#cfcfcf'),0);
     R3.lit(M.sph,m(p[0],56+Math.sin(now*2+f.s*9)*2,p[1],9,9,9),hx(['#ffcc1f','#ff7a1a','#ff4f6d','#c98a5a'][f.k]),cy?.5:.2);
-    for(let j=0;j<f.q+Math.round((BRK||EXIT?1:REFILL)*8);j++){const qp=ringPos(PB,f.s+(j-.3)*.0035,158-j*4),bob=Math.abs(Math.sin(now*3+j+f.s*20))*1.5,kc=['#e63946','#2f6df6','#ffcc1f','#2fbf71','#ffffff'][(j+f.k)%5];
+    for(let j=0;j<f.q+Math.round((BRK||EXIT?1:REFILL)*8);j++){const qp=ringPos(PB,f.s+(j-.3)*.0035,158-j*4),bob=Math.abs(Math.sin(now*3+j+f.s*20))*1.5,kc=['#e63946','#2f6df6','#ffcc1f','#2fbf71','#ffffff'][(j+f.k)%5];if(FAN&&hyp(qp[0]-FAN.x,qp[1]-FAN.z)<40)continue;
       R3.lit(M.box,m(qp[0],bob,qp[1],7,14,7),hx(cy?'#1d2433':'#2a3346'),0);R3.lit(M.box,m(qp[0],14+bob,qp[1],9,14,9),hx(kc),cy?.4:0);R3.lit(M.sph,m(qp[0],32+bob,qp[1],5,5,5),hx(['#f1c7a5','#c68a5e','#8d5a3b','#e3b08a'][(j+f.k)%4]),0)}}
   for(const q of E.ppl){q.s+=q.v*dt*.25;const p=ringPos(PB,q.s,-q.o),bob=q.v?Math.abs(Math.sin(now*9+q.c))*2:Math.abs(Math.sin(now*2+q.c))*1.2,T=teams[q.c%3===0?1-homeT:homeT],kc=T&&T.kit?T.kit.c:'#e63946';if(!envVis(p[0],20,p[1],20))continue;
     R3.lit(M.box,m(p[0],bob,p[1],7,14,7),hx(cy?'#1d2433':'#2a3346'),0);R3.lit(M.box,m(p[0],14+bob,p[1],9,14,9),hx(kc),cy?.4:0);R3.lit(M.sph,m(p[0],32+bob,p[1],5,5,5),hx(['#f1c7a5','#c68a5e','#8d5a3b','#e3b08a'][q.c%4]),0)}
@@ -3019,6 +3185,7 @@ function camUpdate(dt){
   const two=LOCAL2(),fl=!!G.vs&&G.vs.seat===1,o=ball?(ball.owner||ball):{x:FL/2};let want=clamp(AIM?o.x+(AIM.x-o.x)*.45:o.x,0,FL);
   if(phase==='replay'&&RP){rpCam();return}
   if(phase==='tv'&&TVS){tvCam(dt);return}
+  if(FAN&&(phase==='play'||phase==='goal')){fanCamera();return}
   if(TVON()&&!LOCAL2()&&CAM()===5){tvBroadcast(dt);return}
   camX+=(want-camX)*Math.min(1,dt*2.2);camZ+=(clamp(AIM?o.y+(AIM.y-o.y)*.45:o.y??FW/2,0,FW)-camZ)*Math.min(1,dt*1.8);
   const asp=Wd/Hd;
@@ -3042,7 +3209,7 @@ function draw(dt){
   R3.flat(M.quad,m(-3000,-1,-3000,7000,1,7000),[...hx(cy?'#050607':St.o,-.08),1]);
   if(ROOMV)roomDraw(now,cy,M,m,hx);else drawEnv(now,dt||0,cy,St,M,m,hx);
   R3.tex(M.quad,m(-MG,0,-MG,FL+2*MG,1,FW+2*MG),fieldTex);
-  if(!ROOMV){if(St.sides){St.sides.forEach((v,k)=>{if(v&&TRIBS[k])R3.tex(TRIBS[k],m(0,0,0,1,St.sc||1,1),crowdTex)})}else R3.tex(trib,m(0,0,0,1,St.sc||1,1),crowdTex)}if(!ROOMV){const sd=St.sides||[1,1,1,1],pc=hx(cy?'#14171c':'#9aa1ab',-.1),Ls=ELIFT*(St.sc||1);if(sd[2])R3.lit(M.box,m(-140,0,FW/2,62,Ls,FW+140),pc,0);if(sd[3])R3.lit(M.box,m(FL+140,0,FW/2,62,Ls,FW+140),pc,0)}if(!ROOMV)fansDraw(now,cy,m);walkersDraw(now,dt||0,cy,M,m,hx);flzDraw(dt||0,now,cy,M,m,hx);refDraw(dt||0,now,cy,M,m,hx);sideDraw(now,cy,M,m,hx);
+  if(!ROOMV){if(St.sides){St.sides.forEach((v,k)=>{if(v&&TRIBS[k])R3.tex(TRIBS[k],m(0,0,0,1,St.sc||1,1),crowdTex)})}else R3.tex(trib,m(0,0,0,1,St.sc||1,1),crowdTex)}if(!ROOMV){const sd=St.sides||[1,1,1,1],pc=hx(cy?'#14171c':'#9aa1ab',-.1),Ls=ELIFT*(St.sc||1);if(sd[2])R3.lit(M.box,m(-140,0,FW/2,62,Ls,FW+140),pc,0);if(sd[3])R3.lit(M.box,m(FL+140,0,FW/2,62,Ls,FW+140),pc,0)}if(!ROOMV)fansDraw(now,cy,m);walkersDraw(now,dt||0,cy,M,m,hx);flzDraw(dt||0,now,cy,M,m,hx);fanDraw3D(now,cy,M,m,hx);refDraw(dt||0,now,cy,M,m,hx);sideDraw(now,cy,M,m,hx);
   /* Tore (Dion 20.12.: größer, realistisch, Netz, Flaggen) */
   if(!ROOMV)goalFrames(now,cy,St,M,m,hx);
   /* Wand hinter der Grundlinie (zwischen den Toren) */
@@ -3161,7 +3328,7 @@ function btns(){
   for(const e of [0,1]){const el=$('c'+e);if(!el||el.hidden)continue;const t=G.vs?MYT():e,T=teams[t];if(!T)continue;
     const own=ball&&ball.owner&&ball.owner.t===t,a=el.querySelector('.ba'),b=el.querySelector('.bb');
     const fr_=own&&FREE&&FREE.p===ball.owner,inb=own&&ball.inb,sup=own&&!inb&&ball.owner.cap&&ball.owner.ch>=1,la=fr_?'💪 Weit werfen':inb?'🤾 Einwurf':own?'🤝 Pass':T.goat?'🙋 Pass zu mir':'🔄 Wechsel',lb=fr_?'🦶 Weit schießen':inb?'⚽ Einkick':sup?'💥 Super':own&&T.mode==='def'?'🏰 Trebuche':own?(ball.hand?'🤾 Wurf':'⚽ Schuss'):'💥 Tackle';
-    if(a.textContent!==la)a.textContent=la;if(b.textContent!==lb)b.textContent=lb;
+    const FLb=FAN&&fanLabels(),la2=FLb?FLb[0]:la,lb2=FLb?FLb[1]:lb;if(a.textContent!==la2)a.textContent=la2;if(b.textContent!==lb2)b.textContent=lb2;
     b.classList.toggle('hot',own);b.classList.toggle('sup',!!sup);
   }
   for(const e of [0,1]){const el=$('c'+e);if(!el||el.hidden)continue;const t=G.vs?MYT():e,d=el.querySelector('.bd'),T=teams[t],show=!!(T&&ball&&ball.owner&&ball.owner===T.ctrl&&ball.hand&&!ball.inb&&!(FREE&&FREE.p===ball.owner));if(d.hidden===show){d.hidden=!show;el.classList.toggle('hasd',show)}}
@@ -3176,6 +3343,7 @@ function act(t,k){/* Knopf vom Bildschirm/Tastatur: online beim Gast nur senden 
   if(G.vs){if(G.vs.seat<0)return;t=MYT();if(GUEST()){if(phase==='play'){OIN[k]++;oSendIn(true)}return}}
   if(k==='d'){const T=teams[t];if(phase==='play'&&T&&T.ctrl)dribble(T.ctrl)}else press(t,k)}
 function press(t,which){
+  if(FAN){if(phase==='play'||phase==='goal')fanBtn(which);return}
   if(phase!=='play'||freeze>0)return;const T=teams[t];if(!T||!T.human)return;const p=T.ctrl;
   const I=input[t],m=hyp(I.x,I.y),dir=m>.3?{x:I.x/m,y:I.y/m}:null;
   if(p&&ball.owner===p&&FREE&&FREE.p===p){freeLong(p,which==='a'?'wurf':'schuss',dir);return}
@@ -3194,10 +3362,10 @@ function bindCtl(t){
   const el=$('c'+t),joy=el.querySelector('.joy'),knob=el.querySelector('.knob');let pid=null;
   const upd=e=>{const r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,R=r.width/2;let dx=(e.clientX-cx)/R,dy=(e.clientY-cy)/R;const m=hyp(dx,dy);if(m>1){dx/=m;dy/=m}
     const rot=getComputedStyle(el).transform!=='none';knob.style.transform=`translate(${dx*R*.55}px,${dy*R*.55}px)`;
-    const f=joyToField(t,dx,dy),ii=G.vs?MYT():t;input[ii].x=f.x;input[ii].y=f.y};
+    const f=joyToField(t,dx,dy),ii=G.vs?MYT():t;input[ii].x=f.x;input[ii].y=f.y;JOYR={x:dx,y:dy}};
   joy.addEventListener('pointerdown',e=>{e.preventDefault();pid=e.pointerId;joy.setPointerCapture(pid);joy.classList.add('on');upd(e)});
   joy.addEventListener('pointermove',e=>{if(e.pointerId===pid)upd(e)});
-  const end=e=>{if(e.pointerId!==pid)return;pid=null;joy.classList.remove('on');knob.style.transform='';const ii=G.vs?MYT():t;input[ii].x=input[ii].y=0};
+  const end=e=>{if(e.pointerId!==pid)return;pid=null;joy.classList.remove('on');knob.style.transform='';const ii=G.vs?MYT():t;input[ii].x=input[ii].y=0;JOYR={x:0,y:0}};
   joy.addEventListener('pointerup',end);joy.addEventListener('pointercancel',end);
   const bd=el.querySelector('.bd');bd.addEventListener('pointerdown',e=>{e.preventDefault();act(t,'d')});
   for(const k of ['a','b']){const b=el.querySelector('.b'+k);b.addEventListener('pointerdown',e=>{e.preventDefault();b.classList.add('dn');act(t,k)});
@@ -3294,7 +3462,7 @@ function loop(t){
   if(CHEER>0)CHEER-=dt;for(const t of [0,1])if(KCEL[t]>0)KCEL[t]-=dt;
   for(const f of fx)f.age+=dt;fx=fx.filter(f=>f.age<1.4);
   for(const b of banners)b.age+=dt;banners=banners.filter(b=>b.age<1.4);if(banners.length>1)banners=banners.slice(-1);
-  btns();kbDraw();wbDraw();hiDraw();mdDraw(dt||0);cbDraw(dt||0);adTick();draw(dt);aimDraw();commDraw(dt||0);tvDraw(dt||0);if(phase==='replay')rpLabel();
+  btns();kbDraw();wbDraw();hiDraw();mdDraw(dt||0);fanTick(dt||0);cbDraw(dt||0);adTick();draw(dt);aimDraw();commDraw(dt||0);tvDraw(dt||0);if(phase==='replay')rpLabel();
 }
 /* Ballführer-KI: Bewegung in aiTarget einhängen */
 const _aiT=aiTarget;aiTarget=function(p){if(ball&&ball.owner===p&&p._mv)return [p._mv[0],p._mv[1],1];return _aiT(p)};
@@ -3316,7 +3484,7 @@ function menu(){
   const wChips=()=>{const cur=wxSel[n0]||'zufall';return '<div class="chips wx">'+WX.map(w=>`<button class="wc${w.id===cur?' on':''}" data-w="${w.id}"><span>${w.e}</span><small>${esc(w.n)}</small></button>`).join('')+'</div>'};
   const oppCard=(o,sub)=>`<div class="opp"><span style="--tc:${uiCol(kitOf(o.T))}">${o.T.e}</span><div><b>Gegner: <i data-notr>${esc(o.T.n)}</i></b><small>${sub} · Formation ${fById(o.f).g}·${fById(o.f).p}·${fById(o.f).s}</small></div></div>`;
   let h=`<div class="ob"><div class="tt">⚽ Strikeball</div>`,go='Anpfiff! 📣';
-  if(!two){h+=`<div class="modes">${[['liga','📊 Liga'],['cup',catOf(myTeam(0))==='nat'?'🌍 WM':'🏆 Pokal'],['friendly','🤝 Testspiel'],['goat','🐐 Weg zum GOAT'],['kingk','👑 King-Karriere']].map(([k,t])=>`<button class="md${k===mode?' on':''}" data-m="${k}">${t}</button>`).join('')}</div>`;
+  if(!two){h+=`<div class="modes">${[['liga','📊 Liga'],['cup',catOf(myTeam(0))==='nat'?'🌍 WM':'🏆 Pokal'],['friendly','🤝 Testspiel'],['fan','🎟️ Zuschauer'],['goat','🐐 Weg zum GOAT'],['kingk','👑 King-Karriere']].map(([k,t])=>`<button class="md${k===mode?' on':''}" data-m="${k}">${t}</button>`).join('')}</div>`;
     if(mode==='kingk'){const K=kCur();h+=K?kHubHtml(K):kCreateHtml();go=K?(SUBV()?'⚽ Zum Spiel':`Anpfiff! 👑 📣`):'👑 King werden!'}
     else if(mode==='goat'){const C=goatCur();h+=C?goatHubSafe(C):goatCreateHtml();go=GNEW&&GNEW.edit?'✅ Speichern':C?(C.trn?'🏋️ Erst trainieren':`Anpfiff! ${C.natGame?'🌍 Länderspiel':'⚽'} 📣`):'🐐 Karriere starten!'}
     else if(mode==='liga'){const s=getSeason(n0);
@@ -3327,11 +3495,11 @@ function menu(){
       if(!c){h+=`<div class="info"><b>${nm}</b> · 8 Teams${isSiege(myTeam(0))?(myTeam(0).lg.startsWith('br')?' – die Besten aus allen Brawl Leagues Europas':' – die Besten aus allen Siege Leagues Europas'):''}, K.-o.: Viertelfinale, Halbfinale, Finale. Wer verliert, fliegt raus!</div>`;go='Turnier starten! 🏆'}
       else if(c.out||c.won){h+=`<div class="info"><b>${cupName(c)}</b> · ${c.won?'🏆 Du hast gewonnen!':`Sieger: ${tById(c.alive[0]).e} ${esc(tById(c.alive[0]).n)}`}</div>${cupHtml(c)}`;go='Neues Turnier! 🏆'}
       else{const o=curOpp();h+=`<div class="info"><b>${cupName(c)}</b> · ${RND_N[c.r]}</div>${cupHtml(c)}${oppCard(o,RND_N[c.r])}`;go=`Anpfiff! ${RND_N[c.r]} 📣`}}
-    else{const o=curOpp(),cat=catOf(o.T),L=cat==='nat'?NATS:CLUBS;h+=`<div class="lbl">Gegner</div><div class="chips teams opps">`+TEAMS.filter(T=>T.id!==myTeam(0).id&&(catOf(T)==='nat'||landOf(T)===landOf(myTeam(0)))).map(T=>`<button class="tc${T.id===o.T.id?' on':''}" data-o="${T.id}" style="--tc:${uiCol(kitOf(T))}"><span>${T.e}</span><small data-notr>${esc(T.n)}</small></button>`).join('')+'</div>'}
+    else{const o=curOpp(),cat=catOf(o.T),L=cat==='nat'?NATS:CLUBS;if(mode==='fan'){const R=fanRec(),nr=Object.keys(R.rates).length;h+=`<div class="info">🎟️ <b>Zuschauer</b> · Du sitzt auf der Tribüne und schaust zu. 🕹️ Laufen, 👆 Wischen = umschauen, 🍔 Essen am Stand (hinter der Tribüne), ✍️ Autogramme vorne an der Absperrung, 🏃 Flitzen, 👋 neue Freunde, 🛍️ Merch im Fan-Shop, ⭐ Stadion bewerten …<br><small>✍️ ${R.autos.length} Autogramme · 🏃 ${R.flitz||0}× geflitzt${R.best?` (Rekord ${R.best} s)`:''} · 🍔 ${R.food||0}× gegessen · 📺 ${R.screen||0}× auf dem Bildschirm · 🤝 ${(R.friends||[]).length} Freunde · 🛍️ ${R.merch.length} Fan-Sachen · ⭐ ${nr} Stadien bewertet · 💶 ${R.coins} € (ausgegeben: ${R.spent||0} €)</small>${achHtml()}</div>`;go='Ab ins Stadion! 🎟️'}h+=`<div class="lbl">${mode==='fan'?'🚌 Gast-Team':'Gegner'}</div><div class="chips teams opps">`+TEAMS.filter(T=>T.id!==myTeam(0).id&&(catOf(T)==='nat'||landOf(T)===landOf(myTeam(0)))).map(T=>`<button class="tc${T.id===o.T.id?' on':''}" data-o="${T.id}" style="--tc:${uiCol(kitOf(T))}"><span>${T.e}</span><small data-notr>${esc(T.n)}</small></button>`).join('')+'</div>'}
     if(MAILV!=null&&(mode==='kingk'&&kCur()||mode==='goat'&&goatCur())){}
     else if(KVIEW&&mode==='kingk'&&kCur())h+=`<div class="lbl">Formation <small>(Guards · Protectors · Striker)</small></div>${fChips(0)}`;
     else if(mode==='kingk'&&kCur())h+=`<div class="lbl">Formation <small>(Guards · Protectors · Striker)</small></div>${fChips(0)}<div class="lbl">👑 Taktik</div><div class="chips tacs">${TACS.map(([v,e,n])=>`<button class="fc${v===(+(tacSel[n0]??0))?' on':''}" data-mtac="${v}"><b>${e} ${n}</b></button>`).join('')}</div>`;
-    else if(mode!=='goat'&&mode!=='kingk')h+=`<div class="lbl">Dein Team</div>${tChips(0)}<div class="lbl">Formation <small>(Guards · Protectors · Striker)</small></div>${fChips(0)}<div class="lbl">👑 Taktik <small>(du bist der King von ${esc(myTeam(0).n)})</small></div><div class="chips tacs">${TACS.map(([v,e,n])=>`<button class="fc${v===(+(tacSel[n0]??0))?' on':''}" data-mtac="${v}"><b>${e} ${n}</b></button>`).join('')}</div>`;}
+    else if(mode!=='goat'&&mode!=='kingk')h+=`<div class="lbl">${mode==='fan'?'🏠 Heim-Team':'Dein Team'}</div>${tChips(0)}<div class="lbl">Formation <small>(Guards · Protectors · Striker)</small></div>${fChips(0)}<div class="lbl">👑 Taktik <small>(du bist der King von ${esc(myTeam(0).n)})</small></div><div class="chips tacs">${TACS.map(([v,e,n])=>`<button class="fc${v===(+(tacSel[n0]??0))?' on':''}" data-mtac="${v}"><b>${e} ${n}</b></button>`).join('')}</div>`;}
   else{h+=`<div class="lbl">${esc(G.name(0))}: Team</div>${tChips(0)}${fChips(0)}<div class="lbl">${esc(G.name(1))}: Team</div>${tChips(1)}${fChips(1)}`}
   if(!(SUBV()&&!two&&(mode==='kingk'&&kCur()||mode==='goat'&&goatCur())))h+=`<div class="lbl">Wetter</div>${wChips()}<div class="lbl">Stadion</div>${sChips()}${stadPick()==='heim'||stadPick()==='gast'?`<small class="rule">${myStad().home.id!==myTeam(0).id?'🚌':'🏠'} ${esc(myStad().hn)}${myStad().home.id!==myTeam(0).id?' (Auswärtsspiel)':''}</small>`:''}<div class="lbl">Ball</div>${bChips()}`;
   h+=`<small class="rule">Zuerst ${ZIEL()} Punkte gewinnt${QUART()?` · ${QN()} ${QN()===2?'Hälften':QW()} (alle 5 Punkte)`:''} · Main Gate 2, Gates 1 · Abwerfen wie Völkerball</small><button class="go" id="goBtn">${go}</button>${!two&&mode!=='goat'&&!(mode==='kingk'&&!kCur())?`<div class="gobar"><button class="go2" data-stm="watch">👀 Zuschauen</button><button class="go2" data-stm="sim">⏩ Simulieren</button></div>`:''}</div>`;
@@ -3444,7 +3612,7 @@ function slip(p,full){const own=ball.owner===p;p.slip=full?.95:.45;if(full){p.st
 function start(){MAILV=null;KVIEW=null;const stm=STM;STM=null;sqReset();if((stadSel[G.name(0)]||'heim')==='zufall'&&!G.vs&&!KCON())stadRoll();
   if(!G.vs)W=rollWx(wxSel[G.name(0)]);
   $('ov').classList.remove('show');mkTeams();if(!G.vs&&(myStad().indoor||myStad().dome))W={id:'sonne',wx:0,wy:0,str:0};/* drinnen: kein Wetter */kickoff(0);clock=0;kingInit();phase='play';G.play(true);hud();texDirty=true;
-  if(stm==='sim'){simBegin()}else{if(stm==='watch')watchSet(true);if(!lineupShow())tvIntro()}
+  if(stm==='sim'){simBegin()}else{if(stm==='watch')watchSet(true);if(FANMODE()){watchSet(true);fanStart()}else{fanStop();if(!lineupShow())tvIntro()}}
   const wx=WX.find(x=>x.id===W.id);
   G.status(`${wx.e} ${wx.n}${W.str>=30?(W.id==='wind'?` ${Math.round(W.str/10)}`:` · 💨 Wind ${Math.round(W.str/10)}`):''} · `+(G.players===2?`${G.name(0)} gegen ${G.name(1)} – los!`:`Gegen ${teams[1].name} – los!`));
   [523,523,784].forEach((f,i)=>setTimeout(()=>G.beep(f,.12,'square',.06),i*160));
@@ -3461,12 +3629,12 @@ function endGame(){
   const lv1=lvOf(wn);if(lv1>lv0){const nf=FORMS.filter(f=>f.lv===lv1),ns=STADS.filter(f=>f.lv===lv1);if(nf.length)msg+=` · 🔓 Formation: ${nf.map(f=>f.n).join(', ')}`;if(ns.length)msg+=` · 🔓 Stadion: ${ns.map(f=>f.e+' '+f.n).join(', ')}`}
   if(!two&&GOATON()){msg+=' · '+goatAfter(s0,s1)}
   else if(!two&&KCON()){const hm=homeT===0;msg+=seasonPlayed(KN(),s0,s1)+kAfter(s0,s1,hm);sqAfter(kCur());kSave()}
-  else if(!two){const m=myMode();if(m==='liga')msg+=seasonPlayed(n,s0,s1);else if(m==='cup'){msg+=cupPlayed(n,s0,s1);const c=getCup(n);if(c&&c.out){cupFinish(c);save('cup',cups)}}}
+  else if(!two){const m=myMode();if(m==='fan')msg+=fanEnd();else if(m==='liga')msg+=seasonPlayed(n,s0,s1);else if(m==='cup'){msg+=cupPlayed(n,s0,s1);const c=getCup(n);if(c&&c.out){cupFinish(c);save('cup',cups)}}}
   if(newB.length)msg+=` · 🔓 Neuer Ball: ${newB.map(b=>b.e+' '+b.n).join(', ')}`;
   {const mo=motmSave();if(mo)msg+=` · ⭐ Man of the Match: ${mo.no} ${mo.nm} (${msTxt(mo)})`}
   G.finish(two?w:(w===0?0:1),score,msg);
 }
-if(location.hash==='#simtest')window.__SK={st:()=>myStad(),hshot:(x,y)=>{const T=teams[0];const p=active(0).find(q=>q.role==='s');p.x=x;p.y=y;ball.owner=p;ball.hand=false;ball.x=x;ball.y=y;T.ctrl=p;AIMHI=true;doShoot(p);return T.human},lob:(t,x,y,tx,ty)=>{const p=active(t).find(q=>q.role==='s')||active(t)[0];p.x=x;p.y=y;ball.owner=p;ball.hand=true;ball.x=x;ball.y=y;AIMHI=true;AIM={p,t:p.t,x:tx,y:ty};aimFire();return [p.t,p.role]},bx:()=>[ball.x,ball.y,lobHt(),!!WALLP,teams.map(T=>T.mode||'')],wall:(side,h)=>{ball.owner=null;ball.last=1-side;ball.x=side?FL+5:-5;ball.y=300;ball.vx=side?300:-300;ball.vy=0;overWall(side)},mode:t=>teams[t].mode,fan:(e,i)=>{const L=FANPOS.filter(f=>Math.abs(f.nz)>.5&&f.y>45);tvRun([fanShot(L[i||7],e,8)],()=>{phase='play'})},shot:(e,t,f)=>tvRun([{d:999,cam:()=>R3.camera(e,t,(f||46)*Math.PI/180)}],()=>{}),crb:()=>CRB,crowdBall,fr:v=>{if(v!==undefined)FREE=v;return FREE},tackle,outBall,give,ST,clock:()=>clock,teams:()=>teams,P:()=>P,ball:()=>ball,step,pickChasers,ownerMove,phase:()=>phase,setPhase:v=>phase=v,freeze:()=>freeze,start,project,aim:()=>AIM,goal,winSeq,tvCut,rs:()=>{tvCutT=-99}};
+if(location.hash==='#simtest')window.__SK={st:()=>myStad(),stalls:()=>(ENV&&ENV.food||[]).map(f=>{const p=ringPos([-300,FL+300,-262,FW+262],f.s,190);return [p[0],p[1],f.shop]}),fanS:()=>FAN&&{x:FAN.x,z:FAN.z,y:FAN.y,seat:FAN.seat,near:FAN.near,food:FAN.food,zone:FAN.zone,streak:!!FAN.streak,star:!!fanStar()},joy:(x,y)=>{JOYR={x,y}},fanTo:(x,z,yaw)=>{FAN.x=x;FAN.z=z;FAN.y=fanH(x,z);if(yaw!=null)FAN.yaw=yaw},fanBtn:k=>fanBtn(k),fanStreak:()=>fanStreak(),fanRec:()=>fanRec(),hshot:(x,y)=>{const T=teams[0];const p=active(0).find(q=>q.role==='s');p.x=x;p.y=y;ball.owner=p;ball.hand=false;ball.x=x;ball.y=y;T.ctrl=p;AIMHI=true;doShoot(p);return T.human},lob:(t,x,y,tx,ty)=>{const p=active(t).find(q=>q.role==='s')||active(t)[0];p.x=x;p.y=y;ball.owner=p;ball.hand=true;ball.x=x;ball.y=y;AIMHI=true;AIM={p,t:p.t,x:tx,y:ty};aimFire();return [p.t,p.role]},bx:()=>[ball.x,ball.y,lobHt(),!!WALLP,teams.map(T=>T.mode||'')],wall:(side,h)=>{ball.owner=null;ball.last=1-side;ball.x=side?FL+5:-5;ball.y=300;ball.vx=side?300:-300;ball.vy=0;overWall(side)},mode:t=>teams[t].mode,fan:(e,i)=>{const L=FANPOS.filter(f=>Math.abs(f.nz)>.5&&f.y>45);tvRun([fanShot(L[i||7],e,8)],()=>{phase='play'})},shot:(e,t,f)=>tvRun([{d:999,cam:()=>R3.camera(e,t,(f||46)*Math.PI/180)}],()=>{}),crb:()=>CRB,crowdBall,fr:v=>{if(v!==undefined)FREE=v;return FREE},tackle,outBall,give,ST,clock:()=>clock,teams:()=>teams,P:()=>P,ball:()=>ball,step,pickChasers,ownerMove,phase:()=>phase,setPhase:v=>phase=v,freeze:()=>freeze,start,project,aim:()=>AIM,goal,winSeq,tvCut,rs:()=>{tvCutT=-99}};
 const GAME={start(){cancelAnimationFrame(raf);wallPanOff();TRSTAD=null;document.body.classList.remove('trview');QTR=0;QHOLD=0;IVN=0;BRK=false;REFILL=0;CRB=null;texDirty=true;GHL=[];ENDQ=null;EXIT=false;roomOff();FCH=[];PZ=null;if($('pzov'))$('pzov').hidden=true;WALK=null;if($('adov'))$('adov').hidden=true;commStop();sqReset();KVIEW=null;KP=false;$('kpan').hidden=true;RP=null;RB=[];TVS=null;AIM=null;SPR=[];CHEER=0;KCEL=[0,0];tvCutT=-99;lastT=0;banners=[];fx=[];mkTeams();kickoff(0);phase='menu';hud();
   $('c1').hidden=!LOCAL2();wr.classList.toggle('two',LOCAL2());OGO=null;oFin=false;OM={};oLastN=-1;oEvSeen=0;oEvs=[];requestAnimationFrame(()=>{layout();menu();raf=requestAnimationFrame(loop)})}};
 CFG.onClose=()=>{GAME.start()};
@@ -3624,7 +3792,7 @@ function rpLabel(){const cy=G.look()==='cyber',fs=13;ctx.save();ctx.textAlign='l
 fld.addEventListener('pointerdown',()=>{if(phase==='replay'&&RP){RP.t=1e9}if(phase==='tv'&&TVS){TVS.skip=true}},true);
 
 /* ---------- 📺 Strikeball TV (Dion 17.12.): Sender-Einblendung, Intro, Nahaufnahmen in Pausen ---------- */
-const TVON=()=>!SIM&&+(G.opt('tv')??1)===1;
+const TVON=()=>!SIM&&!FAN&&+(G.opt('tv')??1)===1;
 const tvCode=T=>{if(!T)return '';if(NATS.some(x=>x.id===T.id&&!x.my))return T.id.toUpperCase();const w=T.name.split(' ');return (w.length>1?w[0][0]+w[1].slice(0,2):w[0].slice(0,3)).toUpperCase()};
 /* 👑 Kings (Manager) am Spielfeldrand + jubelnde Fans (Dion 17.12.) */
 let CHEER=0,KCEL=[0,0],tvCutT=-99;
@@ -3664,7 +3832,7 @@ function fanShot(F,e,d){const ft=F.away?1-homeT:homeT,FT=teams[ft]||teams[0],em=
   let B=null,cx=F.x,cz=F.z,D1=60;if(FANPAIR[e]){const lx=-F.nz,lz=F.nx,sd=F.x>FL/2?-1:1,cs=['#e63946','#2f6df6','#ffcc1f','#2fbf71','#ffffff','#ff7a1a'];B={x:F.x+F.nx*1.2+lx*12*sd,y:F.y,z:F.z+F.nz*1.2+lz*12*sd,sk:['#f1c7a5','#c68a5e','#8d5a3b','#e3b08a'][Math.abs(Math.round(F.x))%4],c:Math.random()<.6?F.c:cs[(Math.random()*6)|0]};cx=(F.x+B.x)/2;cz=(F.z+B.z)/2;D1=82}
   return {d:d||(FANPAIR[e]?3.4:2.6),fan:{e,P:F,B},lt:['📹 Fan-Cam · '+FT.name,em[1]],cam:k=>{const q=1-Math.pow(1-Math.min(1,k*1.6),3),D=230-q*(230-D1);R3.camera([cx+F.nx*D+8,F.y+18+D*.12,cz+F.nz*D],[cx,F.y+15,cz],(34-q*4)*Math.PI/180)}}}
 let FCH=[];
-function fanCam(goodT,force){if(WALLP||G.vs||SIM||phase!=='play'||!FANPOS.length||(BRK||clock-fanT<16)&&!force||KP)return false;
+function fanCam(goodT,force){if(FAN||WALLP||G.vs||SIM||phase!=='play'||!FANPOS.length||(BRK||clock-fanT<16)&&!force||KP)return false;
   /* Dion: Heim- und Gäste-Fans, manchmal mehrere hintereinander */const n=Math.random()<.5?2:1,a0=Math.random()<.5,sh=[];
   for(let i=0;i<n;i++){const F=fanPick(i?!a0:a0);if(!F)continue;const ft=F.away?1-homeT:homeT,happy=goodT==null?Math.random()<.5:goodT===ft,pool=happy?['jubel','jubel','schreck','fluester','tv','winken']:['wut','weint','traurig','genervt','schreck','diskut','meckern','diskut'],e=pool[(Math.random()*pool.length)|0];
     FCH.push({F,e});if(FCH.length>20)FCH.shift();sh.push(fanShot(F,e,FANPAIR[e]?3.4:n>1?2.2:2.8))}
