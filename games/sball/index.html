@@ -1311,7 +1311,7 @@ function fanStreakTick(dt){const F=FAN,S=F&&F.streak;if(!S)return;S.t+=dt;freeze
   F.y+=(0-F.y)*Math.min(1,dt*8);fanSteal();if(S.ball){ball.x=F.x+Math.cos(F.yaw)*14;ball.y=F.z+Math.sin(F.yaw)*14;ball.vx=ball.vy=0}let caught=false;for(const g of S.g){const v=135+S.t*9,dx=F.x-g.x,dz=F.z-g.z,d=hyp(dx,dz)||1;g.x+=dx/d*Math.min(d,v*dt);g.z+=dz/d*Math.min(d,v*dt);if(d<20)caught=true}
   if(caught){if(S.ball){const bx=clamp(ball.x,30,FL-30),by=ball.y<FW/2?-5:FW+5;ball.x=bx;ball.y=by;try{outBall(bx,by)}catch(e){}}const sec=Math.round(S.t),R=fanRec();R.flitz=(R.flitz||0)+1;R.best=Math.max(R.best||0,sec);fanSv();F.streak=null;F.x=clamp(F.x,40,FL-40);F.z=F.z<FW/2?-150:FW+150;F.y=fanH(F.x,F.z);F.seat=true;F.yaw=F.z<0?Math.PI/2:-Math.PI/2;
     banner('👮 ERWISCHT!','#2fd6a3',`Du bist ${sec} Sekunden geflitzt${R.best===sec&&R.flitz>1?' – neuer Rekord!':''} 😂 Die Ordner bringen dich zurück auf deinen Platz.`);G.beep(330,.2,'sawtooth',.05);freeze=1}}
-function fanDraw3D(now,cy,M,m,hx){if(!FAN)return;fanStairs(cy,M,m,hx);stDraw(cy,M,m,hx);katDraw(now,cy,M,m,hx);fanBldDraw(cy,M,m,hx);fanMe(now,cy,M,m,hx);const S=FAN.streak;if(!S)return;for(const g of S.g){const b=Math.abs(Math.sin(now*14+g.x))*3;R3.lit(M.box,m(g.x,b,g.z,10,16,8),hx('#2a2a3a'),0);R3.lit(M.box,m(g.x,16+b,g.z,13,18,9),hx('#ffb000'),cy?.3:0);R3.lit(M.sph,m(g.x,40+b,g.z,7,7,7),hx('#e3b08a'),0)}}
+function fanDraw3D(now,cy,M,m,hx){if(!FAN){/* Dion 20.12.: Treppen + Häuser auch in normalen Spielen */if(!ROOMV&&!TRSTAD&&!myStad().train){fanStairs(cy,M,m,hx);stDraw(cy,M,m,hx);fanBldDraw(cy,M,m,hx);katDraw(now,cy,M,m,hx)}return}fanStairs(cy,M,m,hx);stDraw(cy,M,m,hx);katDraw(now,cy,M,m,hx);fanBldDraw(cy,M,m,hx);fanMe(now,cy,M,m,hx);const S=FAN.streak;if(!S)return;for(const g of S.g){const b=Math.abs(Math.sin(now*14+g.x))*3;R3.lit(M.box,m(g.x,b,g.z,10,16,8),hx('#2a2a3a'),0);R3.lit(M.box,m(g.x,16+b,g.z,13,18,9),hx('#ffb000'),cy?.3:0);R3.lit(M.sph,m(g.x,40+b,g.z,7,7,7),hx('#e3b08a'),0)}}
 function flzBtnDraw(){let b=$('flzbtn');if(!b){const k=$('kbtn');if(!k)return;b=document.createElement('button');b.id='flzbtn';b.type='button';b.className='kbtn flzbtn';k.insertAdjacentElement('afterend',b);b.textContent='🏃 Flitzen!';
     b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();fanStreak()})}
   const show=!!FAN&&phase==='play'&&fanFront();if(b.hidden===show)b.hidden=!show}
@@ -1743,7 +1743,7 @@ const UY=-66;
 const kR=(u1,w1,u2,w2)=>[FL/2+u1,FW+w1,FL/2+u2,FW+w2];
 const inR=(r,x,z,p)=>x>=r[0]-(p||0)&&x<=r[2]+(p||0)&&z>=r[1]-(p||0)&&z<=r[3]+(p||0);
 let KAT=null;
-function katOn(){return typeof tunOn==='function'&&tunOn()&&!!FAN}
+function katOn(){return typeof tunOn==='function'&&tunOn()}
 function katB(){const k=(myStad().sid||myStad().id);if(KAT&&KAT.k===k)return KAT;
   const lerpF=(w,a,b,ya,yb)=>w<=a?ya:w>=b?yb:ya+(yb-ya)*(w-a)/(b-a);
   const walk=[{n:'strip',r:kR(-80,8,80,64),f:()=>0},{n:'tun',r:kR(-18,8,18,100),f:(x,z)=>lerpF(z-FW,50,92,0,UY)},
