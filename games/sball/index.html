@@ -1929,7 +1929,7 @@ function overWall(side){ST.wall=(ST.wall||0)+1;const x=side?FL-30:30,y=clamp(bal
   const T=teams[t],humanKing=T.human&&!G.vs&&!SIM&&!WATCH&&!(G.players===1&&myMode()==='goat');if(!humanKing){wallPick(t,wallAI(t));return}
   wallPanOn(t)}
 function wallAI(t){const d=teams[t].score-teams[1-t].score;return d<0?(d<=-2||rnd()<.7?'brawl':'def'):d>0?(rnd()<.75?'def':'brawl'):(rnd()<.5?'brawl':'def')}
-function wallPick(t,md){wallPanOff();const T=teams[t];T.mode=md;freeze=Math.max(freeze,.5);hud();
+function wallPick(t,md){wallPanOff();const T=teams[t];T.mode=md;if(md==='def'){/* Dion: 2–4 Striker bleiben in der Protector-Zone, die anderen gehen in die Guard Boxen */const S=active(t).filter(p=>p.role==='s').sort(()=>rnd()-.5),k=Math.min(2+Math.floor(rnd()*3),Math.max(1,S.length-1));S.forEach((p,i)=>{p.dm=i<k?'p':'g';if(p.dm==='g')p.box=i%3})}freeze=Math.max(freeze,.5);hud();
   banner(md==='brawl'?'⚔️ BRAWL!':'🛡️ DEFEND!',T.c,md==='brawl'?`${T.name}: alle Spieler dürfen nach vorne – bis zum nächsten Tor!`:`${T.name}: alle dürfen hinten verteidigen – bis zum nächsten Tor!`);
   if(typeof kPos==='function')KCEL[t]=Math.max(KCEL[t],2);G.beep(md==='brawl'?300:660,.2,md==='brawl'?'sawtooth':'triangle',.06);G.vibe(40);CHEER=Math.max(CHEER,2.5)}
 function wallPanOn(t){wallPanOff();const T=teams[t],d=document.createElement('div');d.className='kpan wallpan';d.id='wallpan';
@@ -2131,10 +2131,10 @@ const GBAR=54,WALLH=40,ELIFT=34;/* Tribünen hinter den Toren höher (Dion: sons
 /* Dion: sind alle Striker raus, dürfen die Protectors überall hin; sind auch alle Protectors raus, die Guards */
 let alive=[{s:1,p:1},{s:1,p:1}];
 function updAlive(){for(const t of [0,1]){const a={s:0,p:0};for(const p of P)if(p.t===t&&!p.out)a[p.role]=1;alive[t]=a}}
-const eff=p=>{const md=teams[p.t]&&teams[p.t].mode;if(md==='brawl')return 's';if(md==='def')return p.role==='g'?'g':'p';return eff0(p)};
+const eff=p=>{const md=teams[p.t]&&teams[p.t].mode;if(md==='brawl')return 's';if(md==='def')return p.role==='g'||(p.role==='s'&&p.dm==='g')?'g':'p';/* Dion: 2–4 Striker in der Protector-Zone, die anderen in den Guard Boxen */return eff0(p)};
 const eff0=p=>p.role==='s'||(p.role==='p'&&!alive[p.t].s)||(p.role==='g'&&!alive[p.t].s&&!alive[p.t].p)?'s':p.role;
 function zone(p){
-  if(teams[p.t]&&teams[p.t].mode==='def')return [8,PL,8,FW-8];/* 🛡️ Alle zurück: jeder darf in die eigene Protector-Zone und zu den Toren */
+  if(teams[p.t]&&teams[p.t].mode==='def'){if(eff(p)==='g'){const c=GY[p.box??1];return [8,BOXU,c-BOXV,c+BOXV]}return [8,PL,8,FW-8]}/* 🛡️ Alle zurück: jeder darf in die eigene Protector-Zone und zu den Toren */
   if(eff(p)==='s')return [8,FL-8,8,FW-8];
   if(p.role==='g'){const c=GY[p.box];return [8,BOXU,c-BOXV,c+BOXV]}
   if(p.role==='p')return [8,PL,8,FW-8];
@@ -2279,6 +2279,7 @@ function shotTarget(p,dir){
 function doShoot(p,dir,acc){
   const tg=shotTarget(p,dir);let tx=tg.x,ty=tg.y;if(acc){const a=(rnd()-.5)*acc,dx=tx-p.x,dy=ty-p.y;tx=p.x+dx*Math.cos(a)-dy*Math.sin(a);ty=p.y+dx*Math.sin(a)+dy*Math.cos(a)}
   const hand=ball.hand,sup=p.cap&&p.ch>=1;
+  if(teams[p.t].mode==='def'&&!sup&&!ball.inb){/* Dion 20.12.: in Defend feuert der Schuss-Knopf eine Trebuche */freeLong(p,hand?'wurf':'schuss',null);pop(p.x,p.y-20,'🏰 Trebuche!','#ffd23f');return}
   /* Dion 20.12.: ⬆️ Hoch an + Schuss-Knopf = Bogenball über die Wand (Ziel hinter der Grundlinie) */
   if(AIMHI&&!sup&&teams[p.t].human&&teams[p.t].ctrl===p&&!G.vs){const ex=p.t?-240:FL+240,k=(ex-p.x)/((tx-p.x)||1e-6);tx=ex;ty=clamp(p.y+(ty-p.y)*k,40,FW-40);const d=hyp(tx-p.x,ty-p.y);release(p,tx,ty,clamp(d*.75+280,420,1000),false,hand?'throw':'shot');setLob(d);pop(p.x,p.y,'⬆️ Hoch!','#9fe0ff');G.noise(.08,.25);G.beep(300,.08,'square',.06);return}
   release(p,tx,ty,sup?1180:hand?760:840,true,hand?'throw':'shot');
@@ -2583,6 +2584,7 @@ function aiOwner(o,dt){
   if(ball.hold<react)return;
   if(FREE&&FREE.p===o){/* Trebuche Strike: Computer wirft weit oder schießt weit aufs Tor */if(ball.hold<.9)return;freeLong(o,rnd()<.5?'wurf':'schuss',null);return}
   if(o.aiT==null||o.aiT<0){o.aiT=.18+rnd()*.15}else{o.aiT-=dt;if(!(ball.hand&&ball.steps>=60))return}
+  if(T.mode==='def'&&ball.hold>.7&&!ball.inb&&rnd()<.4){/* 🛡️ Defend: Trebuche aus der Abwehr */freeLong(o,ball.hand?'wurf':'schuss',null);pop(o.x,o.y-20,'🏰 Trebuche!','#ffd23f');return}
   const opp=active(1-o.t),u=o.t?FL-o.x:o.x;
   if(ball.inBox){const bx=boxAt(1-o.t,o.x,o.y);if(bx>=0){const dir={x:X(1-o.t,0)-o.x,y:GY[bx]+(rnd()-.5)*GM-o.y},l=hyp(dir.x,dir.y);dir.x/=l;dir.y/=l;doShoot(o,dir,(1-d)*.2);return}}
   const press=opp.some(q=>hyp(q.x-o.x,q.y-o.y)<48);
@@ -3120,7 +3122,7 @@ function hud(){
 function btns(){
   for(const e of [0,1]){const el=$('c'+e);if(!el||el.hidden)continue;const t=G.vs?MYT():e,T=teams[t];if(!T)continue;
     const own=ball&&ball.owner&&ball.owner.t===t,a=el.querySelector('.ba'),b=el.querySelector('.bb');
-    const fr_=own&&FREE&&FREE.p===ball.owner,inb=own&&ball.inb,sup=own&&!inb&&ball.owner.cap&&ball.owner.ch>=1,la=fr_?'💪 Weit werfen':inb?'🤾 Einwurf':own?'🤝 Pass':T.goat?'🙋 Pass zu mir':'🔄 Wechsel',lb=fr_?'🦶 Weit schießen':inb?'⚽ Einkick':sup?'💥 Super':own?(ball.hand?'🤾 Wurf':'⚽ Schuss'):'💥 Tackle';
+    const fr_=own&&FREE&&FREE.p===ball.owner,inb=own&&ball.inb,sup=own&&!inb&&ball.owner.cap&&ball.owner.ch>=1,la=fr_?'💪 Weit werfen':inb?'🤾 Einwurf':own?'🤝 Pass':T.goat?'🙋 Pass zu mir':'🔄 Wechsel',lb=fr_?'🦶 Weit schießen':inb?'⚽ Einkick':sup?'💥 Super':own&&T.mode==='def'?'🏰 Trebuche':own?(ball.hand?'🤾 Wurf':'⚽ Schuss'):'💥 Tackle';
     if(a.textContent!==la)a.textContent=la;if(b.textContent!==lb)b.textContent=lb;
     b.classList.toggle('hot',own);b.classList.toggle('sup',!!sup);
   }
@@ -3200,7 +3202,7 @@ function aimFire(){const A=AIM;AIM=null;if(!A)return;const p=A.p;if(phase!=='pla
   let tx=A.x,ty=A.y;const dx=tx-p.x,dy=ty-p.y,d=hyp(dx,dy);if(d<30)return;
   /* kleine Streuung: je weiter, desto ungenauer (gauß) */
   const g=(rnd()+rnd()+rnd()-1.5)*.7,a=g*(.012+d/26000)/(myBall().ctl||1);tx=p.x+dx*Math.cos(a)-dy*Math.sin(a);ty=p.y+dx*Math.sin(a)+dy*Math.cos(a);
-  const hand=ball.hand,sup=p.cap&&p.ch>=1;if(AIMHI&&!sup){const sp=clamp(d*.75+280,420,1000);release(p,tx,ty,sp,false,hand?'throw':'shot');setLob(hyp(tx-p.x,ty-p.y));pop(p.x,p.y,'⬆️ Hoch!','#9fe0ff');ST.aim=(ST.aim||0)+1;G.noise(.08,.25);G.beep(300,.08,'square',.06);return}
+  const hand=ball.hand,sup=p.cap&&p.ch>=1;if((AIMHI||teams[p.t].mode==='def')&&!sup){const sp=clamp(d*.75+280,420,1000);release(p,tx,ty,sp,false,hand?'throw':'shot');setLob(hyp(tx-p.x,ty-p.y));pop(p.x,p.y,'⬆️ Hoch!','#9fe0ff');ST.aim=(ST.aim||0)+1;G.noise(.08,.25);G.beep(300,.08,'square',.06);return}
   release(p,tx,ty,sup?1180:hand?760:840,true,hand?'throw':'shot');ST.aim=(ST.aim||0)+1;
   if(sup){say('sup',{},1);ST.sup=(ST.sup||0)+1;p.ch=0;ball.kick.sup=true;ball.sup=true;pop(p.x,p.y,'💥 SUPER-SCHUSS!','#ffcc1f');G.noise(.25,.4);G.vibe([30,20,60])}
   G.noise(.08,.25);G.beep(hand?330:220,.08,'square',.06);
