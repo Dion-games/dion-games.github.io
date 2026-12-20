@@ -1417,7 +1417,7 @@ function fanBlds(){const k=myStad().sid||myStad().id;if(FBLD&&FBLD.k===k)return 
   if(sd[2]){const A=stAis('W');add('W',(A[0]+A[1])/2,'wc');add('W',(A[1]+A[2])/2,'kabine')}else if(sd[1]){const A=stAis('S');L.pop();add('S',(A[4]+A[5])/2,'kabine')}
   if(sd[3]){const A=stAis('E');add('E',(A[1]+A[2])/2,'wc');if((myStad().cap||0)>=30000)add('E',(A[0]+A[1])/2,'vip')}
   FBLD={k,L};return L}
-function fanBlock(x,z){for(const b of fanBlds())if(Math.abs(x-b.x)<b.w/2+8&&Math.abs(z-b.z)<b.d/2+8)return b;
+function fanBlock(x,z){if(tunOn()&&Math.abs(x-FL/2)<40&&z>FW+8&&z<FW+80)return {t:"tun"};for(const b of fanBlds())if(Math.abs(x-b.x)<b.w/2+8&&Math.abs(z-b.z)<b.d/2+8)return b;
   const PB=[-300,FL+300,-262,FW+262];for(const f of (ENV&&ENV.food||[])){const p=ringPos(PB,f.s,190);if(hyp(x-p[0],z-p[1])<30)return f}return null}
 function fanRoom(){for(const b of fanBlds())if(hyp(FAN.x-b.door[0],FAN.z-b.door[1])<34)return b;return null}
 const ROOMN={wc:['🚻','Toilette'],lounge:['🛋️','Fan-Lounge'],hilfe:['⛑️','Erste Hilfe'],vip:['🥂','VIP-Lounge'],kabine:['👕','Umkleide']};
@@ -2072,14 +2072,16 @@ function breakStadShots(home,back){const St=myStad(),T0=teams[0],T1=teams[1];
       const a=-.6+k*1.2;R3.camera([FL/2+Math.cos(a)*950,300,FW/2+Math.sin(a)*700+320],[FL/2,0,FW/2],46*Math.PI/180)}}]}
 /* 🚶 Einlaufen + 🔥 Aufwärmen vor dem Spiel (Teil vom TV-Intro) */
 let WALK=null;
-function introShots(){const home=P.map(p=>({p,x:p.x,y:p.y})),tx=FL/2,ty=FW+70;
+function introShots(){const home=P.map(p=>({p,x:p.x,y:p.y})),tx=FL/2,ty=tunOn()?FW+68:FW+70;TUNO=1;
   const walk={d:3.4,lt:['🚶 Die Teams laufen ein',`${teams[0].name} und ${teams[1].name}`],cam:k=>{
       home.forEach((h,i)=>{const q=clamp(k*1.35-(i%16)*.022,0,1),e=q*q*(3-2*q),px=tx+(h.x-tx)*e,py=ty+(h.y-ty)*e;const p=h.p;p.vx=(h.x-tx)*(q<1?.6:0);p.vy=(h.y-ty)*(q<1?.6:0);p.x=px;p.y=py;const dx=h.x-tx,dy=h.y-ty,dd=Math.hypot(dx,dy)||1;if(q<1){p.fx=dx/dd;p.fy=dy/dd}else{p.fx=p.t?-1:1;p.fy=0;p.vx=p.vy=0}});
       R3.camera([tx+220-k*120,70+k*90,FW-170-k*120],[tx,18,ty-60-k*200],(50+k*4)*Math.PI/180)}};
+  const tun={d:2.6,lt:['🚇 Gleich geht es los!','Die Spieler kommen aus dem Tunnel …'],cam:k=>{home.forEach((h,i)=>{const p=h.p,q=clamp(k*1.5-.25-(i%16)*.045,0,.5);p.x=tx+((i%2)?13:-13)+(p.t?4:-4);p.y=ty-q*120+((i>>1)%8)*7;p.vx=0;p.vy=q>0&&q<.5?-70:0;p.fx=0;p.fy=-1});
+      R3.camera([tx-120+k*50,95-k*20,FW-250+k*40],[tx,18,FW+25],(36-k*4)*Math.PI/180)}};
   const warm={d:2.8,lt:['🔥 Aufwärmen','Die Spieler machen sich warm'],cam:k=>{
       home.forEach((h,i)=>{const p=h.p,amp=Math.sin(k*Math.PI)*16,a=k*Math.PI*4+i;p.x=h.x+Math.cos(a)*amp;p.y=h.y+Math.sin(a)*amp*.6;p.vx=-Math.sin(a)*amp*4;p.vy=Math.cos(a)*amp*2;p.cel=i%3===0&&k<.85?1:0;if(k>.97){p.x=h.x;p.y=h.y;p.vx=p.vy=0;p.cel=0;p.fx=p.t?-1:1;p.fy=0}});
       const a=k*1.4-.7;R3.camera([FL/2+Math.cos(a)*900,330,FW/2+Math.sin(a)*700+300],[FL/2,0,FW/2],46*Math.PI/180)}};
-  return [walk,warm]}
+  return tunOn()?[tun,walk,warm]:[walk,warm]}
 function motmPrevShot(){const mo=G.load('motm',null);if(!mo||!mo.nm)return null;const t=mo.top&&mo.top[0];
   const sh=[{d:2.6,lt:['⭐ Letzter Man of the Match',`${mo.no} ${mo.nm} (${mo.tm}): ${msTxt(mo)}`],cam:k=>{R3.camera([FL/2-300+k*600,200,FW+420],[FL/2,20,FW/2],44*Math.PI/180)}}];
   if(t)sh.push({d:2.4,lt:['📊 Im Vergleich',`${t.no} ${t.nm}: ${msTxt(t)}`],cam:k=>{R3.camera([FL/2+300-k*600,240,-380],[FL/2,20,FW/2],44*Math.PI/180)}});return sh}
@@ -2325,6 +2327,16 @@ function wallDraw(now,cy,St,M,m,hx){const burg=(St.sid||St.id)==='burg',HT=St.ho
   if(burg&&!cy&&WSTONE)R3.tex(WSTONE.m,m(0,0,0,1,1,1),WSTONE.t)}
 /* Dion 20.12.: Kameras (z. B. Tor-Wiederholung hinter dem Tor) nie IN der Tribüne – Auge immer über der Tribünen-Fläche */
 if(typeof R3!=='undefined'&&R3.camera&&!R3._cg){const _c=R3.camera;R3._cg=1;R3.camera=(e,t,f)=>{try{if(!ROOMV&&!(FAN&&(phase==='play'||phase==='goal'))){const h=fanH(e[0],e[2]);if(h>0&&e[1]<h+20)e=[clamp(e[0],-100,FL+100),e[1],clamp(e[2],-62,FW+62)]}}catch(_){}return _c(e,t,f)}}
+
+/* 🚇 Spielertunnel (Dion 20.12.): aufblasbarer Tunnel an der Süd-Tribüne in Heimfarben, Teams laufen beim Intro heraus */
+let TUNO=0;
+function tunOn(){const S=myStad();return !S.train&&(!S.sides||S.sides[1])}
+function tunnelDraw(cy,M,m,hx){if(!tunOn()||ROOMV)return;const T=teams[homeT]||{c:'#e63946'},k=T.kit||{c:T.c,c2:T.c2},c1=hx(cy?'#0d0f12':k.c||'#e63946'),c2=hx(cy?'#00f0ff':k.c2||'#ffffff'),x=FL/2,z0=FW+14,L=62,zc=z0+L/2,W=56,H=40;
+  R3.lit(M.box,m(x-W/2-3,0,zc,6,H,L),c1,0);R3.lit(M.box,m(x+W/2+3,0,zc,6,H,L),c1,0);
+  for(let i=0;i<5;i++){const a=(i-2)/2,y=H+Math.cos(a*1.1)*9-9+2;R3.lit(M.box,m(x+a*(W/2+2),y,zc,W/4+4,6,L),i%2?c2:c1,cy?.25:0)}
+  for(let j=0;j<4;j++){const z=z0+6+j*(L-12)/3;R3.lit(M.box,m(x-W/2-3.5,0,z,7.5,H+3,4),c2,cy?.5:0);R3.lit(M.box,m(x+W/2+3.5,0,z,7.5,H+3,4),c2,cy?.5:0);R3.lit(M.box,m(x,H+3,z,W+10,4,4),c2,cy?.5:0)}
+  R3.lit(M.box,m(x,0,z0+L-3,W,H,4),hx('#101218'),0);R3.lit(M.box,m(x,0,zc,W,.6,L),hx(cy?'#1a1d24':'#3a3f4a'),0);
+  R3.lit(M.box,m(x,H+12,z0-1,34,8,2),c2,.6)}
 /* ---------- 📋 Kader, Ersatzbank, Wechsel, Zuschauen, Simulieren + Highlights, Aufstellungs-Tafel (Dion 18.12.) ----------
    King-Karriere: 24 Spieler (Namen-Index 0–15 + 17–24; 16 = King). K.sq {team, lu:[16 Namen-Index je Platz], en:{ni:Energie 0–100}, auto}.
    Felder nie umbenennen. Platz-Reihenfolge = homes(Formation): erst Guards, dann Protectors, dann Striker. */
@@ -3378,7 +3390,7 @@ function draw(dt){
   R3.flat(M.quad,m(-3000,-1,-3000,7000,1,7000),[...hx(cy?'#050607':St.o,-.08),1]);
   if(ROOMV)roomDraw(now,cy,M,m,hx);else drawEnv(now,dt||0,cy,St,M,m,hx);
   R3.tex(M.quad,m(-MG,0,-MG,FL+2*MG,1,FW+2*MG),fieldTex);
-  if(!ROOMV){if(St.sides){St.sides.forEach((v,k)=>{if(v&&TRIBS[k])R3.tex(TRIBS[k],m(0,0,0,1,St.sc||1,1),crowdTex)})}else R3.tex(trib,m(0,0,0,1,St.sc||1,1),crowdTex)}if(!ROOMV){const sd=St.sides||[1,1,1,1],pc=hx(cy?'#14171c':'#9aa1ab',-.1),Ls=ELIFT*(St.sc||1);if(sd[2])R3.lit(M.box,m(-140,0,FW/2,62,Ls,FW+140),pc,0);if(sd[3])R3.lit(M.box,m(FL+140,0,FW/2,62,Ls,FW+140),pc,0)}if(!ROOMV)fansDraw(now,cy,m);walkersDraw(now,dt||0,cy,M,m,hx);flzDraw(dt||0,now,cy,M,m,hx);fanDraw3D(now,cy,M,m,hx);refDraw(dt||0,now,cy,M,m,hx);sideDraw(now,cy,M,m,hx);
+  if(!ROOMV){if(St.sides){St.sides.forEach((v,k)=>{if(v&&TRIBS[k])R3.tex(TRIBS[k],m(0,0,0,1,St.sc||1,1),crowdTex)})}else R3.tex(trib,m(0,0,0,1,St.sc||1,1),crowdTex)}if(!ROOMV){const sd=St.sides||[1,1,1,1],pc=hx(cy?'#14171c':'#9aa1ab',-.1),Ls=ELIFT*(St.sc||1);if(sd[2])R3.lit(M.box,m(-140,0,FW/2,62,Ls,FW+140),pc,0);if(sd[3])R3.lit(M.box,m(FL+140,0,FW/2,62,Ls,FW+140),pc,0)}if(!ROOMV)fansDraw(now,cy,m);walkersDraw(now,dt||0,cy,M,m,hx);flzDraw(dt||0,now,cy,M,m,hx);fanDraw3D(now,cy,M,m,hx);tunnelDraw(cy,M,m,hx);refDraw(dt||0,now,cy,M,m,hx);sideDraw(now,cy,M,m,hx);
   /* Tore (Dion 20.12.: größer, realistisch, Netz, Flaggen) */
   if(!ROOMV)goalFrames(now,cy,St,M,m,hx);
   /* Wand hinter der Grundlinie (zwischen den Toren) */
