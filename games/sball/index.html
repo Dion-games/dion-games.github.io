@@ -1245,8 +1245,8 @@ function goatNews(C,r,win,s0,s1){const N=C.news=C.news||[],T=tById(C.natGame?C.n
   if(C.cap)add('🧢',`Kapitän ${C.nm} führt ${tById(C.club).n} an`);
   C.news=N.slice(0,8)}
 /* 🏋️ Training vor jedem Spiel: Minispiel → XP + Trainings-Fortschritt (3 Punkte = +1 Wert) */
-function goatTrain(k){const C=goatCur();if(!C||!C.trn)return;const T_=TRN[k];trainScene({sid:trainGround(C.club),lt:[`${T_[0]} ${T_[1]}`,'Du trainierst auf dem Trainingsplatz'],me:1,k},cb=>trainOpen(k,cb,1),g=>{const xp=Math.round(10+40*g),tp=g>=.8?2:g>=.4?1:0;C.tp=C.tp||{spd:0,sch:0,fang:0};C.tp[k]+=tp;let msg=`🏋️ +${xp} XP`;
-  if(C.tp[k]>=3&&C.st[k]<10){C.tp[k]-=3;C.st[k]++;msg+=` · ⬆️ ${TRN[k][1].split('-')[0]} +1!`}
+function goatTrain(k){const C=goatCur();if(!C||!C.trn)return;const T_=TRN[k];trainScene({sid:trainGround(C.club),lt:[`${T_[0]} ${T_[1]}`,'Du trainierst auf dem Trainingsplatz'],me:1,k},cb=>trainOpen(k,cb,1),g=>{const xp=Math.round(10+40*g),tp=g>=.8?2:g>=.4?1:0;C.tp=C.tp||{spd:0,sch:0,fang:0};C.tp[k]=(C.tp[k]|0)+tp;let msg=`🏋️ +${xp} XP`;
+  if(C.tp[k]>=3&&C.st[k]<10){C.tp[k]-=3;C.st[k]++;msg+=` · ⬆️ ${TRN[k][1].split('-')[0]} +1!`}if(C.tp[k]>3)C.tp[k]=3;/* Wert schon 10: Fortschritt bleibt voll (sonst Absturz beim Anzeigen) */
   C.xp+=xp;while(C.xp>=gXpNeed(C.lvl)){C.xp-=gXpNeed(C.lvl);C.lvl++;C.pts+=2;msg+=` · Level ${C.lvl}!`}
   TR(C,g>=.5?3:1);C.trn=0;C.lastTr={k,g:Math.round(g*100)};goatSave();G.status(msg);menu()})}
 /* ---------- Menü-Bausteine ---------- */
@@ -1285,7 +1285,7 @@ function goatHubHtml(C){if(GNEW&&GNEW.edit)return goatCreateHtml();if(C.dec){goa
     <div class="gmini"><span>🗓️ Saison ${C.season}: Spiel ${Math.min(8,C.sg+1)}/8 · ${C.sw} Siege</span><span>⚽ ${C.goals} · 💥 ${C.kos} · 🧤 ${C.ics}</span><span>🤝 Vertrauen ${C.trust}%</span><span>${tById(C.nat||C.natT||'ger').e} 🎂 ${C.age||17} J · 📏 ${GHT[C.ht??2]} cm · ${C.lg?'👩 Frauen':'👨 Männer'}-Liga · ${GDIFF[C.diff??1][0]} ${GDIFF[C.diff??1][1]}</span>${C.titles.length?`<span>🏆 ${C.titles.length}× Meister</span>`:''}${C.natN?`<span>🌍 ${C.natN} Länderspiele</span>`:''}</div>`;
   if(C.last){const L=C.last;h+=`<div class="glast"><b>Letztes Spiel: ${L.win?'✅ Sieg':'❌ Niederlage'} ${L.s[0]}:${L.s[1]} gegen ${tById(L.opp).e}</b><span>⭐ Note <b>${String(L.r).replace('.',',')}</b> · ⚽ ${L.st.g} · 💥 ${L.st.ko} · 🧤 ${L.st.ic} · 💪 ${L.st.tk} · 🤝 ${L.st.pa}</span><span>${L.done?'✅':'❌'} Aufgabe: ${esc(L.task)} (${L.got})${L.up?' · ⬆️ Level-Up!':''}${L.title?` · 🎉 Jetzt ${L.title}!`:''}${L.season?` · Saison vorbei: ${L.season.w}/8 Siege${L.season.champ?' 🏆 MEISTER!':''}`:''}</span></div>`}
   h+=mailBtn(C);if(C.news&&C.news.length)h+=`<div class="lbl">📰 News</div><div class="gnews">${C.news.slice(0,5).map(n=>`<div><span>${n.e}</span><b data-notr>${esc(n.t)}</b></div>`).join('')}</div>`;
-  {const tp=C.tp||{spd:0,sch:0,fang:0};h+=C.trn?`<div class="gtrn"><b>🏋️ Training vor dem nächsten Spiel!</b><small>Wähle eine Übung (3 gute Trainings = +1 Wert)</small><div>${Object.entries(TRN).map(([k,t])=>`<button data-gtr="${k}"><span>${t[0]}</span>${t[1].split('-')[0]}<i>${'●'.repeat(tp[k])}${'○'.repeat(3-tp[k])}</i></button>`).join('')}</div><button class="gskip" data-gtrskip>⏭️ Training schwänzen (Vertrauen −5)</button></div>`:C.lastTr?`<div class="gmini"><span>🏋️ Training erledigt: ${TRN[C.lastTr.k][0]} ${C.lastTr.g} %</span></div>`:''}
+  {const tp=C.tp||{spd:0,sch:0,fang:0};h+=C.trn?`<div class="gtrn"><b>🏋️ Training vor dem nächsten Spiel!</b><small>Wähle eine Übung (3 gute Trainings = +1 Wert)</small><div>${Object.entries(TRN).map(([k,t])=>`<button data-gtr="${k}"><span>${t[0]}</span>${t[1].split('-')[0]}<i>${'●'.repeat(clamp(tp[k]|0,0,3))}${'○'.repeat(clamp(3-(tp[k]|0),0,3))}</i></button>`).join('')}</div><button class="gskip" data-gtrskip>⏭️ Training schwänzen (Vertrauen −5)</button></div>`:C.lastTr?`<div class="gmini"><span>🏋️ Training erledigt: ${TRN[C.lastTr.k][0]} ${C.lastTr.g} %</span></div>`:''}
   {const tc=TACS.find(x=>x[0]===C.tac);h+=`<div class="gking"><span class="gk">👑</span><div><b>King ${esc(kingOfId(C.natGame?C.natT:C.club))}${C.natGame?' (Nationaltrainer)':''}</b><span>„${C.natGame?`Länderspiel für ${T.e} ${T.n}! `:''}Taktik: ${tc[1]} ${tc[2]}. Du spielst ${GPOS[C.pos][1]}. Deine Aufgabe: <b>${esc(C.task.txt)}</b>!“</span></div></div>
     <div class="opp"><span style="--tc:${uiCol(kitOf(o.T))}">${o.T.e}</span><div><b>Gegner: <i data-notr>${esc(o.T.n)}</i></b><small>Stärke ${Math.round(o.d*10)}/10${C.natGame?' · 🌍 Länderspiel':''}</small></div></div>`}
   h+=`<div class="gfoot"><button data-gedit>✏️ Aussehen</button> <button data-gdel>${GNEW&&GNEW.del?'Wirklich neu anfangen?':'🔄 Neue Karriere'}</button></div></div>`;return h}
@@ -1313,6 +1313,11 @@ function goatClick(e){const C=goatCur(),q=s=>e.target.closest(s);let r;
   if(q('[data-gtrskip]')){C.trn=0;TR(C,-5);mailAdd(C,{f:`👑 King ${kingOfId(C.club)}`,s:'Wo warst du beim Training?!',b:'„Ohne Training wirst du kein GOAT! Nächstes Mal bist du dabei, klar?“',a:[['😬 „Sorry, Boss!“','promise']]});goatSave();G.status('😬 Training geschwänzt … Vertrauen −5');menu();return true}
   if(q('#goBtn')&&C.trn){G.status('🏋️ Erst trainieren (oder schwänzen)!');G.beep(260,.08,'triangle');const b=document.querySelector('.gtrn');if(b)b.scrollIntoView({behavior:'smooth',block:'center'});return true}
   return false}
+
+/* Sicherheitsnetz: kaputte Werte reparieren statt den GOAT-Knopf zu blockieren (Spielstand bleibt) */
+function goatFix(C){C.tp=C.tp||{};C.st=C.st||{};for(const k of ['spd','sch','fang']){C.tp[k]=clamp(C.tp[k]|0,0,3);C.st[k]=clamp(+C.st[k]||5,1,10)}
+  if(!C.task)goatPrep(C);if(!TACS.find(x=>x[0]===C.tac))C.tac=0;if(!GPOS[C.pos])C.pos='s';C.titles=C.titles||[];C.hist=C.hist||[];C.mail=C.mail||[];if(C.lastTr&&!TRN[C.lastTr.k])C.lastTr=null;if(C.opp&&!tById(C.opp))goatPrep(C);goatSave()}
+function goatHubSafe(C){try{return goatHubHtml(C)}catch(e){console.error(e);try{goatFix(C);return goatHubHtml(C)}catch(e2){console.error(e2);return `<div class="goat"><div class="gmini"><span>😕 Kleiner Fehler beim Anzeigen – dein Spieler ist gespeichert.</span></div></div>`}}}
 /* ---------- 👑 Weg zum GOAT – King (Manager-Karriere, Dion 17.12.) ----------
    Du bist King (Manager) eines Teams: Liga mit Auf-/Abstieg (league.js, eigener Saison-Schlüssel '👑'+Name),
    Kasse 💰, Training (Team wird besser) und dein EIGENES STADION, das du ausbaust (Größe, Dach, Farben, Name).
@@ -3094,7 +3099,7 @@ function menu(){
   let h=`<div class="ob"><div class="tt">⚽ Strikeball</div>`,go='Anpfiff! 📣';
   if(!two){h+=`<div class="modes">${[['liga','📊 Liga'],['cup',catOf(myTeam(0))==='nat'?'🌍 WM':'🏆 Pokal'],['friendly','🤝 Testspiel'],['goat','🐐 Weg zum GOAT'],['kingk','👑 King-Karriere']].map(([k,t])=>`<button class="md${k===mode?' on':''}" data-m="${k}">${t}</button>`).join('')}</div>`;
     if(mode==='kingk'){const K=kCur();h+=K?kHubHtml(K):kCreateHtml();go=K?(SUBV()?'⚽ Zum Spiel':`Anpfiff! 👑 📣`):'👑 King werden!'}
-    else if(mode==='goat'){const C=goatCur();h+=C?goatHubHtml(C):goatCreateHtml();go=GNEW&&GNEW.edit?'✅ Speichern':C?(C.trn?'🏋️ Erst trainieren':`Anpfiff! ${C.natGame?'🌍 Länderspiel':'⚽'} 📣`):'🐐 Karriere starten!'}
+    else if(mode==='goat'){const C=goatCur();h+=C?goatHubSafe(C):goatCreateHtml();go=GNEW&&GNEW.edit?'✅ Speichern':C?(C.trn?'🏋️ Erst trainieren':`Anpfiff! ${C.natGame?'🌍 Länderspiel':'⚽'} 📣`):'🐐 Karriere starten!'}
     else if(mode==='liga'){const s=getSeason(n0);
       if(!s){const old=seasons[SK(n0)],dv=old&&old.my===myTeam(0).id?nextDiv(old):old?old.div:2;h+=`<div class="info">${DIVS[dv].e} <b>${DIVS[dv].n}</b> · 8 Teams, jeder gegen jeden. Platz 1–2 steigt auf!</div>`;go=`Saison starten! ${DIVS[dv].e}`}
       else if(s.done){const dv=nextDiv(s);h+=`<div class="info">${DIVS[s.div].e} <b>${DIVS[s.div].n}</b> · Saison vorbei: <b>Platz ${s.place}</b>${s.place===1&&s.div===0?' 🏆 Meister!':dv<s.div?' ⬆️ Aufstieg!':dv>s.div?' ⬇️ Abstieg':''}</div>${tableHtml(s)}`;go=`Neue Saison: ${DIVS[dv].n} ${DIVS[dv].e}`}
