@@ -451,6 +451,8 @@ html.cyber .lookpan canvas{background:radial-gradient(circle at 50% 40%,#25303f,
 .ratepan .rhint{font-size:12px;font-weight:700;opacity:.85;margin:4px 0;line-height:1.3}
 .fanfade{position:absolute;inset:0;z-index:30;background:#000;pointer-events:none;animation:fanfd .76s ease both}@keyframes fanfd{0%{opacity:0}40%,55%{opacity:1}100%{opacity:0}}
 .fbrkbtn{position:absolute;left:50%;transform:translateX(-50%);bottom:54px;z-index:6;padding:9px 14px;border-radius:16px;border:2px solid #ffcc1f;background:rgba(20,32,74,.9);color:#fff;font:inherit;font-weight:900;font-size:13px;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.3)}.fbrkbtn[hidden]{display:none}html.cyber .fbrkbtn{border-radius:0;background:#0d0f12;border-color:#ff2bd6;color:#00f0ff}
+.hamscr{pointer-events:none}.hamscr .jumbo{background:radial-gradient(circle at 50% 40%,#ffe27a,#b8860b)}.hamscr .jme{animation:jd .35s ease-in-out infinite alternate}.hamscr .jx{display:inline-block;animation:jw .3s ease-in-out infinite alternate}.hamscr .jt{color:#3a2408}
+.hamscr .jf{margin-top:14px}
 
 /* ===== Online-Kern ===== */
 [hidden]{display:none!important}
@@ -1930,6 +1932,11 @@ function hamTick(now,cy,M,m,hx){if(!HAM)return;if(HAM.y<-5&&!(FAN&&katDeep()))re
 /* 🐹💛 Der goldene Hamster ist Fan der Gold Hamsters (Dion 20.12.): spielen sie mit, bekommen sie Glück (15 s Tempo-Schub) */
 function hamCheer(){const t=teams.findIndex(T=>T&&(T.id==='hamster'||/Gold Hamsters/.test(T.name||'')));if(t<0)return;const T=teams[t];T.boost=Math.max(T.boost||0,15);if(typeof KCEL!=='undefined')KCEL[t]=2.5;CHEER=Math.max(CHEER,2.5);
   setTimeout(()=>banner('🐹💛 GO, GOLD HAMSTERS!','#d4a017','Der goldene Hamster feuert sein Lieblingsteam an – die Gold Hamsters laufen 15 s schneller! ✨'),2600)}
+/* 📺🐹 Ganz selten: der goldene Hamster auf dem großen Bildschirm (Dion 20.12.) – nach einem Tor, in allen Spielen */
+function hamScreen(){if($('scrov')||SIM||phase==='tv')return;const d=document.createElement('div');d.id='scrov';d.className='scrov hamscr';
+  d.innerHTML=`<div class="jumbo" style="--jc:#d4a017"><div class="jl">📺 GROSSER BILDSCHIRM</div><div class="jf"><span class="jme">🐹</span><span class="jx">👍</span></div><div class="jt">✨ Der goldene Hamster grüßt alle Fans! ✨</div></div><b>🐹👍 Habt ihr das gesehen?!</b>`;
+  $('fld').appendChild(d);CHEER=Math.max(CHEER,2.5);G.vibe([30,30,30]);[880,1100,1320].forEach((f,i)=>setTimeout(()=>G.beep(f,.1,'triangle',.07),i*100));if(FAN){const R=fanRec();R.hamscr=(R.hamscr||0)+1;fanSv()}
+  setTimeout(()=>d.remove(),4500)}
 /* ---------- 👑 Weg zum GOAT – King (Manager-Karriere, Dion 17.12.) ----------
    Du bist King (Manager) eines Teams: Liga mit Auf-/Abstieg (league.js, eigener Saison-Schlüssel '👑'+Name),
    Kasse 💰, Training (Team wird besser) und dein EIGENES STADION, das du ausbaust (Größe, Dach, Farben, Name).
@@ -3002,7 +3009,7 @@ function teamWiped(l){
   if(T.score>=ZIEL()){winSeq();return}
   phase='goal';freeze=1.8;setTimeout(()=>{if(phase==='goal'){kickoff(l);phase='play'}},1800);
 }
-function goal(t,b){ST.goal++;if(FAN)setTimeout(()=>fanScreenTry('⚽ TOR! Die Kamera zeigt die Fans …'),2200);refWhistle(true);if(teams[0].mode||teams[1].mode){teams[0].mode=teams[1].mode=null;wallPanOff();setTimeout(hud,50)}
+function goal(t,b){ST.goal++;if(Math.random()<.006||window.__HSF)setTimeout(hamScreen,2600);else if(FAN)setTimeout(()=>fanScreenTry('⚽ TOR! Die Kamera zeigt die Fans …'),2200);refWhistle(true);if(teams[0].mode||teams[1].mode){teams[0].mode=teams[1].mode=null;wallPanOff();setTimeout(hud,50)}
   const pts=b===1?2:1,T=teams[t];T.score+=pts;if(ball.kick&&ball.kick.by&&ball.kick.by.t===t)MS(ball.kick.by).g+=pts;if(GS&&ball.kick&&ball.kick.by&&ball.kick.by.me&&t===0)GS.g+=1;{const sc=ball.kick&&ball.kick.by&&ball.kick.by.t===t?ball.kick.by:null;LASTSC=sc&&sc.nm?`${sc.no} ${sc.nm}`:null;say((b===1?'goal2':'goal1')+(sc?'p':''),{a:T.name,p:sc&&sc.nm},2)}{const r=ZIEL()-T.score;if(r>0&&r<=4)setTimeout(()=>say('close',{a:T.name,n:r},1),3400)}
   const n=revive(t,true)+revive(1-t,true);chg(capOf(t),.3);
   ghlPush(t,b);banner(`TOR! +${pts}`,T.c,`${T.name}${n?` · Beide Teams wieder komplett`:''}`);
