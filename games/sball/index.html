@@ -3455,7 +3455,12 @@ function flzDraw(dt,now,cy,M,m,hx){flzTick(dt);if(!FLZ)return;const T=FLZ.t,run=
     fig(gx,clamp(gy,-20,FW+20),'#ffe14a','#23262e',now*15+k,false)}}
 if(location.hash==='#simtest'){window.__FLZ=a=>flzStart(a);window.__FAN=(e,i)=>{const L=FANPOS.filter(f=>Math.abs(f.nz)>.5&&f.y>45),F=L[i||50];tvRun([{d:9,fan:{e,P:F},lt:['📹 Fan-Cam',e],cam:k=>{R3.camera([F.x+F.nx*60+8,F.y+25,F.z+F.nz*60],[F.x,F.y+15,F.z],30*Math.PI/180)}}],()=>{})}}
 /* 📢 Werbebanden + Ordner, Helfer, Kameraleute am Feldrand (Dion 18.12.) – Marken sind ausgedacht (ADS) */
-let BOARD=null,BTEX=[null,null],BTK='';
+let BOARD=null,BTEX=[null,null],BTK='',BHS=-1,BHON=false,BHT=null;
+/* 🐹👍 Ganz, ganz selten: der goldene Hamster auf den Werbebanden (Dion 20.12.) */
+function hamBoardTex(){const c=document.createElement('canvas');c.width=1024;c.height=64;const x=c.getContext('2d');
+  for(let i=0;i<8;i++){const g=x.createLinearGradient(i*128,0,i*128,64);g.addColorStop(0,'#ffe27a');g.addColorStop(1,'#d4a017');x.fillStyle=g;x.fillRect(i*128,0,128,64);
+    x.textAlign='center';x.textBaseline='middle';x.font='30px system-ui,sans-serif';x.fillText(i%2?'👍':'🐹',i*128+36,32);x.fillText(i%2?'🐹':'👍',i*128+92,32);x.fillStyle='rgba(74,46,16,.35)';x.fillRect(i*128+126,0,2,64)}
+  return c}
 function boardTex(cy,k){const c=document.createElement('canvas');c.width=1024;c.height=64;const x=c.getContext('2d');
   for(let i=0;i<8;i++){const a=ADS[(i*3+k*5+1)%ADS.length];x.fillStyle=cy?(i%2?'#05070a':'#0b0f14'):a[3];x.fillRect(i*128,0,128,64);
     x.fillStyle=cy?(i%2?'#00f0ff':'#ff2bd6'):a[4];x.font='900 17px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';const t=a[1].toUpperCase();
@@ -3467,7 +3472,8 @@ const CREW=[{k:'cam',x:FL/2,y:-46},{k:'cam',x:FL*.2,y:-46},{k:'cam',x:FL*.8,y:FW
   {k:'sec',x:FL*.1,y:-48},{k:'sec',x:FL*.35,y:-48},{k:'sec',x:FL*.65,y:-48},{k:'sec',x:FL*.9,y:-48},{k:'sec',x:FL*.12,y:FW+50},{k:'sec',x:FL*.9,y:FW+50},
   {k:'staff',x:-44,y:FW*.8},{k:'staff',x:FL+44,y:FW*.2},{k:'staff',x:FL+44,y:FW*.75},{k:'staff',x:FL*.62,y:FW+50}];
 function sideDraw(now,cy,M,m,hx){const tk=cy?'c':'b';if(!BOARD)boardBuild();if(BTK!==tk){BTK=tk;BTEX=[R3.mkTex(boardTex(cy,0),BTEX[0],true),R3.mkTex(boardTex(cy,1),BTEX[1],true)]}
-  R3.tex(BOARD,m(0,0,0,1,1,1),BTEX[Math.floor(now/5)%2]);
+  {const sl=Math.floor(now/5);if(sl!==BHS){BHS=sl;BHON=Math.random()<1/150;if(BHON&&!BHT)BHT=R3.mkTex(hamBoardTex(),null,true)}}
+  if(window.__BHF&&!BHT)BHT=R3.mkTex(hamBoardTex(),null,true);R3.tex(BOARD,m(0,0,0,1,1,1),(BHON||window.__BHF)&&BHT?BHT:BTEX[Math.floor(now/5)%2]);
   const o=ball?(ball.owner||ball):{x:FL/2,y:FW/2},SKN=hx('#e3b08a');
   for(const c of CREW){const ang=Math.atan2(-(o.y-c.y),o.x-c.x),x=c.x,y=c.y,b=Math.abs(Math.sin(now*2+x))*.6;
     if(c.k==='cam'){const lx=Math.cos(ang),lz=-Math.sin(ang);/* Stativ + Kamera zeigt auf den Ball */
