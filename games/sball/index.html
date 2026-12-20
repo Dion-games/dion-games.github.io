@@ -1920,12 +1920,16 @@ function hamDraw(x,z,y,now,run,M,m,hx,dir){const b=run?Math.abs(Math.sin(now*18)
   const P_=(o,yy,q,sx,sy,sz,c,gl)=>R3.lit(M.box,m(x+ca*o*S-sa*q*S,y+yy*S+b,z+sa*o*S+ca*q*S,sx*S,sy*S,sz*S,ry),hx(c),gl);
   R3.lit(M.sph,m(x,y+5*S+b,z,8*S,6.5*S,6.5*S),hx('#ffcc1f'),g);R3.lit(M.sph,m(x+ca*6*S,y+8*S+b,z+sa*6*S,4.6*S,4.4*S,4.6*S),hx('#ffd84a'),g);
   for(const q of [-2.4,2.4])P_(6.5,12,q,1.6,2.2,1.6,'#ffb000',g);P_(10.5,7.5,0,1.2,1.2,1.2,'#3a2a1a',0);for(const q of [-1.6,1.6])P_(9.6,9.4,q,.9,.9,.9,'#111',0);
+  R3.lit(M.box,m(x+ca*4.5*S,y+6.5*S+b,z+sa*4.5*S,2*S,1.6*S,7.4*S,ry),hx('#4a2e10'),0);R3.lit(M.box,m(x+ca*4.5*S,y+6.5*S+b,z+sa*4.5*S,2.2*S,.7*S,7.6*S,ry),hx('#d4a017'),.3);
   if(Math.sin(now*4)>.6)R3.lit(M.sph,m(x+Math.sin(now*7)*10,y+20*S+b,z+Math.cos(now*7)*10,1.6,1.6,1.6),hx('#fff7c0'),1)}
 function hamInit(){HAM=null;if(Math.random()>.3)return;const cx=FL/2,L=[[cx-195,FW+300,UY,'kat'],[cx+264,FW+175,UY,'kat'],[cx+330,FW+390,-3,'kat'],[cx+600,-120,0,'trib'],[220,FW+150,0,'trib'],[-200,FW/2+200,0,'trib'],[cx,-300-60,0,'lobby'],[FL+200,FW/2-150,0,'trib'],[cx-420,-160,0,'trib']];
   const k=L[(Math.random()*L.length)|0];let y=k[2];if(k[3]==='trib')y=fanH(k[0],k[1]);if(k[3]==='kat'&&!katOn())return;HAM={x:k[0],z:k[1],y}}
 function hamTick(now,cy,M,m,hx){if(!HAM)return;if(HAM.y<-5&&!(FAN&&katDeep()))return;if(envVis(HAM.x,HAM.y+8,HAM.z,20))hamDraw(HAM.x,HAM.z,HAM.y,now,false,M,m,hx);
   const F=FAN;if(F&&!F.streak&&hyp(F.x-HAM.x,F.z-HAM.z)<26&&Math.abs(F.y-HAM.y)<30){const R=fanRec();R.ham=(R.ham||0)+1;fanSv();HAM=null;CHEER=Math.max(CHEER,2);
-    banner('🐹✨ DU HAST DEN GOLDENEN HAMSTER GEFUNDEN!','#ffcc1f',`Das ist ganz, ganz selten! (${R.ham}× gefunden) Psst … verrat es keinem 🤫`);G.vibe([40,30,40,30,80]);[660,880,1100,1320].forEach((f,i)=>setTimeout(()=>G.beep(f,.12,'triangle',.08),i*110))}}
+    hamCheer();banner('🐹✨ DU HAST DEN GOLDENEN HAMSTER GEFUNDEN!','#ffcc1f',`Das ist ganz, ganz selten! (${R.ham}× gefunden) Psst … verrat es keinem 🤫`);G.vibe([40,30,40,30,80]);[660,880,1100,1320].forEach((f,i)=>setTimeout(()=>G.beep(f,.12,'triangle',.08),i*110))}}
+/* 🐹💛 Der goldene Hamster ist Fan der Gold Hamsters (Dion 20.12.): spielen sie mit, bekommen sie Glück (15 s Tempo-Schub) */
+function hamCheer(){const t=teams.findIndex(T=>T&&(T.id==='hamster'||/Gold Hamsters/.test(T.name||'')));if(t<0)return;const T=teams[t];T.boost=Math.max(T.boost||0,15);if(typeof KCEL!=='undefined')KCEL[t]=2.5;CHEER=Math.max(CHEER,2.5);
+  setTimeout(()=>banner('🐹💛 GO, GOLD HAMSTERS!','#d4a017','Der goldene Hamster feuert sein Lieblingsteam an – die Gold Hamsters laufen 15 s schneller! ✨'),2600)}
 /* ---------- 👑 Weg zum GOAT – King (Manager-Karriere, Dion 17.12.) ----------
    Du bist King (Manager) eines Teams: Liga mit Auf-/Abstieg (league.js, eigener Saison-Schlüssel '👑'+Name),
    Kasse 💰, Training (Team wird besser) und dein EIGENES STADION, das du ausbaust (Größe, Dach, Farben, Name).
@@ -3438,7 +3442,7 @@ function fansDraw(now,cy,m){fanCopy(cy,m);if(!FANM.length)return;const ch=CHEER>
 /* 😂 Flitzer (Dion 18.12.): ganz selten rennt ein Zuschauer aufs Feld, zwei Ordner jagen ihn */
 let FLZ=null;
 function flzStart(ani){const top=Math.random()<.5;FLZ={ani:ani||null,t:0,x:-60,y:top?-30:FW+30,ty:Math.random()*FW,dir:1,c:['#ff4f6d','#3d7bff','#ffcc1f','#2fbf71'][(Math.random()*4)|0]};
-  if(Math.random()<.5){FLZ.x=FL+60;FLZ.dir=-1}if(ani){const A=TIERE[ani];banner(`${A[0]} TIER-FLITZER!`,'#ff7a1a',A[2]);if(FAN){const R=fanRec();R.tier=(R.tier||0)+1;fanSv()}}else banner('😂 FLITZER!','#ff7a1a','Ein Fan rennt aufs Feld!');CHEER=Math.max(CHEER,3);G.beep(880,.1,'square',.05);setTimeout(()=>G.beep(990,.1,'square',.05),150);G.vibe([30,30,30])}
+  if(Math.random()<.5){FLZ.x=FL+60;FLZ.dir=-1}if(ani){const A=TIERE[ani];if(ani==='hamster')hamCheer();banner(`${A[0]} TIER-FLITZER!`,'#ff7a1a',A[2]);if(FAN){const R=fanRec();R.tier=(R.tier||0)+1;fanSv()}}else banner('😂 FLITZER!','#ff7a1a','Ein Fan rennt aufs Feld!');CHEER=Math.max(CHEER,3);G.beep(880,.1,'square',.05);setTimeout(()=>G.beep(990,.1,'square',.05),150);G.vibe([30,30,30])}
 function flzTick(dt){if(SIM||G.vs||LOCAL2()&&false)return;if(!FLZ){if(phase==='play'&&freeze<=0&&Math.random()<dt*.00022)flzStart();else if(phase==='play'&&freeze<=0&&Math.random()<dt*.00002)flzStart(tierPick());return}
   FLZ.t+=dt;freeze=Math.max(freeze,.25);const T=FLZ.t;if(T>7.5){const a=FLZ.ani;FLZ=null;banner('👮 Erwischt!','#2fd6a3',a?TIERE[a][3]:'Die Ordner bringen ihn raus');return}}
 function flzDraw(dt,now,cy,M,m,hx){flzTick(dt);if(!FLZ)return;const T=FLZ.t,run=Math.min(T,6.2);
