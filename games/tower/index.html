@@ -259,6 +259,15 @@ html.cyber .onet{border-radius:0;background:var(--pink);color:#000}
 
 .ooff{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;margin-top:14px;min-height:54px;text-decoration:none;font-weight:800;line-height:1.2}
 .ooff small{font-size:13px;font-weight:600;opacity:.75}
+.onames{display:flex;flex-wrap:wrap;gap:6px}
+.onames .chip{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.onames .chip.on{background:var(--sun);color:#14204a}
+.obusy{margin:0;text-align:center}
+.onren{flex:none;min-height:44px;padding:4px 12px;font-size:14px;background:var(--panel)}
+.oplist li.oren{animation:none}
+.oren .otxt{flex:1;min-height:48px;font-size:18px}
+.oren .go{flex:none;width:52px;min-height:48px;padding:0;font-size:22px}
+html.cyber .onames .chip.on{color:#000}
 /* ===== Online-Duell ===== */
 #duelBtn.live{background:var(--mint);color:#08372a;animation:spop 2.4s infinite}
 .duelbar{display:flex;justify-content:center;margin-top:6px}
@@ -418,7 +427,7 @@ Object.defineProperty(G,'players',{get:()=>G.vs?2:players});
 G.opt=id=>opts[id];G.setOpt=(id,v)=>{opts[id]=v;save('opts',opts)};
 G.name=i=>G.vs?G.vs.names[i]:i===0?p1:players===2?p2:'Computer';
 G.look=()=>look;
-G.setName=v=>{v=String(v).trim().slice(0,20);if(!v)return;if(!names.includes(v)){names.push(v);save('names',names)}p1=v;save('p1',p1);drawWho()};G.me=()=>p1;
+G.setName=v=>{v=String(v).trim().slice(0,20);if(!v)return;if(!names.includes(v)){names.push(v);save('names',names)}p1=v;save('p1',p1);meSet(v);drawWho()};G.me=()=>p1;
 function fixP(){if(!names.includes(p1))p1=names[0];if(!names.includes(p2)||p2===p1)p2=names.find(n=>n!==p1)||p1;save('p1',p1);save('p2',p2)}
 function drawWho(){fixP();const o=s=>names.map(n=>`<option${n===s?' selected':''}>${esc(n)}</option>`).join('');$('p1').innerHTML=o(p1);$('p2').innerHTML=o(p2);$('p2').hidden=players===1;$('cpu').hidden=players===2||!!CFG.solo;$('vs').hidden=players===1&&!!CFG.solo}
 const pk=()=>[G.name(0),G.name(1)].sort().join(' – ');
@@ -657,7 +666,9 @@ const colorOf=id=>{const i=Object.keys((room&&room.players)||{}).sort().indexOf(
 const av=(id,big)=>`<i class="av${big?' big':''}" style="--pc:${colorOf(id)}">${esc((nameOf(id)||'?').trim().charAt(0).toUpperCase()||'?')}</i>`;
 const vib=ms=>G.vibe(ms);
 /* ---------- Verbindung ---------- */
-async function connect(){
+let conP=null;
+function connect(){return conP=conP||connect_().finally(()=>{conP=null})}  // nie doppelt verbinden, wenn jemand schnell tippt
+async function connect_(){
   if(FB)return true;if(cfgState==='none')return false;
   let cfg=null;try{cfg=(await import(ROOT+'config.js?v='+ON_V)).default}catch(e){cfg=null}
   if(!cfg||!cfg.apiKey||!cfg.databaseURL){cfgState='none';return false}
@@ -681,8 +692,15 @@ function errText(e){const c=String(e&&(e.code||e.message)||e);
   return'Hoppla, das hat nicht geklappt ('+c.slice(0,60)+').'}
 /* ---------- Raum anlegen / beitreten / verlassen ---------- */
 const myName=()=>String((G.me?G.me():G.name(0))||'').trim().slice(0,20)||'Spieler';
+/* Hat hier schon jemand seinen Namen selbst gewählt? Sonst steht nur der Startname (Dion) drin, und Freunde würden alle „Dion“ heißen (Seb 2026-12-23) */
+const DEF=['Dion','Papa'];let named=false;
+const known=()=>{if(named||!DEF.includes(myName()))return true;try{return!!localStorage.getItem('ng-named')}catch(e){return false}};
+const setMe=v=>{named=true;try{localStorage.setItem('ng-named','1')}catch(e){}if(v!==myName())G.setName(v)};
+const clean=v=>String(v||'').trim().replace(/\s+/g,' ').slice(0,20);
+const taken=(pl,v)=>Object.entries(pl||{}).some(([id,p])=>id!==me&&p.on&&String(p.n).toLowerCase()===v.toLowerCase());
+const takenMsg=v=>`Den Namen ${v} hat hier schon jemand. Nimm bitte einen anderen.`;
 async function create(){
-  if(busy)return;busy=true;msg='';
+  if(busy)return;busy=true;msg='';draw();
   try{
     if(!await connect())return draw();
     for(let i=0;i<12;i++){
@@ -698,7 +716,7 @@ async function create(){
 async function join(c){
   c=String(c||'').toUpperCase().replace(/[^A-Z]/g,'');
   if(c.length!==4){msg='Der Code hat 4 Buchstaben.';G.beep(200,.12,'square',.05);return draw()}
-  if(busy)return;busy=true;msg='';
+  if(busy)return;busy=true;msg='';draw();
   try{
     if(!await connect())return draw();
     const r=(await FB.get(FB.ref(db,'rooms/'+c))).val();
@@ -707,13 +725,14 @@ async function join(c){
     const pl=r.players||{},mine=pl[me];
     if(!mine&&Object.values(pl).filter(p=>p.on).length>=(opt.max||8)){msg=`Raum ${c} ist schon voll.`;G.sad();return}
     if(!mine&&opt.lateJoin===false&&r.st&&r.st.ph!=='lobby'){msg=`In Raum ${c} läuft gerade ein Spiel. Warte, bis es vorbei ist.`;G.sad();return}
+    if(taken(pl,myName())){msg=takenMsg(myName());G.sad();setTimeout(()=>{const i=$('onName');if(i){i.focus();i.select()}},30);return}
     code=c;
     await FB.update(R('players/'+me),{n:myName(),j:mine&&mine.j?mine.j:FB.serverTimestamp(),on:true});
     G.beep(880,.08,'triangle');vib(20);enter(c);
   }catch(e){code=null;msg=errText(e)}finally{busy=false;if(!code)draw()}
 }
 function enter(c){
-  code=c;save('room',c);joinGuard=Date.now();
+  code=c;ren=false;save('room',c);joinGuard=Date.now();
   try{history.replaceState(null,'',location.pathname+'?raum='+c)}catch(e){}
   presence();
   if(unsub)unsub();
@@ -732,7 +751,7 @@ function onRoom(){
   if(!room){msg='Der Raum wurde geschlossen.';return leave(true)}
   if(!room.players||!room.players[me]){if(Date.now()-joinGuard<3000)return;msg='Du bist nicht mehr im Raum.';return leave(true)}
   hostCheck();
-  const p=room.players[me];if(p.n!==myName()&&!busy)FB.update(R('players/'+me),{n:myName()}).catch(()=>{});
+  const p=room.players[me];if(p.n!==myName()&&!busy&&known())FB.update(R('players/'+me),{n:myName()}).catch(()=>{});
   draw();
 }
 function hostCheck(){
@@ -747,30 +766,41 @@ function draw(){
   if(!code||!room)return entry();
   G.drawScore();
   if(room.st.ph==='lobby')return lobby();
+  ren=false;
   opt.view(room);drawNet();
 }
 const strip=(badge)=>`<div class="ostrip" aria-label="Wer spielt mit">${plist().map(p=>`<span class="oc${p.on?'':' off'}${p.id===me?' me':''}">${av(p.id)}<b>${esc(p.n)}</b>${p.id===hostId()?'<em title="Raum-Chef">👑</em>':''}${p.on?'':'<em title="nicht verbunden">💤</em>'}${badge?badge(p)||'':''}</span>`).join('')}</div>`;
+function entryUpd(){  // Formular stehen lassen: neu zeichnen würde den gerade getippten Namen löschen
+  const i=$('onName');if(!i.dataset.t&&known()&&i!==document.activeElement)i.value=myName();
+  $('onMsg').textContent=msg;$('onBusy').hidden=!busy;
+  for(const b of el.querySelectorAll('[data-nm]'))b.classList.toggle('on',b.dataset.nm===clean(i.value));
+}
 function entry(){
-  const uc=urlCode()||load('room','')||'';
+  const inv=urlCode(),uc=inv||load('room','')||'';
+  const old=el.querySelector('.oentry');if(old&&old.dataset.uc===uc&&cfgState!=='none')return entryUpd();
   if(cfgState==='none'){
     el.innerHTML=`<div class="card ocard"><div class="obig">🌐</div><h3>Online-Modus ist noch nicht eingerichtet</h3><p class="odim">Auf dieser Website fehlt noch die Verbindung zum Online-Dienst. Die Anleitung dazu steht in <b>ANLEITUNG-PAPA</b>.</p><a class="chip hub" href="${esc(opt.offline||'../../')}">🎮 Offline spielen</a></div>`;return}
-  el.innerHTML=`<div class="card ocard">
-    <div class="ohead"><div class="obig">🌐</div><div><h3>Online spielen</h3><p class="odim">Jeder spielt auf seinem eigenen Handy. Einer macht einen Raum auf, die anderen kommen mit dem Code oder Link dazu.</p></div></div>
+  const kn=known(),ns=kn?[...new Set([myName(),...load('names',DEF)])].slice(0,6):[];
+  el.innerHTML=`<div class="card ocard oentry" data-uc="${esc(uc)}">
+    ${inv?`<div class="ohead"><div class="obig">👋</div><div><h3>Du bist eingeladen!</h3><p class="odim">Tipp deinen Namen ein und komm in den Raum ${esc(inv)}.</p></div></div>`:`<div class="ohead"><div class="obig">🌐</div><div><h3>Online spielen</h3><p class="odim">Jeder spielt auf seinem eigenen Handy. Einer macht einen Raum auf, die anderen kommen mit dem Code oder Link dazu.</p></div></div>`}
     <label class="olab" for="onName">Wie heißt du?</label>
-    <input type="text" id="onName" class="otxt" maxlength="20" autocomplete="nickname" value="${esc(myName())}" placeholder="Dein Name">
+    <input type="text" id="onName" class="otxt" maxlength="20" autocomplete="nickname" value="${kn?esc(myName()):''}" placeholder="Dein Name" enterkeyhint="done">
+    ${ns.length>1?`<div class="onames" data-notr>${ns.map(n=>`<button class="chip${n===myName()?' on':''}" data-nm="${esc(n)}">${esc(n)}</button>`).join('')}</div>`:''}
+    <p class="omsg" id="onMsg" role="status">${esc(msg)}</p>
     ${uc?`<button class="go obtn" id="onJoinUrl">🚪 Raum ${esc(uc)} beitreten</button>`:''}
     <button class="${uc?'chip':'go'} obtn" id="onNew">✨ Neuen Raum aufmachen</button>
     <div class="oor"><span>oder mit Code</span></div>
     <div class="ojoin"><input type="text" id="onCode" class="otxt ocode" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABCD" value="${esc(uc)}" aria-label="Raum-Code"><button class="go" id="onJoin">Beitreten</button></div>
-    <p class="omsg" id="onMsg" role="status">${esc(msg)}</p>
-    ${busy?'<p class="odim">Verbinde …</p>':''}
+    <p class="odim obusy" id="onBusy"${busy?'':' hidden'}>Verbinde …</p>
     ${opt.offline?`<a class="chip ooff" href="${esc(opt.offline)}">🎮 Ohne Online spielen<small>allein oder zu zweit an einem Handy</small></a>`:''}
   </div>`;
 }
 function qrSvg(text){try{const q=QRLIB.qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount();let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
   return`<svg viewBox="-2 -2 ${n+4} ${n+4}" class="oqr" role="img" aria-label="QR-Code zum Beitreten"><rect x="-2" y="-2" width="${n+4}" height="${n+4}" fill="#fff"/><path d="${d}" fill="#14204a"/></svg>`}catch(e){return''}}
 const link=()=>location.origin+location.pathname+'?raum='+code;
+let ren=false,renMsg='';
 function lobby(){
+  if(ren&&el.querySelector('#onRen'))return drawNet();  // beim Umbenennen nichts unter den Fingern neu zeichnen
   const ps=plist(),host=isHost(),hn=nameOf(hostId()),on=online().length,err=host&&opt.canStart?opt.canStart(room):'';
   const keepQr=document.getElementById('onQrBox');const qrOpen=keepQr?!keepQr.hidden:false;
   el.innerHTML=`<div class="card ocard lob">
@@ -779,7 +809,8 @@ function lobby(){
     <div class="row oshare"><button class="chip" id="onShare">📤 Link schicken</button><button class="chip" id="onCopy">📋 Kopieren</button><button class="chip" id="onQr" aria-expanded="${qrOpen}">▦ QR-Code</button></div>
     <div id="onQrBox" class="oqrbox"${qrOpen?'':' hidden'}>${qrSvg(link())}<small>Mit der Handy-Kamera scannen</small></div>
     <h4 class="osub">Mitspieler <span class="odim">${on} online</span></h4>
-    <ul class="oplist">${ps.map(p=>`<li class="${p.on?'':'off'}">${av(p.id,1)}<b>${esc(p.n)}${p.id===me?' <small>(du)</small>':''}</b>${p.id===hostId()?'<em>👑 Chef</em>':''}${p.on?'':'<em>💤 weg</em>'}${host&&p.id!==me?`<button class="ox" data-kick="${esc(p.id)}" aria-label="${esc(p.n)} entfernen">×</button>`:''}</li>`).join('')}</ul>
+    <ul class="oplist">${ps.map(p=>p.id===me&&ren?`<li class="oren">${av(p.id,1)}<input type="text" id="onRen" class="otxt" maxlength="20" autocomplete="nickname" enterkeyhint="done" value="${esc(p.n)}" placeholder="Dein Name" aria-label="Dein Name"><button class="go" id="onRenOk" aria-label="Namen speichern">✓</button></li>`:`<li class="${p.on?'':'off'}">${av(p.id,1)}<b>${esc(p.n)}${p.id===me?' <small>(du)</small>':''}</b>${p.id===me?'<button class="chip onren" id="onEdit" aria-label="Meinen Namen ändern">✏️ Name</button>':''}${p.id===hostId()?'<em>👑 Chef</em>':''}${p.on?'':'<em>💤 weg</em>'}${host&&p.id!==me?`<button class="ox" data-kick="${esc(p.id)}" aria-label="${esc(p.n)} entfernen">×</button>`:''}</li>`).join('')}</ul>
+    <p class="omsg" id="onRenMsg" role="status"></p>
     ${on<2?'<p class="odim owait">Schick den Link an deine Mitspieler. Sobald sie da sind, erscheinen sie hier.</p>':''}
     <div class="oset">${opt.lobbyInfo?opt.lobbyInfo(room,host):''}</div>
     ${host?`<button class="go obtn ostart" id="onStart"${err?' disabled':''}>🚀 Los geht's!</button>${err?`<p class="omsg">${esc(err)}</p>`:''}`:`<p class="owaitc">Warte auf <b>${esc(hn)}</b> 👑, bis es losgeht<span class="dots"><i>.</i><i>.</i><i>.</i></span></p>`}
@@ -791,6 +822,12 @@ async function share(){const u=link(),t=`Spiel mit mir ${opt.title}! Raum-Code $
   if(navigator.share){try{await navigator.share({title:opt.title,text:t,url:u});return}catch(e){if(e&&e.name==='AbortError')return}}
   copy()}
 async function copy(){try{await navigator.clipboard.writeText(link());G.status('📋 Link kopiert!');G.beep(880,.06,'triangle')}catch(e){prompt('Link kopieren:',link())}}
+function rename(){
+  const i=$('onRen');if(!i||!code)return;const v=clean(i.value),bad=!v?'Bitte gib deinen Namen ein.':taken(room.players,v)?takenMsg(v):'';
+  if(bad){$('onRenMsg').textContent=bad;G.beep(200,.12,'square',.05);i.focus();return}
+  setMe(v);ren=false;FB.update(R('players/'+me),{n:v}).catch(e=>G.status('⚠️ '+errText(e)));
+  G.beep(880,.08,'triangle');vib(20);draw();
+}
 async function start(){
   if(!isHost()||busy)return;busy=true;
   try{const s=opt.startSt(room);await FB.update(R(''),s);G.fanfare();vib([30,30,60])}catch(e){G.status('⚠️ '+errText(e))}finally{busy=false}
@@ -807,20 +844,24 @@ function onClick(e){
     case'onQr':{const b=$('onQrBox');b.hidden=!b.hidden;t.setAttribute('aria-expanded',!b.hidden);return}
     case'onStart':return start();
     case'onLeave':return leave();
+    case'onEdit':{ren=true;draw();const i=$('onRen');if(i){i.focus();i.select()}return}
+    case'onRenOk':return rename();
   }
+  if(t.dataset.nm){const i=$('onName');i.value=t.dataset.nm;i.dataset.t=1;msg='';G.beep(760,.05,'triangle');return entryUpd()}
   if(t.dataset.kick&&isHost()){FB.remove(R('players/'+t.dataset.kick)).catch(()=>{});G.beep(300,.08,'triangle');return}
   opt.click&&opt.click(e,t);
 }
-function readName(){const i=$('onName');const v=(i?i.value:'').trim().replace(/\s+/g,' ').slice(0,20);
+function readName(){const i=$('onName');const v=clean(i&&i.value);
   if(!v){msg='Bitte gib deinen Namen ein.';G.beep(200,.12,'square',.05);draw();setTimeout(()=>$('onName')&&$('onName').focus(),30);return false}
-  if(v!==myName())G.setName(v);return true}
+  setMe(v);return true}
 /* ---------- Start ---------- */
 async function init(o){
   opt=o;el=o.el;
   if(!started){started=true;
     el.addEventListener('click',onClick);
-    el.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='onCode'){e.preventDefault();readName()&&join(e.target.value)}else if(e.target.id==='onName'){e.preventDefault();e.target.blur()}});
-    el.addEventListener('input',e=>{if(e.target.id==='onCode'){const p=e.target.selectionStart;e.target.value=e.target.value.toUpperCase().replace(/[^A-Z]/g,'');try{e.target.setSelectionRange(p,p)}catch(err){}}});
+    el.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='onCode'){e.preventDefault();readName()&&join(e.target.value)}else if(e.target.id==='onName'){e.preventDefault();e.target.blur();if(urlCode()&&clean(e.target.value))readName()&&join(urlCode())}else if(e.target.id==='onRen'){e.preventDefault();rename()}});
+    el.addEventListener('input',e=>{if(e.target.id==='onName'){e.target.dataset.t=1;msg='';entryUpd();return}
+      if(e.target.id==='onCode'){const p=e.target.selectionStart;e.target.value=e.target.value.toUpperCase().replace(/[^A-Z]/g,'');try{e.target.setSelectionRange(p,p)}catch(err){}}});
     setInterval(()=>{if(code&&room&&room.st.ph!=='lobby'&&opt.tick)opt.tick(room)},250);
   }
   if(code)return draw();
@@ -830,7 +871,7 @@ async function init(o){
     const saved=load('room',null),uc=urlCode();
     const c=uc||saved;
     if(c){const r=(await FB.get(FB.ref(db,'rooms/'+c))).val();
-      if(r&&r.players&&r.players[me]&&(!r.meta.game||r.meta.game===opt.game)){code=c;await FB.update(R('players/'+me),{on:true,n:myName()});return enter(c)}
+      if(r&&r.players&&r.players[me]&&(!r.meta.game||r.meta.game===opt.game)){code=c;await FB.update(R('players/'+me),{on:true,n:known()?myName():r.players[me].n});return enter(c)}
       if(!r&&saved===c){save('room',null)}}
   }catch(e){msg=errText(e)}
   draw();
