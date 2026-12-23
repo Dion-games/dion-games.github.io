@@ -27,6 +27,13 @@ jobs:
           unset KEY
           if ! node -e 'const k=JSON.parse(require("fs").readFileSync(process.env.GOOGLE_APPLICATION_CREDENTIALS,"utf8"));if(!k.private_key||!k.client_email)process.exit(1)' 2>/dev/null; then echo "::error::Der Inhalt des Secrets ist keine vollstaendige Schluesseldatei"; exit 1; fi
           npx --yes firebase-tools@13 deploy --only hosting --project dion-games --non-interactive 2>&1 | tee "$RUNNER_TEMP/out.txt" || true
+          if ! grep -q "Deploy complete" "$RUNNER_TEMP/out.txt"; then  # Welche Rechte fehlen dem Konto?
+            gcloud auth activate-service-account --key-file="$GOOGLE_APPLICATION_CREDENTIALS" -q 2>/dev/null
+            T=$(gcloud auth print-access-token 2>/dev/null); echo "::add-mask::$T"
+            P='{"permissions":["firebase.projects.get","resourcemanager.projects.get","firebasehosting.sites.update","firebasehosting.sites.get","serviceusage.services.use","serviceusage.apiKeys.list","firebaseapphosting.backends.list"]}'
+            echo "::warning::Rechte $(curl -s -X POST -H "Authorization: Bearer $T" -H 'Content-Type: application/json' -d "$P" https://cloudresourcemanager.googleapis.com/v1/projects/dion-games:testIamPermissions | tr -d '\n' | cut -c1-600)"
+            echo "::warning::Seiten $(curl -s -H "Authorization: Bearer $T" https://firebasehosting.googleapis.com/v1beta1/projects/dion-games/sites | tr -d '\n' | cut -c1-500)"
+          fi
           rm -f "$GOOGLE_APPLICATION_CREDENTIALS"
           if ! grep -q "Deploy complete" "$RUNNER_TEMP/out.txt"; then grep -hoE 'HTTP RESPONSE.{0,160}|"message":"[^"]{0,300}' firebase-debug.log | grep -vE 'RESPONSE.* 200 ' | sort -u | head -6 | while read -r l; do echo "::warning::$l"; done; echo "::error::$(grep -m1 -A3 'Error' "$RUNNER_TEMP/out.txt" | tr '\n' ' ')"; exit 1; fi
           echo "::notice::$(grep -m1 'Hosting URL' "$RUNNER_TEMP/out.txt")"
