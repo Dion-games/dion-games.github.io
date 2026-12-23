@@ -37,3 +37,12 @@ jobs:
           rm -f "$GOOGLE_APPLICATION_CREDENTIALS"
           if ! grep -q "Deploy complete" "$RUNNER_TEMP/out.txt"; then grep -hoE 'HTTP RESPONSE.{0,160}|"message":"[^"]{0,300}' firebase-debug.log | grep -vE 'RESPONSE.* 200 ' | sort -u | head -6 | while read -r l; do echo "::warning::$l"; done; echo "::error::$(grep -m1 -A3 'Error' "$RUNNER_TEMP/out.txt" | tr '\n' ' ')"; exit 1; fi
           echo "::notice::$(grep -m1 'Hosting URL' "$RUNNER_TEMP/out.txt")"
+      - name: Prüfen, ob die Dateien angekommen sind
+        run: |
+          sleep 5; bad=0; n=0
+          for f in index.html online.html i18n.js sync.js likes.js online/config.js online/fb.js manifest.webmanifest games/*/index.html; do
+            n=$((n+1)); u="${f%index.html}"
+            if ! curl -fsSL --retry 3 --compressed "https://dion-games.web.app/$u?c=$GITHUB_SHA" | cmp -s - "$f"; then echo "::error::Weicht ab: $f"; bad=1; fi
+          done
+          echo "::notice::$n Dateien auf https://dion-games.web.app geprueft, Fehler: $bad"
+          exit $bad
