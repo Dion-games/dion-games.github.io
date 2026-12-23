@@ -310,7 +310,8 @@ html.cyber .nerd,html.cyber details{border-color:#2c3138}
   <p class="foot">Have fun playing! 🎮</p>
 </div></template>
 <script>if(window.I18N&&I18N.lang==='en'){const w=document.querySelector('.wrap'),t=document.getElementById('enWrap');w.replaceWith(t.content.cloneNode(true));document.title='Play online with friends – Dion\'s Games'}</script>
-<script>document.getElementById('cp').onclick=e=>{const t='https://dion-games.github.io';(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{e.target.textContent='✅'},()=>{prompt('Adresse kopieren:',t)});setTimeout(()=>e.target.textContent='📋',2000)};
+<script>for(const c of document.querySelectorAll('.addr code'))c.textContent=location.host;
+document.getElementById('cp').onclick=e=>{const t=location.origin;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{e.target.textContent='✅'},()=>{prompt('Adresse kopieren:',t)});setTimeout(()=>e.target.textContent='📋',2000)};
 try{if(JSON.parse(localStorage.getItem('ng-style'))==='cyber')document.documentElement.classList.add('cyber')}catch(e){}</script>
 <script>(()=>{const w=document.getElementById('langSw');for(const b of w.children){b.classList.toggle('on',b.dataset.l===I18N.lang);b.setAttribute('aria-pressed',b.dataset.l===I18N.lang)}w.onclick=e=>{const b=e.target.closest('[data-l]');if(b&&b.dataset.l!==I18N.lang)I18N.set(b.dataset.l)}})()</script>
 </body>

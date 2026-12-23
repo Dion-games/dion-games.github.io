@@ -326,7 +326,7 @@ html.cyber #rldPill button.x{box-shadow:none;color:var(--ink)}
 /* Neu laden: eigener Block, damit es auch klappt, wenn das Spiel abstürzt. Löscht nichts – Spielstände liegen in localStorage.
    Website: holt die neueste Version (Cache umgehen, ?v=Zeit); claude.ai: normales Neuladen. */
 (()=>{let busy=false;
-const site=/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+const site=/(^|\.)github\.io$|\.web\.app$|\.firebaseapp\.com$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
 window.ngReload=async btn=>{if(busy)return;busy=true;
   if(btn){btn.classList.add('busy');btn.textContent='⏳ …'}
   try{window.dispatchEvent(new Event('ng-reload'))}catch(e){}
