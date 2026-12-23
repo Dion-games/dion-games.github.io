@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<script src="sync.js?v=33909fc5" data-k="ng"></script>
+<script src="sync.js?v=af7b7a16" data-k="ng"></script>
 <script src="i18n.js"></script>
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -279,6 +279,9 @@ const GAMES=[
   {id:'slfo',name:'Stadt Land Fluss Online',url:'games/slfo/',
    text:'Mit Freunden auf ihren eigenen Handys: Raum aufmachen, Link schicken, gemeinsam spielen und auswerten.',
    tags:['🌐 Online','Bis 10 Spieler','Wörter'],color:'#ff4f8b',cyber:'#0b0d10',art:'slfo',added:'2026-12-15'},
+  {id:'hg',name:'Hamster Games',url:'games/hg/',
+   text:'Viele kleine Gameshows in einem Spiel: Gewinne Spielgeld, geh ALL IN oder teste dein Glück. Dazu die großen Z’ Games: 1000 Gegner, 13 Runden, nur einer gewinnt!',
+   tags:['Gameshows','Z’ Games','Erfolge','Zu zweit'],color:'#6a2fc0',cyber:'#0b0d10',art:'hg',added:'2026-12-23'},
   {id:'spin',name:'Flaschendrehen',url:'games/spin/',
    text:'Dreh die Flasche – auf wen sie zeigt, der muss eine verrückte Aufgabe machen! Über 160 Aufgaben von Schauspiel bis total absurd, Twists, eigene Ideen und Flaschen zum Freischalten.',
    tags:['🌐 Online','Party','2–12 Spieler','Verrückt'],color:'#ff4f8b',cyber:'#0b0d10',art:'spin',added:'2026-12-17'},
@@ -412,6 +415,16 @@ function card(x,y,r,inner,cy){
 }
 const GRID='<path d="M0 40h320M0 80h320M0 120h320M0 160h320M40 0v200M80 0v200M120 0v200M160 0v200M200 0v200M240 0v200M280 0v200" stroke="#ffffff0d"/>';
 const ART={
+  hg(cy){
+    const bg=cy?'<rect width="320" height="200" fill="#050607"/>'+GRID:'<defs><radialGradient id="hgB" cx=".5" cy=".2" r=".9"><stop offset="0" stop-color="#8a4fe0"/><stop offset="1" stop-color="#2b1a5e"/></radialGradient></defs><rect width="320" height="200" fill="url(#hgB)"/>';
+    const beam=`<path d="M60 0L120 200H200L260 0Z" fill="${cy?'#00f0ff':'#fff'}" opacity="${cy?.07:.13}"/>`;
+    const cur=[0,1].map(i=>`<g ${i?'transform="matrix(-1 0 0 1 320 0)"':''}><path d="M0 0H62Q56 90 22 132Q30 170 26 200H0Z" fill="${cy?'#14060f':'#c2183c'}" ${cy?'stroke="#ff2bd6" stroke-width="2.5"':''}/><path d="M18 0Q18 80 6 128M40 0Q36 84 14 130" stroke="${cy?'#ff2bd666':'#8a0f2b'}" stroke-width="4" fill="none"/></g>`).join('');
+    const bulbs=Array.from({length:15},(_,i)=>`<circle cx="${20+i*20}" cy="11" r="4.5" fill="${cy?(i%2?'#ff2bd6':'#00f0ff'):(i%2?'#ffcc1f':'#fff')}"/>`).join('');
+    const cube=(x,y,c,n)=>`<g transform="translate(${x} ${y})"><path d="M0 0l7-7h30l-7 7z" fill="${c}" opacity=".75"/><path d="M30 0l7-7v30l-7 7z" fill="${c}" opacity=".5"/><rect width="30" height="30" fill="${cy?'#0d0f12':c}" ${cy?`stroke="${c}" stroke-width="2"`:''}/><text x="15" y="21" text-anchor="middle" font-family="${cy?'Orbitron,sans-serif':'Baloo 2,sans-serif'}" font-weight="800" font-size="16" fill="${cy?c:'#fff'}">${n}</text></g>`;
+    const coin=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${cy?'#0d0f12':'#ffcc1f'}" stroke="${cy?'#ffe600':'#d99a00'}" stroke-width="3"/><text x="${x}" y="${y+r*.42}" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="${r*1.2}" fill="${cy?'#ffe600':'#8a5f00'}">€</text>`;
+    const crown=`<path d="M136 62L131 38l15 11 14-17 14 17 15-11-5 24z" fill="${cy?'#ffe600':'#ffcc1f'}" stroke="${cy?'#7a6d00':'#c9971a'}" stroke-width="2" stroke-linejoin="round"/>`;
+    return `<svg viewBox="0 0 320 200" role="img" aria-label="Hamster mit Krone auf einer Showbühne, daneben Zahlenwürfel und Münzen">${bg}${beam}<ellipse cx="160" cy="176" rx="104" ry="17" fill="${cy?'#00f0ff22':'#0005'}" ${cy?'stroke="#00f0ff" stroke-width="2"':''}/>${cur}${bulbs}${hamster(102,45,1.16,cy?'#8f98a8':'#e8a25a','#fff3e0')}${crown}${cube(60,146,cy?'#39ff88':'#1fb86f',8)}${cube(222,146,cy?'#ff2bd6':'#ff4f8b',13)}${coin(84,96,14)}${coin(238,84,17)}${coin(224,124,10)}</svg>`;
+  },
   spin(cy){
     const bg=cy?'<rect width="320" height="200" fill="#050607"/>'+GRID:'<defs><radialGradient id="spB" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#ff7ab0"/><stop offset="1" stop-color="#c2185b"/></radialGradient></defs><rect width="320" height="200" fill="url(#spB)"/>';
     const cs=cy?['#00f0ff','#ff2bd6','#39ff88','#ffe600']:['#ffcc1f','#2fd6a3','#2f6df6','#ff7a1a'];

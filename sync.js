@@ -11,7 +11,7 @@ var QRLIB=(()=>{var F=Object.defineProperty;var V=Object.getOwnPropertyDescripto
    Offene Seite: eigene Keys werden NICHT live überschrieben (Spiel hält sie im Speicher), sondern beim nächsten Laden angewendet. */
 (()=>{
 const S=document.currentScript,ROOT=new URL('./',S&&S.src||location.href).href,PK=(S&&S.dataset.k)||'';
-const LB={"aim": "high", "bowl": "high", "bridge": "high", "bs": "low", "chess": "count", "drift": "low", "flip": "high", "footy": "high", "fk": "high", "gflip": "high", "golf": "low", "hr": "low", "kar": "high", "lab": "high", "laser": "high", "pen": "count", "pin": "high", "react": "low", "robo": "high", "run": "high", "sball": "high", "slf": "high", "spin": "high", "strike": "high", "tower": "high", "ttt": "count", "wire": "high", "slfo": "high"};
+const LB={"aim": "high", "bowl": "high", "bridge": "high", "bs": "low", "chess": "count", "drift": "low", "flip": "high", "footy": "high", "fk": "high", "gflip": "high", "golf": "low", "hg": "high", "hr": "low", "kar": "high", "lab": "high", "laser": "high", "pen": "count", "pin": "high", "react": "low", "robo": "high", "run": "high", "sball": "high", "slf": "high", "spin": "high", "strike": "high", "tower": "high", "ttt": "count", "wire": "high", "slfo": "high"};
 const ls=window.localStorage;if(!ls)return;
 const SP=Storage.prototype,set0=SP.setItem,rem0=SP.removeItem;
 const FAMK='ng-sync-fam',METK='ng-sync-meta',PENDK='ng-sync-pend',TK='ng-sync-t',DEVK='ng-sync-dev';
@@ -37,7 +37,7 @@ const dec=k=>{try{return decodeURIComponent(k)}catch(e){return k}};
 function classOf(k){const p=pre(k),s=k.slice(p.length+1);
   if(s==='best'||s.startsWith('best-'))return LB[p]==='count'?'cnt':'best';
   if(s==='log')return'log';
-  if(s==='wins'||(p==='pin'&&s==='total')||(p==='strike'&&s==='goals')||(p==='footy'&&s==='goals')||(p==='sball'&&(s==='goals'||s==='siege'))||(p==='kar'&&s==='stats'))return'cnt';
+  if(s==='wins'||(p==='pin'&&s==='total')||(p==='strike'&&s==='goals')||(p==='footy'&&s==='goals')||(p==='sball'&&(s==='goals'||s==='siege'))||(p==='kar'&&s==='stats')||(p==='hg'&&s==='won'))return'cnt';
   if(s==='names'||s==='matelist')return'set';
   if(/^(prog|belt|arc|own|sol|v)$/.test(s))return'max';
   if(s==='troph'||(p==='hr'&&s==='cups'))return'min';
