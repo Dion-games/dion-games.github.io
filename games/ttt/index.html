@@ -574,7 +574,7 @@ const ON=(()=>{
 const ROOT=new URL('../../online/',location.href).href;
 const ON_V=Math.floor(Date.now()/36e5);
 const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ';
-const COLS=['#ff4f8b','#2f6df6','#20b98c','#ff7a1a','#9b6bff','#e0a800','#00a8c6','#e84393','#6c8a00','#b05cff'];
+const COLS=['#ff4f8b','#2f6df6','#20b98c','#ff7a1a','#9b6bff','#e0a800','#00a8c6','#e84393','#6c8a00','#b05cff','#8d6e63','#26a69a'];
 let FB=null,db=null,me=null,offs=0,code=null,room=null,unsub=null,conn=true,opt=null,el=null,msg='',cfgState='?',busy=false,started=false,joinGuard=0;
 const now=()=>Date.now()+offs;
 const R=p=>FB.ref(db,'rooms/'+code+(p?'/'+p:''));
@@ -584,7 +584,7 @@ const online=()=>plist().filter(p=>p.on);
 const hostId=()=>room&&room.meta?room.meta.host:null;
 const isHost=()=>hostId()===me;
 const nameOf=id=>{const p=room&&room.players&&room.players[id];return p?p.n:'?'};
-const colorOf=id=>COLS[Math.max(0,plist().findIndex(p=>p.id===id))%COLS.length];  // nach Beitritt: bis 10 Spieler alle verschieden
+const colorOf=id=>COLS[Math.max(0,plist().findIndex(p=>p.id===id))%COLS.length];  // nach Beitritt: bis 12 Spieler alle verschieden
 const av=(id,big)=>`<i class="av${big?' big':''}" style="--pc:${colorOf(id)}">${esc((nameOf(id)||'?').trim().charAt(0).toUpperCase()||'?')}</i>`;
 const vib=ms=>G.vibe(ms);
 /* ---------- Verbindung ---------- */
