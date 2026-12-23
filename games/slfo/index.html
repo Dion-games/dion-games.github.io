@@ -337,6 +337,12 @@ html.cyber .onet{border-radius:0;background:var(--pink);color:#000}
 .oren .otxt{flex:1;min-height:48px;font-size:18px}
 .oren .go{flex:none;width:52px;min-height:48px;padding:0;font-size:22px}
 html.cyber .onames .chip.on{color:#000}
+/* ab 6 Spielern zweispaltig, damit der Startknopf nah bleibt */
+.oplist.many{grid-template-columns:1fr 1fr}
+.oplist.many li{gap:6px;padding:4px 8px;min-height:46px}
+.oplist.many li.me,.oplist.many li.oren{grid-column:1/-1}
+.oplist.many li b{font-size:16px}
+.oplist.many .av.big{width:30px;height:30px;font-size:16px}
 
 /* ===== Stadt Land Fluss Online ===== */
 #setList>div:first-child{display:none}
@@ -354,7 +360,7 @@ html.cyber .onames .chip.on{color:#000}
 .oans:disabled{cursor:default;color:inherit}
 .oans.iv{background:color-mix(in srgb,var(--red) 12%,var(--panel))}
 .oans .mv{position:absolute;top:-8px;right:-6px;font-size:18px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.2))}
-.rv .rlist{max-height:calc(100dvh - 330px);min-height:180px;overflow:auto;overscroll-behavior:contain;padding-right:2px}
+.rv .rlist{max-height:calc(100dvh - 460px);min-height:180px;overflow:auto;overscroll-behavior:contain;padding-right:2px}
 .next small{font-size:14px;opacity:.8}
 .obanner{position:sticky;bottom:0;background:var(--pink);color:#fff;font-weight:900;font-size:22px;text-align:center;border-radius:16px;padding:10px;animation:spop .5s}
 .ocount{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--pink);margin-left:6px;animation:spop 1s infinite}
@@ -379,6 +385,16 @@ html.cyber .oans.iv{background:#2a0f22}
 .oedit{cursor:pointer;width:100%;border:0;background:none;font:inherit;color:inherit;padding:0;min-height:0;box-shadow:none}
 .oedit:active{transform:scale(.98)}
 .oedit .oplus{background:transparent;box-shadow:inset 0 0 0 2px var(--soft);font-weight:800}
+
+/* Kopfzeile: ❓ neben den Punkten statt in eigener Zeile */
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:6px}
+header .top,header .status{flex:0 0 100%}
+header .score{flex:0 1 auto;max-width:calc(100% - 50px)}
+@media (max-width:420px){header .pl{padding:4px 9px;font-size:14px}}
+/* ✕ Beenden sitzt oben neben ❓, damit es STOPP und „Nächste Runde“ nicht verdeckt */
+.who .squit{position:static;inset:auto;transform:none;margin:0;min-height:44px;font-size:14px;padding:4px 10px}
+.who:has(.squit:not([hidden]))+.score{max-width:calc(100% - 160px)}
+.who:has(.squit:not([hidden]))+.score .king{display:none}
 
 /* Neu laden (Dion 2026-12-20): Knopf in ⚙️ + Hilfe-Pille nach Absturz */
 #rldPill{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:90;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 16px;border-radius:999px;background:#14204a;color:#fff;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,1.4,.4,1);max-width:calc(100vw - 20px)}
@@ -674,7 +690,7 @@ const online=()=>plist().filter(p=>p.on);
 const hostId=()=>room&&room.meta?room.meta.host:null;
 const isHost=()=>hostId()===me;
 const nameOf=id=>{const p=room&&room.players&&room.players[id];return p?p.n:'?'};
-const colorOf=id=>{const i=Object.keys((room&&room.players)||{}).sort().indexOf(id);let h=0;for(const ch of id)h=(h*31+ch.charCodeAt(0))>>>0;return COLS[(i<0?h:h+i)%COLS.length]};
+const colorOf=id=>COLS[Math.max(0,plist().findIndex(p=>p.id===id))%COLS.length];  // nach Beitritt: bis 10 Spieler alle verschieden
 const av=(id,big)=>`<i class="av${big?' big':''}" style="--pc:${colorOf(id)}">${esc((nameOf(id)||'?').trim().charAt(0).toUpperCase()||'?')}</i>`;
 const vib=ms=>G.vibe(ms);
 /* ---------- Verbindung ---------- */
@@ -821,7 +837,7 @@ function lobby(){
     <div class="row oshare"><button class="chip" id="onShare">📤 Link schicken</button><button class="chip" id="onCopy">📋 Kopieren</button><button class="chip" id="onQr" aria-expanded="${qrOpen}">▦ QR-Code</button></div>
     <div id="onQrBox" class="oqrbox"${qrOpen?'':' hidden'}>${qrSvg(link())}<small>Mit der Handy-Kamera scannen</small></div>
     <h4 class="osub">Mitspieler <span class="odim">${on} online</span></h4>
-    <ul class="oplist">${ps.map(p=>p.id===me&&ren?`<li class="oren">${av(p.id,1)}<input type="text" id="onRen" class="otxt" maxlength="20" autocomplete="nickname" enterkeyhint="done" value="${esc(p.n)}" placeholder="Dein Name" aria-label="Dein Name"><button class="go" id="onRenOk" aria-label="Namen speichern">✓</button></li>`:`<li class="${p.on?'':'off'}">${av(p.id,1)}<b>${esc(p.n)}${p.id===me?' <small>(du)</small>':''}</b>${p.id===me?'<button class="chip onren" id="onEdit" aria-label="Meinen Namen ändern">✏️ Name</button>':''}${p.id===hostId()?'<em>👑 Chef</em>':''}${p.on?'':'<em>💤 weg</em>'}${host&&p.id!==me?`<button class="ox" data-kick="${esc(p.id)}" aria-label="${esc(p.n)} entfernen">×</button>`:''}</li>`).join('')}</ul>
+    <ul class="oplist${ps.length>5?' many':''}">${ps.map(p=>p.id===me&&ren?`<li class="oren">${av(p.id,1)}<input type="text" id="onRen" class="otxt" maxlength="20" autocomplete="nickname" enterkeyhint="done" value="${esc(p.n)}" placeholder="Dein Name" aria-label="Dein Name"><button class="go" id="onRenOk" aria-label="Namen speichern">✓</button></li>`:`<li class="${p.on?'':'off'}${p.id===me?' me':''}">${av(p.id,1)}<b>${esc(p.n)}${p.id===me?' <small>(du)</small>':''}</b>${p.id===me?'<button class="chip onren" id="onEdit" aria-label="Meinen Namen ändern">✏️ Name</button>':''}${p.id===hostId()?'<em>👑 Chef</em>':''}${p.on?'':'<em>💤 weg</em>'}${host&&p.id!==me?`<button class="ox" data-kick="${esc(p.id)}" aria-label="${esc(p.n)} entfernen">×</button>`:''}</li>`).join('')}</ul>
     <p class="omsg" id="onRenMsg" role="status"></p>
     ${on<2?'<p class="odim owait">Schick den Link an deine Mitspieler. Sobald sie da sind, erscheinen sie hier.</p>':''}
     <div class="oset">${opt.lobbyInfo?opt.lobbyInfo(room,host):''}</div>
@@ -1165,7 +1181,7 @@ function click(e,t){
 $('catOk').onclick=()=>{catEdit=false;$('catDlg').classList.remove('show');pushSettings();ON.draw()};
 const GAME={start(){
   if(ON.code()){const ph=ST()&&ST().ph;if(ph&&ph!=='lobby'&&ph!=='over'){sqGo(true);return}pushSettings();ON.draw();return}
-  vkey='';ON.init({game:'slf',title:'Stadt Land Fluss',el,max:8,offline:'../slf/',initSt:curSettings,lobbyInfo,startSt,view,tick,click,
+  vkey='';ON.init({game:'slf',title:'Stadt Land Fluss',el,max:10,offline:'../slf/',initSt:curSettings,lobbyInfo,startSt,view,tick,click,
     canStart:room=>(room.st.cats||[]).length<2?'Mindestens 2 Kategorien wählen.':'',onLeave(){vkey='';G.status('Raum aufmachen oder beitreten!')}});
   G.status('Raum aufmachen oder beitreten!');
 }};
@@ -1177,6 +1193,7 @@ function sqGo(fromNew){const q=$('sQuit');if(q.hidden)return;
   sqArm(false);
   if(ON.isHost()){const s=ST();ON.fb().update(ON.R('st'),{ph:'over',ab:true,abPh:s.ph}).catch(e=>G.status('⚠️ '+ON.errText(e)));G.beep(300,.12,'triangle')}
   else ON.leave()}
+document.querySelector('.who').append($('sQuit'));
 setInterval(()=>{const q=$('sQuit'),r=ON.room&&ON.room(),ph=r&&r.st&&r.st.ph,show=!!(ON.code()&&ph&&ph!=='lobby'&&ph!=='over');
   if(q.hidden===show){q.hidden=!show;sqArm(false)}},300);
 $('sQuit').onclick=()=>sqGo(false);

@@ -273,6 +273,12 @@ html.cyber .onet{border-radius:0;background:var(--pink);color:#000}
 .oren .otxt{flex:1;min-height:48px;font-size:18px}
 .oren .go{flex:none;width:52px;min-height:48px;padding:0;font-size:22px}
 html.cyber .onames .chip.on{color:#000}
+/* ab 6 Spielern zweispaltig, damit der Startknopf nah bleibt */
+.oplist.many{grid-template-columns:1fr 1fr}
+.oplist.many li{gap:6px;padding:4px 8px;min-height:46px}
+.oplist.many li.me,.oplist.many li.oren{grid-column:1/-1}
+.oplist.many li b{font-size:16px}
+.oplist.many .av.big{width:30px;height:30px;font-size:16px}
 /* ===== Online-Duell ===== */
 #duelBtn.live{background:var(--mint);color:#08372a;animation:spop 2.4s infinite}
 .duelbar{display:flex;justify-content:center;margin-top:6px}
@@ -693,7 +699,7 @@ const online=()=>plist().filter(p=>p.on);
 const hostId=()=>room&&room.meta?room.meta.host:null;
 const isHost=()=>hostId()===me;
 const nameOf=id=>{const p=room&&room.players&&room.players[id];return p?p.n:'?'};
-const colorOf=id=>{const i=Object.keys((room&&room.players)||{}).sort().indexOf(id);let h=0;for(const ch of id)h=(h*31+ch.charCodeAt(0))>>>0;return COLS[(i<0?h:h+i)%COLS.length]};
+const colorOf=id=>COLS[Math.max(0,plist().findIndex(p=>p.id===id))%COLS.length];  // nach Beitritt: bis 10 Spieler alle verschieden
 const av=(id,big)=>`<i class="av${big?' big':''}" style="--pc:${colorOf(id)}">${esc((nameOf(id)||'?').trim().charAt(0).toUpperCase()||'?')}</i>`;
 const vib=ms=>G.vibe(ms);
 /* ---------- Verbindung ---------- */
@@ -840,7 +846,7 @@ function lobby(){
     <div class="row oshare"><button class="chip" id="onShare">📤 Link schicken</button><button class="chip" id="onCopy">📋 Kopieren</button><button class="chip" id="onQr" aria-expanded="${qrOpen}">▦ QR-Code</button></div>
     <div id="onQrBox" class="oqrbox"${qrOpen?'':' hidden'}>${qrSvg(link())}<small>Mit der Handy-Kamera scannen</small></div>
     <h4 class="osub">Mitspieler <span class="odim">${on} online</span></h4>
-    <ul class="oplist">${ps.map(p=>p.id===me&&ren?`<li class="oren">${av(p.id,1)}<input type="text" id="onRen" class="otxt" maxlength="20" autocomplete="nickname" enterkeyhint="done" value="${esc(p.n)}" placeholder="Dein Name" aria-label="Dein Name"><button class="go" id="onRenOk" aria-label="Namen speichern">✓</button></li>`:`<li class="${p.on?'':'off'}">${av(p.id,1)}<b>${esc(p.n)}${p.id===me?' <small>(du)</small>':''}</b>${p.id===me?'<button class="chip onren" id="onEdit" aria-label="Meinen Namen ändern">✏️ Name</button>':''}${p.id===hostId()?'<em>👑 Chef</em>':''}${p.on?'':'<em>💤 weg</em>'}${host&&p.id!==me?`<button class="ox" data-kick="${esc(p.id)}" aria-label="${esc(p.n)} entfernen">×</button>`:''}</li>`).join('')}</ul>
+    <ul class="oplist${ps.length>5?' many':''}">${ps.map(p=>p.id===me&&ren?`<li class="oren">${av(p.id,1)}<input type="text" id="onRen" class="otxt" maxlength="20" autocomplete="nickname" enterkeyhint="done" value="${esc(p.n)}" placeholder="Dein Name" aria-label="Dein Name"><button class="go" id="onRenOk" aria-label="Namen speichern">✓</button></li>`:`<li class="${p.on?'':'off'}${p.id===me?' me':''}">${av(p.id,1)}<b>${esc(p.n)}${p.id===me?' <small>(du)</small>':''}</b>${p.id===me?'<button class="chip onren" id="onEdit" aria-label="Meinen Namen ändern">✏️ Name</button>':''}${p.id===hostId()?'<em>👑 Chef</em>':''}${p.on?'':'<em>💤 weg</em>'}${host&&p.id!==me?`<button class="ox" data-kick="${esc(p.id)}" aria-label="${esc(p.n)} entfernen">×</button>`:''}</li>`).join('')}</ul>
     <p class="omsg" id="onRenMsg" role="status"></p>
     ${on<2?'<p class="odim owait">Schick den Link an deine Mitspieler. Sobald sie da sind, erscheinen sie hier.</p>':''}
     <div class="oset">${opt.lobbyInfo?opt.lobbyInfo(room,host):''}</div>
