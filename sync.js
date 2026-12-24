@@ -27,7 +27,7 @@ function hs(s){s=s==null?'':String(s);let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;
   return(b>>>0).toString(36)+(a>>>0).toString(36)}
 const hc=x=>x==null?'':hs(canon(x));
 const subh=x=>{if(!isO(x))return null;const o={};for(const k in x)o[k]=hc(x[k]);return o};
-const eligible=k=>/^[a-z]{2,8}-/.test(k)&&!/^ng-(sync|lang|me$)/.test(k)&&!/-(nofull|room)$/.test(k)&&k!=='dm-mine';
+const eligible=k=>/^[a-z]{2,8}-/.test(k)&&!/^ng-(sync|lang|sound$|me$)/.test(k)&&!/-(nofull|room)$/.test(k)&&k!=='dm-mine';
 const pre=k=>k.slice(0,k.indexOf('-'));
 const own=k=>!!PK&&pre(k)===PK;
 const enc=k=>encodeURIComponent(k).replace(/\./g,'%2E');

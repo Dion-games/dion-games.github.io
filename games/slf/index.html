@@ -2,10 +2,32 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<script src="../../sync.js?v=af7b7a16" data-k="slf"></script>
+<script src="../../sync.js?v=e40ab2c3" data-k="slf"></script>
 <script src="../../i18n.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Stadt Land Fluss</title>
+<script>
+/* Sound an/aus (ng-sound, '0' = aus): läuft vor allem anderen und legt einen Haupt-Regler vor jeden Audio-Ausgang.
+   Damit gilt der Schalter für alle Töne, Dauer-Geräusche und die Sprachausgabe, ohne dass ein Spiel etwas tun muss.
+   Knöpfe: [data-snd="1|0"]. Gleiche Kopie in core.html, hub/index.html und memory/index.html. */
+(()=>{const KEY='ng-sound',gains=[];let on=true;
+/* #ton-aus im Link: Startseite auf claude.ai hat den Sound generell aus (dort hat jede Seite einen eigenen Speicher) */
+const read=()=>{try{on=localStorage.getItem(KEY)!=='0'}catch(e){}if(location.hash==='#ton-aus')on=false};read();
+const AC=window.AudioContext||window.webkitAudioContext;
+if(AC)try{window.AudioContext=class extends AC{
+  constructor(...a){super(...a);const out=super.destination,g=this.createGain();g.gain.value=on?1:0;g.connect(out);this.ngOut=g;gains.push(g)}
+  get destination(){return this.ngOut||super.destination}}}catch(e){}
+const sp=window.speechSynthesis,SP=window.SpeechSynthesis&&SpeechSynthesis.prototype;
+if(sp&&SP&&SP.speak){const speak=SP.speak;SP.speak=function(u){if(on)speak.call(this,u)}}
+const paint=()=>{for(const b of document.querySelectorAll('[data-snd]')){const a=(b.dataset.snd==='1')===on;b.classList.toggle('on',a);b.setAttribute('aria-pressed',a)}};
+const apply=()=>{for(const g of gains)g.gain.value=on?1:0;if(!on&&sp)try{sp.cancel()}catch(e){}paint()};
+const blip=()=>{try{const c=blip.c=blip.c||new window.AudioContext(),o=c.createOscillator(),g=c.createGain(),t=c.currentTime;o.type='triangle';o.frequency.setValueAtTime(660,t);o.frequency.setValueAtTime(880,t+.09);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g);g.connect(c.destination);o.start();o.stop(t+.25)}catch(e){}};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-snd]');if(!b)return;const v=b.dataset.snd==='1';if(v===on)return;
+  on=v;try{localStorage.setItem(KEY,on?'1':'0')}catch(e){}if(location.hash==='#ton-aus')location.hash='';apply();if(on)blip()});
+addEventListener('storage',e=>{if(e.key===KEY||e.key===null){read();apply()}});
+addEventListener('DOMContentLoaded',paint);
+})();
+</script>
 <meta name="claude:search" content="Stadt Land Fluss für Kinder und Familie: Buchstaben drehen, schnell Stadt, Land, Fluss, Tier und Name finden. Mit Timer, eigenen Kategorien, Wörterliste zum Prüfen, Beispielen, 1 oder 2 Spielern und Bestenliste.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -308,7 +330,8 @@ html.cyber #rldPill button.x{box-shadow:none;color:var(--ink)}
 
 <div class="dlg" id="setDlg"><div class="box">
   <h2>Einstellungen</h2>
-  <div class="set" id="setList"></div>
+  <div class="set"><div id="sndRow"><span>Sound</span><div class="seg" role="group" aria-label="Sound"><button data-snd="1">🔊 An</button><button data-snd="0">🔇 Aus</button></div><small>Gilt für alle Spiele auf diesem Gerät.</small></div></div>
+  <div class="set" id="setList" style="margin-top:12px"></div>
   <div class="set" data-notr style="margin-top:12px"><span>🌍 Sprache · Language</span><div class="seg" id="langSeg"><button data-l="de">🇩🇪 Deutsch</button><button data-l="en">🇬🇧 English</button></div></div>
   <script>(()=>{const s=document.getElementById('langSeg');if(!s||!window.I18N)return;for(const b of s.children)b.classList.toggle('on',b.dataset.l===I18N.lang);s.onclick=e=>{const b=e.target.closest('[data-l]');if(b&&b.dataset.l!==I18N.lang)I18N.set(b.dataset.l)}})()</script>
   <div class="set" style="margin-top:12px"><span>🔄 Geräte-Abgleich</span><button class="chip" data-sync-open style="justify-self:start">🔄 <span data-sync-st>Geräte verbinden</span></button></div>
