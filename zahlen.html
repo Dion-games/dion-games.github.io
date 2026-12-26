@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Dions Spiele – Zahlen</title>
+<link rel="icon" href="icon.svg">
+<style>
+:root{color-scheme:light;--page:#f5f5f4;--card:#fff;--ink:#191919;--ink2:#666;--line:#e7e7e7;--bar:#257de0}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#101010;--card:#191919;--ink:#efefef;--ink2:#9c9c9c;--line:#303030;--bar:#338ced}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px max(32px,env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+h1{font-size:24px;line-height:1.2;margin:0;flex:1}
+h2{font-size:17px;margin:0}
+a.home,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer;text-decoration:none;display:inline-grid;place-items:center}
+:focus-visible{outline:3px solid var(--bar);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+.tiles .card{margin:0}.tiles span{color:var(--ink2);font-size:14px}.tiles b{display:block;font-size:30px;line-height:1.2;font-weight:650}
+@media(max-width:560px){.tiles{grid-template-columns:1fr 1fr}}
+.sub{color:var(--ink2);font-size:14px;margin:2px 0 14px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:12px}
+.seg button{padding:0 4px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink);font-weight:600}
+.plot{position:relative;display:grid;grid-template-columns:auto 1fr;gap:0 8px}
+.y{position:relative;width:28px;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.y i{position:absolute;right:0;transform:translateY(50%);font-style:normal}
+.cols{position:relative;height:160px;display:flex;align-items:flex-end;border-bottom:1px solid var(--line)}
+.cols hr{position:absolute;left:0;right:0;margin:0;border:0;border-top:1px solid var(--line)}
+.col{flex:1;height:100%;display:flex;align-items:flex-end;padding:0 1px;position:relative;border:0;background:none;border-radius:0;min-height:0}
+.col i{display:block;width:100%;max-width:24px;margin:0 auto;background:var(--bar);border-radius:4px 4px 0 0}
+.col:hover i,.col:focus i{opacity:.75}
+.x{grid-column:2;display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);padding-top:4px}
+.tip{position:absolute;top:-6px;background:var(--ink);color:var(--card);font-size:13px;padding:4px 9px;border-radius:8px;pointer-events:none;white-space:nowrap;transform:translateX(-50%);z-index:2}
+ol{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:24px minmax(0,170px) 1fr 48px;gap:8px;align-items:center;min-height:34px}
+li .n{color:var(--ink2);font-size:14px;text-align:right}li .t{overflow-wrap:break-word;line-height:1.2}
+li .b{height:14px}li .b i{display:block;height:100%;background:var(--bar);border-radius:0 4px 4px 0;min-width:2px}
+li .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+@media(max-width:560px){li{grid-template-columns:20px 138px 1fr 36px;min-height:40px}li .t{font-size:15px}}
+.none{color:var(--ink2);margin:12px 0}
+details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--ink2)}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
+.sample{background:#fab219;color:#191919;border-radius:10px;padding:8px 14px;margin-bottom:12px;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Zahlen</h1><button id="re" aria-label="Aktualisieren" title="Aktualisieren">↻</button><a class="home" href="./">Zur Startseite</a></header>
+<div id="msg" class="card" role="status">Zahlen werden geladen …</div>
+<div id="all" hidden>
+  <div class="tiles" id="tiles"></div>
+  <section class="card"><h2>Besuche pro Tag</h2><p class="sub">Letzte 30 Tage</p>
+    <div class="plot"><div class="y" id="y"></div><div class="cols" id="cols"></div><div class="x" id="x"></div></div>
+    <details><summary>Als Tabelle anzeigen</summary><table><thead><tr><th>Tag</th><th>Besuche</th><th>Gespielt</th></tr></thead><tbody id="tb"></tbody></table></details>
+  </section>
+  <section class="card"><h2>Meistgespielte Spiele</h2><p class="sub" id="gs"></p>
+    <div class="seg" id="seg"><button data-r="1">Heute</button><button data-r="7">7 Tage</button><button data-r="30">30 Tage</button><button data-r="0">Alle</button></div>
+    <ol id="rank"></ol></section>
+  <section class="card"><h2>Was gezählt wird</h2>
+    <p style="margin:8px 0 0">Ein Besuch zählt, wenn jemand die Seite von außen öffnet. „Gespielt“ zählt, wenn ein Spiel mindestens 10 Sekunden offen war und angetippt wurde. Es gibt nur Tagessummen, ohne Namen und ohne Geräte-Kennung. Darum zeigen die Zahlen nicht, wie viele verschiedene Personen da waren. Eigene Besuche zählen mit.</p></section>
+</div>
+</main>
+<script>
+const DB='https://dion-games-default-rtdb.europe-west1.firebasedatabase.app/stats.json';
+const NAMES={"slfo": "Stadt Land Fluss Online", "orb": "Kugelduell", "hg": "Hamster Games", "spin": "Flaschendrehen", "bowl": "Neon-Bowling", "footy": "Aussie Footy", "golf": "Neon-Minigolf", "flip": "Flaschen-Flip", "pin": "Neon-Flipper", "sball": "Strikeball", "strike": "Strikeball Go!", "aim": "Zielmeister", "karate": "Hamster-Karate", "lab": "Spielwerkstatt", "robo": "Robo-Code", "drift": "Neon-Drift", "laser": "Laser-Spiegel", "gflip": "Gravity-Flip", "bridge": "Brücken-Bauer", "react": "Schnellster Finger", "freekick": "Freistoß", "wire": "Heißer Draht", "hrace": "Hamster-Rennen", "slf": "Stadt Land Fluss", "penalty": "Elfmeterschießen", "runner": "Hamster-Flitzer", "memory": "Dions Memory", "bs": "Schiffe versenken", "tower": "Wackelturm", "chess": "Schach", "ttt": "Tic-Tac-Toe"};
+const $=id=>document.getElementById(id),nf=new Intl.NumberFormat('de-DE');
+const key=d=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin'}).format(d);
+const days=n=>{const t=new Date(key(new Date())+'T12:00:00Z');return Array.from({length:n},(_,i)=>new Date(t-(n-1-i)*864e5).toISOString().slice(0,10))};
+const short=k=>k.slice(8)+'.'+k.slice(5,7)+'.';
+let S={},range=30;
+const visits=k=>+(S[k]&&S[k].v)||0,plays=k=>Object.values(S[k]&&S[k].g||{}).reduce((a,b)=>a+(+b||0),0);
+const sum=(ks,f)=>ks.reduce((a,k)=>a+f(k),0);
+function draw(){
+  const all=Object.keys(S).sort(),d30=days(30);
+  $('tiles').replaceChildren(...[['Besuche heute',days(1)],['Letzte 7 Tage',days(7)],['Letzte 30 Tage',d30],['Seit Beginn',all]].map(([l,ks])=>{
+    const c=document.createElement('div');c.className='card';const s=document.createElement('span');s.textContent=l;const b=document.createElement('b');b.textContent=nf.format(sum(ks,visits));c.append(s,b);return c}));
+  const mx=Math.max(4,...d30.map(visits)),p=10**Math.floor(Math.log10(mx/2)),step=[1,1.5,2,3,5,10].map(m=>m*p).find(m=>Math.ceil(m)*2>=mx)||mx,top=Math.max(2,Math.ceil(step)*2);
+  $('y').replaceChildren(...[0,top/2,top].map(v=>{const i=document.createElement('i');i.style.bottom=v/top*160+'px';i.textContent=nf.format(v);return i}));
+  const C=$('cols');C.replaceChildren(...[top/2,top].map(v=>{const h=document.createElement('hr');h.style.bottom=v/top*100+'%';return h}));
+  let tip;const hide=()=>{tip&&tip.remove();tip=null};
+  d30.forEach((k,n)=>{const c=document.createElement('button');c.className='col';c.setAttribute('aria-label',`${short(k)} ${visits(k)} Besuche, ${plays(k)} mal gespielt`);
+    const i=document.createElement('i');i.style.height=visits(k)/top*100+'%';c.append(i);
+    c.onpointerenter=c.onfocus=()=>{hide();tip=document.createElement('div');tip.className='tip';tip.textContent=`${short(k)} ${nf.format(visits(k))} Besuche · ${nf.format(plays(k))}× gespielt`;C.append(tip);
+      const h=tip.offsetWidth/2,w=C.clientWidth;tip.style.left=Math.min(w-h,Math.max(h,(n+.5)/30*w))+'px'};
+    c.onpointerleave=c.onblur=hide;C.append(c)});
+  $('x').replaceChildren(...[0,15,29].map(i=>{const s=document.createElement('span');s.textContent=i===29?'Heute':short(d30[i]);return s}));
+  $('tb').replaceChildren(...d30.slice().reverse().map(k=>{const r=document.createElement('tr');for(const v of [short(k),nf.format(visits(k)),nf.format(plays(k))]){const t=document.createElement('td');t.textContent=v;r.append(t)}return r}));
+  const g={};for(const k of range?days(range):all)for(const [id,v] of Object.entries(S[k]&&S[k].g||{}))if(NAMES[id])g[id]=(g[id]||0)+(+v||0);
+  const L=Object.entries(g).sort((a,b)=>b[1]-a[1]),tot=L.reduce((a,b)=>a+b[1],0);
+  $('gs').textContent=nf.format(tot)+' mal gespielt';
+  for(const b of $('seg').children)b.setAttribute('aria-pressed',+b.dataset.r===range);
+  $('rank').replaceChildren(...L.map(([id,v],i)=>{const l=document.createElement('li');for(const [c,t] of [['n',i+1],['t',NAMES[id]],['b',''],['v',nf.format(v)]]){const s=document.createElement('span');s.className=c;s.textContent=t;if(c==='b'){const q=document.createElement('i');q.style.width=v/L[0][1]*100+'%';s.append(q)}l.append(s)}return l}));
+  if(!L.length){const p=document.createElement('p');p.className='none';p.textContent='In diesem Zeitraum wurde noch nichts gespielt.';$('rank').append(p)}
+}
+async function load(){
+  const m=$('msg');
+  try{const r=await fetch(DB,{credentials:'omit',cache:'no-store'});if(!r.ok)throw r.status;S=await r.json()||{};m.hidden=true;$('all').hidden=false;draw()}
+  catch(e){m.hidden=false;m.textContent=e===401||e===403?'Die Zählung ist in Firebase noch nicht freigeschaltet (Regeln fehlen).':'Die Zahlen sind gerade nicht erreichbar. Bitte später noch einmal versuchen.'}
+}
+$('re').onclick=load;$('seg').onclick=e=>{const b=e.target.closest('[data-r]');if(b){range=+b.dataset.r;draw()}};
+load();
+</script>
+</body>
+</html>
