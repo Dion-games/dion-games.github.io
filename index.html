@@ -303,6 +303,9 @@ const GAMES=[
   {id:'slfo',name:'Stadt Land Fluss Online',url:'games/slfo/',
    text:'Mit Freunden auf ihren eigenen Handys: Raum aufmachen, Link schicken, gemeinsam spielen und auswerten.',
    tags:['🌐 Online','Bis 10 Spieler','Wörter'],color:'#ff4f8b',cyber:'#0b0d10',art:'slfo',added:'2026-12-15'},
+  {id:'orb',name:'Kugelduell',url:'games/orb/',
+   text:'Zwei Länder-Kugeln prallen durch die Neon-Arena. Wische, schnapp dir die Säge und klau sie dem Gegner! Welttour mit 20 Duellen, Siegesserie, 32 Länder, eigene Kugeln und Zuschau-Modus.',
+   tags:['Arcade','32 Länder','20 Duelle','Zu zweit'],color:'#3f63f2',cyber:'#0b0d10',art:'orb',added:'2026-12-26'},
   {id:'hg',name:'Hamster Games',url:'games/hg/',
    text:'Viele kleine Gameshows in einem Spiel: Gewinne Spielgeld, geh ALL IN oder teste dein Glück. Dazu die großen Z’ Games: 1000 Gegner, 13 Runden, nur einer gewinnt!',
    tags:['Gameshows','Z’ Games','Erfolge','Zu zweit'],color:'#6a2fc0',cyber:'#0b0d10',art:'hg',added:'2026-12-23'},
@@ -439,6 +442,18 @@ function card(x,y,r,inner,cy){
 }
 const GRID='<path d="M0 40h320M0 80h320M0 120h320M0 160h320M40 0v200M80 0v200M120 0v200M160 0v200M200 0v200M240 0v200M280 0v200" stroke="#ffffff0d"/>';
 const ART={
+  orb(cy){
+    const bg=cy?'<rect width="320" height="200" fill="#050607"/>'+GRID:'<defs><radialGradient id="orB" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#4f74ff"/><stop offset="1" stop-color="#1c2a86"/></radialGradient></defs><rect width="320" height="200" fill="url(#orB)"/><circle cx="160" cy="100" r="46" fill="none" stroke="#fff" stroke-width="4" opacity=".2"/>';
+    const glow='<defs><filter id="orG" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7"/></filter><linearGradient id="orY" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ffd21f" stop-opacity="0"/><stop offset="1" stop-color="#ffd21f"/></linearGradient><linearGradient id="orV" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b5cff" stop-opacity="0"/><stop offset="1" stop-color="#8b5cff"/></linearGradient><clipPath id="orC"><circle r="26"/></clipPath></defs>';
+    const fr=cy?'<rect x="14" y="14" width="292" height="172" fill="none" stroke="#00f0ff" stroke-width="9" opacity=".25"/><rect x="14" y="14" width="292" height="172" fill="none" stroke="#00f0ff" stroke-width="3"/>':'<rect x="12" y="12" width="296" height="176" rx="18" fill="none" stroke="#ffcc1f" stroke-width="8"/>';
+    const tr='<path d="M18 186L62 102L110 140Z" fill="url(#orY)" opacity=".75"/><path d="M296 24L184 96L226 146Z" fill="url(#orV)" opacity=".85"/>';
+    const sp=Array.from({length:16},(_,i)=>`<path d="M-6-28L0-44L6-28Z" transform="rotate(${i*22.5})" fill="#fff" ${cy?'':'stroke="#14204a" stroke-width="1.2"'}/>`).join('');
+    const b=(x,y,c,f,s)=>`<g transform="translate(${x} ${y})"><circle r="38" fill="${c}" opacity=".7" filter="url(#orG)"/>${s?sp:''}<circle r="31" fill="${c}"/><g clip-path="url(#orC)">${f}</g><ellipse cx="-10" cy="-14" rx="8" ry="4" fill="#fff" opacity=".6" transform="rotate(-30 -10 -14)"/></g>`;
+    const de='<path d="M-30-30h60v21h-60z" fill="#111"/><path d="M-30-9h60v18h-60z" fill="#e3000f"/><path d="M-30 9h60v21h-60z" fill="#ffce00"/>',fra='<path d="M-30-30h21v60h-21z" fill="#1d3fa8"/><path d="M-9-30h18v60h-18z" fill="#fff"/><path d="M9-30h21v60h-21z" fill="#ef3340"/>';
+    const heart='<path transform="translate(268 160)" d="M0 14C-22 0-14-16 0-6C14-16 22 0 0 14Z" fill="#ff3355" stroke="#fff" stroke-width="2"/>';
+    const dots=[[150,100,3],[146,118,4],[156,132,3],[158,112,4],[150,84,3],[162,90,2]].map(([x,y,r],i)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${i%2?'#fff':'#ffe14d'}"/>`).join('');
+    return `<svg viewBox="0 0 320 200" role="img" aria-label="Zwei Flaggen-Kugeln in einer leuchtenden Arena, eine hat Zacken">${bg}${glow}${tr}${fr}${dots}${b(94,112,'#ffd21f',de,1)}${b(204,120,'#8b5cff',fra,0)}${heart}<text x="30" y="48" font-family="${cy?'Orbitron,sans-serif':'Baloo 2,sans-serif'}" font-weight="900" font-size="${cy?20:26}" fill="${cy?'#ff2bd6':'#fff'}">DUELL!</text></svg>`;
+  },
   hg(cy){
     const bg=cy?'<rect width="320" height="200" fill="#050607"/>'+GRID:'<defs><radialGradient id="hgB" cx=".5" cy=".2" r=".9"><stop offset="0" stop-color="#8a4fe0"/><stop offset="1" stop-color="#2b1a5e"/></radialGradient></defs><rect width="320" height="200" fill="url(#hgB)"/>';
     const beam=`<path d="M60 0L120 200H200L260 0Z" fill="${cy?'#00f0ff':'#fff'}" opacity="${cy?.07:.13}"/>`;

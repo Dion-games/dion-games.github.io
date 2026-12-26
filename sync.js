@@ -11,7 +11,7 @@ var QRLIB=(()=>{var F=Object.defineProperty;var V=Object.getOwnPropertyDescripto
    Offene Seite: eigene Keys werden NICHT live überschrieben (Spiel hält sie im Speicher), sondern beim nächsten Laden angewendet. */
 (()=>{
 const S=document.currentScript,ROOT=new URL('./',S&&S.src||location.href).href,PK=(S&&S.dataset.k)||'';
-const LB={"aim": "high", "bowl": "high", "bridge": "high", "bs": "low", "chess": "count", "drift": "low", "flip": "high", "footy": "high", "fk": "high", "gflip": "high", "golf": "low", "hg": "high", "hr": "low", "kar": "high", "lab": "high", "laser": "high", "pen": "count", "pin": "high", "react": "low", "robo": "high", "run": "high", "sball": "high", "slf": "high", "spin": "high", "strike": "high", "tower": "high", "ttt": "count", "wire": "high", "slfo": "high"};
+const LB={"aim": "high", "bowl": "high", "bridge": "high", "bs": "low", "chess": "count", "drift": "low", "flip": "high", "footy": "high", "fk": "high", "gflip": "high", "golf": "low", "hg": "high", "hr": "low", "kar": "high", "lab": "high", "laser": "high", "orb": "high", "pen": "count", "pin": "high", "react": "low", "robo": "high", "run": "high", "sball": "high", "slf": "high", "spin": "high", "strike": "high", "tower": "high", "ttt": "count", "wire": "high", "slfo": "high"};
 const ls=window.localStorage;if(!ls)return;
 const SP=Storage.prototype,set0=SP.setItem,rem0=SP.removeItem;
 const FAMK='ng-sync-fam',METK='ng-sync-meta',PENDK='ng-sync-pend',TK='ng-sync-t',DEVK='ng-sync-dev';
