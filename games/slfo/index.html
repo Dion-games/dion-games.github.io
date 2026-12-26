@@ -292,7 +292,7 @@ main{justify-content:flex-start;padding-top:4px}
 .ans .w{font-size:18px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ans:not(.on):not(.empty) .w{text-decoration:line-through;opacity:.7}
 .ans em{grid-column:1;font-style:normal;font-size:12px;font-weight:700;opacity:.8}
-.ans em.k{color:#1a9c78;opacity:1}.ans em.q{color:var(--orange);opacity:1}.ans em.x{color:var(--red);opacity:1}
+.ans em.k{color:#1a9c78;opacity:1}.ans em.q{color:var(--orange);opacity:1}.ans em.x{color:var(--red);opacity:1}.ans em.w{animation:wchk 1s ease-in-out infinite alternate}@keyframes wchk{to{opacity:.35}}
 .ans .pt{grid-row:1/3;grid-column:2;align-self:center;font-size:22px;color:var(--pink)}
 .ex{font-size:14px;font-weight:700;opacity:.8}
 .ex:empty{display:none}
@@ -622,6 +622,7 @@ html.edel .opod li.me{box-shadow:0 0 0 2px var(--mint)}
 html.edel .ocatbtn small{font-weight:600;opacity:.8}
 html.edel .oedit{border:0;background:none;color:inherit;box-shadow:none}
 html.edel .oedit .oplus{background:transparent;box-shadow:inset 0 0 0 2px var(--soft);font-weight:600}
+html.edel .ans em.k{color:#86d3ae}html.edel .ans em.x{color:#ff9c8a}
 
 /* Neu laden (Dion 2026-12-20): Knopf in ⚙️ + Hilfe-Pille nach Absturz */
 #rldPill{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:90;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 16px;border-radius:999px;background:#14204a;color:#fff;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,1.4,.4,1);max-width:calc(100vw - 20px)}
@@ -672,8 +673,8 @@ html.cyber #rldPill button.x{box-shadow:none;color:var(--ink)}
 <button class="squit" id="sQuit" hidden>✕ Beenden</button>
 
 <div class="dlg" id="helpDlg"><div class="box help" role="dialog" aria-labelledby="helpT">
-  <div data-hl="de"><h2 id="helpT">❓ So geht's: Stadt Land Fluss Online</h2><p class="hgoal">🎯 Spielt zusammen, jeder auf seinem Handy. Wer die meisten Punkte hat, gewinnt.</p><h3>So geht's</h3><ul><li>Einer macht einen <b>Raum</b> auf und schickt den Link. Die anderen kommen dazu.</li><li>Der Raum-Chef 👑 wählt Kategorien, Zeit und Runden und startet.</li><li>Wer dran ist, dreht den Buchstaben. Dann schreiben alle gleichzeitig.</li><li>Wer alles hat, tippt <b>✋ STOPP!</b>. Danach bleiben noch 3 Sekunden.</li><li>Bei der Auswertung gebt ihr falschen Antworten ein 👎. Mit genug 👎 wird sie gestrichen.</li></ul><h3>Punkte</h3><ul><li>Allein in einer Kategorie: <b>20</b></li><li>Eigene Antwort: <b>10</b></li><li>Gleiche Antwort wie jemand anderes: <b>5</b></li></ul><h3>Tipps</h3><ul><li>Rausgeflogen? Link einfach nochmal öffnen.</li><li>Ohne Online spielen? Unten auf dem Start-Bildschirm.</li></ul></div>
-  <div data-hl="en" data-notr hidden><h2>❓ How to play: City Country River Online</h2><p class="hgoal">🎯 Play together, each on your own phone. Most points wins.</p><h3>How to play</h3><ul><li>One person opens a <b>room</b> and sends the link. The others join.</li><li>The room boss 👑 picks categories, time and rounds and starts.</li><li>Whoever's turn it is spins the letter. Then everyone writes at the same time.</li><li>When you have everything, tap <b>✋ STOP!</b>. Everyone gets 3 more seconds.</li><li>In the review, give wrong answers a 👎. With enough 👎 they're crossed out.</li></ul><h3>Points</h3><ul><li>Only one in a category: <b>20</b></li><li>Unique answer: <b>10</b></li><li>Same answer as someone else: <b>5</b></li></ul><h3>Tips</h3><ul><li>Kicked out? Just open the link again.</li><li>Want to play without online? Button at the bottom of the start screen.</li></ul></div>
+  <div data-hl="de"><h2 id="helpT">❓ So geht's: Stadt Land Fluss Online</h2><p class="hgoal">🎯 Spielt zusammen, jeder auf seinem Handy. Wer die meisten Punkte hat, gewinnt.</p><h3>So geht's</h3><ul><li>Einer macht einen <b>Raum</b> auf und schickt den Link. Die anderen kommen dazu.</li><li>Der Raum-Chef 👑 wählt Kategorien, Zeit und Runden und startet.</li><li>Wer dran ist, dreht den Buchstaben. Dann schreiben alle gleichzeitig.</li><li>Wer alles hat, tippt <b>✋ STOPP!</b>. Danach bleiben noch 3 Sekunden.</li><li>Bei der Auswertung gebt ihr falschen Antworten ein 👎. Mit genug 👎 wird sie gestrichen.</li></ul><h3>Punkte</h3><ul><li>Allein in einer Kategorie: <b>20</b></li><li>Eigene Antwort: <b>10</b></li><li>Gleiche Antwort wie jemand anderes: <b>5</b></li></ul><h3>Tipps</h3><ul><li>Mit Internet schaut das Spiel jedes Wort bei Wikipedia nach und sagt, was es ist. Was gilt, entscheidet trotzdem ihr. Gesendet wird nur das Wort.</li><li>Rausgeflogen? Link einfach nochmal öffnen.</li><li>Ohne Online spielen? Unten auf dem Start-Bildschirm.</li></ul></div>
+  <div data-hl="en" data-notr hidden><h2>❓ How to play: City Country River Online</h2><p class="hgoal">🎯 Play together, each on your own phone. Most points wins.</p><h3>How to play</h3><ul><li>One person opens a <b>room</b> and sends the link. The others join.</li><li>The room boss 👑 picks categories, time and rounds and starts.</li><li>Whoever's turn it is spins the letter. Then everyone writes at the same time.</li><li>When you have everything, tap <b>✋ STOP!</b>. Everyone gets 3 more seconds.</li><li>In the review, give wrong answers a 👎. With enough 👎 they're crossed out.</li></ul><h3>Points</h3><ul><li>Only one in a category: <b>20</b></li><li>Unique answer: <b>10</b></li><li>Same answer as someone else: <b>5</b></li></ul><h3>Tips</h3><ul><li>With internet, the game looks up every word on Wikipedia and tells you what it is. You still decide what counts. Only the word is sent.</li><li>Kicked out? Just open the link again.</li><li>Want to play without online? Button at the bottom of the start screen.</li></ul></div>
   <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="go" data-hclose>Los geht's! 🚀</button></div>
 </div></div>
 
@@ -883,6 +884,181 @@ G.play=v=>{v=!!v;if(v===lfPlay)return;lfPlay=v;if(v&&lfMQ.matches&&!load('nofull
 $('lfBtn').onclick=e=>{e.stopPropagation();const on=G.lfull();save('nofull',on);G.beep(600,.06,'triangle');if(!on)lfFs();lfUpd()};
 lfMQ.addEventListener?lfMQ.addEventListener('change',lfUpd):lfMQ.addListener(lfUpd);
 function newGame(){$('winDlg').classList.remove('show');$('hand').classList.remove('show');G.busy=false;G.turn=0;GAME.start();G.drawScore()}
+/* ===== Wörter prüfen: mit Verbindung bei Wikipedia (in der Spielsprache), sonst mit den eingebauten Listen =====
+   Nur eine Einschätzung: was gilt, entscheiden die Spieler. Gesendet wird nur das Wort, nie ein Name.
+   Auf claude.ai sind fremde Server gesperrt, dort greifen automatisch die Listen. */
+const LG=window.I18N&&I18N.lang==='en'?'en':'de';
+const WCHK=(()=>{
+  const D=LG==='de',API=`https://${LG}.wikipedia.org/w/api.php?`,OTHER=D?'en':'de';
+  /* sfx: Titel-Zusätze · re: passt zur Kategorie · no: schließt aus · head: nur der Satzkern zählt („Stadt am Fluss“ ist kein Fluss) · cat: Wikipedia-Kategorien */
+  const S=(sfx,re,o)=>Object.assign({sfx,re},o);
+  const DE={
+    Stadt:S(['Stadt','Ort'],/(stadt|gemeinde|metropole|(?<!d)ort|dorf|siedlung|kommune|markt|marktflecken)\b/i,{head:1,no:/fiktiv|handlungsort|name\b/i,cat:/^(Ort|Stadt|Gemeinde|Hauptstadt|Millionenstadt|Kommune|Kreisstadt|Hochschul- oder Universitätsstadt)\b/}),
+    Land:S(['Staat','Land'],/\b(staat|inselstaat|binnenstaat|zwergstaat|stadtstaat|land|landesteil|republik|königreich)\b/i,{head:1,no:/bundesrepublik deutschland|bundesstaat|bundesland|ehemalig|historisch/i,cat:/^(Staat (in|der)|Mitgliedstaat der Vereinten)/}),
+    Fluss:S(['Fluss'],/(fluss|flüsse|strom|bach|wasserlauf|fließgewässer|flusssystem)s?\b/i,{head:1,cat:/^(Fluss (in|im)|Flusssystem|Gewässer im)/}),
+    Tier:S(['Tier','Tierart','Gattung','Art'],/\btier|tier(e|es|en|s|art|arten)?\b|säuger|vogel|vögel|fisch|insekt|reptil|echse|schlange|käfer|hund|katze|spinne|amphib|frosch|frösche|lurch|krebs|muschel|schnecke|falter|schmetterling|\baffe|menschenaffe|pferd|\brind|schwein|huhn|hühner|enten?\b|entenv|gans\b|gänse|wal\b|wale\b|wurm|würmer|biene|wespe|ameise|\bart (aus|der|in)|gattung|unterart|karpfen|zuchtform/i,{no:/pflanz|gewächs|strauch|\bbaum|bäume|laubbaum|kraut|wappen|sternbild|tierkreis|\bpilz|bakteri|virus|blütler/i}),
+    Name:S(['Vorname','Name'],/vorname|rufname|familienname|personenname/i),
+    Beruf:S(['Beruf'],/beruf|handwerk|tätigkeit|ausbildung|bezeichnung für (eine|einen) (person|mensch)|person,|personen,|fachkraft|\bamt\b|amtsbezeichnung|dienstleist/i),
+    Essen:S(['Lebensmittel','Speise','Gericht','Frucht'],/lebensmittel|speise|gericht|gebäck|backware|frucht|früchte|\bobst|gemüse|käse|wurst|brot|kuchen|torte|nahrung|essbar|nutzpflanze|küche|fleisch|suppe|soße|sauce|eintopf|gewürz|teig|süßware|süßspeise|dessert|konfekt|milchprodukt|salat|\bnuss|nüsse|speisefisch|beere/i),
+    Pflanze:S(['Pflanze','Gattung','Art'],/pflanz|gewächs|\bbaum|bäume|laubbaum|strauch|sträucher|blume|kraut|kräuter|gräser|süßgras|blütler|\bmoos|\bfarn|gehölz|kakte|palme|sorte/i),
+    'Getränk':S(['Getränk'],/getränk|\btee\b|kaffee|\bsaft|wein\b|\bbier|biersorte|schnaps|likör|spirituose|limonade|cocktail|milch|wasser/i),
+    Sportart:S(['Sport','Sportart'],/sport|kampfkunst|disziplin|ballspiel|mannschaftsspiel|kugelspiel|geschicklichkeit|gymnastik|leichtathletik|olympisch|turnen|wettkampf/i,{no:/^(deutsche|österreichische|schweizer)\S* sportler/i}),
+    'Körperteil':S(['Anatomie','Körperteil'],/körper|anatomie|organ\b|organe\b|knochen|muskel|gelenk|skelett|gliedmaße|extremität|gewebe|drüse|zahn|zähne|\bhaut|\bkopf|gesicht/i),
+    Instrument:S(['Musikinstrument','Instrument'],/instrument|idiophon|\bflöte|\blaute|trommel|zither/i),
+    Kleidung:S(['Kleidung','Kleidungsstück'],/kleid|oberbekleidung|bekleidung|\bmode|schuh|hose|jacke|mantel|kopfbedeckung|textil|tracht|strumpf|unterwäsche|schmuck/i),
+    Hauptstadt:S(['Stadt'],/hauptstadt|regierungssitz/i,{cat:/^Hauptstadt/}),
+    'Fußballer':S(['Fußballspieler','Fußballer'],/fußball(spieler|er|nationalspieler|torhüter|torwart|trainer)|fußballnational/i,{per:1}),
+    Promi:S(['Schauspieler','Sänger','Musiker','Moderator'],/schauspieler|sänger|musiker|rapper|moderator|sportler|spieler|politiker|model|comedian|komiker|influencer|youtuber|webvideo|autor|schriftsteller|unternehmer|regisseur|künstler|königin|prinz|^geboren \d|^(mann|frau)$/im,{per:1}),
+    'Film / Serie':S(['Film','Fernsehserie','Serie'],/film|serie|anime|sitcom|sendung/i),
+    'Musiker / Band':S(['Band','Musiker','Sänger','Rapper'],/\bband\b|popband|rockband|musiker|sänger|rapper|musikgruppe|girlgroup|boygroup|komponist|\bdj\b|musikprojekt|duo\b/i,{per:1}),
+    Videospiel:S(['Videospiel','Computerspiel','Spieleserie'],/computerspiel|videospiel|spieleserie|browserspiel|handyspiel|mobile game/i),
+    'Comic-Figur':S(['Figur','Comicfigur','Comic'],/figur|comic|superheld|zeichentrick|manga|anime|charakter/i),
+    YouTuber:S(['Webvideoproduzent','YouTuber','Influencer'],/youtub|webvideo|influencer|streamer|let’s|content/i,{per:1}),
+    Marke:S(['Marke','Unternehmen'],/marke|unternehmen|hersteller|konzern|handelskette|firma|produkt/i),
+    Automarke:S(['Automarke','Automobilhersteller','Marke','Unternehmen'],/auto(mobil)?(marke|hersteller|bauer)|automobil|kraftfahrzeug|pkw|fahrzeughersteller|sportwagen|elektroauto|\bautos?\b/i),
+    'Süßigkeit':S(['Süßware','Marke','Lebensmittel'],/süß|schokolade|bonbon|konfekt|zuckerware|kaugummi|riegel|praline|gebäck|keks|fruchtgummi|lakritz/i),
+    Modemarke:S(['Marke','Unternehmen','Modemarke'],/mode|bekleidung|textil|schuh|sportartikel|kleidung|label|designer|jeans/i),
+    App:S(['App','Software'],/\bapps?\b|software|anwendung|messenger|netzwerk|streaming|dienst|online|plattform|mobil|computerspiel/i),
+    Spielzeug:S(['Spielzeug','Spiel'],/spielzeug|spielware|spielfigur|\bspiel|puppe|baustein/i)};
+  const EN={
+    Stadt:S(['city','town'],/\b(city|town|municipality|village|capital|metropolis|commune|settlement|suburb|hamlet|megacity)\b|^(?:The )?(City|Town|Municipality|Village|Capital|Commune|Settlement|Suburb)\b/,{head:1,no:/fictional|former|\bgate\b/i,cat:/^(Cities|Towns|Municipalities|Populated places|Capitals|Port cities|Villages|University towns) /}),
+    Land:S(['country'],/\b(country|sovereign state|island nation|nation|city-state|microstate|republic|kingdom)\b/i,{head:1,no:/former|\(1\d{3}/i,cat:/^(Countries in|Member states of the United Nations|Sovereign states)/}),
+    Fluss:S(['river'],/\b(river|stream|tributary|creek|watercourse|brook|waterway)\b|^(River|Major river|Stream|Tributary)\b/,{head:1,cat:/^Rivers of|^Tributaries of/,pre:['River {}'],post:['{} River']}),
+    Tier:S(['animal','bird','fish'],/animal|mammal|\bbirds?\b|\bfish|insect|reptile|amphibian|\bspecies|genus|breed|rodent|primate|marsupial|carnivor|lizard|snake|beetle|spider|\bfrog|crustacean|mollus|butterfl|whale|\bbear|canine|feline|equine|vertebrate|arthropod|salamander|bovid|ungulate|\bworm/i,{no:/\bplants?\b|flower|\btrees?\b|shrub|fung|bacteri|virus|\bherb/i}),
+    Name:S(['given name','name'],/given name|first name|surname|family name|forename|\bnames?\b/i),
+    Beruf:S(['occupation','profession'],/occupation|profession|\bjobs?\b|person who|people who|someone who|\btrade\b|worker|craftsperson|artisan|practitioner|specialist|professional/i),
+    Essen:S(['food','dish','fruit'],/\bfoods?\b|\bdish|fruit|vegetable|edible|cuisine|cheese|bread|cake|\bmeat|dessert|pastry|snack|soup|sauce|sausage|confection|condiment|spice|candy|dairy|\bnuts?\b|cooking|culinary|baked|salad|pasta|legume|berr(y|ies)/i),
+    Pflanze:S(['plant','flower','tree'],/\bplants?\b|flower|\btrees?\b|shrub|\bherb|\bgrass|\bmoss|\bfern|cactus|conifer|\bpalms?\b|\bvine|cultivar|flora\b/i),
+    'Getränk':S(['drink','beverage'],/\bdrinks?\b|beverage|\bteas?\b|coffee|juice|\bwines?\b|\bbeers?\b|liquor|liqueur|spirit|\bsoda|cocktail|\bmilk|\bwater/i),
+    Sportart:S(['sport'],/\bsports?\b|martial art|ball game|team game|athletic|discipline|gymnastic|olympic|racing|exercise/i),
+    'Körperteil':S(['anatomy','body part'],/\bbody|anatom|\borgans?\b|\bbones?\b|muscle|joint|skelet|\blimb|tissue|gland|teeth|tooth|\bskin|\bhead\b|\bface\b/i),
+    Instrument:S(['instrument','musical instrument'],/instrument|idiophone|drum|flute|\blute/i),
+    Kleidung:S(['clothing','garment'],/cloth|garment|footwear|\bshoes?\b|\bboots?\b|headgear|\bhats?\b|trouser|\bwear|fashion|jacket|coat|underwear|dress|textile|jewel|accessory/i),
+    Hauptstadt:S(['city'],/\bcapital\b/i,{cat:/^Capitals in/}),
+    'Fußballer':S(['footballer','soccer'],/footballer|football player|soccer player|association football (player|manager)|goalkeeper/i,{per:1,no:/american football/i}),
+    Promi:S(['actor','singer','musician'],/actor|actress|singer|musician|rapper|presenter|player|athlete|politician|model|comedian|influencer|youtuber|author|writer|businessman|businesswoman|director|artist|personality|\bqueen\b|\bprince|king of|living people|\d births$/im,{per:1}),
+    'Film / Serie':S(['film','TV series'],/film|series|anime|sitcom|\bshow\b|movie/i),
+    'Musiker / Band':S(['band','musician','singer','rapper'],/\bbands?\b|musician|singer|rapper|musical group|girl group|boy band|composer|\bdj\b|\bduo\b/i,{per:1}),
+    Videospiel:S(['video game','series'],/video games?|mobile game|browser game|game series|platform game/i),
+    'Comic-Figur':S(['character','comics'],/character|comic|superhero|cartoon|manga|anime/i),
+    YouTuber:S(['YouTuber','streamer'],/youtub|influencer|streamer|internet personality|content creator/i,{per:1}),
+    Marke:S(['brand','company'],/brand|company|manufacturer|corporation|retailer|\bchain\b|product|conglomerate/i),
+    Automarke:S(['car','automobile','company','marque'],/automo|\bcars?\b|car (brand|manufacturer)|\bmarque|vehicle/i),
+    'Süßigkeit':S(['candy','confectionery','chocolate bar'],/cand(y|ies)|confection|chocolate|sweets?\b|\bgum\b|cookie|biscuit|liquorice|licorice/i),
+    Modemarke:S(['brand','company','clothing'],/fashion|cloth|apparel|footwear|shoe|sportswear|textile|luxury|jeans/i),
+    App:S(['app','software'],/\bapps?\b|software|application|messag|social (network|media)|streaming|service|platform|video game/i),
+    Spielzeug:S(['toy','game'],/\btoys?\b|\bgames?\b|\bdolls?\b|puzzle|construction set/i)};
+  const SP=D?DE:EN;
+  /* Satzkern: hinter „ist/is …“, bis zum ersten Ortswort */
+  const COP=D?/\s(?:ist|sind|war|waren|bezeichnet|heißt)\s([\s\S]+)/:/\s(?:is|are|was|were|refers to)\s([\s\S]+)/;
+  const CUT=D?/(?<!\b(?:einer|eine|eines|art|gattung|familie))\s(?:in|im|am|an|bei|aus|von|der|des|nahe|entlang|auf|durch|mit Sitz)\s/i:/(?<!\b(?:one|some|type|form|kind|species|genus|family))\s(?:in|at|on|near|of|from|along|through|by|located|situated)\s/i;
+  const after=t=>{const m=String(t||'').replace(/\s+/g,' ').match(COP);return m?m[1]:''};
+  const core=t=>String(t||'').split(CUT)[0];
+  const NAMES=/familienname|vor- und|surname|name list|given name/i;
+  const fits=(sp,t)=>{t=String(t||'');const h=sp.head?core(t):t;return!!h&&sp.re.test(h)&&!(sp.no&&sp.no.test(t))&&(sp===SP.Name||!NAMES.test(t))};
+  const short=t=>{t=String(t||'').replace(/[,;]?\s*\(?\b(?:siehe|see)\b(?: auch| also)? .*$/i,'').replace(/\s+([,.;)])/g,'$1').replace(/\(\s+/g,'(').replace(/\s+/g,' ').trim().replace(/\.$/,'');return t.length>64?t.slice(0,62).replace(/\s\S*$/,'')+' …':t};
+  const base=t=>t.replace(/\s*\(.*$/,'').replace(/,.*$/,'');
+  const say=p=>short(p.description||after(p.extract)||p.title);
+  function match(sp,p){
+    if(p.missing!==undefined||p.invalid!==undefined||(p.pageprops&&'disambiguation'in p.pageprops))return false;
+    const c=(p.categories||[]).map(x=>x.title.replace(/^[^:]+:/,''));
+    const ds=p.description||'';if((sp!==SP.Name&&NAMES.test(ds))||(sp.no&&sp.no.test(ds)))return false;
+    if(fits(sp,p.description)||fits(sp,after(p.extract)))return true;
+    if(sp.cat)return c.some(x=>sp.cat.test(x));
+    return c.some(x=>sp.re.test(x))&&!(sp.no&&c.some(x=>sp.no.test(x)))}
+  /* Wikipedia bremst viele Einzelfragen: darum alle Wörter einer Runde gebündelt und nacheinander fragen */
+  let line=Promise.resolve();const nap=ms=>new Promise(r=>setTimeout(r,ms));
+  const get=q=>{const p=line.then(()=>get1(q,2));line=p.catch(()=>{});return p};
+  async function get1(q,again){
+    const ac=new AbortController(),t=setTimeout(()=>ac.abort(),7000);let r;
+    try{r=await fetch(API+new URLSearchParams(Object.assign({action:'query',format:'json',formatversion:2,origin:'*',maxage:86400,smaxage:86400},q)),{signal:ac.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+      if(r.ok){const j=await r.json();if(j.error)throw Error(j.error.code);const o=j.query||{};
+        /* Fortsetzung, falls die Kategorien nicht in eine Antwort passen */
+        if(j.continue&&!q.generator&&(q._n||0)<4){const n=await get1(Object.assign({},q,j.continue,{_n:(q._n||0)+1}),1);
+          for(const p of n.pages||[]){const a=(o.pages||[]).find(x=>x.title===p.title);if(a)for(const k of['categories','langlinks','extract','description','revisions'])if(p[k])a[k]=Array.isArray(a[k])&&k!=='revisions'?a[k].concat(p[k]):a[k]||p[k]}}
+        return o}}
+    /* zu viele Fragen (429) kommt im Browser als Netzfehler an: einmal kurz warten */
+    catch(e){if(!r&&again&&e.name!=='AbortError'&&navigator.onLine!==false){await nap(3000);return get1(q,0)}throw e}
+    finally{clearTimeout(t)}
+    if(r.status===429&&again){await nap(4000);return get1(q,again-1)}
+    throw Error(r.status)}
+  const PROPS={prop:'description|categories|pageprops|langlinks',ppprop:'disambiguation',clshow:'!hidden',cllimit:'max',lllang:OTHER,lllimit:'max'};
+  const chunk=(a,n)=>{const o=[];for(let i=0;i<a.length;i+=n)o.push(a.slice(i,i+n));return o};
+  /* viele Titel auf einmal holen → Funktion Titel ⇒ Seite */
+  async function pagesOf(titles,props,n){const L=new Map();
+    for(const c of chunk([...new Set(titles)],n)){const q=await get(Object.assign({titles:c.join('|'),redirects:1},props));
+      for(const t of c){let x=t;for(const k of['normalized','redirects']){const r=(q[k]||[]).find(r=>r.from===x);if(r)x=r.to}L.set(t,(q.pages||[]).find(p=>p.title===x))}}
+    return t=>L.get(t)}
+  const caps=s=>s.replace(/(^|[\s-])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
+  /* Wort aus der anderen Sprache? („München“ auf Englisch → Munich) */
+  function foreign(p,v){const l=p.langlinks&&p.langlinks[0]&&base(p.langlinks[0].title||'');const a=norm(base(p.title)),b=norm(v);let n=0;while(n<b.length&&a[n]===b[n])n++;
+    return!!l&&norm(l)===b&&!a.includes(b)&&n<=b.length*.8}
+  const yes=(p,v,redir)=>redir&&foreign(p,v)?{s:'lang',d:base(p.title)}:{s:'yes',d:say(p)};
+  const isDis=p=>!!p.pageprops&&'disambiguation'in p.pageprops,there=p=>p&&p.missing===undefined&&p.invalid===undefined;
+  const wiki=t=>t.replace(/<!--[\s\S]*?-->|<ref[\s\S]*?(\/>|<\/ref>)/g,'').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g,'$1').replace(/\{\{[^}]*\}\}/g,'').replace(/'{2,}|^[*#:\s]+|&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+  /* words: [[Kategorie,Wort],…] → Ergebnisse {s:'yes'|'lang'|'other'|'no', d:Beschreibung} */
+  async function look(words){
+    const W=words.map(([c,w])=>{const v=w.replace(/[#<>[\]|{}_]/g,' ').trim()||'-',V=caps(v),sp=SP[c];
+      return{c,v,V,sp,r:null,t:[...new Set([v,V,...(D&&/[aou]e/i.test(V)?[V.replace(/([aou])e/gi,(m,x)=>({a:'ä',o:'ö',u:'ü',A:'Ä',O:'Ö',U:'Ü'}[x]))]:[]),...sp.sfx.slice(0,3).map(x=>`${V} (${x})`),...(sp.pre||[]).concat(sp.post||[]).map(x=>x.replace('{}',V))])]}});
+    /* 1. Artikel mit diesem Namen */
+    const P=await pagesOf(W.flatMap(w=>w.t),PROPS,50);
+    for(const w of W){w.p=w.t.map(P).filter((p,i,a)=>there(p)&&a.indexOf(p)===i);const h=w.p.find(p=>match(w.sp,p));
+      if(h)w.r=yes(h,w.v,norm(base(h.title))!==norm(w.v))}
+    /* 2. Einleitungssatz lesen */
+    let L=W.filter(w=>!w.r);const real=L.flatMap(w=>w.p.filter(p=>!isDis(p)));
+    if(real.length){const X=await pagesOf(real.map(p=>p.title),{prop:'extracts',exintro:1,exsentences:2,explaintext:1,exlimit:'max'},20);
+      for(const p of real)p.extract=(X(p.title)||{}).extract;
+      for(const w of L){const h=w.p.find(p=>match(w.sp,p));if(h)w.r=yes(h,w.v,norm(base(h.title))!==norm(w.v))}}
+    /* 3. Wort mit mehreren Bedeutungen: Liste der Bedeutungen durchsehen */
+    L=L.filter(w=>!w.r);const dt=w=>(w.p.find(isDis)||{}).title||(D?`${w.V} (Begriffsklärung)`:`${w.V} (disambiguation)`);
+    if(L.length){const X=await pagesOf(L.map(dt),{prop:'revisions',rvprop:'content',rvslots:'main'},20);
+      for(const w of L){const p=X(dt(w)),src=there(p)&&p.revisions?p.revisions[0].slots.main.content:'';
+        const hits=[];for(const raw of src.split('\n')){if(!/^[*#:']/.test(raw))continue;const l=wiki(raw);if(/:$/.test(l)||/(steht für|refer to)/i.test(l))continue;
+          /* „Name, Beschreibung“ – der Name muss zum Wort passen – oder reine Beschreibung („ein Fluss in England“) */
+          const m=l.match(/^((?:\([^)]*\)|[^,:(–—])+)(?:[,:]|\s[–—])\s+(.+)$/),lb=m?m[1].trim():'',nb=norm(base(lb)),nv=norm(w.v);let d='';
+          if(m&&(nb===nv||(w.sp.head&&norm(lb).startsWith(nv)&&lb[w.v.length]===' ')))d=m[2];
+          else if(m&&w.sp.per&&nb.endsWith(nv))d=m[2];
+          else if(m&&!w.sp.head&&w.c!=='Name'&&nv.length>2&&(nb.endsWith(nv)||(nb.startsWith(nv)&&nb.length<nv.length+3)))d=m[2];/* Hausesel, Speiseeis, Luchse */
+          else if(D?/^(ein|eine|einen|einem|der|die|das|den|mehrere)\s/i.test(l):/^(a|an|the)\s/i.test(l))d=l;
+          else if(norm(l.split(' ')[0])===nv)d=after(l);
+          if(d&&fits(w.sp,d))hits.push(w.sp.per&&m&&nb!==nv?base(lb)+', '+d:d)}
+        /* echte Städte vor Dörfern und Ortsteilen nennen */
+        const h=hits.find(d=>w.c==='Stadt'&&/stadt\b|\bcity\b/i.test(core(d)))||hits[0];if(h)w.r={s:'yes',d:short(h)}}}
+    /* 4. Suche: „Springfield, Illinois“, andere Schreibweise */
+    let off=false;/* Suche überlastet: nur diese Wörter bleiben offen, der Rest zählt */
+    for(const w of L.filter(w=>!w.r)){
+      const q=off?null:await get(Object.assign({generator:'search',gsrsearch:`intitle:"${w.v.replace(/["\\]/g,' ')}" ${w.sp.sfx[0]}`,gsrnamespace:0,gsrlimit:12},PROPS)).catch(()=>{off=true;return null});
+      if(!q){w.r={s:'err'};continue}
+      const h=(q.pages||[]).sort((a,b)=>a.index-b.index).find(p=>(norm(base(p.title))===norm(w.v)||(w.sp.head&&p.title.toLowerCase().startsWith(w.v.toLowerCase()+' ')))&&match(w.sp,p));
+      const o=w.p.find(p=>!isDis(p));w.r=h?{s:'yes',d:say(h)}:o?{s:'other',d:say(o)}:{s:'no'}}
+    return W.map(w=>w.r)}
+  const WEB=!!window.I18N;/* nur auf der eigenen Website, dort gibt es i18n.js */
+  const mem=new Map();let down=0;
+  const T=(de,en)=>D?de:en;
+  const plain=k=>k?['k',T('✓ kenn ich','✓ I know it')]:k===null?['','✓']:['q',T('✓ kenn ich nicht – stimmt’s?','✓ don’t know it – is it right?')];
+  /* Ergebnis als [Klasse, Text]; k = Einschätzung aus der eingebauten Liste (true/false/null) */
+  function text(c,v,k){
+    if(!SP[c]||!WEB)return plain(k);
+    const r=mem.get(c+'|'+norm(v)+'|'+v.toLowerCase());
+    if(!r)return['w',T('🔎 schaue nach …','🔎 checking …')];
+    if(r.s==='err')return plain(k);
+    if(r.s==='yes')return['k','✓ '+r.d];
+    if(r.s==='lang')return['q',T('🌍 auf Deutsch: ','🌍 in English: ')+r.d];
+    if(k)return plain(k);
+    return['x',r.s==='other'?T('✗ passt nicht. Das ist: ','✗ doesn’t fit. This is: ')+r.d:T('✗ bei Wikipedia nicht gefunden – gilt’s?','✗ not found on Wikipedia – does it count?')]}
+  function paint(){for(const e of document.querySelectorAll('em[data-ck]')){const[c,v,k]=JSON.parse(e.dataset.ck),t=text(c,v,k);e.className=t[0];e.textContent=t[1]}}
+  function ask(c,v){
+    const id=c+'|'+norm(v)+'|'+v.toLowerCase();if(!WEB||!SP[c]||mem.has(id)||busy.has(id))return;
+    if(navigator.onLine===false||Date.now()-down<30000){mem.set(id,{s:'err'});later(id);return}
+    busy.add(id);todo.push([c,v,id]);if(todo.length===1)setTimeout(flush,30)}
+  function flush(){const a=todo.splice(0);const put=(x,r)=>{busy.delete(x[2]);mem.set(x[2],r);if(r.s==='err')later(x[2])};
+    look(a).then(R=>a.forEach((x,i)=>put(x,R[i])),()=>{down=Date.now();a.forEach(x=>put(x,{s:'err'}))}).then(paint)}
+  const todo=[];
+  const busy=new Set();
+  const later=id=>setTimeout(()=>{const r=mem.get(id);if(r&&r.s==='err')mem.delete(id)},30000);
+  /* fertiges Schildchen; fragt bei Bedarf selbst nach */
+  return{tag(c,v,k){v=v.trim();ask(c,v);const t=text(c,v,k);return`<em class="${t[0]}" data-notr data-ck="${esc(JSON.stringify([c,v,k]))}">${esc(t[1])}</em>`},look,has:c=>!!SP[c]};
+})();
 const DICT={
 Stadt:'Aachen,Augsburg,Amsterdam,Athen,Ankara,Antwerpen,Aschaffenburg,Berlin,Bremen,Bonn,Bochum,Bielefeld,Braunschweig,Bamberg,Bayreuth,Basel,Bern,Barcelona,Brüssel,Budapest,Bukarest,Bangkok,Boston,Buenos Aires,Chemnitz,Cottbus,Celle,Coburg,Chicago,Calais,Cannes,Dresden,Dortmund,Düsseldorf,Duisburg,Darmstadt,Dessau,Dublin,Dubai,Delhi,Danzig,Essen,Erfurt,Erlangen,Emden,Eisenach,Edinburgh,Frankfurt,Freiburg,Flensburg,Fulda,Fürth,Florenz,Genf,Göttingen,Gelsenkirchen,Gießen,Görlitz,Gotha,Graz,Glasgow,Genua,Hamburg,Hannover,Heidelberg,Halle,Hamm,Hildesheim,Husum,Helsinki,Hongkong,Ingolstadt,Innsbruck,Istanbul,Iserlohn,Jena,Jerusalem,Jakarta,Kiel,Köln,Kassel,Karlsruhe,Koblenz,Konstanz,Kempten,Krefeld,Kopenhagen,Kairo,Kapstadt,Krakau,Leipzig,Lübeck,Ludwigshafen,Lüneburg,Lindau,Linz,Lissabon,London,Lyon,Los Angeles,Luzern,Mainz,München,Münster,Magdeburg,Mannheim,Marburg,Madrid,Mailand,Marseille,Moskau,Miami,Nürnberg,Neuss,Neapel,New York,Nizza,Oldenburg,Osnabrück,Offenbach,Oberhausen,Oberstdorf,Oslo,Oxford,Paris,Potsdam,Paderborn,Passau,Pforzheim,Prag,Peking,Porto,Quedlinburg,Quebec,Rostock,Regensburg,Recklinghausen,Rosenheim,Rom,Rio de Janeiro,Riga,Stuttgart,Saarbrücken,Salzburg,Schwerin,Siegen,Stralsund,Stockholm,Sydney,Sevilla,Trier,Tübingen,Tokio,Toronto,Turin,Tunis,Ulm,Unna,Utrecht,Venedig,Verona,Vancouver,Villingen,Wien,Wiesbaden,Würzburg,Wolfsburg,Weimar,Wuppertal,Warschau,Washington,Xanten,Yokohama,York,Zürich,Zwickau,Zagreb',
 Land:'Afghanistan,Ägypten,Albanien,Algerien,Andorra,Angola,Argentinien,Armenien,Aserbaidschan,Äthiopien,Australien,Amerika,Bahamas,Bangladesch,Belgien,Bolivien,Bosnien,Brasilien,Bulgarien,Bhutan,Chile,China,Costa Rica,Dänemark,Deutschland,Dominikanische Republik,Ecuador,Elfenbeinküste,El Salvador,Estland,England,Eritrea,Finnland,Frankreich,Fidschi,Gabun,Georgien,Ghana,Griechenland,Grönland,Großbritannien,Guatemala,Guinea,Haiti,Honduras,Holland,Indien,Indonesien,Irak,Iran,Irland,Island,Israel,Italien,Jamaika,Japan,Jemen,Jordanien,Kambodscha,Kamerun,Kanada,Kasachstan,Katar,Kenia,Kolumbien,Kongo,Korea,Kroatien,Kuba,Kuwait,Laos,Lettland,Libanon,Liberia,Libyen,Liechtenstein,Litauen,Luxemburg,Madagaskar,Malaysia,Mali,Malta,Marokko,Mexiko,Monaco,Mongolei,Montenegro,Mosambik,Namibia,Nepal,Neuseeland,Nicaragua,Niederlande,Niger,Nigeria,Norwegen,Oman,Österreich,Pakistan,Panama,Paraguay,Peru,Philippinen,Polen,Portugal,Qatar,Ruanda,Rumänien,Russland,Sambia,San Marino,Saudi-Arabien,Schottland,Schweden,Schweiz,Senegal,Serbien,Simbabwe,Singapur,Slowakei,Slowenien,Somalia,Spanien,Sri Lanka,Südafrika,Sudan,Syrien,Tansania,Thailand,Togo,Tschechien,Tschad,Tunesien,Türkei,Uganda,Ukraine,Ungarn,Uruguay,USA,Usbekistan,Vatikan,Venezuela,Vietnam,Wales,Weißrussland,Zypern,Zentralafrikanische Republik',
@@ -909,6 +1085,25 @@ Modemarke:'Adidas,Armani,Asics,Boss,Benetton,Burberry,Calvin Klein,Converse,Cham
 App:'Amazon,Brawl Stars,Clash Royale,Discord,Duolingo,FaceTime,Fortnite,Google Maps,Instagram,Kahoot,Minecraft,Netflix,Pinterest,Pokémon Go,Roblox,Shazam,Snapchat,Spotify,Signal,Scratch,Subway Surfers,Telegram,TikTok,Twitch,WhatsApp,Wikipedia,YouTube,Zoom',
 Spielzeug:'Actionfigur,Ball,Bauklötze,Barbie,Bobbycar,Brettspiel,Drachen,Dino,Eisenbahn,Fidget Spinner,Frisbee,Gummitwist,Hüpfburg,Jojo,Kreisel,Kuscheltier,Kaleidoskop,Lego,Murmeln,Modellauto,Nerf,Puppe,Puzzle,Playmobil,Rubik’s Cube,Roller,Rasseln,Schaukelpferd,Seifenblasen,Springseil,Teddy,Trampolin,Wasserpistole,Würfel,Zauberwürfel',
 });
+/* Englische Wörter: 💡-Tipps und Einschätzung ohne Verbindung, wenn auf Englisch gespielt wird. Kategorien ohne Eintrag (Marken usw.) nutzen die deutsche Liste. */
+const DICT_EN={
+Stadt:'Amsterdam,Athens,Atlanta,Auckland,Berlin,Boston,Bristol,Brussels,Budapest,Cairo,Cape Town,Cardiff,Chicago,Cologne,Copenhagen,Dallas,Delhi,Denver,Dubai,Dublin,Edinburgh,Essen,Exeter,Florence,Frankfurt,Geneva,Glasgow,Hamburg,Helsinki,Hong Kong,Houston,Istanbul,Jakarta,Jerusalem,Kyoto,Kingston,Leeds,Lisbon,Liverpool,London,Los Angeles,Madrid,Manchester,Melbourne,Miami,Milan,Moscow,Munich,Naples,New York,Newcastle,Nottingham,Oslo,Oxford,Paris,Perth,Philadelphia,Prague,Quebec,Reading,Rio de Janeiro,Rome,San Francisco,Seattle,Shanghai,Stockholm,Sydney,Tokyo,Toronto,Turin,Ulm,Utrecht,Vancouver,Venice,Vienna,Warsaw,Washington,Xi’an,Yokohama,York,Zurich',
+Land:'Afghanistan,Albania,Algeria,Argentina,Australia,Austria,Bangladesh,Belgium,Bolivia,Brazil,Bulgaria,Cambodia,Cameroon,Canada,Chile,China,Colombia,Croatia,Cuba,Cyprus,Denmark,Dominican Republic,Ecuador,Egypt,England,Estonia,Ethiopia,Fiji,Finland,France,Georgia,Germany,Ghana,Greece,Guatemala,Haiti,Honduras,Hungary,Iceland,India,Indonesia,Iran,Iraq,Ireland,Israel,Italy,Jamaica,Japan,Jordan,Kazakhstan,Kenya,Kuwait,Laos,Latvia,Lebanon,Libya,Lithuania,Luxembourg,Madagascar,Malaysia,Malta,Mexico,Monaco,Mongolia,Morocco,Namibia,Nepal,Netherlands,New Zealand,Nigeria,Norway,Oman,Pakistan,Panama,Paraguay,Peru,Philippines,Poland,Portugal,Qatar,Romania,Russia,Rwanda,Saudi Arabia,Scotland,Senegal,Serbia,Singapore,Slovakia,Slovenia,South Africa,Spain,Sri Lanka,Sweden,Switzerland,Syria,Tanzania,Thailand,Tunisia,Turkey,Uganda,Ukraine,United Kingdom,United States,Uruguay,USA,Uzbekistan,Vatican City,Venezuela,Vietnam,Wales,Yemen,Zambia,Zimbabwe',
+Fluss:'Amazon,Avon,Arno,Colorado,Congo,Clyde,Danube,Douro,Dee,Elbe,Euphrates,Ebro,Forth,Ganges,Garonne,Hudson,Humber,Indus,Inn,Isar,Jordan,Kennet,Lena,Loire,Main,Mekong,Mersey,Mississippi,Missouri,Moselle,Niger,Nile,Oder,Ohio,Orinoco,Ouse,Po,Potomac,Rhine,Rhone,Rio Grande,Seine,Severn,Shannon,Spree,Tagus,Tees,Thames,Tiber,Tigris,Trent,Tyne,Ural,Vistula,Volga,Weser,Wye,Xingu,Yangtze,Yellow River,Yukon,Zambezi',
+Tier:'Alligator,Alpaca,Ant,Ape,Badger,Bat,Bear,Beaver,Bee,Bird,Buffalo,Butterfly,Camel,Cat,Chameleon,Cheetah,Chicken,Cow,Crab,Crocodile,Deer,Dog,Dolphin,Donkey,Duck,Eagle,Elephant,Elk,Emu,Falcon,Ferret,Fish,Flamingo,Fox,Frog,Gazelle,Giraffe,Goat,Goose,Gorilla,Hamster,Hare,Hedgehog,Hippo,Horse,Hyena,Ibex,Iguana,Impala,Jackal,Jaguar,Jellyfish,Kangaroo,Kiwi,Koala,Ladybird,Lemur,Leopard,Lion,Lizard,Llama,Lynx,Mole,Monkey,Moose,Mouse,Narwhal,Newt,Nightingale,Octopus,Orca,Ostrich,Otter,Owl,Panda,Parrot,Peacock,Penguin,Pig,Pony,Puma,Quail,Quokka,Rabbit,Raccoon,Rat,Raven,Rhino,Salmon,Seal,Shark,Sheep,Sloth,Snail,Snake,Spider,Squirrel,Swan,Tapir,Tiger,Tortoise,Toucan,Turtle,Vole,Vulture,Walrus,Wasp,Whale,Wolf,Wombat,Worm,Yak,Zebra',
+Name:'Adam,Alice,Amelia,Ben,Bella,Charlie,Chloe,Daniel,Dion,Daisy,Emma,Ethan,Emily,Finn,Freya,Felix,George,Grace,Harry,Hannah,Henry,Isaac,Isla,Ivy,Jack,James,Jessica,Katie,Kevin,Kyle,Leo,Lily,Lucas,Mia,Max,Molly,Noah,Nathan,Nora,Oliver,Olivia,Oscar,Peter,Poppy,Paul,Quentin,Quinn,Ruby,Ryan,Rose,Sophie,Sam,Samuel,Tom,Theo,Tilly,Uma,Ursula,Victor,Violet,William,Willow,Xander,Xavier,Yasmin,Yvonne,Zoe,Zach,Zara',
+Beruf:'Actor,Architect,Artist,Astronaut,Baker,Barber,Builder,Bus driver,Butcher,Carpenter,Chef,Cleaner,Clown,Dentist,Designer,Detective,Doctor,Electrician,Engineer,Farmer,Firefighter,Fisherman,Florist,Gardener,Goldsmith,Hairdresser,Hunter,Illustrator,Inventor,Jeweller,Journalist,Judge,Janitor,Knight,Lawyer,Librarian,Lifeguard,Magician,Mechanic,Miner,Musician,Nurse,Nanny,Officer,Optician,Painter,Pilot,Plumber,Police officer,Programmer,Quizmaster,Reporter,Referee,Sailor,Scientist,Singer,Soldier,Surgeon,Tailor,Teacher,Taxi driver,Trainer,Umpire,Undertaker,Vet,Violinist,Waiter,Welder,Writer,Youtuber,Zookeeper,Zoologist',
+Essen:'Apple,Apricot,Avocado,Bacon,Banana,Beans,Biscuit,Bread,Burger,Butter,Cake,Carrot,Cheese,Cherry,Chips,Chocolate,Cookie,Crisps,Cucumber,Date,Doughnut,Dumpling,Egg,Eclair,Fig,Fish,Fries,Garlic,Grapes,Gravy,Ham,Honey,Hot dog,Ice cream,Jam,Jelly,Ketchup,Kebab,Kiwi,Lasagne,Lemon,Lettuce,Lentils,Mango,Meatballs,Melon,Muffin,Mushroom,Noodles,Nuts,Nachos,Olive,Omelette,Onion,Orange,Pancake,Pasta,Peach,Pear,Peas,Pepper,Pie,Pineapple,Pizza,Popcorn,Potato,Pudding,Quiche,Radish,Raspberry,Rice,Salad,Sandwich,Sausage,Soup,Spaghetti,Steak,Strawberry,Taco,Toast,Tomato,Udon,Vanilla ice cream,Waffle,Walnut,Watermelon,Yam,Yoghurt,Zucchini',
+Pflanze:'Acorn tree,Aloe vera,Apple tree,Ash,Bamboo,Basil,Beech,Birch,Bluebell,Buttercup,Cactus,Carnation,Chestnut,Clover,Cornflower,Daffodil,Dahlia,Daisy,Dandelion,Elm,Eucalyptus,Fern,Fir,Foxglove,Geranium,Grass,Hazel,Heather,Hibiscus,Holly,Hyacinth,Iris,Ivy,Jasmine,Juniper,Kale,Lavender,Lilac,Lily,Lotus,Magnolia,Maple,Mint,Moss,Mistletoe,Nettle,Narcissus,Oak,Olive tree,Orchid,Palm,Pansy,Parsley,Pine,Poppy,Primrose,Quince,Reed,Rose,Rosemary,Snowdrop,Sunflower,Thistle,Thyme,Tulip,Umbrella plant,Violet,Venus flytrap,Water lily,Willow,Wisteria,Yew,Yucca,Zinnia',
+'Getränk':'Apple juice,Bubble tea,Buttermilk,Cappuccino,Cocoa,Coffee,Cola,Cranberry juice,Dr Pepper,Espresso,Eggnog,Fanta,Fruit punch,Ginger ale,Grape juice,Green tea,Hot chocolate,Iced tea,Juice,Kombucha,Latte,Lemonade,Milk,Milkshake,Mocha,Mineral water,Nectar,Orange juice,Pepsi,Peppermint tea,Root beer,Smoothie,Soda,Sprite,Squash,Tea,Tomato juice,Tonic water,Vanilla shake,Water',
+Sportart:'Aerobics,Archery,Athletics,Badminton,Baseball,Basketball,Biathlon,Bowling,Boxing,Canoeing,Climbing,Cricket,Curling,Cycling,Darts,Diving,Equestrian,Fencing,Figure skating,Football,Golf,Gymnastics,Handball,High jump,Hockey,Hurdles,Ice hockey,Ice skating,Javelin,Judo,Jiu-jitsu,Karate,Karting,Kayaking,Kickboxing,Lacrosse,Long jump,Marathon,Motocross,Mountain biking,Netball,Orienteering,Parkour,Polo,Pole vault,Quidditch,Rowing,Rugby,Running,Sailing,Skateboarding,Skiing,Snooker,Snowboarding,Soccer,Squash,Surfing,Swimming,Table tennis,Taekwondo,Tennis,Triathlon,Ultimate frisbee,Unicycling,Volleyball,Water polo,Weightlifting,Wrestling,Yoga,Zumba',
+'Körperteil':'Ankle,Arm,Artery,Back,Belly,Bone,Brain,Cheek,Chest,Chin,Diaphragm,Ear,Elbow,Eye,Eyebrow,Eyelash,Face,Finger,Foot,Forehead,Gums,Hair,Hand,Head,Heart,Heel,Hip,Intestine,Iris,Jaw,Kidney,Knee,Knuckle,Leg,Lip,Liver,Lung,Mouth,Muscle,Nail,Navel,Neck,Nose,Oesophagus,Palm,Pupil,Rib,Shin,Shoulder,Skin,Spine,Stomach,Teeth,Thigh,Throat,Thumb,Toe,Tongue,Tooth,Upper arm,Vein,Waist,Wrist',
+Instrument:'Accordion,Bagpipes,Banjo,Bass,Bassoon,Bongo,Bugle,Castanets,Cello,Clarinet,Cymbals,Didgeridoo,Double bass,Drums,Electric guitar,English horn,Fiddle,Flute,French horn,Glockenspiel,Gong,Guitar,Harmonica,Harp,Harpsichord,Horn,Igil,Kazoo,Keyboard,Lute,Lyre,Mandolin,Maracas,Oboe,Organ,Panpipes,Piano,Piccolo,Recorder,Saxophone,Sitar,Synthesizer,Tambourine,Triangle,Trombone,Trumpet,Tuba,Ukulele,Vibraphone,Viola,Violin,Whistle,Xylophone,Zither',
+Kleidung:'Anorak,Apron,Belt,Bikini,Blouse,Boots,Cap,Cardigan,Coat,Dress,Dungarees,Earmuffs,Fleece,Gloves,Gown,Hat,Hoodie,Jacket,Jeans,Jumper,Kilt,Kimono,Leggings,Mittens,Nightgown,Overalls,Pants,Poncho,Pyjamas,Raincoat,Robe,Sandals,Scarf,Shirt,Shoes,Shorts,Skirt,Slippers,Socks,Suit,Sweater,T-shirt,Tie,Tights,Tracksuit,Trainers,Trousers,Underwear,Uniform,Vest,Waistcoat,Wellies,Zip hoodie',
+Hobby:'Acting,Archery,Baking,Blogging,Camping,Chess,Climbing,Coding,Cooking,Cycling,Dancing,Drawing,Editing videos,Embroidery,Fishing,Football,Gaming,Gardening,Hiking,Horse riding,Ice skating,Juggling,Jogging,Karate,Knitting,Lego building,Magic tricks,Model building,Music,Origami,Painting,Photography,Pottery,Puzzles,Quizzes,Quilting,Reading,Running,Sewing,Singing,Skating,Swimming,Travelling,Unicycling,Video games,Writing,Yoga,Zumba',
+Hauptstadt:'Abu Dhabi,Amsterdam,Ankara,Athens,Bangkok,Beijing,Berlin,Bern,Brussels,Bucharest,Budapest,Buenos Aires,Cairo,Canberra,Caracas,Copenhagen,Dakar,Damascus,Dhaka,Doha,Dublin,Edinburgh,Freetown,Georgetown,Hanoi,Havana,Helsinki,Islamabad,Jakarta,Jerusalem,Kabul,Kathmandu,Kingston,Kyiv,Lima,Lisbon,Ljubljana,London,Luxembourg,Madrid,Manila,Minsk,Moscow,Nairobi,New Delhi,Nicosia,Oslo,Ottawa,Paris,Prague,Pretoria,Quito,Reykjavik,Riga,Rome,Santiago,Seoul,Singapore,Sofia,Stockholm,Tallinn,Tehran,Tokyo,Tunis,Ulaanbaatar,Valletta,Vienna,Vilnius,Warsaw,Washington,Wellington,Yaounde,Zagreb',
+Spielzeug:'Action figure,Ball,Barbie,Board game,Building blocks,Car,Dice,Dinosaur,Doll,Duplo,Etch a Sketch,Fidget spinner,Frisbee,Game console,Hula hoop,Jigsaw,Jump rope,Kaleidoscope,Kite,Lego,Marbles,Model car,Nerf,Playmobil,Puppet,Puzzle,Quoits,Rattle,Robot,Rocking horse,Rubik’s Cube,Scooter,Slime,Spinning top,Teddy bear,Toy train,Trampoline,Uno,Volleyball,Water pistol,Xylophone,Yo-yo'
+};
 /* QR-Code: qrcode-generator 2.0.4, (c) Kazuhiko Arase, MIT-Lizenz */
 var QRLIB=(()=>{var F=Object.defineProperty;var V=Object.getOwnPropertyDescriptor;var q=Object.getOwnPropertyNames;var z=Object.prototype.hasOwnProperty;var tt=(a,w)=>{for(var g in w)F(a,g,{get:w[g],enumerable:!0})},et=(a,w,g,i)=>{if(w&&typeof w=="object"||typeof w=="function")for(let o of q(w))!z.call(a,o)&&o!==g&&F(a,o,{get:()=>w[o],enumerable:!(i=V(w,o))||i.enumerable});return a};var nt=a=>et(F({},"__esModule",{value:!0}),a);var gt={};tt(gt,{default:()=>at,qrcode:()=>U,stringToBytes:()=>ht});var U=function(a,w){let o=a,l=j[w],e=null,t=0,u=null,x=[],y={},d=function(r,c){t=o*4+17,e=(function(n){let f=new Array(n);for(let s=0;s<n;s+=1){f[s]=new Array(n);for(let p=0;p<n;p+=1)f[s][p]=null}return f})(t),h(0,0),h(t-7,0),h(0,t-7),D(),P(),I(r,c),o>=7&&E(r),u==null&&(u=$(o,l,x)),m(u,c)},h=function(r,c){for(let n=-1;n<=7;n+=1)if(!(r+n<=-1||t<=r+n))for(let f=-1;f<=7;f+=1)c+f<=-1||t<=c+f||(0<=n&&n<=6&&(f==0||f==6)||0<=f&&f<=6&&(n==0||n==6)||2<=n&&n<=4&&2<=f&&f<=4?e[r+n][c+f]=!0:e[r+n][c+f]=!1)},_=function(){let r=0,c=0;for(let n=0;n<8;n+=1){d(!0,n);let f=O.getLostPoint(y);(n==0||r>f)&&(r=f,c=n)}return c},P=function(){for(let r=8;r<t-8;r+=1)e[r][6]==null&&(e[r][6]=r%2==0);for(let r=8;r<t-8;r+=1)e[6][r]==null&&(e[6][r]=r%2==0)},D=function(){let r=O.getPatternPosition(o);for(let c=0;c<r.length;c+=1)for(let n=0;n<r.length;n+=1){let f=r[c],s=r[n];if(e[f][s]==null)for(let p=-2;p<=2;p+=1)for(let A=-2;A<=2;A+=1)p==-2||p==2||A==-2||A==2||p==0&&A==0?e[f+p][s+A]=!0:e[f+p][s+A]=!1}},E=function(r){let c=O.getBCHTypeNumber(o);for(let n=0;n<18;n+=1){let f=!r&&(c>>n&1)==1;e[Math.floor(n/3)][n%3+t-8-3]=f}for(let n=0;n<18;n+=1){let f=!r&&(c>>n&1)==1;e[n%3+t-8-3][Math.floor(n/3)]=f}},I=function(r,c){let n=l<<3|c,f=O.getBCHTypeInfo(n);for(let s=0;s<15;s+=1){let p=!r&&(f>>s&1)==1;s<6?e[s][8]=p:s<8?e[s+1][8]=p:e[t-15+s][8]=p}for(let s=0;s<15;s+=1){let p=!r&&(f>>s&1)==1;s<8?e[8][t-s-1]=p:s<9?e[8][15-s-1+1]=p:e[8][15-s-1]=p}e[t-8][8]=!r},m=function(r,c){let n=-1,f=t-1,s=7,p=0,A=O.getMaskFunction(c);for(let B=t-1;B>0;B-=2)for(B==6&&(B-=1);;){for(let M=0;M<2;M+=1)if(e[f][B-M]==null){let T=!1;p<r.length&&(T=(r[p]>>>s&1)==1),A(f,B-M)&&(T=!T),e[f][B-M]=T,s-=1,s==-1&&(p+=1,s=7)}if(f+=n,f<0||t<=f){f-=n,n=-n;break}}},Z=function(r,c){let n=0,f=0,s=0,p=new Array(c.length),A=new Array(c.length);for(let b=0;b<c.length;b+=1){let C=c[b].dataCount,L=c[b].totalCount-C;f=Math.max(f,C),s=Math.max(s,L),p[b]=new Array(C);for(let R=0;R<p[b].length;R+=1)p[b][R]=255&r.getBuffer()[R+n];n+=C;let Q=O.getErrorCorrectPolynomial(L),S=K(p[b],Q.getLength()-1).mod(Q);A[b]=new Array(Q.getLength()-1);for(let R=0;R<A[b].length;R+=1){let Y=R+S.getLength()-A[b].length;A[b][R]=Y>=0?S.getAt(Y):0}}let B=0;for(let b=0;b<c.length;b+=1)B+=c[b].totalCount;let M=new Array(B),T=0;for(let b=0;b<f;b+=1)for(let C=0;C<c.length;C+=1)b<p[C].length&&(M[T]=p[C][b],T+=1);for(let b=0;b<s;b+=1)for(let C=0;C<c.length;C+=1)b<A[C].length&&(M[T]=A[C][b],T+=1);return M},$=function(r,c,n){let f=G.getRSBlocks(r,c),s=J();for(let A=0;A<n.length;A+=1){let B=n[A];s.put(B.getMode(),4),s.put(B.getLength(),O.getLengthInBits(B.getMode(),r)),B.write(s)}let p=0;for(let A=0;A<f.length;A+=1)p+=f[A].dataCount;if(s.getLengthInBits()>p*8)throw"code length overflow. ("+s.getLengthInBits()+">"+p*8+")";for(s.getLengthInBits()+4<=p*8&&s.put(0,4);s.getLengthInBits()%8!=0;)s.putBit(!1);for(;!(s.getLengthInBits()>=p*8||(s.put(236,8),s.getLengthInBits()>=p*8));)s.put(17,8);return Z(s,f)};y.addData=function(r,c){c=c||"Byte";let n=null;switch(c){case"Numeric":n=rt(r);break;case"Alphanumeric":n=ot(r);break;case"Byte":n=it(r);break;case"Kanji":n=st(r);break;default:throw"mode:"+c}x.push(n),u=null},y.isDark=function(r,c){if(r<0||t<=r||c<0||t<=c)throw r+","+c;return e[r][c]},y.getModuleCount=function(){return t},y.make=function(){if(o<1){let r=1;for(;r<40;r++){let c=G.getRSBlocks(r,l),n=J();for(let s=0;s<x.length;s++){let p=x[s];n.put(p.getMode(),4),n.put(p.getLength(),O.getLengthInBits(p.getMode(),r)),p.write(n)}let f=0;for(let s=0;s<c.length;s++)f+=c[s].dataCount;if(n.getLengthInBits()<=f*8)break}o=r}d(!1,_())},y.createTableTag=function(r,c){r=r||2,c=typeof c>"u"?r*4:c;let n="";n+='<table style="',n+=" border-width: 0px; border-style: none;",n+=" border-collapse: collapse;",n+=" padding: 0px; margin: "+c+"px;",n+='">',n+="<tbody>";for(let f=0;f<y.getModuleCount();f+=1){n+="<tr>";for(let s=0;s<y.getModuleCount();s+=1)n+='<td style="',n+=" border-width: 0px; border-style: none;",n+=" border-collapse: collapse;",n+=" padding: 0px; margin: 0px;",n+=" width: "+r+"px;",n+=" height: "+r+"px;",n+=" background-color: ",n+=y.isDark(f,s)?"#000000":"#ffffff",n+=";",n+='"/>';n+="</tr>"}return n+="</tbody>",n+="</table>",n},y.createSvgTag=function(r,c,n,f){let s={};typeof arguments[0]=="object"&&(s=arguments[0],r=s.cellSize,c=s.margin,n=s.alt,f=s.title),r=r||2,c=typeof c>"u"?r*4:c,n=typeof n=="string"?{text:n}:n||{},n.text=n.text||null,n.id=n.text?n.id||"qrcode-description":null,f=typeof f=="string"?{text:f}:f||{},f.text=f.text||null,f.id=f.text?f.id||"qrcode-title":null;let p=y.getModuleCount()*r+c*2,A,B,M,T,b="",C;for(C="l"+r+",0 0,"+r+" -"+r+",0 0,-"+r+"z ",b+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',b+=s.scalable?"":' width="'+p+'px" height="'+p+'px"',b+=' viewBox="0 0 '+p+" "+p+'" ',b+=' preserveAspectRatio="xMinYMin meet"',b+=f.text||n.text?' role="img" aria-labelledby="'+v([f.id,n.id].join(" ").trim())+'"':"",b+=">",b+=f.text?'<title id="'+v(f.id)+'">'+v(f.text)+"</title>":"",b+=n.text?'<description id="'+v(n.id)+'">'+v(n.text)+"</description>":"",b+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',b+='<path d="',M=0;M<y.getModuleCount();M+=1)for(T=M*r+c,A=0;A<y.getModuleCount();A+=1)y.isDark(M,A)&&(B=A*r+c,b+="M"+B+","+T+C);return b+='" stroke="transparent" fill="black"/>',b+="</svg>",b},y.createDataURL=function(r,c){r=r||2,c=typeof c>"u"?r*4:c;let n=y.getModuleCount()*r+c*2,f=c,s=n-c;return lt(n,n,function(p,A){if(f<=p&&p<s&&f<=A&&A<s){let B=Math.floor((p-f)/r),M=Math.floor((A-f)/r);return y.isDark(M,B)?0:1}else return 1})},y.createImgTag=function(r,c,n){r=r||2,c=typeof c>"u"?r*4:c;let f=y.getModuleCount()*r+c*2,s="";return s+="<img",s+=' src="',s+=y.createDataURL(r,c),s+='"',s+=' width="',s+=f,s+='"',s+=' height="',s+=f,s+='"',n&&(s+=' alt="',s+=v(n),s+='"'),s+="/>",s};let v=function(r){let c="";for(let n=0;n<r.length;n+=1){let f=r.charAt(n);switch(f){case"<":c+="&lt;";break;case">":c+="&gt;";break;case"&":c+="&amp;";break;case'"':c+="&quot;";break;default:c+=f;break}}return c},W=function(r){r=typeof r>"u"?2:r;let n=y.getModuleCount()*1+r*2,f=r,s=n-r,p,A,B,M,T,b={"\u2588\u2588":"\u2588","\u2588 ":"\u2580"," \u2588":"\u2584","  ":" "},C={"\u2588\u2588":"\u2580","\u2588 ":"\u2580"," \u2588":" ","  ":" "},L="";for(p=0;p<n;p+=2){for(B=Math.floor((p-f)/1),M=Math.floor((p+1-f)/1),A=0;A<n;A+=1)T="\u2588",f<=A&&A<s&&f<=p&&p<s&&y.isDark(B,Math.floor((A-f)/1))&&(T=" "),f<=A&&A<s&&f<=p+1&&p+1<s&&y.isDark(M,Math.floor((A-f)/1))?T+=" ":T+="\u2588",L+=r<1&&p+1>=s?C[T]:b[T];L+=`
 `}return n%2&&r>0?L.substring(0,L.length-n-1)+Array(n+1).join("\u2580"):L.substring(0,L.length-1)};return y.createASCII=function(r,c){if(r=r||1,r<2)return W(c);r-=1,c=typeof c>"u"?r*2:c;let n=y.getModuleCount()*r+c*2,f=c,s=n-c,p,A,B,M,T=Array(r+1).join("\u2588\u2588"),b=Array(r+1).join("  "),C="",L="";for(p=0;p<n;p+=1){for(B=Math.floor((p-f)/r),L="",A=0;A<n;A+=1)M=1,f<=A&&A<s&&f<=p&&p<s&&y.isDark(B,Math.floor((A-f)/r))&&(M=0),L+=M?T:b;for(B=0;B<r;B+=1)C+=L+`
@@ -1147,7 +1342,7 @@ return{init,draw,leave,now,R,me:()=>me,room:()=>room,code:()=>code,fb:()=>FB,pli
 })();
 const norm=s=>String(s).toLowerCase().replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss').replace(/[^a-z]/g,'');
 const WORDS={},LIST={};
-for(const k in DICT){LIST[k]=DICT[k].split(',');WORDS[k]=new Set(LIST[k].map(norm))}
+for(const k in DICT){LIST[k]=(LG==='en'&&DICT_EN[k]||DICT[k]).split(',');WORDS[k]=new Set(LIST[k].map(norm))}
 /* Kategorien in Gruppen. Namen nie umbenennen (gespeicherte Auswahl slf-cats)! */
 const GROUPS=[
  {n:'Klassisch',ic:'📚',c:[['Stadt','🏙️'],['Land','🗺️'],['Fluss','🌊'],['Tier','🦊'],['Name','🙂'],['Beruf','👷'],['Essen','🍕'],['Pflanze','🌻'],['Getränk','🥤'],['Sportart','🏅'],['Körperteil','💪'],['Instrument','🎸'],['Kleidung','👕'],['Hobby','🎨'],['Hauptstadt','🏛️'],['Gegenstand','📦']]},
@@ -1374,8 +1569,8 @@ function viewRev(room){
 function cellO(r,id,ci,me){
   const v=r.v[id][ci],au=r.auto[id][ci],ok=r.ok[id][ci],vs=r.votes[id][ci],mine=id===me,iv=vs.includes(me);
   const kn=v&&au?known(ST().cats[ci],v):null;
-  const tag=!v?'':!au?'<em class="x">falscher Buchstabe</em>':!ok?`<em class="x">✗ gestrichen (${vs.length} 👎)</em>`:vs.length?`<em class="q">👎 ${vs.length} – noch gültig</em>`:kn?'<em class="k">✓ kenn ich</em>':kn===false?'<em class="q">✓ kenn ich nicht – stimmt’s?</em>':'<em>✓</em>';
-  return`<button class="ans oans${ok?' on':''}${v?'':' empty'}${iv?' iv':''}${mine?' mine':''}" data-p="${esc(id)}" data-ci="${ci}"${!v||mine||!au?' disabled':''} aria-label="${esc(ON.nameOf(id))}: ${esc(v||'keine Antwort')}">${ON.av(id)}<span class="w">${v?esc(v):'–'}</span>${tag}<b class="pt">${r.pts[id][ci]}</b>${iv?'<span class="mv">👎</span>':''}</button>`}
+  const tag=!v?'':!au?'<em class="x">falscher Buchstabe</em>':!ok?`<em class="x">✗ gestrichen (${vs.length} 👎)</em>`:vs.length?`<em class="q">👎 ${vs.length} – noch gültig</em>`:WCHK.tag(ST().cats[ci],v,kn);
+  return`<button class="ans oans${ok?' on':''}${v?'':' empty'}${iv?' iv':''}${mine?' mine':''}" data-p="${esc(id)}" data-ci="${ci}"${!v||mine||!au?' disabled':''} aria-label="${esc(ON.nameOf(id))}: ${esc(v||'keine Antwort')}">${ON.av(id)}<span class="w" data-notr>${v?esc(v):'–'}</span>${tag}<b class="pt">${r.pts[id][ci]}</b>${iv?'<span class="mv">👎</span>':''}</button>`}
 async function next(){
   if(!ON.isHost()||nextBusy)return;nextBusy=true;const b=$('oNext');if(b)b.disabled=true;
   try{const room=RM(),s=room.st,r=calc(room),tot=Object.assign({},gd().tot||{});
