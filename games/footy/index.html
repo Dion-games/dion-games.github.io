@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script defer src="../../count.js?v=a3eb8d10" data-g="footy"></script>
-<script src="../../sync.js?v=e40ab2c3" data-k="footy"></script>
+<script src="../../sync.js?v=c2845588" data-k="footy"></script>
 <script src="../../i18n.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Aussie Footy</title>
@@ -152,6 +152,96 @@ body.lfull .status{font-size:15px!important;min-height:0;margin:0 auto;padding:2
 body.lfull .status:empty{display:none}
 html.cyber body.lfull .status{border-radius:2px;background:rgba(0,0,0,.6);font-size:13px!important}
 body.lfull main{position:fixed;inset:0;max-width:none;width:auto;margin:0;padding:0;display:block}
+/* erzeugt mit sym_font.py */
+@font-face{font-family:EdelSym;src:url(data:font/woff2;base64,d09GMgABAAAAAAL0AAoAAAAABmgAAAKpAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAXAqHLIZBATYCJAMeCxIABCAFYAdEGzgFAJ4FdsN1w0FayhDDBvP2YzjACAL0j/eSfNiT5bY7oBHUCGgTpjf/+3s/ySkBum9GZ6fazhLY4C7Fnf7TCBtwJlEUmA9yJ1R547P6e9V3s49SumizcBTbpXXt1L02jMcoVEESoJCFOsjDrzpHaTKAa1ad0wdOnxGl1opV6KJDdxLQ7AElCVhvsN+mKtV6gak9TINQvJA5lMVsmBDNqkP2v80wQKJHsOeG71Hfk76X/fZpGlwTe1+hPazyWfmzgmfpT6uA43QG9FsARiDGR3EpMOjQFUiEyspk5JCKdV2/OR5IBxU0ZIAAQjJCCzXpwd9qjiLBCQ4ORyNVDhaLJ/kONlsttXYuV+hRhB6Z6+7pEfG3zBhbTEKSMmfIjIlpJjiBAxbPELmCDS4JQ7ivpamqDgZDmUZE+P1ms1gsEplMPp/LRRDG/rAYjUIhsBgMGk1CCj6SUtCycOZLL6KsemXr0f7t5ePb/TMLK9Vlbr3/Z9ZSQDKJ2TFp1JOn61sOJvacfP130Z+WmpudnZua5g8S/X+9sr4WlKt1cYC7vKAMZm8mKH/TIIJYR7xz5cLLf3vsmWUNoKsLNJRl2n24X88v7OxMcUhZ1VNq5pqQ3jI0vmF36+PF02fi7dvE56evH1vHp8eH+tLDrpTSgC0tKsvwD4aV6Kvnh2oPGZod2wacj2TeiYu7yTzi3L547LX2xZoNrcHqZk9gYNOlqn96DWV5ELdhET4+0ESN/20g1BeAzxYP83i8tiqQHwCFfJKXvfdlYFr+RIC4/t2Fx6Ks1vzukgFLcoaUL10dIhHxcX1wdEzfeyqEjiECMz4nOeaSAaDWvKG2v6+pApYKAKKVPIZoIxeIBvpopYZuEMyYAa7UkiqkUFgLHaGrs4fGUbvmAGJiGDUxCDoAAAAA) format('woff2');unicode-range:U+26AA,U+26AB,U+25B6,U+25C0,U+25B2,U+21A9}
+@font-face{font-family:EdelNull;src:url(data:font/woff2;base64,d09GMgABAAAAAAL0AAoAAAAABmgAAAKpAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAXAqHLIZBATYCJAMeCxIABCAFYAdEGzgFAJ4FdsN1w0FayhDDBvP2YzjACAL0j/eSfNiT5bY7oBHUCGgTpjf/+3s/ySkBum9GZ6fazhLY4C7Fnf7TCBtwJlEUmA9yJ1R547P6e9V3s49SumizcBTbpXXt1L02jMcoVEESoJCFOsjDrzpHaTKAa1ad0wdOnxGl1opV6KJDdxLQ7AElCVhvsN+mKtV6gak9TINQvJA5lMVsmBDNqkP2v80wQKJHsOeG71Hfk76X/fZpGlwTe1+hPazyWfmzgmfpT6uA43QG9FsARiDGR3EpMOjQFUiEyspk5JCKdV2/OR5IBxU0ZIAAQjJCCzXpwd9qjiLBCQ4ORyNVDhaLJ/kONlsttXYuV+hRhB6Z6+7pEfG3zBhbTEKSMmfIjIlpJjiBAxbPELmCDS4JQ7ivpamqDgZDmUZE+P1ms1gsEplMPp/LRRDG/rAYjUIhsBgMGk1CCj6SUtCycOZLL6KsemXr0f7t5ePb/TMLK9Vlbr3/Z9ZSQDKJ2TFp1JOn61sOJvacfP130Z+WmpudnZua5g8S/X+9sr4WlKt1cYC7vKAMZm8mKH/TIIJYR7xz5cLLf3vsmWUNoKsLNJRl2n24X88v7OxMcUhZ1VNq5pqQ3jI0vmF36+PF02fi7dvE56evH1vHp8eH+tLDrpTSgC0tKsvwD4aV6Kvnh2oPGZod2wacj2TeiYu7yTzi3L547LX2xZoNrcHqZk9gYNOlqn96DWV5ELdhET4+0ESN/20g1BeAzxYP83i8tiqQHwCFfJKXvfdlYFr+RIC4/t2Fx6Ks1vzukgFLcoaUL10dIhHxcX1wdEzfeyqEjiECMz4nOeaSAaDWvKG2v6+pApYKAKKVPIZoIxeIBvpopYZuEMyYAa7UkiqkUFgLHaGrs4fGUbvmAGJiGDUxCDoAAAAA) format('woff2');unicode-range:U+30}
+/* ===== Stil „Edel“ (dritter Stil, ng-style / <key>-style = 'edel') =====
+   Gemeinsame Regeln für den Spiele-Kern. Spieltisch-Grün, Elfenbein, Messing.
+   Spiele ohne eigene Edel-Regeln fallen auf Bunt-Grafik mit Edel-Bedienung zurück. */
+html.edel{color-scheme:dark;--e0:#12211d;--e2:#2b4f45;--glass:rgba(14,24,21,.86);--bg:var(--e0);--panel:#1b2e28;--soft:#263c35;--line:#f2ede124;--ink:#f3eee3;--dim:#a8b8af;--sun:#dfc08a;--pink:#c8694e;--mint:#dfc08a;--orange:#c98a4b;--red:#c4503f;--blue:#6f9aa3;--on:#1c1a14;
+  --serif:EdelNull,Marcellus,EdelSym,"Noto Emoji","Palatino Linotype",Palatino,Georgia,serif;--sans:Figtree,EdelSym,"Noto Emoji",system-ui,sans-serif}
+/* Farbrichtung (Key ng-edel): gruen = Standard */
+html.edel[data-ec=marine]{--e0:#0f1928;--e2:#2b4669;--panel:#182539;--soft:#24354e;--dim:#a7b4c5;--glass:rgba(13,21,34,.86)}
+html.edel[data-ec=anthrazit]{--e0:#151617;--e2:#3d4043;--panel:#212325;--soft:#2f3235;--dim:#afb1b2;--sun:#dcc6a0;--mint:#dcc6a0;--glass:rgba(18,19,20,.86)}
+.esw{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1.5px #f3eee3aa;vertical-align:-3px;margin-right:7px}
+html.edel .seg button.on .esw{box-shadow:none}
+/* Spielgrafik ohne eigene Edel-Farben: ruhiger, wärmer */
+html.edel main canvas,html.edel main svg{filter:saturate(.66) sepia(.12)}
+html.edel body{font-family:var(--sans);font-size:16px;font-variant-emoji:text;background:radial-gradient(130% 62% at 50% -8%,var(--e2) 0,transparent 72%) no-repeat,var(--e0)}
+html.edel button{border-radius:10px;font-weight:600}
+html.edel button:focus-visible,html.edel select:focus-visible,html.edel input:focus-visible,html.edel a:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+html.edel header{color:var(--ink)}
+html.edel .top{gap:2px}
+html.edel .top h1{font-family:var(--serif);font-weight:400;text-shadow:none;letter-spacing:.01em;line-height:1.3;font-size:clamp(19px,5.7vw,38px);padding-left:4px}
+/* Symbole als feine Linien statt Emojis */
+html.edel .ic,html.edel #newBtn,html.edel .top a.ic.home{background:transparent;color:var(--ink);border-radius:10px;font-size:0;display:inline-flex;align-items:center;justify-content:center;min-width:44px;padding:0}
+html.edel .ic[hidden]{display:none}
+html.edel .ic::before{content:"";width:23px;height:23px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+html.edel .ic:active{background:var(--soft)}
+@media (hover:hover){html.edel .ic:hover{background:var(--soft)}}
+html.edel{
+--i-home:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11l8-7 8 7v8.5H4zM9.7 19.5v-5.6h4.6v5.6'/%3E%3C/svg%3E");
+--i-cup:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4h10v5.5a5 5 0 0 1-10 0zM7 6H3.8c0 3.2 1.3 4.8 3.6 5M17 6h3.2c0 3.2-1.3 4.8-3.6 5M12 14.5V18M8.2 20.5h7.6M9.5 20.5c0-1.6 1-2.5 2.5-2.5s2.5.9 2.5 2.5'/%3E%3C/svg%3E");
+--i-set:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M4 7h9M19 7h1M4 17h1M11 17h9'/%3E%3Ccircle cx='16' cy='7' r='2.6'/%3E%3Ccircle cx='8' cy='17' r='2.6'/%3E%3C/svg%3E");
+--i-new:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19.5 12a7.5 7.5 0 1 1-2.3-5.4L19.5 9M19.5 4.5V9H15'/%3E%3C/svg%3E");
+--i-help:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.7'/%3E%3Cpath d='M9.6 9.7a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2.9-1.2 1.8M12 16.6v.1'/%3E%3C/svg%3E")}
+html.edel .ic.home{--i:var(--i-home)}html.edel #lbBtn{--i:var(--i-cup)}html.edel #setBtn{--i:var(--i-set)}html.edel #newBtn{--i:var(--i-new)}html.edel #helpBtn{--i:var(--i-help)}
+/* Spieler, Punkte, Status */
+html.edel .who{font-weight:500;color:var(--dim);gap:8px}
+html.edel .who select{font-size:16px;font-weight:600;border-radius:10px;background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);padding:4px 12px}
+html.edel .who .cpu{background:transparent;color:var(--ink);font-weight:600;padding:8px 4px}
+html.edel .who .helpb{border-radius:10px}
+html.edel .score{gap:0;align-items:center}
+html.edel .pl{background:transparent;color:var(--dim);border:0;border-radius:0;padding:4px 14px;font-size:15px;font-weight:600;position:relative}
+html.edel .score .pl+.pl{box-shadow:-1px 0 0 var(--line)}
+html.edel .pl.turn{color:var(--ink);transform:none}
+html.edel .pl.turn::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:2px;border-radius:2px;background:var(--sun)}
+html.edel .pl.king{background:transparent;color:var(--sun)}
+html.edel #names .pl{background:var(--soft);color:var(--ink);border-radius:10px;padding:6px 8px 6px 14px}
+html.edel #names .pl button{background:transparent!important;color:var(--dim)!important;font-size:20px}
+html.edel .status{font-family:var(--serif);font-weight:400;font-size:20px;color:var(--ink)}
+@keyframes edelin{from{opacity:.2;transform:translateY(4px)}}
+html.edel .status.pop{animation:edelin .35s ease-out}
+/* Fenster */
+html.edel .dlg{background:rgba(5,8,9,.72)}
+html.edel .box{background:var(--panel);border-radius:16px;padding:22px;box-shadow:inset 0 1px 0 #ffffff1a,0 24px 60px rgba(0,0,0,.5);animation:edelbox .28s cubic-bezier(.2,.8,.3,1)}
+@keyframes edelbox{from{transform:translateY(14px);opacity:0}}
+html.edel .box h2{font-family:var(--serif);font-weight:400;font-size:28px}
+html.edel .box p{color:var(--dim);opacity:1}html.edel small{color:inherit;opacity:.72}
+html.edel .set{gap:18px}
+html.edel .set span,html.edel .set>span{font-weight:600;font-size:14px;color:var(--dim)}
+html.edel .seg button,html.edel .chip,html.edel .chip.hub,html.edel .tabs button{background:var(--soft);color:var(--ink);border-radius:10px;font-weight:600}
+html.edel .seg button.on,html.edel .tabs button.on{background:var(--ink);color:var(--on)}
+html.edel .go{background:var(--sun);color:var(--on);box-shadow:inset 0 1px 0 #ffffff66}
+html.edel .go:active{filter:brightness(.92)}
+html.edel .row input[type=text]{border:0;border-radius:10px;background:var(--e0);box-shadow:inset 0 0 0 1px var(--line);font-size:17px}
+html.edel .lb{gap:0}
+html.edel .lb li{background:transparent;border-radius:0;box-shadow:0 1px 0 var(--line);font-size:17px;font-weight:600;padding:12px 4px}
+html.edel .lb li:first-child{background:transparent;color:var(--sun)}
+html.edel .lb li.empty{box-shadow:none;color:var(--dim)}
+html.edel .lb .m{font-size:22px}
+html.edel .help h3{font-family:var(--serif);font-weight:400;font-size:19px;color:var(--ink)}
+html.edel .help .hgoal{border-radius:10px;font-weight:500}
+html.edel .win .big{font-size:60px;color:var(--sun);animation:edelin .5s ease-out}
+html.edel .win h2{font-size:32px}
+html.edel .hand{background:var(--e0)}html.edel .hand h2{font-family:var(--serif);font-weight:400}
+html.edel .conf{width:7px;height:12px;border-radius:1px}
+html.edel #lfBtn{background:var(--glass);box-shadow:inset 0 0 0 1px var(--line);border-radius:10px}
+html.edel body.lfull .status{background:var(--glass);border-radius:8px;text-shadow:none}
+html.edel #rldPill{background:var(--panel);color:var(--ink);border-radius:12px;box-shadow:inset 0 0 0 1px var(--line),0 12px 30px rgba(0,0,0,.4)}
+html.edel #rldPill button{border-radius:9px;color:var(--on)}html.edel #rldPill button.x{color:var(--dim)}
+html.edel body :is(.mt,.wn,.ov h2,.ov h3,.mb h3){font-family:var(--serif);font-weight:400}
+html.edel body .ob{box-shadow:inset 0 1px 0 #ffffff1a,0 20px 40px rgba(0,0,0,.4)}
+html.edel input[type=range],html.edel input[type=checkbox]{accent-color:var(--sun)}
+
+/* Website: Online-Knöpfe, Hilfe, Sprachwahl */
+html.edel{--i-net:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8.7'/%3E%3Cpath d='M3.5 12h17M12 3.3c3 2.6 4 5.6 4 8.7s-1 6.1-4 8.7c-3-2.6-4-5.6-4-8.7s1-6.1 4-8.7'/%3E%3C/svg%3E")}
+html.edel :is(#vsBtn,#duelBtn){--i:var(--i-net)}html.edel a.ic.hlp{--i:var(--i-help);display:inline-flex}
+html.edel .lsw{background:transparent;padding:0;gap:0}html.edel .lsw button{min-width:36px;font-size:18px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-variant-emoji:normal;filter:grayscale(1)}html.edel .lsw button.on{background:transparent;filter:saturate(.8);box-shadow:none}
+html.edel :is(.otxt,.onames input){border:1px solid var(--line);border-radius:10px;background:var(--e0);font-weight:600}html.edel .otxt:focus{border-color:var(--sun);outline:0}
+/* „.ic“ ohne eigenes Symbol (z. B. ✕): Zeichen statt Maske zeigen */
+html.edel .ic:not(.home,.hlp,#lbBtn,#setBtn,#newBtn,#helpBtn,#vsBtn,#duelBtn){font-size:20px}html.edel .ic:not(.home,.hlp,#lbBtn,#setBtn,#newBtn,#helpBtn,#vsBtn,#duelBtn)::before{content:none}
+
 main{justify-content:stretch;padding-top:2px;min-height:0;user-select:none;-webkit-user-select:none}
 .status{min-height:0;font-size:16px}
 .wr{flex:1;min-height:0;display:flex;width:100%;max-width:760px}
@@ -273,6 +363,64 @@ html.cyber .ov{background:rgba(0,0,0,.35)}
 
 .top h1{font-size:clamp(22px,6.6vw,40px)}
 @media (min-aspect-ratio:1/1){.hud{right:auto;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 140px))}}
+
+/* Edel: automatisch beruhigt */
+html.edel .fld{border-radius:12px;box-shadow:0 0 0 2px var(--e0),0 0 0 2px #c7ab4f,0 10px 0 7px rgba(0,0,0,0.25);background:var(--e0)}
+html.edel .hud .tm{background:rgba(243,238,227,0.92);color:var(--on);border-radius:12px;border-left:6px solid var(--tc);box-shadow:0 1px 10px rgba(0,0,0,0.28)}
+html.edel .hud .tm:last-child{border-left:0;border-right:6px solid var(--tc)}
+html.edel .hud .tm i{font-weight:600}
+html.edel .hud .tm small{font-weight:600;opacity:.7}
+html.edel .hud .mid{background:var(--e0);color:#f3eee3;border-radius:12px;box-shadow:0 1px 10px rgba(0,0,0,0.28)}
+html.edel .hud .mid b{opacity:.8}
+html.edel .hud .mid span{font-weight:600}
+html.edel .pz{border-radius:12px;background:color-mix(in srgb,var(--e0) 60%,transparent);color:#f3eee3}
+html.edel .pz i{border-left:5px solid currentColor;border-right:5px solid currentColor}
+html.edel .pill{background:color-mix(in srgb,var(--e0) 78%,transparent);color:#f3eee3;font-weight:600;border-radius:12px;opacity:0}
+html.edel .pill.show{opacity:1}
+html.edel .big{color:#f3eee3}
+html.edel .big b{font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,0.3),0 0 30px rgba(199,171,78,0.6)}
+html.edel .big small{font-weight:600;background:color-mix(in srgb,var(--e0) 70%,transparent);border-radius:12px;opacity:1}
+html.edel .big.gl b{color:#c7ab4f}
+html.edel .big.sp b{color:#d27290}
+html.edel .big.ic b{color:#57aa8e}
+html.edel .act{border-radius:12px;background:var(--pink);color:#f3eee3;box-shadow:0 3px 16px rgba(0,0,0,0.28);opacity:0}
+html.edel .act.show{opacity:1}
+html.edel .ov{background:color-mix(in srgb,var(--e0) 28%,transparent)}
+html.edel .ob{background:var(--panel);color:var(--ink);border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.28)}
+html.edel .ob .md{font-weight:600;opacity:.85}
+html.edel .ob .nb{font-weight:600;opacity:.75}
+html.edel .ob .tip{color:var(--pink);font-weight:600}
+html.edel .ob .go{border-radius:12px;box-shadow:0 2px 14px rgba(0,0,0,0.28)}
+html.edel .mtabs button{background:var(--soft);color:var(--ink)}
+html.edel .mtabs button.on{background:var(--sun);color:var(--on)}
+html.edel .mtabs button:disabled{opacity:.35}
+html.edel .ladder i{border-radius:50%;background:var(--soft);font-weight:600}
+html.edel .ladder i.f{border-radius:12px}
+html.edel .ladder i.w{background:var(--mint);color:#1b3028}
+html.edel .ladder i.c{background:var(--sun);color:var(--on);box-shadow:0 0 0 2px rgba(243,238,227,0.4)}
+html.edel .vs>span{opacity:.7;font-weight:600}
+html.edel .bdg{border-radius:50%;background:linear-gradient(135deg,var(--a) 0 55%,var(--b) 55%);box-shadow:inset 0 0 0 2px rgba(243,238,227,0.6),0 1px 8px rgba(0,0,0,0.28)}
+html.edel .tcard{border-radius:12px;background:var(--soft);color:var(--ink)}
+html.edel .tcard.on{background:var(--sun);color:var(--on);box-shadow:0 0 0 2px rgba(243,238,227,0.533)}
+html.edel .tcard.lock{opacity:.5;filter:grayscale(.8)}
+html.edel .scard{border-radius:12px;background:linear-gradient(180deg,var(--a) 0 50%,var(--b) 50%);color:var(--on);box-shadow:inset 0 0 0 2px rgba(243,238,227,0.35)}
+html.edel .scard b{background:rgba(243,238,227,0.8);border-radius:6px}
+html.edel .scard small{font-weight:600;color:#f3eee3;text-shadow:0 1px 2px #000000}
+html.edel .scard.on{box-shadow:inset 0 0 0 2px #f3eee3,0 0 0 2px var(--sun)}
+html.edel .scard.lock{filter:grayscale(.85) brightness(.8)}
+html.edel .brow{font-weight:600}
+html.edel .brow>span{opacity:.75}
+html.edel .bchip{border-radius:50%;background:var(--soft)}
+html.edel .bchip i{border-radius:50%;background:radial-gradient(ellipse at 35% 30%,rgba(243,238,227,0.533),transparent 45%),var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,0.2)}
+html.edel .bchip.on{box-shadow:0 0 0 2px var(--sun);background:#ece4c1}
+html.edel .bchip.lock i{filter:grayscale(1) brightness(.7);opacity:.6}
+html.edel .br{background:var(--soft);border-radius:12px;border-left:6px solid var(--tc);font-weight:600}
+html.edel .br span{opacity:.7}
+html.edel body.pfull .fld{border-radius:12px;box-shadow:0 0 0 2px #c7ab4f}
+html.edel body.lfull .fld{border-radius:0;box-shadow:none}
+/* Stil „Edel“: Handarbeit, ergänzt die automatische Fassung (src/_edel/edel.py) */
+html.edel body .board{box-shadow:0 0 0 1px #dfc08a66,0 20px 40px rgba(0,0,0,.42)}
+html.edel body.lfull .board{box-shadow:none}
 
 /* Neu laden (Dion 2026-12-20): Knopf in ⚙️ + Hilfe-Pille nach Absturz */
 #rldPill{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:90;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 16px;border-radius:999px;background:#14204a;color:#fff;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,1.4,.4,1);max-width:calc(100vw - 20px)}
@@ -418,7 +566,7 @@ const G={$,esc,load,save,today};
 let names=load('names',['Dion','Papa']),p1=load('p1',names[0]),p2=load('p2',names[1]||names[0]);
 {let m=null;try{m=JSON.parse(localStorage.getItem('ng-me'))}catch(e){}if(typeof m==='string'&&m.trim()){if(!names.includes(m)){names.push(m);save('names',names)}if(p1!==m){if(p2===m)p2=p1;p1=m;save('p1',p1);save('p2',p2)}}}
 const meSet=n=>{try{localStorage.setItem('ng-me',JSON.stringify(n));let l=JSON.parse(localStorage.getItem('ng-names'))||[];if(Array.isArray(l)&&!l.includes(n)){l.push(n);localStorage.setItem('ng-names',JSON.stringify(l))}}catch(e){}};
-let players=load('players',1),look=load('style','bunt'),wins=load('wins',{}),best=load('best',{}),log=load('log',[]);
+let players=load('players',1),look=load('style',(()=>{try{return JSON.parse(localStorage.getItem('ng-style'))||'bunt'}catch(e){return 'bunt'}})()),wins=load('wins',{}),best=load('best',{}),log=load('log',[]);
 /* Optional: getrennte Bestenlisten je Unterbereich (z. B. Strecke), CFG.lbSub() liefert die Kennung */
 const lbSub_=()=>CFG.lbSub?CFG.lbSub():'';const bk_=()=>lbSub_()?'best-'+lbSub_():'best';G.reloadBest=()=>{best=load(bk_(),{});G.drawScore()};
 let opts=load('opts',{});
@@ -447,7 +595,7 @@ G.noise=function(d,vol){try{actx=actx||new AudioContext();const n=actx.sampleRat
 G.vibe=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 G.fanfare=()=>{[523,659,784,1047].forEach((f,i)=>setTimeout(()=>G.beep(f,.22,'triangle'),i*130))};
 G.sad=()=>{[392,330,262].forEach((f,i)=>setTimeout(()=>G.beep(f,.3,'triangle'),i*200))};
-G.confetti=function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=look==='cyber'?['#00f0ff','#ff2bd6','#39ff88','#fff']:['#ffcc1f','#ff4f8b','#2fd6a3','#fff','#ff7a1a'];for(let i=0;i<80;i++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=c[i%c.length];d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3800)}};
+G.confetti=function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=look==='cyber'?['#00f0ff','#ff2bd6','#39ff88','#fff']:look==='edel'?['#dfc08a','#f3eee3','#c8694e','#7d9777']:['#ffcc1f','#ff4f8b','#2fd6a3','#fff','#ff7a1a'];for(let i=0;i<80;i++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=c[i%c.length];d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3800)}};
 /* Ergebnis: w=0/1 Gewinner-Index, -1 unentschieden. score = Wert für die Bestenliste (1-Spieler, nur bei Sieg bzw. wenn CFG.always) */
 /* Ergebnis ohne Dialog in die Bestenliste schreiben (1 Spieler). Liefert true bei neuem Rekord */
 G.record=function(score){
@@ -489,7 +637,7 @@ function seg(id,list,cur){return `<div class="seg" id="${id}">`+list.map(([v,l])
 function drawSet(){
   $('setList').innerHTML=`<div><span>Spieler</span>${seg('sPl',[[1,'1 Spieler'],[2,'2 Spieler']],players)}</div>`+
    (CFG.segs||[]).map(s=>`<div><span>${s.label}</span>${seg('s_'+s.id,s.opts,opts[s.id])}</div>`).join('')+
-   `<div><span>Stil</span>${seg('sLook',[['bunt','🌈 Bunt'],['cyber','⚡ Cyber']],look)}</div><div><span>Namen</span><button class="chip" id="nameBtn">👤 Spieler verwalten</button></div>`;
+   `<div><span>Stil</span>${seg('sLook',[['bunt','🌈 Bunt'],['cyber','⚡ Cyber'],['edel','♟ Edel']],look)}</div>`+(look==='edel'?`<div><span>Farbe</span>${seg('sEc',EC_LIST.map(([v,l,c])=>[v,`<i class="esw" style="--c:${c}"></i>${l}`]),EC_GET())}</div>`:'')+`<div><span>Namen</span><button class="chip" id="nameBtn">👤 Spieler verwalten</button></div>`;
 }
 $('setList').addEventListener('click',e=>{
   const b=e.target.closest('[data-v]');
@@ -497,10 +645,21 @@ $('setList').addEventListener('click',e=>{
   if(!b)return;const p=b.parentElement.id,v=b.dataset.v;
   if(p==='sPl'){players=+v;save('players',players);if(players===2&&names.length<2){$('setDlg').classList.remove('show');openNames()}drawWho();newGame()}
   else if(p==='sLook'){look=v;save('style',look);applyLook()}
+  else if(p==='sEc'){EC_SET(v);applyLook()}
   else{const s=CFG.segs.find(x=>'s_'+x.id===p);opts[s.id]=isNaN(+v)?v:+v;save('opts',opts);if(G.vs&&G.vsOpt)G.vsOpt(s.id);else newGame()}
   drawSet();
 });
-function applyLook(){document.documentElement.classList.toggle('cyber',look==='cyber');CFG.onLook&&CFG.onLook(look)}
+/* Stil „Edel“: Schriften erst laden, wenn der Stil an ist (Bunt/Cyber bleiben so schnell wie bisher).
+   Farbrichtung ng-edel: gruen | marine | anthrazit (auf der Website für alle Spiele gemeinsam) */
+const EC_LIST=[['gruen','Grün','#2b4f45'],['marine','Marine','#2b4669'],['anthrazit','Anthrazit','#4a4d50']];
+let ecVal='gruen';try{ecVal=JSON.parse(localStorage.getItem('ng-edel'))}catch(e){}
+const EC_GET=()=>EC_LIST.some(c=>c[0]===ecVal)?ecVal:'gruen',EC_SET=v=>{ecVal=v;try{localStorage.setItem('ng-edel',JSON.stringify(v))}catch(e){}},EC_BG=()=>({gruen:'#12211d',marine:'#0f1928',anthrazit:'#151617'})[EC_GET()];
+/* Schrift im Canvas: Baloo → Figtree */
+{const P=CanvasRenderingContext2D.prototype,d=Object.getOwnPropertyDescriptor(P,'font');if(d&&d.set)Object.defineProperty(P,'font',{configurable:true,get(){return d.get.call(this)},set(v){d.set.call(this,document.documentElement.classList.contains('edel')&&String(v).includes('Baloo 2')?String(v).replace(/"?Baloo 2"?/,'Figtree').replace(/\b[89]00\b/,'700'):v)}})}
+const EDEL_ON=v=>{const r=document.documentElement;r.classList.toggle('edel',v);if(v)r.dataset.ec=EC_GET();else delete r.dataset.ec;if(!v||document.getElementById('edelFont'))return;
+  const l=document.createElement('link');l.id='edelFont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600;700&family=Noto+Emoji:wght@500&display=swap';document.head.appendChild(l)};
+
+function applyLook(){document.documentElement.classList.toggle('cyber',look==='cyber');EDEL_ON(look==='edel');CFG.onLook&&CFG.onLook(look)}
 function drawNames(){$('names').innerHTML=names.map((n,i)=>`<div class="pl" style="display:flex;gap:8px;align-items:center">${esc(n)}${names.length>1?`<button data-n="${i}" style="min-height:0;width:30px;height:30px;padding:0;border-radius:50%;background:var(--pink);color:#fff" aria-label="${esc(n)} entfernen">×</button>`:''}</div>`).join('')}
 function openNames(){drawNames();$('nameDlg').classList.add('show');setTimeout(()=>$('nameTxt').focus(),50)}
 function addName(){const v=$('nameTxt').value.trim();if(!v)return;if(!(players===2&&p1!==v))meSet(v);if(!names.includes(v))names.push(v);save('names',names);$('nameTxt').value='';if(players===2&&p1!==v)p2=v;else p1=v;fixP();drawNames();drawWho();newGame()}

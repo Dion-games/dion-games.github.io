@@ -64,6 +64,22 @@ details[open] summary::after{content:"▴"}
 html.cyber .addr,html.cyber .btn,html.cyber .nerd,html.cyber .new{border-radius:0}
 html.cyber .btn{box-shadow:none}
 html.cyber .nerd,html.cyber details{border-color:#2c3138}
+/* Stil „Edel“, Farbrichtung ng-edel */
+html.edel{color-scheme:dark;--e0:#12211d;--e2:#2b4f45;--panel:#1b2e28;--soft:#263c35;--ink:#f3eee3;--dim:#a8b8af;--sun:#dfc08a;--pink:#dfc08a;--mint:#dfc08a;--violet:#dfc08a;--line:#f2ede124}
+html.edel[data-ec=marine]{--e0:#0f1928;--e2:#2b4669;--panel:#182539;--soft:#24354e;--dim:#a7b4c5}
+html.edel[data-ec=anthrazit]{--e0:#151617;--e2:#3d4043;--panel:#212325;--soft:#2f3235;--dim:#afb1b2;--sun:#dcc6a0;--pink:#dcc6a0;--mint:#dcc6a0;--violet:#dcc6a0}
+html.edel body{font:16px/1.5 Figtree,"Noto Emoji",system-ui,sans-serif;font-variant-emoji:text;background:radial-gradient(130% 700px at 50% -60px,var(--e2) 0,transparent 72%) no-repeat,var(--e0)}
+html.edel h1{font-family:Marcellus,Georgia,serif;font-weight:400;text-shadow:none;font-size:clamp(24px,7vw,38px)}
+html.edel h2{font-family:Marcellus,Georgia,serif;font-weight:400;font-size:22px}
+html.edel .lead,html.edel .foot{color:var(--dim);font-weight:400;font-size:17px}
+html.edel .card{border-radius:14px;box-shadow:inset 0 0 0 1px var(--line)}
+html.edel .n{background:transparent!important;color:var(--sun)!important;box-shadow:inset 0 0 0 1px var(--sun)!important;border-radius:50%;font-family:Marcellus,Georgia,serif;font-weight:400}
+html.edel :is(.g,.k,.tip,.chips a,.back,.addr,.nerd){border-radius:10px;font-weight:500}html.edel :is(.k,.btn,.g){font-weight:600}
+html.edel .addr code{font-family:Figtree,system-ui,sans-serif;font-weight:600}
+html.edel .btn{border-radius:10px;color:#1c1a14;box-shadow:none;font-family:Figtree,"Noto Emoji",system-ui,sans-serif}
+html.edel .lsw{background:transparent}html.edel .lsw button.on{background:transparent;box-shadow:none}
+html.edel .new{background:transparent;color:var(--sun);font-weight:600}
+html.edel .nerd,html.edel details{border-color:var(--line)}
 @media (prefers-reduced-motion:reduce){.card{animation:none}}
 .lsw{display:flex;gap:2px;padding:3px;border-radius:16px;background:rgba(255,255,255,.18);flex:none}.lsw button{border:0;background:transparent;font-size:20px;line-height:1;min-width:40px;min-height:38px;border-radius:13px;cursor:pointer;opacity:.45;filter:grayscale(.6);transition:.15s;padding:0}.lsw button.on{background:#fff;opacity:1;filter:none;box-shadow:0 2px 0 rgba(0,0,0,.15)}html.cyber .lsw,html.cyber .lsw button{border-radius:0}html.cyber .lsw{background:#14171b;box-shadow:inset 0 0 0 2px #2c3138}html.cyber .lsw button.on{background:#00f0ff}
 </style>
@@ -316,7 +332,8 @@ html.cyber .nerd,html.cyber details{border-color:#2c3138}
 <script>if(window.I18N&&I18N.lang==='en'){const w=document.querySelector('.wrap'),t=document.getElementById('enWrap');w.replaceWith(t.content.cloneNode(true));document.title='Play online with friends – Dion\'s Games'}</script>
 <script>for(const c of document.querySelectorAll('.addr code'))c.textContent=location.host;
 document.getElementById('cp').onclick=e=>{const t=location.origin;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{e.target.textContent='✅'},()=>{prompt('Adresse kopieren:',t)});setTimeout(()=>e.target.textContent='📋',2000)};
-try{if(JSON.parse(localStorage.getItem('ng-style'))==='cyber')document.documentElement.classList.add('cyber')}catch(e){}</script>
+try{const st=JSON.parse(localStorage.getItem('ng-style')),R=document.documentElement;if(st==='cyber')R.classList.add('cyber');
+if(st==='edel'){R.classList.add('edel');let c='gruen';try{c=JSON.parse(localStorage.getItem('ng-edel'))||c}catch(e){}R.dataset.ec=c;const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600;700&family=Noto+Emoji:wght@500&display=swap';document.head.appendChild(l)}}catch(e){}</script>
 <script>(()=>{const w=document.getElementById('langSw');for(const b of w.children){b.classList.toggle('on',b.dataset.l===I18N.lang);b.setAttribute('aria-pressed',b.dataset.l===I18N.lang)}w.onclick=e=>{const b=e.target.closest('[data-l]');if(b&&b.dataset.l!==I18N.lang)I18N.set(b.dataset.l)}})()</script>
 </body>
 </html>

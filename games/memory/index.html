@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script defer src="../../count.js?v=a3eb8d10" data-g="memory"></script>
-<script src="../../sync.js?v=e40ab2c3" data-k="dm"></script>
+<script src="../../sync.js?v=c2845588" data-k="dm"></script>
 <script src="../../i18n.js"></script>
 <link rel="icon" href="../../icon.svg">
 <link rel="apple-touch-icon" href="../../icon-180.png">
@@ -159,6 +159,7 @@ small{opacity:.75}
     <div><span>Paare</span><div class="seg" id="pairSeg"></div></div>
     <div><span>Spieler</span><div class="seg" id="plSeg"></div></div>
     <div><span>Stil</span><div class="seg" id="lookSeg"></div></div>
+    <div id="ecRow" style="display:none"><span>Farbe</span><div class="seg" id="ecSeg"></div></div>
     <div><span>Namen</span><button class="chip" id="nameBtn">👤 Spieler verwalten</button></div>
     <div><span>Bilder</span><button class="chip" id="editBtn">✏️ Eigene Bilder</button></div>
     <div><span>Geräte</span><button class="chip" data-sync-open>🔄 <span data-sync-st>Geräte verbinden</span></button></div>
@@ -245,6 +246,47 @@ html.cyber .seg button.on{background:var(--sun);color:#000}
 html.cyber .card.no .f{border-color:#ff3355;box-shadow:0 0 18px #ff335599}
 @keyframes glitch{0%,92%,100%{transform:none}93%{transform:translate(2px,-1px) skewX(-6deg)}95%{transform:translate(-3px,1px)}97%{transform:translate(1px,0) skewX(4deg)}}
 .card img.h{object-fit:contain;padding:6%}
+/* Stil „Edel“ (dritter Stil, 'edel'), Farbrichtung ng-edel: gruen | marine | anthrazit */
+html.edel{color-scheme:dark;--e0:#12211d;--e2:#2b4f45;--bg:var(--e0);--panel:#1b2e28;--soft:#263c35;--line:#f2ede124;--ink:#f3eee3;--dim:#a8b8af;--sun:#dfc08a;--pink:#c8694e;--mint:#dfc08a;--back:#1b2e28;--on:#1c1a14;--serif:Marcellus,Palatino,Georgia,serif;--sans:Figtree,"Noto Emoji",system-ui,sans-serif}
+html.edel[data-ec=marine]{--e0:#0f1928;--e2:#2b4669;--panel:#182539;--back:#182539;--soft:#24354e;--dim:#a7b4c5}
+html.edel[data-ec=anthrazit]{--e0:#151617;--e2:#3d4043;--panel:#212325;--back:#212325;--soft:#2f3235;--dim:#afb1b2;--sun:#dcc6a0;--mint:#dcc6a0}
+html.edel body{font-family:var(--sans);font-size:16px;font-variant-emoji:text;background:radial-gradient(130% 62% at 50% -8%,var(--e2) 0,transparent 72%) no-repeat,var(--e0)}
+html.edel button,html.edel .up{border-radius:10px;font-weight:600}
+html.edel :is(button,select,input):focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+html.edel header h1{font-family:var(--serif);font-weight:400;text-shadow:none;line-height:1.3;font-size:clamp(20px,5.8vw,38px)}
+html.edel .ic,html.edel #newBtn{background:transparent!important;color:var(--ink)!important;font-size:0!important;display:inline-flex!important;align-items:center;justify-content:center;padding:0;min-height:44px;border-radius:10px}
+html.edel .ic::before{content:"";width:23px;height:23px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+html.edel .ic:active{background:var(--soft)!important}
+html.edel a.ic{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11l8-7 8 7v8.5H4zM9.7 19.5v-5.6h4.6v5.6'/%3E%3C/svg%3E")}
+html.edel #lbBtn{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4h10v5.5a5 5 0 0 1-10 0zM7 6H3.8c0 3.2 1.3 4.8 3.6 5M17 6h3.2c0 3.2-1.3 4.8-3.6 5M12 14.5V18M8.2 20.5h7.6'/%3E%3C/svg%3E")}
+html.edel #setBtn{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h9M19 7h1M4 17h1M11 17h9'/%3E%3Ccircle cx='16' cy='7' r='2.6'/%3E%3Ccircle cx='8' cy='17' r='2.6'/%3E%3C/svg%3E")}
+html.edel #newBtn{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19.5 12a7.5 7.5 0 1 1-2.3-5.4L19.5 9M19.5 4.5V9H15'/%3E%3C/svg%3E")}
+html.edel .chip,html.edel .seg button,html.edel .set .chip,html.edel .tabs button{background:var(--soft);color:var(--ink)}
+html.edel .themes .chip{background:transparent;color:var(--dim);border-radius:0;box-shadow:inset 0 -1px var(--line);padding:6px 10px}
+html.edel .themes .chip.on{color:var(--ink);box-shadow:inset 0 -2px var(--sun)}
+html.edel .seg button.on,html.edel .tabs button.on{background:var(--ink);color:var(--on)}
+html.edel .who{color:var(--dim);font-weight:500}
+html.edel .who select,html.edel #lbKey,html.edel .row input[type=text]{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;font-weight:600;font-size:16px}
+html.edel .pl{background:transparent;color:var(--dim);border:0;border-bottom:2px solid transparent;border-radius:0;font-weight:500;padding:4px 8px}
+html.edel .pl.turn{color:var(--ink);border-color:var(--sun)}
+html.edel .pl.rec,html.edel .pl.king{background:transparent;color:var(--sun)}
+html.edel .f,html.edel .b,html.edel .card{border-radius:10px}
+html.edel .b{background:repeating-linear-gradient(45deg,#dfc08a1c 0 1px,transparent 1px 9px),repeating-linear-gradient(-45deg,#dfc08a1c 0 1px,transparent 1px 9px),var(--soft);box-shadow:inset 0 0 0 1px #dfc08a66,inset 0 0 0 5px var(--soft),inset 0 0 0 6px #dfc08a40,0 6px 14px #0006;color:var(--sun);font-family:var(--serif);font-weight:400}
+html.edel .f{background:#f3eee3;box-shadow:0 6px 14px #0006;font-variant-emoji:normal;font-family:Figtree,system-ui,sans-serif}
+html.edel .f.word{color:var(--on);font-family:Marcellus,Georgia,serif;font-weight:400}
+html.edel .card.done .f{outline:2px solid var(--sun);outline-offset:2px}
+html.edel .card.no .f{outline:2px solid #c4503f}
+html.edel .dlg{background:#080c0bb8}
+html.edel .box{background:var(--panel);border-radius:16px;box-shadow:inset 0 0 0 1px var(--line),0 24px 60px #0009}
+html.edel .box h2{font-family:var(--serif);font-weight:400;font-size:28px}
+html.edel .set span{font-weight:500;color:var(--dim)}
+html.edel .set .chip span{color:inherit}
+html.edel .go,html.edel .up{background:var(--sun);color:var(--on)}
+html.edel #clearBtn{background:var(--soft)!important}
+html.edel .it,html.edel .lb li{background:var(--soft);border-radius:10px;font-weight:600;font-size:16px}
+html.edel .it{font-size:34px}html.edel .it.w{font-size:14px}
+html.edel .lb li:first-child{background:var(--ink);color:var(--on)}
+.esw{display:inline-block;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #f3eee3aa;vertical-align:-3px;margin-right:7px}
 </style>
 <script>
 {
@@ -411,8 +453,12 @@ function startClock(){if(tick)return;t0=Date.now();tick=setInterval(()=>{secs=Ma
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const isWord=s=>/[A-Za-zÄÖÜäöüß0-9]{2,}/.test(s);
 const face=s=>s.startsWith('data:image/svg')?`<img class="h" src="${s}" alt="${esc(CREST[s]||'Hamster')}">`:s.startsWith('data:image')?`<img src="${s}" alt="">`:esc(s);
-let look=load('dm-style','bunt');
-function applyLook(){document.documentElement.classList.toggle('cyber',look==='cyber');drawSet()}
+let look=load('dm-style',load('ng-style','bunt'));
+const EC=[['gruen','Grün','#2b4f45'],['marine','Marine','#2b4669'],['anthrazit','Anthrazit','#4a4d50']];
+const ecGet=()=>{const v=load('ng-edel','gruen');return EC.some(c=>c[0]===v)?v:'gruen'};
+function applyLook(){const r=document.documentElement,ed=look==='edel';r.classList.toggle('cyber',look==='cyber');r.classList.toggle('edel',ed);
+  if(ed){r.dataset.ec=ecGet();if(!$('edelFont')){const l=document.createElement('link');l.id='edelFont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600;700&family=Noto+Emoji:wght@500&display=swap';document.head.appendChild(l)}}else delete r.dataset.ec;
+  drawSet()}
 
 function symbols(){
   if(theme==='Meine') return mine.slice();
@@ -464,7 +510,7 @@ function flip(i){
   }
   drawScore();
 }
-function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=look==='cyber'?['#00f0ff','#ff2bd6','#39ff88','#ffffff']:['#ffcc1f','#ff4f8b','#2fd6a3','#ffffff','#ff7a1a'];for(let i=0;i<70;i++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=c[i%c.length];d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3800)}}
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=look==='cyber'?['#00f0ff','#ff2bd6','#39ff88','#ffffff']:look==='edel'?['#dfc08a','#f3eee3','#a98a55','#7fa294']:['#ffcc1f','#ff4f8b','#2fd6a3','#ffffff','#ff7a1a'];for(let i=0;i<70;i++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=c[i%c.length];d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3800)}}
 function win(){confetti();
   beep(660,.15);setTimeout(()=>beep(880,.15),150);setTimeout(()=>beep(1100,.3),300);
   stopClock();secs=Math.floor((Date.now()-t0)/1000);
@@ -497,13 +543,14 @@ function shrink(file){return new Promise(r=>{const fr=new FileReader();fr.onload
 $('themes').addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(!t)return;theme=t.dataset.t;save('dm-theme',theme);newGame()});
 $('board').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)flip(+c.dataset.i)});
 function seg(id,opts,cur){$(id).innerHTML=opts.map(([v,l])=>`<button data-v="${v}" class="${String(v)===String(cur)?'on':''}">${l}</button>`).join('')}
-function drawSet(){seg('pairSeg',[4,6,8,10,12].map(n=>[n,n]),pairs);seg('plSeg',[[1,'1 Spieler'],[2,'2 Spieler']],players);seg('lookSeg',[['bunt','🌈 Bunt'],['cyber','⚡ Cyber']],look)}
+function drawSet(){seg('pairSeg',[4,6,8,10,12].map(n=>[n,n]),pairs);seg('plSeg',[[1,'1 Spieler'],[2,'2 Spieler']],players);seg('lookSeg',[['bunt','🌈 Bunt'],['cyber','⚡ Cyber'],['edel','♟ Edel']],look);$('ecRow').style.display=look==='edel'?'':'none';seg('ecSeg',EC.map(([v,l,c])=>[v,`<i class="esw" style="background:${c}"></i>${l}`]),ecGet())}
 $('setBtn').onclick=()=>{drawSet();$('setDlg').classList.add('show')};
 $('setOk').onclick=()=>$('setDlg').classList.remove('show');
 $('setDlg').addEventListener('click',e=>{if(e.target.id==='setDlg')e.target.classList.remove('show')});
 $('pairSeg').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;pairs=+b.dataset.v;save('dm-pairs',pairs);newGame()};
 $('plSeg').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;players=+b.dataset.v;save('dm-players',players);newGame();if(players===2&&names.length<2){$('setDlg').classList.remove('show');openNames()}};
 $('lookSeg').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;look=b.dataset.v;save('dm-style',look);applyLook()};
+$('ecSeg').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;save('ng-edel',b.dataset.v);applyLook()};
 $('nameBtn').addEventListener('click',()=>$('setDlg').classList.remove('show'));
 $('editBtn').addEventListener('click',()=>$('setDlg').classList.remove('show'));
 function fit(){

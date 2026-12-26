@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script defer src="count.js?v=a3eb8d10"></script>
-<script src="sync.js?v=e40ab2c3" data-k="ng"></script>
+<script src="sync.js?v=c2845588" data-k="ng"></script>
 <script src="i18n.js"></script>
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -33,7 +33,7 @@ addEventListener('storage',e=>{if(e.key===KEY||e.key===null){read();apply()}});
 addEventListener('DOMContentLoaded',paint);
 })();
 </script>
-<meta name="claude:search" content="Eine bunte Spielesammlung für Kinder: Elfmeterschießen, Hamster-Flitzer, Memory, Schiffe versenken in 3D, Wackelturm, Schach und Tic-Tac-Toe auf einer Startseite als große, gezeichnete Kacheln, ein Tipp öffnet das Spiel. Umschaltbar zwischen einem fröhlichen bunten Stil und einem dunklen Neon-Cyber-Stil. Auch bekannt als Spiele-Übersicht, Game-Launcher oder Spielarkade.">
+<meta name="claude:search" content="Eine bunte Spielesammlung für Kinder: Elfmeterschießen, Hamster-Flitzer, Memory, Schiffe versenken in 3D, Wackelturm, Schach und Tic-Tac-Toe auf einer Startseite als große, gezeichnete Kacheln, ein Tipp öffnet das Spiel. Umschaltbar zwischen einem fröhlichen bunten Stil, einem dunklen Neon-Cyber-Stil und dem ruhigen, edlen Stil in Grün, Marine oder Anthrazit. Auch bekannt als Spiele-Übersicht, Game-Launcher oder Spielarkade.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Dions Spiele">
@@ -230,6 +230,150 @@ html.cyber .pbtn{border-radius:0;background:#14171b;box-shadow:inset 0 0 0 1px v
 html.cyber .pbtn.on{background:#0d0f12;color:var(--sun);box-shadow:inset 0 0 0 2px var(--sun),0 0 16px #00f0ff55}
 html.cyber .padd input{border-radius:0;border-color:var(--line);background:#0d0f12}
 @keyframes glitch{0%,92%,100%{transform:none}93%{transform:translate(2px,-1px) skewX(-6deg)}95%{transform:translate(-3px,1px)}97%{transform:translate(1px,0) skewX(4deg)}}
+/* erzeugt mit sym_font.py */
+@font-face{font-family:EdelSym;src:url(data:font/woff2;base64,d09GMgABAAAAAAL0AAoAAAAABmgAAAKpAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAXAqHLIZBATYCJAMeCxIABCAFYAdEGzgFAJ4FdsN1w0FayhDDBvP2YzjACAL0j/eSfNiT5bY7oBHUCGgTpjf/+3s/ySkBum9GZ6fazhLY4C7Fnf7TCBtwJlEUmA9yJ1R547P6e9V3s49SumizcBTbpXXt1L02jMcoVEESoJCFOsjDrzpHaTKAa1ad0wdOnxGl1opV6KJDdxLQ7AElCVhvsN+mKtV6gak9TINQvJA5lMVsmBDNqkP2v80wQKJHsOeG71Hfk76X/fZpGlwTe1+hPazyWfmzgmfpT6uA43QG9FsARiDGR3EpMOjQFUiEyspk5JCKdV2/OR5IBxU0ZIAAQjJCCzXpwd9qjiLBCQ4ORyNVDhaLJ/kONlsttXYuV+hRhB6Z6+7pEfG3zBhbTEKSMmfIjIlpJjiBAxbPELmCDS4JQ7ivpamqDgZDmUZE+P1ms1gsEplMPp/LRRDG/rAYjUIhsBgMGk1CCj6SUtCycOZLL6KsemXr0f7t5ePb/TMLK9Vlbr3/Z9ZSQDKJ2TFp1JOn61sOJvacfP130Z+WmpudnZua5g8S/X+9sr4WlKt1cYC7vKAMZm8mKH/TIIJYR7xz5cLLf3vsmWUNoKsLNJRl2n24X88v7OxMcUhZ1VNq5pqQ3jI0vmF36+PF02fi7dvE56evH1vHp8eH+tLDrpTSgC0tKsvwD4aV6Kvnh2oPGZod2wacj2TeiYu7yTzi3L547LX2xZoNrcHqZk9gYNOlqn96DWV5ELdhET4+0ESN/20g1BeAzxYP83i8tiqQHwCFfJKXvfdlYFr+RIC4/t2Fx6Ks1vzukgFLcoaUL10dIhHxcX1wdEzfeyqEjiECMz4nOeaSAaDWvKG2v6+pApYKAKKVPIZoIxeIBvpopYZuEMyYAa7UkiqkUFgLHaGrs4fGUbvmAGJiGDUxCDoAAAAA) format('woff2');unicode-range:U+26AA,U+26AB,U+25B6,U+25C0,U+25B2,U+21A9}
+@font-face{font-family:EdelNull;src:url(data:font/woff2;base64,d09GMgABAAAAAAL0AAoAAAAABmgAAAKpAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAXAqHLIZBATYCJAMeCxIABCAFYAdEGzgFAJ4FdsN1w0FayhDDBvP2YzjACAL0j/eSfNiT5bY7oBHUCGgTpjf/+3s/ySkBum9GZ6fazhLY4C7Fnf7TCBtwJlEUmA9yJ1R547P6e9V3s49SumizcBTbpXXt1L02jMcoVEESoJCFOsjDrzpHaTKAa1ad0wdOnxGl1opV6KJDdxLQ7AElCVhvsN+mKtV6gak9TINQvJA5lMVsmBDNqkP2v80wQKJHsOeG71Hfk76X/fZpGlwTe1+hPazyWfmzgmfpT6uA43QG9FsARiDGR3EpMOjQFUiEyspk5JCKdV2/OR5IBxU0ZIAAQjJCCzXpwd9qjiLBCQ4ORyNVDhaLJ/kONlsttXYuV+hRhB6Z6+7pEfG3zBhbTEKSMmfIjIlpJjiBAxbPELmCDS4JQ7ivpamqDgZDmUZE+P1ms1gsEplMPp/LRRDG/rAYjUIhsBgMGk1CCj6SUtCycOZLL6KsemXr0f7t5ePb/TMLK9Vlbr3/Z9ZSQDKJ2TFp1JOn61sOJvacfP130Z+WmpudnZua5g8S/X+9sr4WlKt1cYC7vKAMZm8mKH/TIIJYR7xz5cLLf3vsmWUNoKsLNJRl2n24X88v7OxMcUhZ1VNq5pqQ3jI0vmF36+PF02fi7dvE56evH1vHp8eH+tLDrpTSgC0tKsvwD4aV6Kvnh2oPGZod2wacj2TeiYu7yTzi3L547LX2xZoNrcHqZk9gYNOlqn96DWV5ELdhET4+0ESN/20g1BeAzxYP83i8tiqQHwCFfJKXvfdlYFr+RIC4/t2Fx6Ks1vzukgFLcoaUL10dIhHxcX1wdEzfeyqEjiECMz4nOeaSAaDWvKG2v6+pApYKAKKVPIZoIxeIBvpopYZuEMyYAa7UkiqkUFgLHaGrs4fGUbvmAGJiGDUxCDoAAAAA) format('woff2');unicode-range:U+30}
+/* ===== Stil „Edel“ (dritter Stil, ng-style / <key>-style = 'edel') =====
+   Gemeinsame Regeln für den Spiele-Kern. Spieltisch-Grün, Elfenbein, Messing.
+   Spiele ohne eigene Edel-Regeln fallen auf Bunt-Grafik mit Edel-Bedienung zurück. */
+html.edel{color-scheme:dark;--e0:#12211d;--e2:#2b4f45;--glass:rgba(14,24,21,.86);--bg:var(--e0);--panel:#1b2e28;--soft:#263c35;--line:#f2ede124;--ink:#f3eee3;--dim:#a8b8af;--sun:#dfc08a;--pink:#c8694e;--mint:#dfc08a;--orange:#c98a4b;--red:#c4503f;--blue:#6f9aa3;--on:#1c1a14;
+  --serif:EdelNull,Marcellus,EdelSym,"Noto Emoji","Palatino Linotype",Palatino,Georgia,serif;--sans:Figtree,EdelSym,"Noto Emoji",system-ui,sans-serif}
+/* Farbrichtung (Key ng-edel): gruen = Standard */
+html.edel[data-ec=marine]{--e0:#0f1928;--e2:#2b4669;--panel:#182539;--soft:#24354e;--dim:#a7b4c5;--glass:rgba(13,21,34,.86)}
+html.edel[data-ec=anthrazit]{--e0:#151617;--e2:#3d4043;--panel:#212325;--soft:#2f3235;--dim:#afb1b2;--sun:#dcc6a0;--mint:#dcc6a0;--glass:rgba(18,19,20,.86)}
+.esw{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1.5px #f3eee3aa;vertical-align:-3px;margin-right:7px}
+html.edel .seg button.on .esw{box-shadow:none}
+/* Spielgrafik ohne eigene Edel-Farben: ruhiger, wärmer */
+html.edel main canvas,html.edel main svg{filter:saturate(.66) sepia(.12)}
+html.edel body{font-family:var(--sans);font-size:16px;font-variant-emoji:text;background:radial-gradient(130% 62% at 50% -8%,var(--e2) 0,transparent 72%) no-repeat,var(--e0)}
+html.edel button{border-radius:10px;font-weight:600}
+html.edel button:focus-visible,html.edel select:focus-visible,html.edel input:focus-visible,html.edel a:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+html.edel header{color:var(--ink)}
+html.edel .top{gap:2px}
+html.edel .top h1{font-family:var(--serif);font-weight:400;text-shadow:none;letter-spacing:.01em;line-height:1.3;font-size:clamp(19px,5.7vw,38px);padding-left:4px}
+/* Symbole als feine Linien statt Emojis */
+html.edel .ic,html.edel #newBtn,html.edel .top a.ic.home{background:transparent;color:var(--ink);border-radius:10px;font-size:0;display:inline-flex;align-items:center;justify-content:center;min-width:44px;padding:0}
+html.edel .ic[hidden]{display:none}
+html.edel .ic::before{content:"";width:23px;height:23px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+html.edel .ic:active{background:var(--soft)}
+@media (hover:hover){html.edel .ic:hover{background:var(--soft)}}
+html.edel{
+--i-home:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11l8-7 8 7v8.5H4zM9.7 19.5v-5.6h4.6v5.6'/%3E%3C/svg%3E");
+--i-cup:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4h10v5.5a5 5 0 0 1-10 0zM7 6H3.8c0 3.2 1.3 4.8 3.6 5M17 6h3.2c0 3.2-1.3 4.8-3.6 5M12 14.5V18M8.2 20.5h7.6M9.5 20.5c0-1.6 1-2.5 2.5-2.5s2.5.9 2.5 2.5'/%3E%3C/svg%3E");
+--i-set:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M4 7h9M19 7h1M4 17h1M11 17h9'/%3E%3Ccircle cx='16' cy='7' r='2.6'/%3E%3Ccircle cx='8' cy='17' r='2.6'/%3E%3C/svg%3E");
+--i-new:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19.5 12a7.5 7.5 0 1 1-2.3-5.4L19.5 9M19.5 4.5V9H15'/%3E%3C/svg%3E");
+--i-help:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.7'/%3E%3Cpath d='M9.6 9.7a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2.9-1.2 1.8M12 16.6v.1'/%3E%3C/svg%3E")}
+html.edel .ic.home{--i:var(--i-home)}html.edel #lbBtn{--i:var(--i-cup)}html.edel #setBtn{--i:var(--i-set)}html.edel #newBtn{--i:var(--i-new)}html.edel #helpBtn{--i:var(--i-help)}
+/* Spieler, Punkte, Status */
+html.edel .who{font-weight:500;color:var(--dim);gap:8px}
+html.edel .who select{font-size:16px;font-weight:600;border-radius:10px;background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);padding:4px 12px}
+html.edel .who .cpu{background:transparent;color:var(--ink);font-weight:600;padding:8px 4px}
+html.edel .who .helpb{border-radius:10px}
+html.edel .score{gap:0;align-items:center}
+html.edel .pl{background:transparent;color:var(--dim);border:0;border-radius:0;padding:4px 14px;font-size:15px;font-weight:600;position:relative}
+html.edel .score .pl+.pl{box-shadow:-1px 0 0 var(--line)}
+html.edel .pl.turn{color:var(--ink);transform:none}
+html.edel .pl.turn::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:2px;border-radius:2px;background:var(--sun)}
+html.edel .pl.king{background:transparent;color:var(--sun)}
+html.edel #names .pl{background:var(--soft);color:var(--ink);border-radius:10px;padding:6px 8px 6px 14px}
+html.edel #names .pl button{background:transparent!important;color:var(--dim)!important;font-size:20px}
+html.edel .status{font-family:var(--serif);font-weight:400;font-size:20px;color:var(--ink)}
+@keyframes edelin{from{opacity:.2;transform:translateY(4px)}}
+html.edel .status.pop{animation:edelin .35s ease-out}
+/* Fenster */
+html.edel .dlg{background:rgba(5,8,9,.72)}
+html.edel .box{background:var(--panel);border-radius:16px;padding:22px;box-shadow:inset 0 1px 0 #ffffff1a,0 24px 60px rgba(0,0,0,.5);animation:edelbox .28s cubic-bezier(.2,.8,.3,1)}
+@keyframes edelbox{from{transform:translateY(14px);opacity:0}}
+html.edel .box h2{font-family:var(--serif);font-weight:400;font-size:28px}
+html.edel .box p{color:var(--dim);opacity:1}html.edel small{color:inherit;opacity:.72}
+html.edel .set{gap:18px}
+html.edel .set span,html.edel .set>span{font-weight:600;font-size:14px;color:var(--dim)}
+html.edel .seg button,html.edel .chip,html.edel .chip.hub,html.edel .tabs button{background:var(--soft);color:var(--ink);border-radius:10px;font-weight:600}
+html.edel .seg button.on,html.edel .tabs button.on{background:var(--ink);color:var(--on)}
+html.edel .go{background:var(--sun);color:var(--on);box-shadow:inset 0 1px 0 #ffffff66}
+html.edel .go:active{filter:brightness(.92)}
+html.edel .row input[type=text]{border:0;border-radius:10px;background:var(--e0);box-shadow:inset 0 0 0 1px var(--line);font-size:17px}
+html.edel .lb{gap:0}
+html.edel .lb li{background:transparent;border-radius:0;box-shadow:0 1px 0 var(--line);font-size:17px;font-weight:600;padding:12px 4px}
+html.edel .lb li:first-child{background:transparent;color:var(--sun)}
+html.edel .lb li.empty{box-shadow:none;color:var(--dim)}
+html.edel .lb .m{font-size:22px}
+html.edel .help h3{font-family:var(--serif);font-weight:400;font-size:19px;color:var(--ink)}
+html.edel .help .hgoal{border-radius:10px;font-weight:500}
+html.edel .win .big{font-size:60px;color:var(--sun);animation:edelin .5s ease-out}
+html.edel .win h2{font-size:32px}
+html.edel .hand{background:var(--e0)}html.edel .hand h2{font-family:var(--serif);font-weight:400}
+html.edel .conf{width:7px;height:12px;border-radius:1px}
+html.edel #lfBtn{background:var(--glass);box-shadow:inset 0 0 0 1px var(--line);border-radius:10px}
+html.edel body.lfull .status{background:var(--glass);border-radius:8px;text-shadow:none}
+html.edel #rldPill{background:var(--panel);color:var(--ink);border-radius:12px;box-shadow:inset 0 0 0 1px var(--line),0 12px 30px rgba(0,0,0,.4)}
+html.edel #rldPill button{border-radius:9px;color:var(--on)}html.edel #rldPill button.x{color:var(--dim)}
+html.edel body :is(.mt,.wn,.ov h2,.ov h3,.mb h3){font-family:var(--serif);font-weight:400}
+html.edel body .ob{box-shadow:inset 0 1px 0 #ffffff1a,0 20px 40px rgba(0,0,0,.4)}
+html.edel input[type=range],html.edel input[type=checkbox]{accent-color:var(--sun)}
+
+/* Website: Online-Knöpfe, Hilfe, Sprachwahl */
+html.edel{--i-net:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8.7'/%3E%3Cpath d='M3.5 12h17M12 3.3c3 2.6 4 5.6 4 8.7s-1 6.1-4 8.7c-3-2.6-4-5.6-4-8.7s1-6.1 4-8.7'/%3E%3C/svg%3E")}
+html.edel :is(#vsBtn,#duelBtn){--i:var(--i-net)}html.edel a.ic.hlp{--i:var(--i-help);display:inline-flex}
+html.edel .lsw{background:transparent;padding:0;gap:0}html.edel .lsw button{min-width:36px;font-size:18px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-variant-emoji:normal;filter:grayscale(1)}html.edel .lsw button.on{background:transparent;filter:saturate(.8);box-shadow:none}
+html.edel :is(.otxt,.onames input){border:1px solid var(--line);border-radius:10px;background:var(--e0);font-weight:600}html.edel .otxt:focus{border-color:var(--sun);outline:0}
+/* „.ic“ ohne eigenes Symbol (z. B. ✕): Zeichen statt Maske zeigen */
+html.edel .ic:not(.home,.hlp,#lbBtn,#setBtn,#newBtn,#helpBtn,#vsBtn,#duelBtn){font-size:20px}html.edel .ic:not(.home,.hlp,#lbBtn,#setBtn,#newBtn,#helpBtn,#vsBtn,#duelBtn)::before{content:none}
+/* ===== Stil „Edel“: Startseite ===== */
+html.edel .sky{display:none}
+html.edel header{padding-bottom:22px}
+html.edel .top h1{font-size:clamp(34px,9.6vw,54px);padding-left:0;line-height:1.15}
+html.edel .hi{font-size:16px;font-weight:400;color:var(--dim);opacity:1}
+html.edel .who{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);border-radius:12px;font-size:17px;font-weight:600;padding:5px 14px 5px 5px}
+html.edel .av{background:var(--ink);color:var(--on);text-shadow:none;border-radius:9px;font-family:var(--serif);font-weight:400;width:38px;height:38px}
+html.edel .viewbar b{font-weight:500;color:var(--dim);font-size:15px;opacity:1}
+html.edel .vseg{background:transparent;padding:0;gap:0}
+html.edel .vseg button{color:var(--dim);font-weight:500;border-radius:0;padding:4px 11px;min-height:44px;box-shadow:inset 0 -1px 0 var(--line)}
+html.edel .vseg button.on{background:transparent;color:var(--ink);box-shadow:inset 0 -2px 0 var(--sun)}
+html.edel .sec{font-family:var(--serif);font-weight:400;font-size:22px;color:var(--ink)}
+html.edel .sec.tip,html.edel .sec small{font-family:var(--sans);font-weight:400;font-size:15px;color:var(--dim);opacity:1}
+html.edel .game{background:transparent;box-shadow:none;border-radius:0;overflow:visible;color:var(--ink)}
+html.edel .game:active{transform:scale(.985);box-shadow:none}
+@media (hover:hover){html.edel .game:hover{transform:none}html.edel .game:hover .art{box-shadow:0 0 0 2px var(--sun),0 10px 24px rgba(0,0,0,.3)}}
+html.edel .art{border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.28);transition:box-shadow .2s}
+html.edel .art::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 #ffffff33,inset 0 0 0 1px #ffffff12;pointer-events:none;z-index:1}
+html.edel .grid.tiles{gap:22px 14px}
+html.edel .txt{padding:14px 2px 10px}
+html.edel .txt h2{font-family:var(--serif);font-weight:400;font-size:30px}
+html.edel .txt p{color:var(--dim);font-size:16px}
+html.edel .tiles .txt{padding:10px 2px 0}
+html.edel .tiles .txt h2{font-size:18.5px;gap:2px 8px}
+html.edel .list .txt h2{font-size:20px}html.edel .list .txt{padding:8px 58px 8px 16px}
+html.edel .list .game::after{background:transparent;color:var(--dim);content:"";width:10px;height:10px;border:solid currentColor;border-width:1.6px 1.6px 0 0;transform:rotate(45deg);align-self:center;padding:0;margin:0 12px 0 6px}
+html.edel .new{background:transparent;color:var(--sun);font-family:var(--sans);font-weight:600;font-size:13px;padding:0;border-radius:0}
+html.edel .tags span{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--dim);border-radius:8px;font-weight:500;font-size:14px}
+html.edel .play strong{background:var(--sun);color:var(--on);border-radius:10px;box-shadow:none;font-size:17px;font-weight:600}
+html.edel .play small{color:var(--dim)}html.edel .game small,html.edel .box small{opacity:1;color:var(--dim)}
+html.edel .fav{background:transparent;color:#fff;box-shadow:none;border-radius:10px}
+html.edel .fav svg{filter:drop-shadow(0 1px 2px #000a)}html.edel .fav svg path{stroke-width:2;fill:#0004}
+html.edel .fav.on svg path{fill:currentColor}
+html.edel .fav.on{color:var(--sun)}
+html.edel .fav b{color:#fff;font-weight:600}
+html.edel .list .fav{background:transparent;color:var(--dim)}html.edel .list .fav.on{color:var(--sun)}
+html.edel .rank,html.edel .rank.r2,html.edel .rank.r3{background:var(--ink);color:var(--on);box-shadow:none;border-radius:8px;font-family:var(--serif);font-weight:400}
+html.edel .rank.r1{background:var(--sun)}
+html.edel .wish{border:1px dashed #f2ede144;border-radius:12px;color:var(--dim)}
+html.edel .tiles .wish{align-self:start;aspect-ratio:16/10}
+html.edel .wish .plus{background:transparent;font-weight:400;font-family:var(--serif);color:var(--sun);width:auto;height:auto}
+html.edel .wish h2{font-family:var(--serif);font-weight:400;color:var(--ink)}
+html.edel .box h3{font-size:15px;font-weight:600;color:var(--dim)}
+html.edel .pbtn{background:var(--soft);border-radius:12px}
+html.edel .pbtn.on{background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 2px var(--sun)}
+html.edel .padd input{border-radius:10px;border:0;background:var(--e0);box-shadow:inset 0 0 0 1px var(--line)}
+html.edel .rldb{border-radius:10px;font-weight:600}
+html.edel .seg button{white-space:nowrap;padding:6px 10px}
+
+/* Website: Weltkugel „online spielbar“ */
+html.edel .game .art::after{font-size:0;width:26px!important;height:26px!important;border-radius:0!important;background:#fffdf6!important;box-shadow:none!important;-webkit-mask:var(--i-net) center/22px no-repeat;mask:var(--i-net) center/22px no-repeat}
+html.edel :is(.syb,.rldb){background:var(--soft);border-radius:10px;font-weight:600;font-size:16px;color:var(--ink)}
+@media (max-width:480px){html.edel .top h1{font-size:28px;white-space:nowrap}html.edel .top{gap:0}}
+html.edel #ecSeg button{padding:6px 4px}html.edel #ecSeg .esw{margin-right:6px;width:16px;height:16px}
+
 /* Neu laden (Dion 2026-12-20): Knopf in ⚙️ + Hilfe-Pille nach Absturz */
 #rldPill{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:90;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 16px;border-radius:999px;background:#14204a;color:#fff;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,1.4,.4,1);max-width:calc(100vw - 20px)}
 #rldPill.show{transform:translate(-50%,0)}
@@ -284,6 +428,7 @@ html.cyber .syb{border-radius:0;background:#1c2026;color:var(--sun);box-shadow:i
   <div class="seg" role="group" aria-label="Sound"><button data-snd="1">🔊 An</button><button data-snd="0">🔇 Aus</button></div><small>Gilt für alle Spiele auf diesem Gerät.</small>
   <h3>Stil</h3>
   <div class="seg" id="lookSeg"></div>
+  <div id="ecBox" hidden><h3>Farbe</h3><div class="seg" id="ecSeg"></div></div>
   <h3>Geräte-Abgleich</h3>
   <p>Spieler, Rekorde und Freischaltungen auf Handy, Tablet und Computer gleich halten.</p>
   <button class="syb" data-sync-open>🔄 <span data-sync-st>Geräte verbinden</span></button>
@@ -732,7 +877,7 @@ function draw(){
   if(LIKES)$('tabSeg').innerHTML=[['all','🎮','Alle'],['top','🔥','Beliebt']].map(([v,e,l])=>`<button data-t="${v}" class="${v===tab?'on':''}" aria-pressed="${v===tab}">${e} <span>${l}</span></button>`).join('');
   const card=(g,rk)=>{const on=!!fav[g.id],n=LK&&LK[g.id]||0;
     return `<div class="gw"><a class="game" href="${esc(g.url)}" data-id="${esc(g.id)}">
-    <div class="art" style="--c:${cy?g.cyber:g.color}">${ART[g.art]?ART[g.art](cy):''}${rk?`<span class="rank r${rk}">${rk}</span>`:''}</div>
+    <div class="art" style="--c:${cy?g.cyber:g.color}">${look==='edel'&&EART[g.art]?EART[g.art]():ART[g.art]?ART[g.art](cy):''}${rk?`<span class="rank r${rk}">${rk}</span>`:''}</div>
     <div class="txt">
       <h2>${esc(g.name)}${isNew(g)?'<span class="new">Neu</span>':''}</h2>
       <p>${esc(g.text)}</p>
@@ -748,7 +893,7 @@ function draw(){
       let r=0,last=-1;html+=top.map(([g,n],i)=>{if(n!==last){r=i+1;last=n}return card(g,n?r:0)}).join('')}
   }else{
     const F=GAMES.filter(g=>fav[g.id]),R=GAMES.filter(g=>!fav[g.id]);
-    if(F.length)html+=`<div class="sec">❤️ <span>Lieblinge von</span> <span data-notr>${esc(me)}</span></div>`+F.map(g=>card(g)).join('')+`<div class="sec">🎮 Alle Spiele</div>`;
+    if(F.length)html+=`<div class="sec">${look==='edel'?'':'❤️ '}<span>Lieblinge von</span> <span data-notr>${esc(me)}</span></div>`+F.map(g=>card(g)).join('')+`<div class="sec">${look==='edel'?'':'🎮 '}Alle Spiele</div>`;
     else html+=`<div class="sec tip">${HEART} <span>Tipp aufs Herz, dann steht dein Lieblingsspiel ganz oben.</span></div>`;
     html+=R.map(g=>card(g)).join('')+`<div class="wish"><div class="plus">+</div><h2>Bald mehr!</h2><p>Was möchtest du als Nächstes spielen? Sag es Papa, dann bauen wir es.</p></div>`;
   }
@@ -762,10 +907,75 @@ function sky(){
 }
 let actx;
 function beep(f,d){try{actx=actx||new AudioContext();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.12,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.start();o.stop(actx.currentTime+d)}catch(e){}}
+/* Stil „Edel“: Schriften erst laden, wenn der Stil an ist (Bunt/Cyber bleiben so schnell wie bisher).
+   Farbrichtung ng-edel: gruen | marine | anthrazit (auf der Website für alle Spiele gemeinsam) */
+const EC_LIST=[['gruen','Grün','#2b4f45'],['marine','Marine','#2b4669'],['anthrazit','Anthrazit','#4a4d50']];
+let ecVal='gruen';try{ecVal=JSON.parse(localStorage.getItem('ng-edel'))}catch(e){}
+const EC_GET=()=>EC_LIST.some(c=>c[0]===ecVal)?ecVal:'gruen',EC_SET=v=>{ecVal=v;try{localStorage.setItem('ng-edel',JSON.stringify(v))}catch(e){}},EC_BG=()=>({gruen:'#12211d',marine:'#0f1928',anthrazit:'#151617'})[EC_GET()];
+/* Schrift im Canvas: Baloo → Figtree */
+{const P=CanvasRenderingContext2D.prototype,d=Object.getOwnPropertyDescriptor(P,'font');if(d&&d.set)Object.defineProperty(P,'font',{configurable:true,get(){return d.get.call(this)},set(v){d.set.call(this,document.documentElement.classList.contains('edel')&&String(v).includes('Baloo 2')?String(v).replace(/"?Baloo 2"?/,'Figtree').replace(/\b[89]00\b/,'700'):v)}})}
+const EDEL_ON=v=>{const r=document.documentElement;r.classList.toggle('edel',v);if(v)r.dataset.ec=EC_GET();else delete r.dataset.ec;if(!v||document.getElementById('edelFont'))return;
+  const l=document.createElement('link');l.id='edelFont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600;700&family=Noto+Emoji:wght@500&display=swap';document.head.appendChild(l)};
+/* Stil „Edel“: ruhige Bilder für die Startseite, eins je Spiel (Schlüssel = art). Ein Licht von links oben, wenige Farben. */
+const EC={gr:'#255043',ox:'#6b2b31',ink:'#22364d',oc:'#b98b45',pl:'#47354f',cl:'#a55a40',sl:'#3f525a',sa:'#d8c6a0',sg:'#7d9777',iv:'#f3eee3',br:'#dfc08a',dk:'#1a1c1b',wd:'#8d5f3f',wl:'#c99a63'};
+/* gemeinsame Verläufe, einmal je Seite */
+const EDEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${[['iv','#fffdf6','#e6d9bf','#9c8862'],['br','#fbe9c2','#d6b173','#7d5a28'],['ox','#c9655c','#8a3034','#42151b'],['dk','#7d8583','#2f3735','#0e1211'],['bl','#a9c4cf','#4f7488','#1f3344'],['gr','#a5c2a2','#4f7a5f','#1f3c30']].map(([i,a,b,c])=>`<radialGradient id="e-${i}" cx=".34" cy=".28" r=".78"><stop offset="0" stop-color="${a}"/><stop offset=".45" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`).join('')}
+<linearGradient id="e-l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+<linearGradient id="e-m" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c49a5a"/><stop offset=".3" stop-color="#fbe9c2"/><stop offset=".65" stop-color="#c79d5e"/><stop offset="1" stop-color="#7d5a28"/></linearGradient>
+<linearGradient id="e-p" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9dec7"/><stop offset=".3" stop-color="#fffdf6"/><stop offset=".65" stop-color="#e6d9bf"/><stop offset="1" stop-color="#a48f69"/></linearGradient>
+<linearGradient id="e-k" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b4442"/><stop offset=".3" stop-color="#6c7674"/><stop offset=".65" stop-color="#2b3331"/><stop offset="1" stop-color="#0e1211"/></linearGradient>
+<linearGradient id="e-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f5d4b"/><stop offset=".28" stop-color="#8fbca0"/><stop offset=".55" stop-color="#3b6f58"/><stop offset="1" stop-color="#16342a"/></linearGradient>
+<linearGradient id="e-w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a87348"/><stop offset="1" stop-color="#dcae76"/></linearGradient></defs></svg>`;
+const eS=(c,label,s)=>`<svg viewBox="0 0 320 200" role="img" aria-label="${label}"><rect width="320" height="200" fill="${c}"/>${s}<rect width="320" height="200" fill="url(#e-l)"/></svg>`;
+const eB=(x,y,r,g)=>`<ellipse cx="${x+r*.25}" cy="${y+r*.95}" rx="${r}" ry="${r*.26}" fill="#000" opacity=".28"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#e-${g})"/>`;
+const eBottle=(x,y,s,a,g)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M-6-62h12v24c0 9 11 12 11 26v52a7 7 0 0 1-7 7h-20a7 7 0 0 1-7-7v-52c0-14 11-17 11-26Z" fill="url(#e-${g||'g'})"/><rect x="-17" y="-6" width="34" height="32" fill="#f3eee3"/><path d="M-10 6h20M-6 13h12" stroke="#8a6327" stroke-width="2"/><rect x="-7.500" y="-66" width="15" height="12" rx="2" fill="url(#e-m)"/></g>`;
+const eCup=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-26-46C-48-46-46-14-18-12M26-46C48-46 46-14 18-12" fill="none" stroke="url(#e-m)" stroke-width="6"/><path d="M-28-56h56v22c0 22-14 34-28 34s-28-12-28-34Z" fill="url(#e-m)"/><ellipse cy="-56" rx="28" ry="6" fill="#8a6327"/><path d="M-5-2h10v20H-5Z" fill="url(#e-m)"/><path d="M-20 18h40v9h-40Z" fill="url(#e-k)"/><path d="M-26 27h52v11h-52Z" fill="url(#e-k)"/></g>`;
+/* Hamster als Schachfigur-ähnliche Porzellanfigur */
+const eHam=(x,y,s,x2)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle cx="-21" cy="-28" r="9" fill="url(#e-br)"/><circle cx="21" cy="-28" r="9" fill="url(#e-br)"/><circle cx="-21" cy="-27" r="4.500" fill="#a55a40"/><circle cx="21" cy="-27" r="4.500" fill="#a55a40"/><ellipse cy="20" rx="33" ry="31" fill="url(#e-br)"/><ellipse cy="-10" rx="29" ry="24" fill="url(#e-br)"/><ellipse cy="26" rx="19" ry="20" fill="#f3eee3"/><ellipse cy="-1" rx="14" ry="9" fill="#f3eee3"/><circle cx="-11" cy="-13" r="3.600" fill="#1a1c1b"/><circle cx="11" cy="-13" r="3.600" fill="#1a1c1b"/><path d="M-3-5h6l-3 3.500Z" fill="#6b2b31"/>${x2||''}</g>`;
+const eFoot=(x,y,r)=>`${eB(x,y,r,'iv')}<g transform="translate(${x} ${y}) scale(${r/30})" fill="#1f2826"><path d="M0-10L9.500-3L6 8H-6L-9.500-3Z"/><path d="M-6-29L0-24L6-29ZM27-12L20-8L22 2L29 4ZM18 24L12 18L4 24L6 29ZM-18 24L-12 18L-4 24L-6 29ZM-27-12L-20-8L-22 2L-29 4Z"/><path d="M0-10V-24M9.500-3L20-8M6 8L12 18M-6 8L-12 18M-9.500-3L-20-8" stroke="#1f2826" stroke-width="1.600"/></g>`;
+const eFrame=`<path d="M62 150V44H258V150" fill="none" stroke="#f3eee3" stroke-width="6" stroke-linejoin="round"/><path d="${Array.from({length:12},(_,i)=>`M${78+i*15} 47V150`).join('')}${Array.from({length:7},(_,i)=>`M65 ${60+i*14}H255`).join('')}" stroke="#f3eee3" stroke-width=".8" opacity=".4"/>`;
+const eMark=(x,y,o)=>o?`<circle cx="${x}" cy="${y}" r="15" fill="none" stroke="url(#e-br)" stroke-width="8"/>`:`<path d="M${x-13} ${y-13}L${x+13} ${y+13}M${x+13} ${y-13}L${x-13} ${y+13}" stroke="#f3eee3" stroke-width="8" stroke-linecap="round"/>`;
+const EART={
+orb:()=>eS(EC.ink,'Zwei Kugeln in einer runden Arena',`<circle cx="160" cy="104" r="84" fill="#1a2b3e" stroke="${EC.br}" stroke-width="3"/><circle cx="160" cy="104" r="60" fill="none" stroke="#ffffff1c" stroke-width="1.500"/><circle cx="124" cy="116" r="37" fill="none" stroke="${EC.br}" stroke-width="7" stroke-dasharray="7 9.600"/>${eB(124,116,31,'ox')}${eB(202,88,26,'iv')}<path d="M153 100l14-5M156 112l10-1" stroke="${EC.br}" stroke-width="3" stroke-linecap="round"/>`),
+hg:()=>eS(EC.pl,'Hamster mit Pokal auf der Showbühne',`<path d="M118 0H202L262 200H58Z" fill="#f3eee3" opacity=".1"/><path d="M0 0H64C58 70 40 130 0 176ZM320 0H256C262 70 280 130 320 176Z" fill="#6b2b31"/><path d="M22 0C22 70 16 120 8 164M43 0C41 60 32 110 20 150M298 0C298 70 304 120 312 164M277 0C279 60 288 110 300 150" stroke="#00000040" stroke-width="5" fill="none"/><ellipse cx="160" cy="172" rx="88" ry="16" fill="#2c2032"/><ellipse cx="160" cy="166" rx="88" ry="16" fill="#765a80"/>${eHam(136,112,1.050)}${eCup(204,132,.72)}`),
+spin:()=>eS(EC.ox,'Flasche auf einem runden Tisch',`<ellipse cx="160" cy="112" rx="116" ry="78" fill="#3a161c"/><ellipse cx="160" cy="104" rx="116" ry="78" fill="#8d5f3f"/><ellipse cx="160" cy="104" rx="102" ry="67" fill="none" stroke="${EC.br}" stroke-width="1.500" opacity=".7"/><g fill="#f3eee3">${[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${(160+88*Math.cos(i*.785+.3)).toFixed(1)}" cy="${(104+56*Math.sin(i*.785+.3)).toFixed(1)}" r="3.500"/>`).join('')}</g><g opacity=".3" transform="translate(5 9)"><path d="M116 134L196 78" stroke="#000" stroke-width="30" stroke-linecap="round"/></g>${eBottle(158,106,.92,55)}`),
+bowl:()=>eS('#1c3a31','Bowlingbahn mit zehn Pins',`<path d="M0 62H320" stroke="${EC.br}" stroke-width="1.500" opacity=".6"/>${[52,160,268].map(x=>`<circle cx="${x}" cy="34" r="34" fill="#ffdfa5" opacity=".13"/><path d="M${x-12} 32q1-11 12-11t12 11Z" fill="${EC.br}"/>`).join('')}<path d="M112 78H208L292 200H28Z" fill="#14211d"/><path d="M124 78H196L262 200H58Z" fill="url(#e-w)"/><path d="M139 78L96 200M153 78L138 200M167 78L182 200M181 78L224 200" stroke="#5a3018" stroke-opacity=".28" stroke-width="1.500"/>${[[136,80],[152,80],[168,80],[184,80],[144,86],[160,86],[176,86],[152,93],[168,93],[160,101]].map(([x,y])=>`<g transform="translate(${x} ${y}) scale(1.150)"><path d="M0-25C-3.500-25-3.500-19-2.200-15.500C-6.500-11-6.500-3-4 0H4C6.500-3 6.500-11 2.200-15.500C3.500-19 3.500-25 0-25Z" fill="url(#e-p)"/><path d="M-2.500-17H2.500M-2.700-14.600H2.700" stroke="#8e2f2a" stroke-width="1.300"/></g>`).join('')}${eB(190,164,24,'dk')}<g fill="#0008"><circle cx="190" cy="152" r="2.800"/><circle cx="199" cy="153" r="2.800"/><circle cx="195" cy="161" r="2.800"/></g>`),
+footy:()=>eS(EC.sg,'Ovaler Ball zwischen vier hohen Stangen',`<path d="M0 0H320V104H0Z" fill="#c9cfb8"/><path d="M0 92Q160 66 320 92V112H0Z" fill="#4c6552"/><path d="M0 112H320V200H0Z" fill="#5f7f5f"/><path d="M0 140H320V166H0Z" fill="#6c8c69"/>${[[84,60],[132,14],[188,14],[236,60]].map(([x,y])=>`<rect x="${x-3}" y="${y}" width="6" height="${128-y}" fill="url(#e-p)"/><rect x="${x-5}" y="108" width="10" height="22" rx="2" fill="#6b2b31"/>`).join('')}<path d="M70 132L44 200M250 132L276 200" stroke="#f3eee3" stroke-width="2.500"/><g transform="translate(160 84) rotate(-32)"><ellipse rx="32" ry="20" fill="url(#e-ox)"/><path d="M-12-6H12M-8-10V-2M0-10V-2M8-10V-2" stroke="#f3eee3" stroke-width="2.200"/></g>`),
+golf:()=>eS('#2d5a44','Minigolf-Loch mit Fahne',`<path d="M-10 176C60 210 250 210 336 150V-10H210C190 60 90 60 40 84C0 104-10 130-10 176Z" fill="#8d5f3f"/><path d="M4 170C70 196 240 196 322 142V6H224C196 74 96 74 50 98C20 114 4 136 4 170Z" fill="#6f9a70"/><path d="M4 170C70 196 240 196 322 142V122C240 176 70 176 8 150Z" fill="#5b8661"/><ellipse cx="206" cy="122" rx="17" ry="8" fill="#14231c"/><path d="M204 123h4V30h-4Z" fill="url(#e-p)"/><path d="M204 31L152 46L204 62Z" fill="${EC.cl}"/><path d="M118 146Q160 144 186 128" stroke="#f3eee3" stroke-width="2.500" stroke-dasharray="1 8" stroke-linecap="round" fill="none"/>${eB(98,146,15,'iv')}`),
+flip:()=>eS(EC.sa,'Flasche dreht sich in der Luft und landet auf einem Brett',`<path d="M70 146C84 20 200 10 236 84" stroke="#8d5f3f" stroke-width="2.500" stroke-dasharray="1 9" stroke-linecap="round" fill="none"/><g opacity=".35">${eBottle(96,84,.62,-38)}</g><g opacity=".6">${eBottle(158,50,.62,-150)}</g>${eBottle(238,110,.82,0)}<rect x="188" y="149" width="104" height="13" rx="2" fill="#8d5f3f"/><path d="M188 162H292L286 168H194Z" fill="#5b3a28"/><rect x="28" y="162" width="88" height="13" rx="2" fill="#8d5f3f"/><path d="M28 175H116L110 181H34Z" fill="#5b3a28"/>`),
+pin:()=>eS(EC.ink,'Flippertisch mit Bumpern und zwei Flipperhebeln',`<path d="M84 210V84C84 34 116 14 160 14S236 34 236 84V210Z" fill="#6b2b31" stroke="url(#e-m)" stroke-width="7"/><path d="M106 84C106 52 128 36 160 36" stroke="#f3eee3" stroke-opacity=".35" stroke-width="3" fill="none"/>${[[134,76],[186,76],[160,112]].map(([x,y])=>`<ellipse cx="${x+3}" cy="${y+8}" rx="18" ry="15" fill="#0005"/><circle cx="${x}" cy="${y}" r="17" fill="url(#e-m)"/><circle cx="${x}" cy="${y-2}" r="11" fill="url(#e-iv)"/>`).join('')}<path d="M104 160L148 180M216 160L172 180" stroke="url(#e-iv)" stroke-width="0"/><path d="M106 158L147 178" stroke="#f3eee3" stroke-width="11" stroke-linecap="round"/><path d="M214 158L173 178" stroke="#f3eee3" stroke-width="11" stroke-linecap="round"/>${eB(206,128,9,'dk')}`),
+sball:()=>eS('#31523f','Stadion von oben mit Spielfeld und Ball',`<ellipse cx="160" cy="112" rx="146" ry="84" fill="#1b2e28"/><ellipse cx="160" cy="104" rx="146" ry="84" fill="#4a5e56"/><ellipse cx="160" cy="104" rx="132" ry="73" fill="none" stroke="#f3eee3" stroke-opacity=".28" stroke-width="7" stroke-dasharray="3 5"/><ellipse cx="160" cy="104" rx="116" ry="61" fill="#5f8765"/><path d="M62 74H258V134H62Z" fill="#6d9670" stroke="#f3eee3" stroke-width="2"/><path d="M160 74V134" stroke="#f3eee3" stroke-width="2"/><circle cx="160" cy="104" r="18" fill="none" stroke="#f3eee3" stroke-width="2"/>${[82,104,126].map(y=>`<path d="M62 ${y-6}h-7v12h7M258 ${y-6}h7v12h-7" fill="none" stroke="${EC.br}" stroke-width="3"/>`).join('')}${eB(176,92,21,'ox')}<path d="M160 86Q176 98 194 82M164 108Q176 98 190 107" stroke="${EC.br}" stroke-width="2.500" fill="none"/>`),
+strike:()=>eS(EC.cl,'Ball fliegt auf drei Tore zu',`<path d="M0 128H320V200H0Z" fill="#7c3f2c"/>${[24,122,220].map(x=>`<rect x="${x}" y="66" width="76" height="64" fill="#3a1b14" opacity=".35"/><path d="M${x} 130V66H${x+76}V130" fill="none" stroke="#f3eee3" stroke-width="6" stroke-linejoin="round"/>`).join('')}<path d="M44 196Q96 168 138 128" stroke="#f3eee3" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round" fill="none"/>${eB(164,104,25,'br')}<path d="M144 97Q164 111 186 92M150 124Q164 111 181 121" stroke="#7d5a28" stroke-width="2.500" fill="none"/>`),
+aim:()=>eS(EC.sl,'Pfeil steckt in der Mitte einer Zielscheibe',`<ellipse cx="172" cy="112" rx="82" ry="82" fill="#0005"/><circle cx="160" cy="102" r="80" fill="#f3eee3"/><circle cx="160" cy="102" r="63" fill="#22364d"/><circle cx="160" cy="102" r="46" fill="#f3eee3"/><circle cx="160" cy="102" r="29" fill="#8e2f2a"/><circle cx="160" cy="102" r="12" fill="${EC.br}"/><path d="M164 106L250 172" stroke="#0004" stroke-width="7"/><path d="M160 102L256 42" stroke="url(#e-w)" stroke-width="6" stroke-linecap="round"/><path d="M236 44L262 22L268 33L250 50ZM242 57L274 48L269 37Z" fill="#f3eee3"/>`),
+karate:()=>eS(EC.sa,'Hamster mit schwarzem Gürtel vor roter Sonne',`<circle cx="160" cy="92" r="72" fill="#a8412f"/><path d="M0 168H320V200H0Z" fill="#8d5f3f"/><path d="M0 168H320M64 168L40 200M160 168V200M256 168L280 200" stroke="#5b3a28" stroke-width="2"/><ellipse cx="164" cy="170" rx="46" ry="8" fill="#0004"/>${eHam(160,116,1.080,`<path d="M-33 15C-20 30 20 30 33 15L31 40C16 52-16 52-31 40Z" fill="#fffdf6"/><path d="M-12 24L0 40L12 24" fill="none" stroke="#cbbd9c" stroke-width="2.500"/><path d="M-34 32C-16 40 16 40 34 32V39C16 47-16 47-34 39Z" fill="#1a1c1b"/><path d="M-3 40L-12 58M3 40L10 60" stroke="#1a1c1b" stroke-width="5"/><path d="M-28-20C-14-29 14-29 28-20V-14C14-23-14-23-28-14Z" fill="#6b2b31"/>`)}`),
+lab:()=>eS(EC.sg,'Werkbank mit Schiebereglern und Zahnrädern',`<rect x="52" y="34" width="216" height="140" rx="8" fill="#0004" transform="translate(5 8)"/><rect x="52" y="34" width="216" height="140" rx="8" fill="#8d5f3f"/><rect x="62" y="44" width="196" height="120" rx="4" fill="#223c33"/>${[[92,118],[132,72],[172,98]].map(([x,y])=>`<path d="M${x} 60V148" stroke="#0e1a16" stroke-width="7" stroke-linecap="round"/><rect x="${x-14}" y="${y-8}" width="28" height="16" rx="3" fill="url(#e-m)"/><path d="M${x-9} ${y}H${x+9}" stroke="#7d5a28" stroke-width="1.500"/>`).join('')}<circle cx="221" cy="86" r="22" fill="none" stroke="#f3eee3" stroke-width="9" stroke-dasharray="8.500 5.300"/><circle cx="221" cy="86" r="19" fill="url(#e-iv)"/><circle cx="221" cy="86" r="6" fill="#223c33"/><circle cx="221" cy="138" r="12" fill="url(#e-ox)"/>`),
+robo:()=>eS('#54707a','Kleiner Blechroboter',`<path d="M0 164H320V200H0Z" fill="#3c535c"/><ellipse cx="168" cy="172" rx="62" ry="10" fill="#0004"/><path d="M160 36V22" stroke="url(#e-m)" stroke-width="5"/><circle cx="160" cy="18" r="8" fill="url(#e-ox)"/><rect x="112" y="36" width="96" height="60" rx="14" fill="url(#e-p)"/><rect x="124" y="50" width="72" height="30" rx="15" fill="#1b2e28"/><circle cx="144" cy="65" r="8" fill="url(#e-br)"/><circle cx="176" cy="65" r="8" fill="url(#e-br)"/><rect x="122" y="102" width="76" height="52" rx="8" fill="url(#e-p)"/><path d="M136 118h22M136 130h34M136 142h14" stroke="#a55a40" stroke-width="5" stroke-linecap="round"/><path d="M116 110L96 136M204 110L226 96" stroke="url(#e-iv)" stroke-width="0"/><path d="M116 112L98 134M204 112L224 92" stroke="#dccfae" stroke-width="10" stroke-linecap="round"/><rect x="130" y="154" width="22" height="18" rx="4" fill="url(#e-k)"/><rect x="168" y="154" width="22" height="18" rx="4" fill="url(#e-k)"/>`),
+drift:()=>eS('#c0a06a','Rennwagen von oben in einer Kurve',`<path d="M-20 178C80 190 116 156 132 112S190 30 340 44" fill="none" stroke="#f3eee3" stroke-width="100"/><path d="M-20 178C80 190 116 156 132 112S190 30 340 44" fill="none" stroke="#33403f" stroke-width="90"/><path d="M-20 178C80 190 116 156 132 112S190 30 340 44" fill="none" stroke="#f3eee3" stroke-width="2" stroke-dasharray="14 12" opacity=".6"/><path d="M40 196C96 184 126 158 146 124M20 176C80 170 104 148 122 112" stroke="#0d1312" stroke-width="6" fill="none" opacity=".55"/><g transform="translate(164 88) rotate(26)"><rect x="-21" y="-38" width="46" height="80" rx="14" fill="#0006"/><path d="M-24-24h6v18h-6zM18-24h6v18h-6zM-24 14h6v18h-6zM18 14h6v18h-6z" fill="#0e1211"/><rect x="-20" y="-40" width="40" height="78" rx="14" fill="#8e2f2a"/><path d="M-5-40h10v78h-10z" fill="#f3eee3"/><path d="M-15-12Q0-22 15-12L12 0H-12ZM-12 20H12L14 28Q0 33-14 28Z" fill="#1b2e28"/></g>`),
+laser:()=>eS('#2a2433','Lichtstrahl wird von zwei Spiegeln umgelenkt',`<path d="M30 154H142V82H250" fill="none" stroke="#e98a6a" stroke-width="12" opacity=".25"/><path d="M30 154H142V82H250" fill="none" stroke="#ffd9c4" stroke-width="3.500"/><g transform="translate(142 154) rotate(-45)"><rect x="-32" y="-1" width="64" height="9" rx="2" fill="#7d5a28"/><rect x="-32" y="-6" width="64" height="7" rx="2" fill="#dbe7ea"/></g><g transform="translate(142 82) rotate(-45)"><rect x="-32" y="-8" width="64" height="9" rx="2" fill="#7d5a28"/><rect x="-32" y="-1" width="64" height="7" rx="2" fill="#dbe7ea"/></g><rect x="14" y="140" width="34" height="28" rx="4" fill="url(#e-m)"/><path d="M250 54L272 82L250 110L228 82Z" fill="url(#e-iv)"/><path d="M228 82H272M250 54L240 82L250 110L260 82Z" fill="none" stroke="#9c8862" stroke-width="1.500"/>`),
+gflip:()=>eS('#8fa7a6','Würfel fällt zwischen Boden und Decke',`<path d="M0 0H320V40H232V54H118V40H0Z" fill="#2f4748"/><path d="M0 160H92V146H204V160H320V200H0Z" fill="#2f4748"/><path d="M232 160l11-24 11 24ZM254 160l11-24 11 24ZM58 40l11 24 11-24Z" fill="#8e2f2a"/><path d="M52 134C96 120 116 96 150 78" stroke="#f3eee3" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round" fill="none"/><g transform="translate(176 84) rotate(18)"><path d="M-22-12L0-24L22-12L0 0Z" fill="#fffdf6"/><path d="M-22-12L0 0V26L-22 14Z" fill="#dccfae"/><path d="M22-12L0 0V26L22 14Z" fill="#a48f69"/></g>`),
+bridge:()=>eS('#c98a5c','Brücke zwischen zwei Felssäulen vor der Abendsonne',`<circle cx="196" cy="86" r="42" fill="#f6dfb4"/><path d="M0 140L60 96L120 136L190 92L262 138L320 104V200H0Z" fill="#a8623f"/><path d="M34 112H112V200H34Z" fill="#4a2a20"/><path d="M34 112H56V200H34Z" fill="#643a2b"/><path d="M212 112H270V200H212Z" fill="#4a2a20"/><path d="M212 112H228V200H212Z" fill="#643a2b"/><rect x="104" y="106" width="126" height="7" rx="1.500" fill="#2b1812"/><path d="M114 113L138 126L162 113L186 126L210 113" stroke="#2b1812" stroke-width="2.500" fill="none"/><rect x="128" y="80" width="26" height="26" rx="4" fill="url(#e-p)"/><circle cx="147" cy="90" r="2.500" fill="#1a1c1b"/>`),
+react:()=>eS(EC.cl,'Großer Messing-Drucktaster und Stoppuhr',`<ellipse cx="132" cy="142" rx="86" ry="32" fill="#0004"/><ellipse cx="124" cy="130" rx="84" ry="32" fill="#3a2318"/><ellipse cx="124" cy="122" rx="84" ry="32" fill="#5b3a28"/><ellipse cx="124" cy="116" rx="58" ry="21" fill="url(#e-m)"/><path d="M80 90V112C80 134 168 134 168 112V90Z" fill="#6b1f20"/><ellipse cx="124" cy="90" rx="44" ry="17" fill="url(#e-ox)"/><circle cx="240" cy="118" r="38" fill="url(#e-m)"/><circle cx="240" cy="118" r="30" fill="#f3eee3"/><rect x="234" y="66" width="12" height="14" rx="3" fill="url(#e-m)"/><path d="M240 118V96" stroke="#1a1c1b" stroke-width="3.500" stroke-linecap="round"/><path d="M240 118L254 126" stroke="#8e2f2a" stroke-width="3" stroke-linecap="round"/>`),
+freekick:()=>eS('#3f6b50','Ball fliegt im Bogen um die Mauer ins Tor',`<path d="M0 0H320V118H0Z" fill="#264a3a"/><g transform="translate(20 -8)">${eFrame}</g><path d="M0 142H320V200H0Z" fill="#4f7d5d"/>${[0,1,2,3].map(i=>`<g transform="translate(${112+i*24} 98)"><circle cy="-2" r="8" fill="#2a1a14"/><path d="M-10 9Q0 3 10 9V48H-10Z" fill="${i%2?'#7a2b2b':'#8e3532'}"/><path d="M-9 48h7v18h-7zM2 48h7v18H2z" fill="#f3eee3"/></g>`).join('')}<path d="M66 172C64 110 110 62 212 70" stroke="#f3eee3" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round" fill="none"/>${eFoot(66,166,19)}`),
+wire:()=>eS('#d3b27a','Ring an einem gebogenen Draht',`<path d="M24 176H296V188H24Z" fill="#5b3a28"/><path d="M24 168H296V178H24Z" fill="#8d5f3f"/><path d="M48 170V120C48 60 104 60 110 104S160 156 180 100S236 34 272 92V170" fill="none" stroke="#5a3018" stroke-opacity=".35" stroke-width="7" transform="translate(5 6)"/><path d="M48 170V120C48 60 104 60 110 104S160 156 180 100S236 34 272 92V170" fill="none" stroke="#a5532f" stroke-width="7" stroke-linecap="round"/><path d="M48 168V120C48 62 102 62 108 104" fill="none" stroke="#eab08d" stroke-width="2"/><g transform="rotate(24 183 94)"><ellipse cx="183" cy="94" rx="24" ry="13" fill="none" stroke="#22364d" stroke-width="6"/><path d="M207 94H232" stroke="#22364d" stroke-width="6"/><rect x="230" y="86" width="52" height="16" rx="8" fill="#22364d"/></g>`),
+hrace:()=>eS('#5b7f8c','Hamster mit Startnummer läuft durchs Ziel',`<path d="M0 126H320V200H0Z" fill="#a55a40"/><path d="M0 150H320M0 176H320" stroke="#f3eee3" stroke-width="2.500" opacity=".8"/><path d="M226 36h5v128h-5zM300 36h5v128h-5z" fill="url(#e-p)"/><path d="M226 36H305V60H226Z" fill="#f3eee3"/>${Array.from({length:14},(_,i)=>i%2===(i>6?1:0)?`<rect x="${226+(i%7)*11.300}" y="${i>6?48:36}" width="11.300" height="12" fill="#1a1c1b"/>`:'').join('')}<ellipse cx="138" cy="166" rx="46" ry="8" fill="#0004"/><path d="M36 92H82M24 114H76M40 136H80" stroke="#f3eee3" stroke-width="3" stroke-linecap="round" opacity=".6"/>${eHam(134,112,1.020,`<rect x="-14" y="13" width="28" height="22" rx="3" fill="#22364d"/><path d="M-2 18h3v12" stroke="#f3eee3" stroke-width="3" fill="none"/><path d="M-28-21C-14-30 14-30 28-21V-15C14-24-14-24-28-15Z" fill="#8e2f2a"/>`)}`),
+slf:()=>eS('#33475a','Buchstabenplättchen S, L und F',`${[['S',62,64,-8,3],['L',134,48,5,1],['F',204,70,-3,2]].map(([t,x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r} 32 36)"><rect x="5" y="9" width="66" height="74" rx="8" fill="#0005"/><rect width="66" height="74" rx="8" fill="#b79f78"/><rect width="66" height="69" rx="8" fill="#f3e6c8"/><text x="33" y="50" text-anchor="middle" font-family="Marcellus,Georgia,serif" font-size="46" fill="#2a211a">${t}</text></g>`).join('')}<path d="M60 172H262" stroke="${EC.br}" stroke-width="2" opacity=".6"/>`),
+slfo:()=>eS('#3f2f3a','Buchstabenplättchen S, L und F',`${[['S',62,64,-8,3],['L',134,48,5,1],['F',204,70,-3,2]].map(([t,x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r} 32 36)"><rect x="5" y="9" width="66" height="74" rx="8" fill="#0005"/><rect width="66" height="74" rx="8" fill="#b79f78"/><rect width="66" height="69" rx="8" fill="#f3e6c8"/><text x="33" y="50" text-anchor="middle" font-family="Marcellus,Georgia,serif" font-size="46" fill="#2a211a">${t}</text></g>`).join('')}<path d="M60 172H262" stroke="${EC.br}" stroke-width="2" opacity=".6"/>`),
+penalty:()=>eS('#2f5443','Fußball auf dem Elfmeterpunkt vor dem Tor',`<path d="M0 0H320V120H0Z" fill="#1d3a2f"/>${eFrame}<path d="M0 150H320V200H0Z" fill="#547f5e"/><path d="M0 150H320" stroke="#f3eee3" stroke-width="3"/>${eFoot(160,148,33)}`),
+runner:()=>eS('#dcc295','Hamster springt über einen Blumentopf',`<circle cx="70" cy="62" r="30" fill="#f8ecd0"/><path d="M0 150C60 110 120 140 170 126S280 104 320 132V200H0Z" fill="#b99a63"/><path d="M0 166H320V200H0Z" fill="#6f5238"/><path d="M196 128H246L239 168H203Z" fill="#a55a40"/><path d="M191 120H251V131H191Z" fill="#bb6e52"/><path d="M221 120C221 102 206 100 200 90C216 88 224 98 222 110C226 94 240 92 246 98C240 110 228 110 224 120" fill="#4f7a5f"/><path d="M52 160C76 96 122 60 176 62" stroke="#6f5238" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round" fill="none"/><g transform="rotate(-12 150 82)">${eHam(148,84,.92)}</g>`),
+memory:()=>eS(EC.sl,'Zwei aufgedeckte Karten mit gleichem Blatt-Motiv und eine verdeckte',`${[[40,46,-9,0],[122,34,2,1],[202,44,10,1]].map(([x,y,r,f])=>`<g transform="translate(${x} ${y}) rotate(${r} 38 56)"><rect x="5" y="8" width="78" height="112" rx="8" fill="#0005"/><rect width="78" height="112" rx="8" fill="#f6efdf"/>${f?`<path d="M39 24C62 42 62 70 39 88C16 70 16 42 39 24Z" fill="url(#e-gr)"/><path d="M39 32V96M39 52L51 44M39 52L27 44M39 68L52 59M39 68L26 59" stroke="#f6efdf" stroke-width="2.200" fill="none"/>`:`<rect x="6" y="6" width="66" height="100" rx="5" fill="#6b2b31"/><path d="M39 14L64 56L39 98L14 56ZM39 32L53 56L39 80L25 56Z" fill="none" stroke="${EC.br}" stroke-width="1.800"/>`}</g>`).join('')}`),
+ships:()=>eS('#38627a','Schlachtschiff auf dem Meer',`<path d="M0 0H320V112H0Z" fill="#c8d3cf"/><circle cx="238" cy="50" r="22" fill="#f8ecd0"/><path d="M0 112H320V200H0Z" fill="#2c5068"/><path d="M52 104H262L240 144H82Z" fill="#33403f"/><path d="M52 104H262L257 113H59Z" fill="#6c7a78"/><path d="M118 82H196V104H118Z" fill="#8d9996"/><path d="M136 58H172V82H136Z" fill="#b3bdb8"/><path d="M150 26H156V58H150ZM140 38H166V41H140Z" fill="#33403f"/><path d="M178 62H190V82H178Z" fill="#8e2f2a"/><path d="M206 90H226V104H206ZM222 92L252 84V88L224 98ZM90 90H110V104H90ZM94 92L64 84V88L92 98Z" fill="#54625f"/><path d="M0 146Q20 136 40 146T80 146T120 146T160 146T200 146T240 146T280 146T320 146V200H0Z" fill="#3f6f88"/><path d="M0 168Q20 158 40 168T80 168T120 168T160 168T200 168T240 168T280 168T320 168V200H0Z" fill="#54859c"/>`),
+tower:()=>eS('#7c4634','Hoher Turm aus Holzklötzen, einer ragt heraus',`<path d="M0 166H320V200H0Z" fill="#5b2f22"/><ellipse cx="176" cy="174" rx="80" ry="11" fill="#0004"/>${Array.from({length:8},(_,i)=>{const y=154-i*18,s=i>4?(i-4)*2.500:0,q=i===4;return i%2?`<path d="M${112+s} ${y}h96v17h-96z" fill="#dcae76"/><path d="M${112+s} ${y}h96v4h-96z" fill="#f0cf9d"/>`:[0,1,2].map(k=>`<g transform="translate(${112+s+k*32.300+(q&&k===1?0:0)} ${y})"><rect width="31.300" height="17" fill="${k===1&&q?'#3a1f14':'#c08d56'}"/><rect width="31.300" height="4" fill="${k===1&&q?'#3a1f14':'#dcae76'}"/><circle cx="15.600" cy="10.500" r="${k===1&&q?0:3.500}" fill="none" stroke="#8d5f3f" stroke-width="1.200"/></g>`).join('')}).join('')}<g transform="translate(226 88) rotate(12)"><path d="M0 0H54V17H0Z" fill="#dcae76"/><path d="M0 0H54V4H0Z" fill="#f0cf9d"/><path d="M54 0L60-5V11L54 17Z" fill="#8d5f3f"/></g>`),
+chess:()=>eS('#2b4a40','Weißer König und schwarzer Bauer auf dem Schachbrett',`<path d="M56 128H264L320 200H0Z" fill="#8d5f3f"/>${[0,1,2,3,4,5].map(c=>[0,1,2].map(r=>{if((r+c)%2)return '';const Y=[128,146,170,200],X=(c,y)=>160+(c-3)*(34.700+(y-128)*.26);return `<path d="M${X(c,Y[r])} ${Y[r]}H${X(c+1,Y[r])}L${X(c+1,Y[r+1])} ${Y[r+1]}H${X(c,Y[r+1])}Z" fill="#e5cda3"/>`}).join('')).join('')}<ellipse cx="146" cy="170" rx="38" ry="8" fill="#0005"/><g transform="translate(64 14) scale(1.560)" fill="url(#e-p)"><path d="M47 5h6v5h5v6h-5v7h-6v-7h-5v-6h5ZM33 27Q50 17 67 27L61 45H39Z"/><path d="M41 50C41 64 35 70 32 79H68C65 70 59 64 59 50Z"/><rect x="34" y="44" width="32" height="5.500" rx="2.700"/><path d="M29 79h42c1 3 6 4 6 9v10H23V88c0-5 5-6 6-9Z"/></g><ellipse cx="236" cy="172" rx="28" ry="6" fill="#0005"/><g transform="translate(180 66) scale(1.080)" fill="url(#e-k)"><circle cx="50" cy="35" r="12.500"/><path d="M44 50C44 64 37 70 34 79H66C63 70 56 64 56 50Z"/><rect x="37" y="46" width="26" height="5.500" rx="2.700"/><path d="M29 79h42c1 3 6 4 6 9v10H23V88c0-5 5-6 6-9Z"/></g>`),
+ttt:()=>eS('#6d8c86','Tic-Tac-Toe-Brett aus Holz',`<g transform="translate(5 8)"><rect x="84" y="24" width="152" height="152" rx="10" fill="#0004"/></g><rect x="84" y="24" width="152" height="152" rx="10" fill="#5b3a28"/><path d="M134 36V164M186 36V164M96 74H224M96 126H224" stroke="#2e1b12" stroke-width="5" stroke-linecap="round"/>${eMark(110,50,0)}${eMark(160,50,1)}${eMark(160,100,0)}${eMark(211,100,1)}${eMark(211,151,0)}${eMark(110,151,1)}`)
+};
+
+document.body.insertAdjacentHTML('afterbegin',EDEFS);
 function applyLook(){
+  EDEL_ON(look==='edel');$('ecBox').hidden=look!=='edel';
+  $('ecSeg').innerHTML=EC_LIST.map(([v,l,c])=>`<button data-v="${v}" class="${v===EC_GET()?'on':''}"><i class="esw" style="--c:${c}"></i>${l}</button>`).join('');
   document.documentElement.classList.toggle('cyber',look==='cyber');
-  document.querySelector('meta[name=theme-color]').content=look==='cyber'?'#050607':'#2f6df6';
-  $('lookSeg').innerHTML=[['bunt','🌈 Bunt'],['cyber','⚡ Cyber']].map(([v,l])=>`<button data-v="${v}" class="${v===look?'on':''}">${l}</button>`).join('');
+  document.querySelector('meta[name=theme-color]').content=look==='cyber'?'#050607':look==='edel'?EC_BG():'#2f6df6';
+  $('lookSeg').innerHTML=[['bunt','🌈 Bunt'],['cyber','⚡ Cyber'],['edel','♟ Edel']].map(([v,l])=>`<button data-v="${v}" class="${v===look?'on':''}">${l}</button>`).join('');
   draw();
 }
 
@@ -821,6 +1031,7 @@ $('setDlg').addEventListener('click',e=>{if(e.target.id==='setDlg')e.target.clas
 addEventListener('keydown',e=>{if(e.key==='Escape'){$('setDlg').classList.remove('show');$('whoDlg').classList.remove('show')}});
 $('viewSeg').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||b.dataset.v===view)return;view=b.dataset.v;save('ng-view',view);beep(view==='list'?520:view==='tiles'?620:720,.07);try{navigator.vibrate&&navigator.vibrate(10)}catch(err){}draw()};
 $('tabSeg').onclick=e=>{const b=e.target.closest('[data-t]');if(!b||b.dataset.t===tab)return;tab=b.dataset.t;save('ng-tab',tab);beep(tab==='top'?880:620,.07);try{navigator.vibrate&&navigator.vibrate(10)}catch(err){}draw();scrollTo({top:Math.min(scrollY,$('grid').offsetTop-90),behavior:'smooth'})};
+$('ecSeg').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;EC_SET(b.dataset.v);beep(660,.08);applyLook()};
 $('lookSeg').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;look=b.dataset.v;save('ng-style',look);beep(look==='cyber'?440:740,.1);applyLook()};
 
 sky();applyLook();
