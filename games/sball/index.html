@@ -242,6 +242,7 @@ html.edel :is(.otxt,.onames input){border:1px solid var(--line);border-radius:10
 /* „.ic“ ohne eigenes Symbol (z. B. ✕): Zeichen statt Maske zeigen */
 html.edel .ic:not(.home,.hlp,#lbBtn,#setBtn,#newBtn,#helpBtn,#vsBtn,#duelBtn){font-size:20px}html.edel .ic:not(.home,.hlp,#lbBtn,#setBtn,#newBtn,#helpBtn,#vsBtn,#duelBtn)::before{content:none}
 
+html,body{overscroll-behavior:none}
 main{justify-content:flex-start;padding-top:2px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
 .wr{flex:1;display:flex;flex-direction:column;align-items:stretch;gap:6px;width:100%;max-width:760px;min-height:0}
 .hud{display:flex;gap:6px;justify-content:center;align-items:stretch;min-height:44px}
@@ -3241,6 +3242,13 @@ function boothDraw(now,cy,St,M,m,hx){const B=boothPos(),x=B.x,z=B.z,y=B.y,e=cy?.
 /* Eine TV-Einstellung auf die Kabine: kind start|quarter|end, txt = was gesagt wird */
 function boothShot(kind,txt,sayKey,sayD){const B=boothPos(),nm=CMNAME();
   return {d:2.8,lt:[`🎙️ ${nm[0]} & ${nm[1]}`,txt],cam:k=>{if(!CMB){CMB={t:0,who:0};if(sayKey)say(sayKey,sayD||{},2)}CMB.t=k;CMB.at=performance.now();CMB.who=k<.55?0:1;const a=-.3+k*.26;R3.camera([B.x+Math.sin(a)*135,B.y+40+k*4,B.z+Math.cos(a)*135],[B.x,B.y+30,B.z],40*Math.PI/180);if(k>.985)CMB=null}}}
+/* 🔙 Dion 30.12.: Zurück-Wischen am Rand (Android) soll ein laufendes Spiel nicht sofort beenden.
+   Erstes Zurück = ⏸️ Pause + Hinweis, zweites Zurück innerhalb von 3 s = wirklich verlassen. */
+let BKG={armed:false,grace:0};
+function bkLive(){return phase!=='menu'&&phase!=='over'&&!G.vs}
+setInterval(()=>{if(!bkLive()||BKG.armed||performance.now()<BKG.grace)return;try{history.pushState({sbg:1},'');BKG.armed=true}catch(e){}},500);
+addEventListener('popstate',()=>{if(!BKG.armed)return;BKG.armed=false;if(!bkLive())return;
+  BKG.grace=performance.now()+3000;if(phase==='play'){pzOpen();const d=document.getElementById('pzov'),c=d&&d.firstElementChild;if(c)c.insertAdjacentHTML('afterbegin','<div style="background:#ffd23f;color:#14204a;border-radius:12px;padding:6px 10px;margin-bottom:8px;font-weight:800;font-size:13px;text-align:center">🔙 Nochmal zurück = Spiel verlassen</div>')}else banner('🔙 Nochmal zurück = Spiel verlassen','#ffd23f','Sonst einfach weiterspielen');G.vibe&&G.vibe(40)});
 /* ---------- 📋 Kader, Ersatzbank, Wechsel, Zuschauen, Simulieren + Highlights, Aufstellungs-Tafel (Dion 18.12.) ----------
    King-Karriere: 24 Spieler (Namen-Index 0–15 + 17–24; 16 = King). K.sq {team, lu:[16 Namen-Index je Platz], en:{ni:Energie 0–100}, auto}.
    Felder nie umbenennen. Platz-Reihenfolge = homes(Formation): erst Guards, dann Protectors, dann Striker. */
