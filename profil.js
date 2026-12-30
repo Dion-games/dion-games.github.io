@@ -1,0 +1,281 @@
+/* ===== Profilbilder: selbst gezeichnete Figuren (Dion 2026-12-30: „kannst du kreativ machen“) =====
+   Jede Figur: [id, Name, Zeichnung im Feld 0..100]. ids nie umbenennen (stehen in ng-prof). */
+const PFIG=(()=>{
+const K='#1b1f3b',S=`stroke="${K}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
+const p=(d,f,x='')=>`<path d="${d}" fill="${f}" ${x.startsWith('stroke-width')?S.replace('stroke-width="3"',x):x||S}/>`;
+const l=(d,c=K,w=3)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const c=(x,y,r,f,s=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${s?S:''}/>`;
+const e=(x,y,a,b,f,s=1,t='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${s?S:''} ${t}/>`;
+const r=(x,y,w,h,q,f,s=1,t='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}" ${s?S:''} ${t}/>`;
+const dot=(x,y,q=5)=>c(x,y,q,K,0)+c(x+q*.35,y-q*.4,q*.36,'#fff',0);
+const eye=(x,y,q=9,dx=0,dy=0)=>c(x,y,q,'#fff')+c(x+dx,y+dy,q*.52,K,0)+c(x+dx+q*.2,y+dy-q*.22,q*.2,'#fff',0);
+const cheeks=(y,a=26,f='#ff8fa8')=>e(50-a,y,5,3.4,f,0)+e(50+a,y,5,3.4,f,0);
+const star=(x,y,q,f='#fff')=>`<path d="M${x} ${y-q}Q${x} ${y} ${x+q} ${y}Q${x} ${y} ${x} ${y+q}Q${x} ${y} ${x-q} ${y}Q${x} ${y} ${x} ${y-q}Z" fill="${f}"/>`;
+return[
+['astrohamster','Astro-Hamster',
+  p('M14 104Q16 80 50 80Q84 80 86 104Z','#e9eefb')+r(42,86,16,9,3,'#ff4f8b')+c(50,50,37,'#eef3ff')+c(50,50,30,'#2a3570')+
+  c(31,31,8,'#e09a4e')+c(69,31,8,'#e09a4e')+e(50,54,25,22,'#f0b064')+e(50,63,17,12,'#fff3df',0)+dot(39,50)+dot(61,50)+e(50,58,3.4,2.4,'#ff6f91',0)+l('M50 61Q45 67 41 63M50 61Q55 67 59 63')+r(47,65,6,5,1,'#fff')+cheeks(59,19)+l('M27 36Q34 25 46 23','#ffffffcc',4)],
+['neonninja','Neon-Ninja',
+  p('M12 104Q18 78 50 78Q82 78 88 104Z','#20264d')+p('M80 40L97 30L93 44L99 54L82 50Z','#ff2bd6')+c(50,48,34,'#20264d')+p('M17 40Q50 30 83 40L82 60Q50 68 18 60Z','#ffd9b0')+
+  r(15,26,70,11,4,'#ff2bd6')+c(50,31.5,6,'#00f0ff')+l('M29 43L44 48M71 43L56 48',K,5)+dot(38,53)+dot(62,53)+l('M24 88L40 100M76 88L60 100','#00f0ff',3)],
+['djdrache','DJ-Drache',
+  p('M20 104Q22 80 50 80Q78 80 80 104Z','#2fae6b')+p('M30 26L22 6L42 18ZM70 26L78 6L58 18Z','#ffcc1f')+p('M50 14L44 24H56Z','#ff7a1a')+p('M18 46Q18 18 50 18Q82 18 82 46Q82 60 74 66Q72 84 50 84Q28 84 26 66Q18 60 18 46Z','#46d989')+
+  e(50,69,21,13,'#a6f2c5')+dot(42,66,2.6)+dot(58,66,2.6)+l('M38 74Q50 81 62 74')+p('M41 75.500L44 81L47 77.500Z','#fff')+eye(36,45,9,1,1)+eye(64,45,9,-1,1)+
+  l('M15 46Q15 10 50 10Q85 10 85 46','#1b1f3b',8)+l('M15 46Q15 10 50 10Q85 10 85 46','#ff4f8b',4)+r(7,38,14,24,6,'#ff4f8b')+r(79,38,14,24,6,'#ff4f8b')],
+['galaxiekatze','Galaxie-Katze',
+  p('M22 104Q22 82 50 82Q78 82 78 104Z','#3b2a8c')+p('M19 44L18 10L42 24ZM81 44L82 10L58 24Z','#5b3fd1')+p('M24 30L23 19L33 25ZM76 30L77 19L67 25Z','#ff8fd8','stroke="none"')+e(50,53,35,32,'#5b3fd1')+
+  e(34,68,13,8,'#8f5cff',0,'transform="rotate(-20 34 68)"')+e(68,34,12,6,'#3f7bff',0,'transform="rotate(25 68 34)"')+star(50,31,6)+star(28,38,3.5,'#ffe27a')+star(73,68,4,'#ffe27a')+c(60,77,1.400,'#fff',0)+c(38,29,1.300,'#fff',0)+
+  e(36,51,8.500,9.500,'#7dffea')+e(64,51,8.500,9.500,'#7dffea')+e(36,51,2.500,7.500,K,0)+e(64,51,2.500,7.500,K,0)+p('M46 61H54L50 65.500Z','#ff8fd8')+l('M50 66Q45 72 40 68M50 66Q55 72 60 68')+l('M22 60L6 57M22 66L7 69M78 60L94 57M78 66L93 69','#fff',2)],
+['robodj','Disco-Robo',
+  p('M18 104V92Q18 84 28 84H72Q82 84 82 92V104Z','#8b97b8')+l('M50 22V8')+c(50,8,5,'#ff4757')+r(8,42,10,20,4,'#ff7a1a')+r(82,42,10,20,4,'#ff7a1a')+r(17,22,66,58,14,'#c9d3ea')+r(24,32,52,24,10,'#141a3a')+
+  l('M31 46Q37 37 43 46M57 46Q63 37 69 46','#39ff88',5)+r(30,63,40,10,4,'#141a3a')+r(33,66,4,5,1,'#00f0ff',0)+r(40,64.500,4,6.500,1,'#ff2bd6',0)+r(47,67,4,4,1,'#ffcc1f',0)+r(54,64.500,4,6.500,1,'#39ff88',0)+r(61,66,4,5,1,'#00f0ff',0)+c(23,28,1.800,K,0)+c(77,28,1.800,K,0)],
+['skaterdino','Skater-Dino',
+  p('M24 104Q24 82 48 82Q74 82 76 104Z','#3aa0ff')+p('M80 40L94 42L84 52L94 60L80 64Z','#ff7a1a')+p('M16 58Q14 24 50 22Q84 22 84 54Q84 80 56 82H32Q17 82 16 58Z','#62c4ff')+e(36,68,20,13,'#c6ebff',0)+dot(24,60,2.200)+dot(33,59,2.200)+
+  l('M20 71Q36 80 54 70')+p('M26 73.500L29 79L32 75.500ZM38 75.500L41 80.500L44 74.500Z','#fff')+eye(42,46,8,-2,1)+eye(65,46,8,-2,1)+p('M20 34Q22 8 52 8Q82 8 83 34Z','#ff4757')+p('M20 34Q8 32 3 38Q12 43 52 36V34Z','#c92f45')+star(52,21,8,'#fff')],
+['blitzfuchs','Blitz-Fuchs',
+  p('M22 104Q24 80 50 80Q76 80 78 104Z','#ff7a1a')+p('M16 46L12 8L40 24ZM84 46L88 8L60 24Z','#ff7a1a')+p('M21 32L19 18L31 26ZM79 32L81 18L69 26Z','#1b1f3b','stroke="none"')+p('M12 46Q26 20 50 20Q74 20 88 46Q78 70 50 84Q22 70 12 46Z','#ff8f2e')+
+  p('M14 48Q34 48 50 66Q66 48 86 48Q76 70 50 84Q24 70 14 48Z','#fff','stroke="none"')+p('M12 46Q26 20 50 20Q74 20 88 46Q78 70 50 84Q22 70 12 46Z','none')+p('M55 18L41 38H49L45 52L60 32H51Z','#ffe14d')+dot(33,50,5.500)+dot(67,50,5.500)+e(50,72,5,4,K,0)+l('M26 41L38 44M74 41L62 44',K,4)],
+['alienkoch','Alien-Koch',
+  p('M22 104Q24 84 50 84Q76 84 78 104Z','#fff')+c(44,95,2,K,0)+c(56,95,2,K,0)+p('M50 88Q16 72 20 46Q24 28 50 28Q76 28 80 46Q84 72 50 88Z','#9be84a')+e(35,54,9,12,K,0,'transform="rotate(-22 35 54)"')+e(65,54,9,12,K,0,'transform="rotate(22 65 54)"')+c(33,49,3,'#fff',0)+c(63,49,3,'#fff',0)+
+  l('M42 74Q50 80 58 74')+l('M44 71Q38 66 33 72M56 71Q62 66 67 72',K,5)+p('M28 34Q14 30 20 17Q26 8 36 13Q42 2 54 6Q64 2 69 12Q82 11 82 23Q80 33 72 34V37H28Z','#fff')+l('M40 32V24M50 32V22M60 32V24','#b9c3dd',2.500)],
+['coolepizza','Coole Pizza',
+  p('M10 26Q50 4 90 26L54 95Q50 101 46 95Z','#ffd45a')+p('M8 28Q6 18 16 15Q50 0 84 15Q94 18 92 28Q88 35 80 31Q50 18 20 31Q12 35 8 28Z','#d98a3d')+c(30,37,6,'#e8403a')+c(71,38,6,'#e8403a')+c(50,83,4.500,'#e8403a')+l('M50 30L54 34M60 72L57 76M41 70L44 74','#3fae52',4)+
+  p('M22 44H78L74 56Q68 62 60 60Q54 58 50 48Q46 58 40 60Q32 62 26 56Z',K)+l('M30 49L36 55M60 49L66 55','#ffffffaa',3)+l('M41 68Q51 75 60 66')],
+['gamergeist','Gamer-Geist',
+  p('M16 92V46Q16 12 50 12Q84 12 84 46V92L73 83L62 93L50 84L38 93L27 83Z','#f4f6ff')+dot(37,42,7)+dot(63,42,7)+e(50,54,5,6,K,0)+cheeks(52,25)+
+  p('M24 66Q26 60 34 61H66Q74 60 76 66L80 78Q81 87 73 86L65 79H35L27 86Q19 87 20 78Z','#5b3fd1')+l('M33 66V74M29 70H37','#fff',3)+c(63,68,2.600,'#39ff88',0)+c(69,72,2.600,'#ff4f8b',0)+c(49,70,1.600,'#ffcc1f',0)],
+['krakenboss','Kraken-Boss',
+  l('M28 70Q10 74 12 92M38 76Q28 88 32 100M62 76Q72 88 68 100M72 70Q90 74 88 92',K,15)+l('M28 70Q10 74 12 92M38 76Q28 88 32 100M62 76Q72 88 68 100M72 70Q90 74 88 92','#ff5c8a',9)+p('M18 48Q18 16 50 16Q82 16 82 48Q82 68 72 78Q50 88 28 78Q18 68 18 48Z','#ff5c8a')+
+  c(30,34,4,'#ff9ab8',0)+c(38,27,2.500,'#ff9ab8',0)+eye(37,54,10,1,1)+eye(63,54,10,-1,1)+l('M26 41L43 46M74 41L57 46',K,4)+l('M43 71Q52 76 59 68')+p('M28 20Q30 12 50 12Q70 12 72 20Q60 24 50 24Q40 24 28 20Z',K)+p('M33 16L35 1Q50 -2 65 1L67 16Q50 20 33 16Z',K)+l('M35 12Q50 16 65 12','#ffcc1f',4)],
+['haikoenig','Hai-König',
+  p('M12 104Q12 34 50 26Q88 34 88 104Z','#5d8fc9')+p('M24 104Q22 64 50 58Q78 64 76 104Z','#f2f7ff','stroke="none"')+dot(32,54,5)+dot(68,54,5)+l('M24 46L36 49M76 46L64 49',K,4)+p('M29 72Q50 62 71 72Q68 94 50 94Q32 94 29 72Z','#8c1f3f')+
+  p('M31 71L36 80L41 68.500L46 78L50 67L54 78L59 68.500L64 80L69 71Q50 61 31 71Z','#fff','stroke-width="2"')+p('M38 91L42 84L46 93L50 85L54 93L58 84L62 91Q50 97 38 91Z','#fff')+p('M31 29L27 7L40 17L50 3L60 17L73 7L69 29Q50 22 31 29Z','#ffcc1f')+c(50,19,3.500,'#ff4757',0)],
+['kaktuscowboy','Kaktus-Cowboy',
+  l('M26 66H14V50M74 60H86V44',K,17)+l('M26 66H14V50M74 60H86V44','#3fc27a',11)+p('M26 104V46Q26 20 50 20Q74 20 74 46V104Z','#3fc27a')+l('M36 82V94M64 82V94M50 86V98','#2a8f58',3)+dot(40,52,5.500)+dot(60,52,5.500)+l('M38 66Q50 60 62 66',K,7)+l('M44 73Q50 77 56 73')+cheeks(60,18)+
+  p('M4 34Q14 40 30 36H70Q86 40 96 34Q92 28 74 28L68 8Q60 4 50 10Q40 4 32 8L26 28Q8 28 4 34Z','#b06a35')+l('M28 27Q50 32 72 27','#ffcc1f',5)],
+['vulkanmonster','Vulkan-Monster',
+  c(34,12,6,'#ff7a1a')+c(66,9,5,'#ffcc1f')+c(50,6,4,'#ff4757')+p('M6 100L30 26Q50 18 70 26L94 100Z','#6b4a52')+p('M28 32Q30 22 50 21Q70 22 72 32Q74 46 67 46Q62 45 61 38Q58 56 51 55Q45 54 44 40Q41 48 36 47Q28 46 28 32Z','#ff7a1a')+l('M36 29Q50 24 64 29','#ffe14d',5)+
+  eye(35,63,9,1,1)+eye(65,63,9,-1,1)+p('M30 80Q50 74 70 80Q66 94 50 94Q34 94 30 80Z','#3a1020')+p('M36 79L40 86L44 78ZM56 78L60 86L64 79Z','#fff')+l('M18 88L23 80M82 88L77 80','#ff7a1a',4)],
+['pandasamurai','Panda-Samurai',
+  p('M14 104Q18 82 50 82Q82 82 86 104Z','#c92f45')+l('M50 84V104','#ffcc1f',4)+c(22,32,11,K)+c(78,32,11,K)+e(50,54,35,31,'#fff')+e(35,53,9,11,K,0,'transform="rotate(25 35 53)"')+e(65,53,9,11,K,0,'transform="rotate(-25 65 53)"')+c(36,52,4,'#fff',0)+c(64,52,4,'#fff',0)+e(50,65,5,3.500,K,0)+l('M50 68Q45 74 41 70M50 68Q55 74 59 70')+
+  p('M15 42Q18 16 50 16Q82 16 85 42Q50 28 15 42Z','#c92f45')+p('M50 24Q28 18 24 0Q40 10 50 10Q60 10 76 0Q72 18 50 24Z','#ffcc1f')+c(50,19,4,'#ff4757')],
+['punkeinhorn','Punk-Einhorn',
+  p('M30 104Q26 84 36 74L66 74Q80 86 78 104Z','#f3eaff')+p('M62 26L74 14L73 28L87 25L80 38L93 42L82 51L92 62L78 63L84 78L68 72Z','#ff2bd6')+p('M56 30L60 12L70 28Z','#f3eaff')+p('M24 74Q14 72 16 60L30 36Q42 22 58 28Q76 36 72 60Q70 76 50 74Q40 82 24 74Z','#f3eaff')+p('M38 30L30 -2L50 26Z','#ffcc1f')+l('M36 20L44 17M34 12L40 9','#d98a1d',2.500)+
+  e(27,66,10,8,'#ffc4dd',0)+dot(23,64,2)+l('M23 71Q30 75 36 70')+eye(50,48,8,-2,1)+l('M43 38L58 39',K,4)+l('M58 62L64 66','#ffcc1f',3)+c(62,69,3.500,'#ffcc1f')],
+['pinguinrapper','Pinguin-Rapper',
+  p('M10 104Q14 82 50 82Q86 82 90 104Z','#262d57')+p('M34 88Q50 80 66 88V104H34Z','#fff')+e(50,50,35,35,'#262d57')+p('M50 38Q40 26 28 36Q18 50 30 68Q40 80 50 80Q60 80 70 68Q82 50 72 36Q60 26 50 38Z','#fff','stroke="none"')+r(24,40,23,14,5,K)+r(53,40,23,14,5,K)+l('M46 44H54')+l('M29 44L35 50M58 44L64 50','#00f0ff',3)+p('M39 60Q50 54 61 60Q58 71 50 71Q42 71 39 60Z','#ff9f1c')+l('M41 62H59')+
+  p('M15 32Q18 6 50 6Q82 6 85 32Q50 22 15 32Z','#ffcc1f')+p('M50 21Q74 20 96 32Q82 38 50 30Z','#e0a800')+l('M32 82Q50 100 68 82','#ffcc1f',4)+c(50,94,6,'#ffcc1f')],
+['zombiedonut','Zombie-Donut',
+  c(50,52,41,'#d99a55')+p('M12 48Q14 14 50 14Q86 14 88 48Q88 62 80 62Q74 61 72 68Q68 78 61 72Q55 68 50 76Q43 84 38 74Q34 66 27 70Q12 72 12 48Z','#8fe06a')+c(50,50,11,'#5a3560')+l('M22 40L28 36M40 22L46 25M66 22L71 27M78 44L80 50M30 60L34 56M66 62L70 58','#ff4f8b',4)+l('M56 21L60 18M20 52L24 54M76 34L81 33','#fff',4)+
+  eye(32,43,10,2,-2)+eye(69,42,7,-2,2)+p('M34 80Q50 86 66 78Q66 90 50 91Q36 91 34 80Z','#5a3560')+p('M40 82L43 88L46 83.500ZM54 83L57 88L60 81.500Z','#fff')+l('M44 18L56 24M46 25L49 17M51 27L54 19',K,2)],
+['zaubereule','Zauber-Eule',
+  p('M18 104Q14 40 50 36Q86 40 82 104Z','#8a5a3c')+e(50,90,19,16,'#e9c79a',0)+l('M40 86L44 90L48 86M52 86L56 90L60 86M46 96L50 100L54 96','#8a5a3c',2.500)+c(34,58,16,'#f7e3c0')+c(66,58,16,'#f7e3c0')+c(34,58,8,'#ffcc1f')+c(66,58,8,'#ffcc1f')+dot(34,58,4.500)+dot(66,58,4.500)+p('M44 66L50 78L56 66Q50 62 44 66Z','#ff7a1a')+
+  p('M8 42Q28 48 50 44Q72 48 92 42Q86 34 70 33L56 0Q48 8 42 6L30 33Q14 34 8 42Z','#4a35b8')+star(50,24,6,'#ffe14d')+star(40,33,3,'#fff')+star(62,33,3,'#fff')],
+['froschpilot','Frosch-Pilot',
+  p('M18 104Q20 82 50 82Q80 82 82 104Z','#8a5a3c')+p('M38 84L50 96L62 84L66 90L50 104L34 90Z','#f3eee3')+p('M14 56Q14 26 50 26Q86 26 86 56Q86 84 50 84Q14 84 14 56Z','#56cc4b')+l('M24 64Q50 84 76 64',K,3.500)+cheeks(58,31)+dot(45,54,1.800)+dot(55,54,1.800)+
+  p('M16 40Q18 10 50 10Q82 10 84 40Q50 30 16 40Z','#8a5a3c')+l('M50 11V32','#5f3b25',3)+l('M12 38H88',K,8)+c(32,36,14,'#c9d3ea')+c(68,36,14,'#c9d3ea')+c(32,36,9.500,'#aef4ff')+c(68,36,9.500,'#aef4ff')+dot(34,38,5)+dot(66,38,5)+l('M26 32L30 28M62 32L66 28','#fff',2.500)]
+]})();
+/* ===== Profile (nur Website): Profilbild + freiwilliges Zahlen-Passwort (Dion 2026-12-30) =====
+   ng-prof {Name:{a:Figur-id, c:Farb-Nr, p:'salz.hash', r:Zeit der Zurücksetz-Bitte}} – wird vom Geräte-Abgleich mitgenommen.
+   Offen: sessionStorage ng-auf {Name:p} (bis Tab zu oder Wechsel), mit „angemeldet bleiben“ localStorage ng-auf (nicht abgeglichen).
+   Arbeitet über die Auswahlfelder #p1/#p2, #names und #lbList, damit kein Spiel etwas dafür tun muss.
+   Schützt vor Geschwistern, nicht vor Profis: die Daten liegen offen im Browser. Löscht nie Rekorde. */
+(()=>{
+const KEY='ng-prof',AUF='ng-auf',WAIT=24*3600e3,MIN=4,MAX=8,HUBP=(document.currentScript.dataset.k==='ng');
+const COL=[['#ffcc1f','Gelb'],['#ff8fb5','Rosa'],['#8fd3ff','Hellblau'],['#7ce8bf','Mint'],['#c0a6ff','Lila'],['#ff9f5c','Orange'],['#ff6b6b','Rot'],['#39406e','Nachtblau']];
+const NEON=['#00f0ff','#ff2bd6','#39ff88','#ffcc1f','#8f5cff','#ff7a1a','#ff4757','#e8ecef'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rd=(st,k,d)=>{try{const v=JSON.parse(st.getItem(k));return v&&typeof v==='object'&&!Array.isArray(v)?v:d}catch(e){return d}};
+const wr=(st,k,v)=>{try{st.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const all=()=>rd(localStorage,KEY,{}),get=n=>{const a=all();return has(a,n)&&a[n]&&typeof a[n]==='object'?a[n]:{}};
+const put=(n,ch)=>{const a=all(),o=Object.assign({},has(a,n)?a[n]:{},ch);for(const k in o)if(o[k]==null)delete o[k];
+  if(Object.keys(o).length)Object.defineProperty(a,n,{value:o,enumerable:true,configurable:true,writable:true});else delete a[n];return wr(localStorage,KEY,a)};
+const cls=k=>document.documentElement.classList.contains(k);
+const $=id=>document.getElementById(id);
+/* ---------- Offen / zu ---------- */
+let guest={};   // Spieler 2: nur auf dieser Seite offen
+const locked=n=>!!get(n).p;
+const isOpen=n=>{const p=get(n).p;return !p||rd(sessionStorage,AUF,{})[n]===p||rd(localStorage,AUF,{})[n]===p};
+const setOpen=(n,stay)=>{const p=get(n).p;if(!p)return;const s=rd(sessionStorage,AUF,{});s[n]=p;wr(sessionStorage,AUF,s);if(stay){const l=rd(localStorage,AUF,{});l[n]=p;wr(localStorage,AUF,l)}};
+const close=n=>{for(const st of [sessionStorage,localStorage]){const o=rd(st,AUF,{});if(has(o,n)){delete o[n];wr(st,AUF,o)}}};
+const closeOthers=n=>{for(const st of [sessionStorage,localStorage]){const o=rd(st,AUF,{});for(const k in o)if(k!==n)close(k)}};
+/* ---------- Passwort ---------- */
+const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('');
+async function hash(pin,salt){const t=new TextEncoder(),k=await crypto.subtle.importKey('raw',t.encode(pin),'PBKDF2',false,['deriveBits']);
+  return hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:t.encode('ng-prof-'+salt),iterations:150000},k,256))}
+const mk=async pin=>{const s=hex(crypto.getRandomValues(new Uint8Array(8)));return s+'.'+await hash(pin,s)};
+const ok=async(n,pin)=>{const p=get(n).p;if(!p)return true;const s=p.split('.')[0];return s+'.'+await hash(pin,s)===p};
+/* ---------- Bilder ---------- */
+const fig=id=>PFIG.find(f=>f[0]===id);
+function svg(n,o={}){const g=Object.assign({},get(n),o),f=fig(g.a);if(!f)return'';const i=(+g.c||0)%COL.length,cy=cls('cyber');
+  return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -7 110 110" class="pf-svg" aria-hidden="true"><rect x="-5" y="-7" width="110" height="110" fill="${cy?'#12151b':COL[i][0]}"/>${cy?`<circle cx="50" cy="48" r="46" fill="${NEON[i]}" opacity=".32"/><circle cx="50" cy="48" r="46" fill="none" stroke="${NEON[i]}" stroke-width="2.5"/>`:'<circle cx="50" cy="48" r="44" fill="#fff" opacity=".28"/>'}${f[2]}</svg>`}
+const PC=['#ff4f8b','#2f6df6','#2fd6a3','#ff7a1a','#9b6bff','#e0245e','#1b8fe0','#43b649'];
+const hsh=s=>{let x=5381;for(const c of String(s))x=(x*33+c.codePointAt(0))>>>0;return x};
+const av=(n,o)=>{const s=svg(n,o);return`<span class="pf-av"${s?'':` style="background:${PC[hsh(n)%PC.length]}"`} aria-hidden="true" data-notr>${s||esc(([...n.trim()][0]||'?').toUpperCase())}</span>`};
+/* ---------- Töne, Fenster ---------- */
+let ac;const beep=(f,d=.08)=>{try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.1,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(t+d)}catch(e){}};
+const yay=()=>[660,880,1175].forEach((f,i)=>setTimeout(()=>beep(f,.14),i*80));
+const vib=m=>{try{navigator.vibrate&&navigator.vibrate(m)}catch(e){}};
+const CSS=`.pf-av{display:grid;place-items:center;overflow:hidden;border-radius:50%;width:40px;height:40px;flex:none;color:#fff;font-weight:800;font-size:20px;position:relative}
+.pf-svg{display:block;width:100%;height:100%}.av.pf{overflow:hidden}
+.pf-dlg{position:fixed;inset:0;z-index:8000;display:grid;place-items:center;padding:12px;background:rgba(10,15,40,.66);animation:pff .2s;touch-action:manipulation;color:#14204a}
+.pf-dlg.full{background:linear-gradient(#2f6df6,#1d3fae)}
+@keyframes pff{from{opacity:0}}@keyframes pfi{from{transform:translateY(16px) scale(.96);opacity:0}}@keyframes pfs{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.pf-box{background:#fff;border-radius:26px;padding:16px;width:100%;max-width:400px;max-height:calc(100dvh - 24px);overflow:auto;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.18);animation:pfi .25s;position:relative;box-sizing:border-box}
+.pf-box.wide{max-width:520px}.pf-box h2{margin:4px 0;font-size:25px;line-height:1.15;overflow-wrap:anywhere}.pf-box p{margin:4px 0 8px;line-height:1.3;font-size:16px}
+.pf-box h3{margin:14px 0 6px;font-size:17px;text-align:left}
+.pf-big{display:grid;justify-items:center}.pf-big .pf-av{width:84px;height:84px;font-size:40px}.pf-dlg.full .pf-big .pf-av{width:68px;height:68px;font-size:32px}.pf-dlg.full .pf-pad button{min-height:50px}.pf-dlg.full .pf-b h3{margin:4px 0}.pf-box.shake{animation:pfs .4s}
+.pf-dots{display:flex;gap:10px;justify-content:center;min-height:24px;align-items:center;margin:8px 0}.pf-dots i{width:15px;height:15px;border-radius:50%;box-shadow:inset 0 0 0 3px #c3cdee}.pf-dots i.on{background:#2f6df6;box-shadow:none;transform:scale(1.15);transition:transform .12s}
+.pf-box .pf-msg{margin:2px 0;min-height:21px}.pf-msg.bad{font-weight:700;color:#c62e2e}
+.pf-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:290px;margin:4px auto 8px}
+.pf-box button{font:inherit;font-weight:800;border:0;cursor:pointer;border-radius:16px;min-height:48px;padding:6px 14px;background:#eef2ff;color:#14204a}
+.pf-pad button{font-size:25px;min-height:54px;padding:0;box-shadow:0 3px 0 #cfd8f5}.pf-pad button:active{transform:translateY(3px);box-shadow:none}
+.pf-box button.pf-go{background:#2fd6a3;color:#08372a}.pf-box button.pf-warn{background:#fff0f0;color:#c62e2e}.pf-box button[disabled]{opacity:.4;pointer-events:none}
+.pf-box button.pf-lnk{background:none;text-decoration:underline;font-size:15px;font-weight:700;min-height:44px;opacity:.8}
+.pf-stay{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;min-height:44px;cursor:pointer}.pf-stay input{width:22px;height:22px;accent-color:#2f6df6}
+.pf-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.pf-row>button{flex:1 1 130px}
+.pf-who{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:4px 0}.pf-box .pf-who button{display:flex;align-items:center;gap:6px;padding:4px 12px 4px 5px;max-width:160px;font-size:16px;position:relative}.pf-who .pf-av{width:38px;height:38px}.pf-who .pf-lk{position:static;font-size:13px}.pf-who span:last-child{max-width:94px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pf-figs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.pf-box .pf-figs button{padding:4px;aspect-ratio:1;border-radius:50%;background:none;min-height:0;display:grid;place-items:center}.pf-figs .pf-av{width:100%;height:100%;font-size:30px;transition:transform .15s}
+.pf-figs button.on{box-shadow:0 0 0 4px #2f6df6}.pf-figs button.on .pf-av{animation:pfp .3s}@keyframes pfp{50%{transform:scale(1.15)}}
+.pf-cols{display:flex;gap:4px;justify-content:space-between}.pf-box .pf-cols button{flex:1;max-width:44px;min-width:0;min-height:44px;padding:0;border-radius:50%;background:none;display:grid;place-items:center}.pf-cols i{width:30px;height:30px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px #0003}.pf-cols button.on i{box-shadow:0 0 0 3px #fff,0 0 0 6px #2f6df6}
+.pf-top{position:sticky;top:-16px;background:inherit;z-index:2;margin:-16px -16px 0;padding:14px 16px 8px;display:flex;align-items:center;gap:12px;text-align:left}.pf-top .pf-av{width:68px;height:68px;font-size:32px}.pf-top h2{flex:1;min-width:0}
+.pf-toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:8100;background:#14204a;color:#fff;font-weight:700;border-radius:18px;padding:12px 18px;width:max-content;max-width:calc(100vw - 24px);box-shadow:0 6px 20px #0005;animation:pff .25s;text-align:center;box-sizing:border-box}
+#p1.pf-has,#p2.pf-has{background-repeat:no-repeat;background-position:5px 50%;background-size:34px 34px;padding-left:45px}
+.lb .pf-av{display:inline-grid;width:30px;height:30px;font-size:15px;vertical-align:middle;margin-right:8px}
+.pf-lk{position:absolute;top:8px;left:9px;font-size:15px}
+.pf-me{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin:0 0 12px;font-weight:800;font-size:18px;background:var(--mint,#2fd6a3);color:#08372a;border-radius:16px}
+@media (max-height:600px){.pf-pad button{min-height:44px}.pf-big .pf-av{width:52px;height:52px;font-size:26px}.pf-pad{gap:6px}}
+@media (orientation:landscape) and (max-height:520px){.pf-box.pin{max-width:640px;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;align-items:center}.pf-box.pin .pf-r{grid-column:2;grid-row:1}.pf-box.pin .pf-b{grid-column:1/-1}}
+html.cyber .pf-dlg{color:#e8ecef;font-family:Rajdhani,sans-serif}html.cyber .pf-dlg.full{background:radial-gradient(ellipse at 50% 0,#1a1f26,#050607 65%)}
+html.cyber .pf-box{background:#0d0f12;border-radius:0;box-shadow:none;border:2px solid #00f0ff;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+html.cyber .pf-box h2{font-family:Orbitron,sans-serif;text-transform:uppercase;font-size:19px;text-shadow:2px 0 #ff2bd6,-2px 0 #00f0ff}
+html.cyber .pf-box button{border-radius:0;background:#1c2026;color:#00f0ff;box-shadow:none;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}html.cyber .pf-pad button{font-family:Orbitron,sans-serif;font-size:21px}
+html.cyber .pf-box button.pf-go{background:#00f0ff;color:#050607}html.cyber .pf-box button.pf-warn{color:#ff2bd6;background:#1c2026}html.cyber .pf-box button.pf-lnk{background:none;clip-path:none}
+html.cyber .pf-av{border-radius:0;clip-path:polygon(18% 0,100% 0,100% 82%,82% 100%,0 100%,0 18%)}html.cyber .pf-msg.bad{color:#ff2bd6}html.cyber .pf-dots i.on{background:#00f0ff;box-shadow:0 0 10px #00f0ff}html.cyber .pf-dots i{box-shadow:inset 0 0 0 2px #56606c}
+html.cyber .pf-box .pf-figs button,html.cyber .pf-box .pf-cols button{background:none;clip-path:none}html.cyber .pf-figs button.on{box-shadow:0 0 0 3px #00f0ff}html.cyber .pf-cols i{border-radius:0;background:var(--n)}html.cyber .pf-cols button.on i{box-shadow:0 0 0 3px #0d0f12,0 0 0 5px #fff}
+html.cyber .pf-toast{border-radius:0;background:#0d0f12;box-shadow:0 0 0 2px #00f0ff}html.cyber .pf-me{border-radius:0;background:#00f0ff;color:#050607}
+html.edel .pf-dlg{color:var(--ink);background:#080c0bc8;font-family:var(--sans)}html.edel .pf-dlg.full{background:var(--e0,#12211d)}html.edel .pf-box{background:var(--panel);border-radius:16px;box-shadow:inset 0 0 0 1px var(--line),0 24px 60px #0008}
+html.edel .pf-box h2{font-family:var(--serif);font-weight:400}html.edel .pf-box button{background:var(--soft);color:var(--ink);border-radius:10px;font-weight:600;box-shadow:none}html.edel .pf-box button.pf-go,html.edel .pf-me{background:var(--sun);color:var(--on)}
+html.edel .pf-box button.pf-lnk,html.edel .pf-box .pf-figs button,html.edel .pf-box .pf-cols button{background:none}html.edel .pf-box .pf-figs button{border-radius:50%}html.edel .pf-box button.pf-warn,html.edel .pf-msg.bad{color:#e58f76}html.edel .pf-svg{filter:saturate(.72) sepia(.12)}
+html.edel .pf-dots i{box-shadow:inset 0 0 0 2px var(--dim)}html.edel .pf-dots i.on{background:var(--sun)}html.edel .pf-figs button.on{box-shadow:0 0 0 3px var(--sun)}html.edel .pf-cols button.on i{box-shadow:0 0 0 3px var(--panel),0 0 0 5px var(--sun)}html.edel .pf-toast{background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}html.edel .pf-me{border-radius:10px;font-weight:600}
+@media (prefers-reduced-motion:reduce){.pf-dlg *,.pf-dlg{animation:none!important}}`;
+{const s=document.createElement('style');s.textContent=CSS;document.head.appendChild(s)}
+let dlg=null,onKey=null;
+function open(full){shut();dlg=document.createElement('div');dlg.className='pf-dlg'+(full?' full':'');dlg.setAttribute('role','dialog');dlg.setAttribute('aria-modal','true');
+  for(const ev of ['pointerdown','pointermove','pointerup','touchstart','touchmove','touchend','mousedown','mousemove','mouseup','click','wheel'])dlg.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
+  document.body.appendChild(dlg);try{document.activeElement&&document.activeElement.blur()}catch(e){}return dlg}
+function shut(){if(dlg)dlg.remove();dlg=null;onKey=null}
+/* Tasten gehen bei offenem Fenster nur hierher, nicht ans Spiel */
+for(const ev of ['keydown','keyup','keypress'])addEventListener(ev,e=>{if(!dlg)return;e.stopImmediatePropagation();if(ev==='keydown'&&onKey)onKey(e)},true);
+function toast(t,ms=4200){const d=document.createElement('div');d.className='pf-toast';d.setAttribute('role','status');d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),ms)}
+/* ---------- Zahlenfeld: o={name,title,text,full,stay,back,extra,check(pin)->Fehlertext|null} ---------- */
+function pinPad(o){return new Promise(res=>{
+  const D=open(o.full);let pin='',busy=false;
+  D.innerHTML=`<div class="pf-box pin"><div class="pf-l"><div class="pf-big">${av(o.name)}</div><h2>${o.title}</h2><p class="pf-msg" role="alert">${o.text||''}</p><div class="pf-dots" role="status"></div></div>
+   <div class="pf-r"><div class="pf-pad" data-notr>${[1,2,3,4,5,6,7,8,9].map(i=>`<button data-d="${i}">${i}</button>`).join('')}<button data-d="x" aria-label="Löschen">⌫</button><button data-d="0">0</button><button data-d="ok" class="pf-go" aria-label="OK">✓</button></div>${o.stay?'<label class="pf-stay"><input type="checkbox"> Angemeldet bleiben</label>':''}</div>
+   <div class="pf-b">${o.extra||''}${o.back?`<button class="pf-lnk" data-back>${o.back}</button>`:''}</div></div>`;
+  const box=D.firstElementChild,dots=box.querySelector('.pf-dots'),msg=box.querySelector('.pf-msg'),go=box.querySelector('[data-d=ok]');
+  const draw=()=>{dots.innerHTML=Array.from({length:Math.max(MIN,pin.length)},(_,i)=>`<i class="${i<pin.length?'on':''}"></i>`).join('');dots.setAttribute('aria-label',pin.length+' Zahlen');go.disabled=pin.length<MIN||busy};
+  const bad=t=>{pin='';msg.textContent=t;msg.classList.add('bad');box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake');beep(200,.2);vib([40,40,40]);draw()};
+  const key=async k=>{if(busy)return;
+    if(k==='x'){pin=pin.slice(0,-1);beep(330,.05)}
+    else if(k==='ok'){if(pin.length<MIN)return;busy=true;draw();let t;try{t=await o.check(pin)}catch(e){t='Das hat nicht geklappt. Bitte nochmal.'}busy=false;if(dlg!==D)return;if(t)return bad(t);const st=box.querySelector('.pf-stay input');shut();return res({pin,stay:!!(st&&st.checked)})}
+    else if(pin.length<MAX){pin+=k;beep(500+40*k,.05);vib(8)}
+    draw()};
+  D.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.d)key(b.dataset.d);else if('back' in b.dataset){shut();res(null)}else if(o.act&&o.act(b)){shut();res(null)}});
+  onKey=e=>{if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('x');else if(e.key==='Enter'&&!(document.activeElement&&D.contains(document.activeElement)&&document.activeElement.dataset.d!=='ok')){e.preventDefault();key('ok')}else if(e.key==='Escape'&&o.back){shut();res(null)}};
+  draw()})}
+/* Falsch getippt: nach 5 Fehlern 30 Sekunden Pause */
+const TR='ng-auf-n';
+async function tryPin(n,pin){let t=rd(localStorage,TR,{});const w=t[n]||{c:0,u:0},now=Date.now();
+  if(w.u>now&&w.u-now<=30000)return`Zu oft falsch. Warte ${Math.ceil((w.u-now)/1000)} Sekunden.`;
+  if(await ok(n,pin)){delete t[n];wr(localStorage,TR,t);if(get(n).r){put(n,{r:null});setTimeout(()=>toast('Jemand wollte dein Passwort löschen. Ich habe das gestoppt! 🛑',7000),400)}return null}
+  w.c++;if(w.c>=5){w.c=0;w.u=now+30000}t[n]=w;wr(localStorage,TR,t);return w.u>now?'Zu oft falsch. Warte 30 Sekunden.':'Falsches Passwort. Versuch es nochmal!'}
+/* ---------- Passwort vergessen: 24 Stunden warten, Besitzer kann es durch Anmelden stoppen ---------- */
+function forgot(n,full){return new Promise(res=>{const D=open(full);
+  const draw=()=>{const r=get(n).r,left=r?r+WAIT-Date.now():0,mi=Math.max(1,Math.ceil(left/6e4)),h=Math.floor(mi/60),m=mi%60;
+    D.innerHTML=`<div class="pf-box"><div class="pf-big">${av(n)}</div><h2>Passwort vergessen?</h2>${!r?'<p>Kein Problem! In 24 Stunden kannst du das Passwort löschen. Deine Rekorde bleiben alle da.</p><p>Meldet sich vorher jemand mit dem richtigen Passwort an, wird das gestoppt.</p><div class="pf-row"><button class="pf-go" data-a="start">⏳ 24 Stunden starten</button></div>'
+      :left>0?`<p>Die Uhr läuft! ⏳</p><h2 data-notr>${h} h ${m} min</h2><p>Danach kannst du hier das Passwort löschen.</p>`
+      :'<p>Die 24 Stunden sind vorbei. Du kannst das Passwort jetzt löschen.</p><div class="pf-row"><button class="pf-go" data-a="del">🔓 Passwort löschen</button></div>'}<button class="pf-lnk" data-a="back">Zurück</button></div>`};
+  draw();onKey=e=>{if(e.key==='Escape'){shut();res(false)}};
+  D.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+    if(a==='start'){put(n,{r:Date.now()});beep(660);draw()}
+    else if(a==='del'){put(n,{p:null,r:null});yay();shut();toast('Passwort gelöscht. Du kannst ein neues aussuchen.');res(true)}
+    else{shut();res(false)}})})}
+/* ---------- Nachfragen. mode 'start' = Seite gehört gerade diesem Profil (kein Abbrechen, aber andere Profile) ---------- */
+const names=()=>{let l=[];try{l=JSON.parse(localStorage.getItem('ng-names'))||[]}catch(e){}if(!Array.isArray(l))l=[];const s=$('p1');if(s)for(const o of s.options)if(!l.includes(o.value))l.push(o.value);return l.filter(x=>typeof x==='string'&&x.trim())};
+let asking=false;
+async function ask(n,{p2=false,start=false}={}){
+  for(;;){let want=null,fg=false;
+    const others=start?names().filter(x=>x!==n):[];
+    const r=await pinPad({name:n,full:start,title:`Hallo <span data-notr>${esc(n)}</span>!`,text:p2?'Spielst du mit? Dann tipp dein Passwort.':'Tipp dein Passwort.',stay:!p2,back:start?'':'Abbrechen',
+      extra:`<button class="pf-lnk" data-f>Passwort vergessen?</button>`+(start?`<h3 style="text-align:center">Oder spielt jemand anderes?</h3><div class="pf-who">${others.map((x,i)=>`<button data-o="${i}">${av(x)}${locked(x)?'<span class="pf-lk">🔒</span>':''}<span data-notr>${esc(x)}</span></button>`).join('')}${others.includes('Gast')?'':'<button data-g><span class="pf-av" style="background:#7a86ad">👋</span><span>Gast</span></button>'}</div>`:''),
+      act:b=>{if('f' in b.dataset)fg=true;else if(b.dataset.o)want=others[+b.dataset.o];else if('g' in b.dataset)want='Gast';return fg||want},
+      check:pin=>tryPin(n,pin)});
+    if(r){if(p2)guest[n]=get(n).p;else setOpen(n,r.stay);yay();return n}
+    if(fg){if(await forgot(n,start))return n;continue}
+    if(want){if(!isOpen(want)){const w=await ask(want);if(!w)continue}return want}
+    if(!start)return null}}
+/* Gerät gehört jetzt n: neu laden, dann startet jede Seite mit diesem Namen */
+function become(n){try{localStorage.setItem('ng-me',JSON.stringify(n));const l=JSON.parse(localStorage.getItem('ng-names'))||[];if(Array.isArray(l)&&!l.includes(n)){l.push(n);localStorage.setItem('ng-names',JSON.stringify(l))}}catch(e){}closeOthers(n);location.reload()}
+/* ---------- Seite prüfen ---------- */
+let last=null;
+const cur=()=>{const s=$('p1');if(s&&s.value)return s.value;try{const m=JSON.parse(localStorage.getItem('ng-me'));return typeof m==='string'?m:null}catch(e){return null}};
+async function check(){if(asking)return;deco();const n=cur();
+  if(n&&n!==last){if(last)close(last);last=n;closeOthers(n)}
+  if(n&&!isOpen(n)){asking=true;const w=await ask(n,{start:true});asking=false;if(w!==n)return become(w);return check()}
+  if(n&&get(n).p&&get(n).r){put(n,{r:null});toast('Jemand wollte dein Passwort löschen. Ich habe das gestoppt! 🛑',7000)}
+  const s=$('p2');if(s&&!s.hidden&&s.value&&s.value!==n&&locked(s.value)&&guest[s.value]!==get(s.value).p){asking=true;const v=s.value,w=await ask(v,{p2:true});asking=false;
+    if(!w&&!s.hidden&&s.value===v)swap2(s,n);else check()}}
+/* Spieler 2 hat kein Passwort getippt: jemand ohne Schloss oder „Gast“ */
+function swap2(s,n){const f=[...s.options].map(o=>o.value).find(v=>v!==n&&!locked(v));
+  if(f){s.value=f;s.dispatchEvent(new Event('change',{bubbles:true}));return}
+  const t=$('nameTxt'),b=$('nameOk');if(t&&b){t.value='Gast';b.click()}}
+/* Auswahl im Spiel: erst Passwort, dann wechseln */
+document.addEventListener('change',e=>{const s=e.target;if(s.id!=='p1'&&s.id!=='p2'||!s.options||asking)return;const v=s.value,p2=s.id==='p2';
+  if(p2?!locked(v)||guest[v]===get(v).p:isOpen(v))return;
+  e.stopImmediatePropagation();const o=[...s.options].find(x=>x.defaultSelected);if(o)s.value=o.value;deco();asking=true;
+  ask(v,{p2}).then(w=>{asking=false;if(!w)return;s.value=v;s.dispatchEvent(new Event('change',{bubbles:true}));check()})},true);
+/* Geschütztes Profil aus der Namensliste eines Spiels entfernen: nur mit Passwort */
+let passDel=null;
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#names [data-n]');if(!b||HUBP)return;const s=$('p1'),o=s&&s.options[+b.dataset.n],n=o&&o.value;
+  if(!n||passDel===n||!locked(n))return;e.stopImmediatePropagation();e.preventDefault();const i=b.dataset.n;
+  verify(n).then(y=>{if(!y)return;passDel=n;const x=document.querySelector(`#names [data-n="${i}"]`);if(x)x.click();passDel=null})},true);
+const verify=async n=>!locked(n)||!!await pinPad({name:n,title:`<span data-notr>${esc(n)}</span>`,text:'Tipp dein Passwort.',back:'Abbrechen',check:pin=>tryPin(n,pin)});
+/* ---------- Bild neben dem Namen + in der Bestenliste ---------- */
+function deco(){for(const id of ['p1','p2']){const s=$(id);if(!s||!s.options)continue;const v=svg(s.value),sig=s.value+'|'+v.length+'|'+JSON.stringify(get(s.value))+cls('cyber');if(s.dataset.pf===sig)continue;s.dataset.pf=sig;
+    s.classList.toggle('pf-has',!!v);s.style.backgroundImage=v?`url("data:image/svg+xml,${encodeURIComponent(v)}")`:''}
+  for(const x of document.querySelectorAll('#lbList li>span.m+span')){if(x.querySelector('.pf-av'))continue;const n=x.textContent;if(get(n).a)x.insertAdjacentHTML('afterbegin',av(n))}}
+/* ---------- Mein Profil: Bild, Farbe, Passwort ---------- */
+function edit(n,done){const D=open();
+  const draw=()=>{const g=get(n),c=+g.c||0,y=D.firstElementChild&&D.firstElementChild.scrollTop||0;
+    D.innerHTML=`<div class="pf-box wide"><div class="pf-top">${av(n)}<h2 data-notr>${esc(n)}</h2><button class="pf-go" data-a="ok">Fertig</button></div>
+     <h3>🎨 Such dir ein Bild aus</h3><div class="pf-figs">${PFIG.map(f=>`<button data-fig="${f[0]}" class="${g.a===f[0]?'on':''}" aria-pressed="${g.a===f[0]}" aria-label="${f[1]}" title="${f[1]}">${av(n,{a:f[0]})}</button>`).join('')}</div>
+     ${g.a?'<button class="pf-lnk" data-fig="">Kein Bild, nur der Buchstabe</button>':''}<h3>Farbe dahinter</h3><div class="pf-cols">${COL.map((x,i)=>`<button data-col="${i}" class="${c===i?'on':''}" aria-label="${x[1]}"><i style="--c:${x[0]};--n:${NEON[i]}"></i></button>`).join('')}</div>
+     <h3>${g.p?'🔒 Dein Profil ist geschützt':'🔓 Passwort (nur wenn du möchtest)'}</h3><p style="text-align:left">${g.p?'Nur mit deinem Passwort kann man mit deinem Namen spielen.':'Mindestens 4 Zahlen. Dann kann niemand anderes mit deinem Namen spielen.'}</p>
+     <div class="pf-row">${g.p?'<button data-a="new">🔑 Passwort ändern</button><button class="pf-warn" data-a="off">Passwort weg</button>':'<button class="pf-go" data-a="new">🔒 Passwort erstellen</button>'}</div></div>`;
+    D.firstElementChild.style.animation=y?'none':'';D.firstElementChild.scrollTop=y};
+  draw();const fin=()=>{shut();done&&done();deco()};
+  onKey=e=>{if(e.key==='Escape')fin()};
+  D.addEventListener('click',async e=>{if(e.target===D)return fin();const b=e.target.closest('button');if(!b)return;
+    if('fig' in b.dataset){put(n,{a:b.dataset.fig||null});beep(700,.06);setTimeout(()=>beep(1050,.09),60);vib(12);draw()}
+    else if(b.dataset.col){put(n,{c:+b.dataset.col||null});beep(600,.06);draw()}
+    else if(b.dataset.a==='ok')fin();
+    else if(b.dataset.a==='new'){const had=locked(n);if(!await verify(n))return edit(n,done);
+
+      const a=await pinPad({name:n,title:had?'Neues Passwort':'Dein Passwort',text:'Such dir 4 bis 8 Zahlen aus. Verrate sie niemandem!',back:'Abbrechen',check:async pin=>/^(\d)\1+$/.test(pin)||'0123456789'.includes(pin)?'Das errät man zu leicht. Nimm andere Zahlen!':null});
+      if(!a)return edit(n,done);
+      const z=await pinPad({name:n,title:'Nochmal zur Sicherheit',text:'Tipp die gleichen Zahlen noch einmal.',back:'Abbrechen',check:async pin=>pin===a.pin?null:'Das war anders. Versuch es nochmal!'});
+      if(!z)return edit(n,done);
+      const good=put(n,{p:await mk(a.pin),r:null});if(cur()===n)setOpen(n);if(good){yay();toast('Geschafft! Dein Profil ist jetzt geschützt. 🔒')}else toast('Der Speicher ist voll. Das Passwort wurde nicht gespeichert.');edit(n,done)}
+    else if(b.dataset.a==='off'){if(await verify(n)){put(n,{p:null,r:null});close(n);toast('Passwort ist weg. 🔓')}edit(n,done)}})}
+window.PROFIL={av:n=>svg(n),locked,isOpen,verify,edit,
+  ask:async n=>{if(asking)return false;asking=true;const w=await ask(n);asking=false;return!!w},
+  changed:n=>{if(last&&last!==n)close(last);last=n},
+  drop:n=>{put(n,{a:null,c:null,p:null,r:null});close(n)}};
+const init=()=>{check();const o=new MutationObserver(()=>check());for(const id of ['p1','p2']){const s=$(id);if(s&&s.options)o.observe(s,{childList:true,attributes:true,attributeFilter:['hidden']})}
+  const l=$('lbList');if(l)new MutationObserver(deco).observe(l,{childList:true});new MutationObserver(deco).observe(document.documentElement,{attributes:true,attributeFilter:['class']})};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+addEventListener('pageshow',e=>{if(e.persisted)check()});
+})();
