@@ -108,16 +108,21 @@ const mk=async pin=>{const s=hex(crypto.getRandomValues(new Uint8Array(8)));retu
 const ok=async(n,pin)=>{const p=get(n).p;if(!p)return true;const s=p.split('.')[0];return s+'.'+await hash(pin,s)===p};
 /* ---------- Bilder ---------- */
 const fig=id=>PFIG.find(f=>f[0]===id);
+/* Eigenes Foto: ng-foto {Name:JPEG-Daten-URL 192x192}, bleibt bewusst nur auf diesem Gerät (nicht im Geräte-Abgleich) */
+const FOTO='ng-foto',foto=n=>{const f=rd(localStorage,FOTO,{});return has(f,n)&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(f[n])?f[n]:''};
+const setFoto=(n,d)=>{const f=rd(localStorage,FOTO,{});if(d)Object.defineProperty(f,n,{value:d,enumerable:true,configurable:true,writable:true});else if(has(f,n))delete f[n];else return true;return wr(localStorage,FOTO,f)};
+const pic=(n,o)=>{const f=!o&&foto(n);return f?`<img class="pf-foto" src="${f}" alt="">`:svg(n,o)};
 function svg(n,o={}){const g=Object.assign({},get(n),o),f=fig(g.a);if(!f)return'';const i=(+g.c||0)%COL.length,cy=cls('cyber');
   return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -7 110 110" class="pf-svg" aria-hidden="true"><rect x="-5" y="-7" width="110" height="110" fill="${cy?'#12151b':COL[i][0]}"/>${cy?`<circle cx="50" cy="48" r="46" fill="${NEON[i]}" opacity=".32"/><circle cx="50" cy="48" r="46" fill="none" stroke="${NEON[i]}" stroke-width="2.5"/>`:'<circle cx="50" cy="48" r="44" fill="#fff" opacity=".28"/>'}${f[2]}</svg>`}
 const PC=['#ff4f8b','#2f6df6','#2fd6a3','#ff7a1a','#9b6bff','#e0245e','#1b8fe0','#43b649'];
 const hsh=s=>{let x=5381;for(const c of String(s))x=(x*33+c.codePointAt(0))>>>0;return x};
-const av=(n,o)=>{const s=svg(n,o);return`<span class="pf-av"${s?'':` style="background:${PC[hsh(n)%PC.length]}"`} aria-hidden="true" data-notr>${s||esc(([...n.trim()][0]||'?').toUpperCase())}</span>`};
+const av=(n,o)=>{const s=pic(n,o);return`<span class="pf-av"${s?'':` style="background:${PC[hsh(n)%PC.length]}"`} aria-hidden="true" data-notr>${s||esc(([...n.trim()][0]||'?').toUpperCase())}</span>`};
 /* ---------- Töne, Fenster ---------- */
 let ac;const beep=(f,d=.08)=>{try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.1,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(t+d)}catch(e){}};
 const yay=()=>[660,880,1175].forEach((f,i)=>setTimeout(()=>beep(f,.14),i*80));
 const vib=m=>{try{navigator.vibrate&&navigator.vibrate(m)}catch(e){}};
 const CSS=`.pf-av{display:grid;place-items:center;overflow:hidden;border-radius:50%;width:40px;height:40px;flex:none;color:#fff;font-weight:800;font-size:20px;position:relative}
+.pf-foto{display:block;width:100%;height:100%;object-fit:cover}.pf-crop{display:block;width:min(260px,70vw,42dvh);aspect-ratio:1;margin:8px auto;border-radius:50%;touch-action:none;cursor:grab;box-shadow:0 0 0 5px #2fd6a3}.pf-zoom{display:flex;align-items:center;gap:10px;justify-content:center;min-height:48px}.pf-zoom input{flex:0 1 220px;height:44px;accent-color:#2f6df6}html.cyber .pf-zoom input{accent-color:#00f0ff}html.cyber .pf-crop{box-shadow:0 0 0 3px #00f0ff}html.edel .pf-crop{box-shadow:0 0 0 3px var(--sun)}
 .pf-svg{display:block;width:100%;height:100%}.av.pf{overflow:hidden}
 .pf-dlg{position:fixed;inset:0;z-index:8000;display:grid;place-items:center;padding:12px;background:rgba(10,15,40,.66);animation:pff .2s;touch-action:manipulation;color:#14204a}
 .pf-dlg.full{background:linear-gradient(#2f6df6,#1d3fae)}
@@ -247,15 +252,16 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   verify(n).then(y=>{if(!y)return;passDel=n;const x=document.querySelector(`#names [data-n="${i}"]`);if(x)x.click();passDel=null})},true);
 const verify=async n=>!locked(n)||!!await pinPad({name:n,title:`<span data-notr>${esc(n)}</span>`,text:'Tipp dein Passwort.',back:'Abbrechen',check:pin=>tryPin(n,pin)});
 /* ---------- Bild neben dem Namen + in der Bestenliste ---------- */
-function deco(){for(const id of ['p1','p2']){const s=$(id);if(!s||!s.options)continue;const v=svg(s.value),sig=s.value+'|'+v.length+'|'+JSON.stringify(get(s.value))+cls('cyber');if(s.dataset.pf===sig)continue;s.dataset.pf=sig;
-    s.classList.toggle('pf-has',!!v);s.style.backgroundImage=v?`url("data:image/svg+xml,${encodeURIComponent(v)}")`:''}
-  for(const x of document.querySelectorAll('#lbList li>span.m+span')){if(x.querySelector('.pf-av'))continue;const n=x.textContent;if(get(n).a)x.insertAdjacentHTML('afterbegin',av(n))}}
+function deco(){for(const id of ['p1','p2']){const s=$(id);if(!s||!s.options)continue;const f=foto(s.value),v=f||svg(s.value),sig=s.value+'|'+v.length+v.slice(-40)+'|'+JSON.stringify(get(s.value))+cls('cyber');if(s.dataset.pf===sig)continue;s.dataset.pf=sig;
+    s.classList.toggle('pf-has',!!v);s.style.backgroundImage=f?`url("${f}")`:v?`url("data:image/svg+xml,${encodeURIComponent(v)}")`:''}
+  for(const x of document.querySelectorAll('#lbList li>span.m+span')){if(x.querySelector('.pf-av'))continue;const n=x.textContent;if(get(n).a||foto(n))x.insertAdjacentHTML('afterbegin',av(n))}}
 /* ---------- Mein Profil: Bild, Farbe, Passwort ---------- */
 function edit(n,done){const D=open();
-  const draw=()=>{const g=get(n),c=+g.c||0,y=D.firstElementChild&&D.firstElementChild.scrollTop||0;
+  const draw=()=>{const g=get(n),ft=foto(n),c=+g.c||0,y=D.firstElementChild&&D.firstElementChild.scrollTop||0;
     D.innerHTML=`<div class="pf-box wide"><div class="pf-top">${av(n)}<h2 data-notr>${esc(n)}</h2><button class="pf-go" data-a="ok">Fertig</button></div>
-     <h3>🎨 Such dir ein Bild aus</h3><div class="pf-figs">${PFIG.map(f=>`<button data-fig="${f[0]}" class="${g.a===f[0]?'on':''}" aria-pressed="${g.a===f[0]}" aria-label="${f[1]}" title="${f[1]}">${av(n,{a:f[0]})}</button>`).join('')}</div>
-     ${g.a?'<button class="pf-lnk" data-fig="">Kein Bild, nur der Buchstabe</button>':''}<h3>Farbe dahinter</h3><div class="pf-cols">${COL.map((x,i)=>`<button data-col="${i}" class="${c===i?'on':''}" aria-label="${x[1]}"><i style="--c:${x[0]};--n:${NEON[i]}"></i></button>`).join('')}</div>
+     <h3>🎨 Such dir ein Bild aus</h3><div class="pf-figs">${PFIG.map(f=>`<button data-fig="${f[0]}" class="${!ft&&g.a===f[0]?'on':''}" aria-pressed="${!ft&&g.a===f[0]}" aria-label="${f[1]}" title="${f[1]}">${av(n,{a:f[0]})}</button>`).join('')}</div>
+     <div class="pf-row" style="margin-top:10px"><button data-a="foto">📸 ${ft?'Anderes eigenes Bild':'Eigenes Bild nehmen'}</button></div>
+     ${g.a||ft?'<button class="pf-lnk" data-fig="">Kein Bild, nur der Buchstabe</button>':''}<h3>Farbe dahinter</h3><div class="pf-cols">${COL.map((x,i)=>`<button data-col="${i}" class="${c===i?'on':''}" aria-label="${x[1]}"><i style="--c:${x[0]};--n:${NEON[i]}"></i></button>`).join('')}</div>
      <h3>${g.p?'🔒 Dein Profil ist geschützt':'🔓 Passwort (nur wenn du möchtest)'}</h3><p style="text-align:left">${g.p?'Nur mit deinem Passwort kann man mit deinem Namen spielen.':'Mindestens 4 Zahlen. Dann kann niemand anderes mit deinem Namen spielen.'}</p>
      <div class="pf-row">${g.p?'<button data-a="new">🔑 Passwort ändern</button><button class="pf-warn" data-a="off">Passwort weg</button>':'<button class="pf-go" data-a="new">🔒 Passwort erstellen</button>'}</div>
      ${window.NGSYNC?`<h3>📱 Dein Profil auf anderen Geräten</h3><p style="text-align:left">Computer, Handy, Tablet: Mit einem Code hast du überall dein Bild, dein Passwort und deine Rekorde.</p><div class="pf-row"><button data-a="sync">🔗 ${NGSYNC.fam?'Code zeigen':'Geräte verbinden'}</button></div>`:''}</div>`;
@@ -263,9 +269,10 @@ function edit(n,done){const D=open();
   draw();const fin=()=>{shut();done&&done();deco()};
   onKey=e=>{if(e.key==='Escape')fin()};
   D.addEventListener('click',async e=>{if(e.target===D)return fin();const b=e.target.closest('button');if(!b)return;
-    if('fig' in b.dataset){put(n,{a:b.dataset.fig||null});beep(700,.06);setTimeout(()=>beep(1050,.09),60);vib(12);draw()}
+    if('fig' in b.dataset){setFoto(n,null);put(n,{a:b.dataset.fig||null});beep(700,.06);setTimeout(()=>beep(1050,.09),60);vib(12);draw()}
     else if(b.dataset.col){put(n,{c:+b.dataset.col||null});beep(600,.06);draw()}
     else if(b.dataset.a==='ok')fin();
+    else if(b.dataset.a==='foto')choose(n,done);
     else if(b.dataset.a==='sync'){fin();NGSYNC.open()}
     else if(b.dataset.a==='new'){const had=locked(n);if(!await verify(n))return edit(n,done);
 
@@ -275,10 +282,35 @@ function edit(n,done){const D=open();
       if(!z)return edit(n,done);
       const good=put(n,{p:await mk(a.pin),r:null});if(cur()===n)setOpen(n);if(good){yay();toast('Geschafft! Dein Profil ist jetzt geschützt. 🔒')}else toast('Der Speicher ist voll. Das Passwort wurde nicht gespeichert.');edit(n,done)}
     else if(b.dataset.a==='off'){if(await verify(n)){put(n,{p:null,r:null});close(n);toast('Passwort ist weg. 🔓')}edit(n,done)}})}
-window.PROFIL={av:n=>svg(n),locked,isOpen,verify,edit,
+/* ---------- Eigenes Bild: aussuchen, zurechtschieben, klein speichern ---------- */
+function choose(n,done){const i=document.createElement('input');i.type='file';i.accept='image/*';i.style.display='none';document.body.appendChild(i);
+  i.onchange=()=>{const f=i.files[0];i.remove();if(!f)return;const u=URL.createObjectURL(f),m=new Image();
+    m.onload=()=>{crop(n,m,done);URL.revokeObjectURL(u)};m.onerror=()=>{URL.revokeObjectURL(u);toast('Dieses Bild kann ich nicht öffnen. Nimm bitte ein anderes.')};m.src=u};
+  i.oncancel=()=>i.remove();i.click()}
+function crop(n,m,done){const D=open(),W=520,w=m.naturalWidth,h=m.naturalHeight,b0=W/Math.min(w,h);let z=1,x=0,y=0;
+  D.innerHTML=`<div class="pf-box"><h2>Schieb dein Bild zurecht</h2><p>Zieh mit dem Finger. Unten machst du es größer.</p><canvas class="pf-crop" width="${W}" height="${W}" role="img" aria-label="Dein Bild"></canvas>
+   <label class="pf-zoom"><span aria-hidden="true">➖</span><input type="range" min="1" max="4" step="0.01" value="1" aria-label="Größe"><span aria-hidden="true">➕</span></label>
+   <p><small>Dein Bild bleibt nur auf diesem Gerät.</small></p><div class="pf-row"><button data-a="no">Abbrechen</button><button class="pf-go" data-a="yes">👍 Nehmen</button></div></div>`;
+  const c=D.querySelector('canvas'),g=c.getContext('2d'),r=D.querySelector('input'),P=new Map();
+  const put1=(q,s)=>{const k=b0*z*s;q.fillStyle='#fff';q.fillRect(0,0,W*s,W*s);q.imageSmoothingQuality='high';q.drawImage(m,W*s/2+x*s-w*k/2,W*s/2+y*s-h*k/2,w*k,h*k)};
+  const draw=()=>{const k=b0*z,mx=Math.max(0,(w*k-W)/2),my=Math.max(0,(h*k-W)/2);x=Math.max(-mx,Math.min(mx,x));y=Math.max(-my,Math.min(my,y));put1(g,1)};
+  const zoom=v=>{v=Math.max(1,Math.min(4,v));x*=v/z;y*=v/z;z=v;r.value=z;draw()};
+  r.oninput=()=>zoom(+r.value);const f=()=>W/c.getBoundingClientRect().width;
+  c.onpointerdown=e=>{try{c.setPointerCapture(e.pointerId)}catch(q){}P.set(e.pointerId,[e.clientX,e.clientY])};
+  c.onpointermove=e=>{const o=P.get(e.pointerId);if(!o)return;const now=[e.clientX,e.clientY];
+    if(P.size===1){x+=(now[0]-o[0])*f();y+=(now[1]-o[1])*f();draw()}
+    else{const q=[...P].find(a=>a[0]!==e.pointerId)[1],d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);zoom(z*d(now,q)/Math.max(1,d(o,q)))}P.set(e.pointerId,now)};
+  c.onpointerup=c.onpointercancel=e=>P.delete(e.pointerId);
+  c.addEventListener('wheel',e=>{e.preventDefault();zoom(z*(e.deltaY<0?1.1:.9))},{passive:false});
+  onKey=e=>{if(e.key==='Escape')edit(n,done)};
+  D.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;
+    if(b.dataset.a==='yes'){const o=document.createElement('canvas');o.width=o.height=192;put1(o.getContext('2d'),192/W);
+      if(setFoto(n,o.toDataURL('image/jpeg',.85)))yay();else toast('Der Speicher ist voll. Das Bild wurde nicht gespeichert.')}
+    edit(n,done)});draw()}
+window.PROFIL={av:n=>pic(n),locked,isOpen,verify,edit,
   ask:async n=>{if(asking)return false;asking=true;const w=await ask(n);asking=false;return!!w},
   changed:n=>{if(last&&last!==n)close(last);last=n},
-  drop:n=>{put(n,{a:null,c:null,p:null,r:null});close(n)}};
+  drop:n=>{setFoto(n,null);put(n,{a:null,c:null,p:null,r:null});close(n)}};
 /* Nach dem Verbinden mit einem anderen Gerät (sync.js setzt ng-wer): Wer bist du hier? */
 async function pickMe(){try{if(!sessionStorage.getItem('ng-wer'))return;sessionStorage.removeItem('ng-wer')}catch(e){return}
   const l=names();if(l.length<2)return;asking=true;
