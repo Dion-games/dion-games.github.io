@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script defer src="count.js?v=a3eb8d10"></script>
 <script src="sync.js?v=5c21b805" data-k="ng"></script>
-<script src="profil.js?v=3978a05d" data-k="ng"></script>
+<script src="profil.js?v=6c14e46d" data-k="ng"></script>
 <script src="i18n.js"></script>
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -918,6 +918,7 @@ function draw(){
   }
   $('grid').innerHTML=html;
   $('hi').textContent=GAMES.length===1?'Tipp auf dein Spiel und los geht\'s!':`${GAMES.length} Spiele. Tipp eins an und los geht's!`;
+  if(window.HUB&&HUB.onDraw)HUB.onDraw();
 }
 function sky(){
   const dots=[[-30,-40,140],[78,10,90],[60,70,60]].map(([l,t,s])=>`<i style="left:${l}%;top:${t}px;width:${s}px;height:${s}px"></i>`).join('');
@@ -1090,6 +1091,6 @@ addEventListener('error',e=>{if(shown||!e||!e.message||/^Script error|ResizeObse
 
 <script>(()=>{const w=document.getElementById('langSw');for(const b of w.children){b.classList.toggle('on',b.dataset.l===I18N.lang);b.setAttribute('aria-pressed',b.dataset.l===I18N.lang)}w.onclick=e=>{const b=e.target.closest('[data-l]');if(b&&b.dataset.l!==I18N.lang)I18N.set(b.dataset.l)}})()</script>
 <script type="module" src="likes.js?v=1842b447"></script>
-<script src="rangliste.js?v=d2136fa7"></script>
+<script src="rangliste.js?v=757f987b"></script>
 </body>
 </html>
