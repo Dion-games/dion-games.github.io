@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script defer src="../../count.js?v=a3eb8d10" data-g="gman"></script>
-<script src="../../sync.js?v=c2845588" data-k="gman"></script>
+<script src="../../sync.js?v=1bf54f11" data-k="gman"></script>
 <script src="../../i18n.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Galaxy Man</title>
@@ -29,7 +29,7 @@ addEventListener('storage',e=>{if(e.key===KEY||e.key===null){read();apply()}});
 addEventListener('DOMContentLoaded',paint);
 })();
 </script>
-<meta name="claude:search" content="Galaxy Man: Boss-Kampf auf Zeit im Weltall. Mit dem Laser Blaster und dem aufladbaren Shock Shot gegen den Roboter Galaxy-Bot, Galaxy Man, eine lebendige Galaxie, den Galaxy Guardian aus Kristall und den Universums-Wächter, ein lebendiges Schwarzes Loch. Angriffen ausweichen, Rekordzeit knacken. Drei Ränge (Space Agent, Space Tank, Space Commander), sechs Bosse mit 30 bis 300 Leben, Sterne, freischaltbare Laser-Farben und Zeit-Duell zu zweit.">
+<meta name="claude:search" content="Galaxy Man: Boss-Kampf auf Zeit im Weltall. Mit dem Laser Blaster und dem aufladbaren Shock Shot gegen den Roboter Galaxy-Bot, Galaxy Man, eine lebendige Galaxie, den Galaxy Guardian aus Kristall und den Universums-Wächter, ein lebendiges Schwarzes Loch. Angriffen ausweichen, Rekordzeit knacken. Drei Ränge mit Rang-Punkten und eigenen Waffen (Space Agent, Space Tank mit Schock-Strahl, Space Commander mit UFOs, Air Strike und Schild), sechs Bosse mit 30 bis 300 Leben, Sterne, freischaltbare Laser-Farben und Zeit-Duell zu zweit.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="../../icon.svg">
@@ -288,6 +288,13 @@ body.gmp{overflow:hidden}body.gmp header{visibility:hidden}
 .shock b{font-size:34px;filter:grayscale(1);opacity:.6}.shock small{font-size:14px;opacity:.9;font-weight:800}
 .shock.rdy{background:#ffcc1f;color:#14204a;box-shadow:0 0 26px #ffcc1fcc;animation:rdy .7s infinite alternate}.shock.rdy b{filter:none;opacity:1}
 @keyframes rdy{to{transform:scale(1.06)}}
+.shock small{max-width:78px;text-align:center}
+.schild{width:80px;height:80px;bottom:max(122px,calc(env(safe-area-inset-bottom) + 114px));right:max(23px,calc(env(safe-area-inset-right) + 9px))}.schild[hidden]{display:none}.schild b{font-size:26px}.schild small{font-size:12.5px}
+.schild .ring{background:conic-gradient(#7df3ff calc(var(--q,0)*360deg),rgba(255,255,255,.16) 0);-webkit-mask:radial-gradient(circle,transparent 33px,#000 34px);mask:radial-gradient(circle,transparent 33px,#000 34px)}
+.schild.rdy{background:#4de3ff;color:#08243a;box-shadow:0 0 22px #4de3ffcc}.schild.an{background:#0d5f7a;animation:none}.schild.an b{filter:none;opacity:1}
+.rpb{display:block;width:100%;height:9px;border-radius:9px;background:rgba(120,130,170,.35);overflow:hidden}.rpb u{display:block;height:100%;border-radius:9px;background:var(--sun)}.rk .rpb{max-width:86px;margin-top:3px}
+.rpl{display:grid;grid-template-columns:1fr auto;gap:4px 10px;width:100%;max-width:300px;align-items:baseline;font-weight:800;text-align:left}.rpl small{font-size:15px;font-weight:800}.rpl .rpb{grid-column:1/3;height:12px}
+html.cyber .rpb,html.cyber .rpb u{border-radius:0}
 .shock.no{animation:no .2s}@keyframes no{30%{transform:translateX(-6px)}70%{transform:translateX(6px)}}
 .ban{position:absolute;left:0;right:0;top:44%;text-align:center;font-weight:800;font-size:clamp(28px,9vw,52px);line-height:1.05;pointer-events:none;padding:0 14px;text-shadow:0 3px 0 #0a0726,0 0 24px #0a0726;opacity:0}
 .ban small{display:block;font-size:.48em;opacity:1;margin-top:6px}
@@ -330,6 +337,7 @@ html.cyber .unl{border-radius:0;background:#0f2a1a;color:var(--mint);box-shadow:
   .hero{grid-row:1/4}.hero canvas{height:100%;min-height:190px;position:absolute;inset:0}
   .fightb{min-height:52px;font-size:21px}.rk img{height:44px;width:38px}.bo{min-height:0}
   .ban{top:40%;font-size:34px}
+  .schild{bottom:max(14px,calc(env(safe-area-inset-bottom) + 6px));right:max(124px,calc(env(safe-area-inset-right) + 118px))}
   .rb{max-width:560px;padding:12px 16px;gap:6px}.rb .time{font-size:38px}.stars{font-size:32px}.rb h2{font-size:23px}
 }
 @media (min-width:700px) and (min-height:700px){main{justify-content:center}.hero canvas{height:clamp(260px,calc(100dvh - 520px),420px)}.rk img{height:84px;width:73px}.rk b,.quad .bo b{font-size:17px}.vals{font-size:16px}.bar{height:19px}}
@@ -370,6 +378,14 @@ html.edel .shock b{filter:grayscale(1);opacity:.6}
 html.edel .shock small{opacity:.9;font-weight:600}
 html.edel .shock.rdy{background:#c7ab4f;color:var(--on);box-shadow:0 0 26px rgba(199,171,78,0.8)}
 html.edel .shock.rdy b{filter:none;opacity:1}
+html.edel .schild .ring{background:conic-gradient(#94d4d9 calc(var(--q,0)*360deg),rgba(243,238,227,0.16) 0)}
+html.edel .schild.rdy{background:#72c1ce;color:var(--on);box-shadow:0 0 22px rgba(114,193,206,0.8)}
+html.edel .schild.an{background:#2d535e}
+html.edel .schild.an b{filter:none;opacity:1}
+html.edel .rpb{border-radius:9px;background:rgba(129,133,152,0.35)}
+html.edel .rpb u{border-radius:9px;background:var(--sun)}
+html.edel .rpl{font-weight:600}
+html.edel .rpl small{font-weight:600}
 html.edel .ban{font-weight:600;text-shadow:0 1px 6px var(--e0),0 0 24px var(--e0);opacity:0}
 html.edel .ban small{opacity:1}
 html.edel .ban.tap{opacity:1;color:#d2c06f}
@@ -431,25 +447,28 @@ html.cyber #rldPill button.x{box-shadow:none;color:var(--ink)}
   <div class="hint" id="hint"></div>
   <div class="me"><div class="bn"><b id="mn"></b><span id="mhp" data-notr></span></div><div class="bar mine" id="mbox"><u id="msoft"></u><i id="mbar"></i></div></div>
   <button class="shock" id="shock" aria-label="Shock Shot schießen"><span class="ring"></span><b>⚡</b><small>SHOCK</small></button>
+  <button class="shock schild" id="schild" aria-label="Schild an" hidden><span class="ring"></span><b>🛡️</b><small>SCHILD</small></button>
   <div class="ov" id="ov"></div>
 </div>
 <div class="dlg" id="beamDlg"><div class="box"><h2>Laser-Farbe</h2><p id="beamP"></p><div class="beams" id="beams"></div><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="go" id="beamX">Fertig</button></div></div></div>
 
 <div class="dlg" id="helpDlg"><div class="box help" role="dialog" aria-labelledby="helpT">
   <div data-hl="de"><h2 id="helpT">❓ So geht's: Galaxy Man</h2><p class="hgoal">🎯 Besiege die Galaxy-Bosse, so schnell du kannst!</p>
-  <h3>Steuern</h3><ul><li><b>Finger auf dem Bildschirm halten</b>: Dein Laser Blaster schießt.</li><li><b>Ziehen</b>: Du fliegst und weichst aus.</li><li><b>⚡ SHOCK</b>: Der Shock Shot ist viel stärker, muss aber erst aufladen. Du kannst auch mit einem zweiten Finger tippen.</li><li>Computer: Maus oder Pfeiltasten, Leertaste = Shock Shot.</li></ul>
+  <h3>Steuern</h3><ul><li><b>Finger auf dem Bildschirm halten</b>: Dein Laser Blaster schießt.</li><li><b>Ziehen</b>: Du fliegst und weichst aus.</li><li><b>⚡ SHOCK</b>: Der Shock Shot ist viel stärker, muss aber erst aufladen. Du kannst auch mit einem zweiten Finger tippen.</li><li>Computer: Maus oder Pfeiltasten, Leertaste = Shock Shot, Umschalt = Schild.</li></ul>
+  <h3>Deine Ränge</h3><ul><li>Jeder Sieg gibt <b>+2 Agent Rank Points</b> 🎖️.</li><li><b>Space Agent</b>: Laser −1, Shock Shot −5.</li><li><b>Space Tank</b> (ab 10 Punkten): Sein Laser −2 springt als Schock auf Gegner in der Nähe. Statt Shock Shot kommt ein riesiger Schock-Strahl −10. Bleib dabei unter dem Boss!</li><li><b>Space Commander</b> (ab 20 Punkten): Er schickt Roboter-UFOs −5, die ihr Ziel selbst finden. Beim Air Strike fallen drei Raketen, zusammen −15. Sein <b>Schild</b> 🛡️ schützt dich 5 Sekunden vor allem und lädt dann 16 Sekunden.</li></ul>
   <h3>Galaxy Man (50, 100 und 200 Leben)</h3><ul><li><b>Galaxy Minion −1</b>: kleine lebendige Sterne, abschießen!</li><li><b>Galaxy Ball −2</b>: fliegt auf dich zu.</li><li><b>Galaxy Swirl −3</b>: macht dich swirly, du schwankst kurz.</li><li><b>Galaxy Laser −5</b>: Raus aus der gestrichelten Bahn!</li><li><b>Galaxy Alien −3</b>: verfolgt dich und schrumpft dich. Klein bist du langsamer. Zwei Treffer und es ist weg.</li><li><b>Blackhole −10</b>: zieht dich zu ihm. Tippe ganz schnell! In ⚙️ kannst du „Sofort K.O.“ einstellen.</li></ul>
   <h3>Galaxy-Bot (30 Leben)</h3><ul><li><b>Raketen-Faust −3</b>: Raus aus der roten Bahn!</li><li><b>Strom-Netz −2</b>: hält dich kurz fest. Der Shock Shot zerstört Netze.</li><li>Dazu Mini-Bots −1 und Plasma-Kugeln −2.</li></ul>
   <h3>Galaxy Guardian (80 Leben)</h3><ul><li><b>Kristall-Krabbler −1</b>: klein und nervig, abschießen!</li><li><b>Kristall-Wächter −2</b>: stellt sich in den Weg und wirft Speere. Der Shock Shot fliegt durch sein Schild.</li><li><b>Kronen-Wurf −3</b>: Die Krone fliegt eine Schleife und kommt zurück.</li><li><b>Kristall-Wurf −2 und Kristall-Regen −2</b>: Weg von den gestrichelten Linien!</li><li><b>Boden-Kristalle −3</b>: Flieg hoch oder in eine Lücke.</li><li><b>Speer-Wurf −5</b>: Raus aus dem roten Kreis!</li></ul>
   <h3>Universums-Wächter (300 Leben)</h3><ul><li>Der Endboss ist ein riesiges lebendiges Schwarzes Loch.</li><li><b>Planeten-Wurf −4</b>: ausweichen oder abschießen. Der Shock Shot schafft es mit einem Schuss.</li><li><b>Sonnen-Explosion −5</b>: sofort raus aus dem großen Kreis!</li><li><b>Kometen-Regen −3</b>: Weg von den schrägen Bahnen!</li><li><b>Sternen-Welle −2</b>: Flieg durch die Lücke.</li><li>Dazu Quasar-Strahl −5 und Blackhole −10.</li></ul>
-  <h3>Ränge und Bosse</h3><ul><li>Hat er nur noch die Hälfte, wird er <b>wütend</b>. Dann fällt auch ein Heil-Paket (+5).</li><li>Reihenfolge: Galaxy-Bot, Galaxy Man, Galaxy Guardian, Mega und Ultra Galaxy Man, Universums-Wächter.</li><li>Besiegst du Galaxy Man, wirst du <b>Space Tank</b>. Nach dem Galaxy Guardian wirst du <b>Space Commander</b>.</li><li>Je schneller du bist, desto mehr ⭐. Sterne geben neue Laser-Farben.</li><li>Zu zweit: Beide kämpfen nacheinander, der Schnellere gewinnt.</li></ul></div>
+  <h3>Bosse und Sterne</h3><ul><li>Hat er nur noch die Hälfte, wird er <b>wütend</b>. Dann fällt auch ein Heil-Paket (+5).</li><li>Reihenfolge: Galaxy-Bot, Galaxy Man, Galaxy Guardian, Mega und Ultra Galaxy Man, Universums-Wächter.</li><li>Je schneller du bist, desto mehr ⭐. Sterne geben neue Laser-Farben.</li><li>Zu zweit: Beide kämpfen nacheinander, der Schnellere gewinnt.</li></ul></div>
   <div data-hl="en" data-notr hidden><h2>❓ How to play: Galaxy Man</h2><p class="hgoal">🎯 Defeat the galaxy bosses as fast as you can!</p>
-  <h3>Controls</h3><ul><li><b>Hold your finger on the screen</b>: your laser blaster fires.</li><li><b>Drag</b>: you fly and dodge.</li><li><b>⚡ SHOCK</b>: the Shock Shot is much stronger but has to charge first. You can also tap with a second finger.</li><li>Computer: mouse or arrow keys, space = Shock Shot.</li></ul>
+  <h3>Controls</h3><ul><li><b>Hold your finger on the screen</b>: your laser blaster fires.</li><li><b>Drag</b>: you fly and dodge.</li><li><b>⚡ SHOCK</b>: the Shock Shot is much stronger but has to charge first. You can also tap with a second finger.</li><li>Computer: mouse or arrow keys, space = Shock Shot, shift = shield.</li></ul>
+  <h3>Your ranks</h3><ul><li>Every win gives you <b>+2 Agent Rank Points</b> 🎖️.</li><li><b>Space Agent</b>: laser −1, Shock Shot −5.</li><li><b>Space Tank</b> (from 10 points): his laser −2 jumps to nearby enemies as a shock. Instead of the Shock Shot he fires a giant shock beam −10. Stay under the boss!</li><li><b>Space Commander</b> (from 20 points): he sends robot UFOs −5 that find their own target. His air strike drops three rockets, −15 in total. His <b>shield</b> 🛡️ protects you from everything for 5 seconds, then recharges for 16 seconds.</li></ul>
   <h3>Galaxy Man (50, 100 and 200 health)</h3><ul><li><b>Galaxy Minion −1</b>: little living stars, shoot them!</li><li><b>Galaxy Ball −2</b>: flies right at you.</li><li><b>Galaxy Swirl −3</b>: makes you swirly, you wobble for a moment.</li><li><b>Galaxy Laser −5</b>: get out of the dashed lane!</li><li><b>Galaxy Alien −3</b>: chases you and shrinks you. Small means slower. Two hits and it is gone.</li><li><b>Black hole −10</b>: pulls you towards him. Tap really fast! In ⚙️ you can switch to "Instant K.O.".</li></ul>
   <h3>Galaxy-Bot (30 health)</h3><ul><li><b>Rocket Fist −3</b>: get out of the red lane!</li><li><b>Electro Net −2</b>: holds you for a moment. The Shock Shot destroys nets.</li><li>Plus Mini-Bots −1 and plasma balls −2.</li></ul>
   <h3>Galaxy Guardian (80 health)</h3><ul><li><b>Crystal Crawlers −1</b>: small and annoying, shoot them!</li><li><b>Crystal Guard −2</b>: gets in your way and throws spears. The Shock Shot flies through his shield.</li><li><b>Crown Throw −3</b>: the crown flies in a loop and comes back.</li><li><b>Crystal Throw −2 and Crystal Rain −2</b>: stay away from the dashed lines!</li><li><b>Ground Crystals −3</b>: fly up or into a gap.</li><li><b>Spear Throw −5</b>: get out of the red circle!</li></ul>
   <h3>Universe Guardian (300 health)</h3><ul><li>The final boss is a giant living black hole.</li><li><b>Planet Throw −4</b>: dodge or shoot them. The Shock Shot does it in one hit.</li><li><b>Sun Explosion −5</b>: get out of the big circle right away!</li><li><b>Comet Rain −3</b>: stay away from the slanted lanes!</li><li><b>Star Wave −2</b>: fly through the gap.</li><li>Plus Quasar Beam −5 and Black hole −10.</li></ul>
-  <h3>Ranks and bosses</h3><ul><li>At half health he gets <b>angry</b>. He also drops a health pack (+5).</li><li>Order: Galaxy-Bot, Galaxy Man, Galaxy Guardian, Mega and Ultra Galaxy Man, Universe Guardian.</li><li>Beat Galaxy Man to become a <b>Space Tank</b>. Beat the Galaxy Guardian to become a <b>Space Commander</b>.</li><li>The faster you are, the more ⭐. Stars unlock new laser colours.</li><li>Two players: you fight one after the other, the faster one wins.</li></ul></div>
+  <h3>Bosses and stars</h3><ul><li>At half health he gets <b>angry</b>. He also drops a health pack (+5).</li><li>Order: Galaxy-Bot, Galaxy Man, Galaxy Guardian, Mega and Ultra Galaxy Man, Universe Guardian.</li><li>The faster you are, the more ⭐. Stars unlock new laser colours.</li><li>Two players: you fight one after the other, the faster one wins.</li></ul></div>
   <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="go" data-hclose>Los geht's! 🚀</button></div>
 </div></div>
 
@@ -661,10 +680,12 @@ $('lfBtn').onclick=e=>{e.stopPropagation();const on=G.lfull();save('nofull',on);
 lfMQ.addEventListener?lfMQ.addEventListener('change',lfUpd):lfMQ.addListener(lfUpd);
 function newGame(){$('winDlg').classList.remove('show');$('hand').classList.remove('show');G.busy=false;G.turn=0;GAME.start();G.drawScore()}
 /* ===== Galaxy Man: Dions Zahlen (2026-12-30) ===== IDs nie umbenennen (Rekorde, Fortschritt) */
+/* rp = so viele Agent Rank Points braucht man (Dion 2026-12-30: +2 je Sieg). Tank: Laser mit Schock + Schock-Strahl. Commander: UFOs, Air Strike, Schild */
+const RP_WIN=2,SHIELD_T=5,SHIELD_CD=16;
 const RANKS=[
- {id:'a',n:'Space Agent',hp:20,laser:1,shock:5,c:'#35c8ff',c2:'#1565c9'},
- {id:'t',n:'Space Tank',hp:25,laser:2,shock:10,c:'#7be04a',c2:'#2c7a35'},
- {id:'c',n:'Space Commander',hp:30,laser:5,shock:15,c:'#ffd23e',c2:'#d9512c'}];
+ {id:'a',n:'Space Agent',hp:20,laser:1,shock:5,rp:0,lcd:.5,w:['🔫','⚡','SHOCK'],c:'#35c8ff',c2:'#1565c9'},
+ {id:'t',n:'Space Tank',hp:25,laser:2,shock:10,rp:10,lcd:.5,w:['🔫','⚡','STRAHL'],c:'#7be04a',c2:'#2c7a35'},
+ {id:'c',n:'Space Commander',hp:30,laser:5,shock:15,rp:20,lcd:.65,w:['🛸','🚀','AIR STRIKE'],c:'#ffd23e',c2:'#d9512c'}];
 /* Reihenfolge im Spiel (Dion 2026-12-30: Bot 30 zuerst, Guardian 80). Die Plätze in BOSSES bleiben fest, neue hinten anhängen. lv = Stufe der Galaxy-Man-Attacken */
 const ORD=[3,0,4,1,2,5];
 /* gap = Pause zwischen Attacken, spd = Tempo beim Fliegen, shield = Minion-Schild bei diesem Anteil Leben, cyc = Attacken der Reihe nach, wut = Reihe ab der Hälfte */
@@ -682,14 +703,14 @@ const BOSSES=[
 const ATKN={minion:'Galaxy Minion',ball:'Galaxy Ball',swirl:'Galaxy Swirl',laser:'Galaxy Laser',alien:'Galaxy Alien',hole:'Blackhole',fist:'Raketen-Faust',net:'Strom-Netz',crab:'Kristall-Krabbler',guard:'Kristall-Wächter',crown:'Kronen-Wurf',fall:'Kristall-Regen',spike:'Boden-Kristalle',shard:'Kristall-Wurf',spear:'Speer-Wurf',planet:'Planeten-Wurf',sonne:'Sonnen-Explosion',komet:'Kometen-Regen',welle:'Sternen-Welle'};
 const DMG={minion:1,ball:2,swirl:3,laser:5,alien:3,hole:10,fist:3,net:2,crab:1,guard:2,crown:3,fall:2,spike:3,shard:2,spear:5,planet:4,sonne:5,komet:3,welle:2};
 /* Zeiten für 2 und 3 Sterne in Sekunden [Boss][Rang], mit Computer-Spielern ausgerechnet */
-const GOLD=[[[40,28],[22,16],[12,8]],[[80,58],[45,34],[24,17]],[[150,115],[80,62],[52,40]],[[24,16],[13,9],[7,5]],[[65,45],[36,25],[19,13]],[[210,165],[115,88],[70,50]]];
+const GOLD=[[[40,28],[22,16],[15,11]],[[80,58],[45,34],[24,17]],[[150,115],[80,62],[52,40]],[[24,16],[13,9],[8,6]],[[65,45],[36,25],[19,13]],[[210,165],[115,88],[70,50]]];
 /* Laser-Farben, frei ab so vielen Sternen (höchstens 54) */
 const BEAMS=[{id:'std',n:'Blaster-Blau',s:0,c:['#7df3ff']},{id:'pink',n:'Neon-Pink',s:3,c:['#ff5fd0']},{id:'gift',n:'Alien-Grün',s:6,c:['#8dff4a']},{id:'lava',n:'Lava',s:10,c:['#ff7a2e','#ffd23e']},{id:'gold',n:'Gold',s:15,c:['#ffe36b']},{id:'regen',n:'Regenbogen',s:20,c:['#ff5a5a','#ffd23e','#6dff6a','#4dd8ff','#b57bff']},{id:'gal',n:'Galaxie',s:26,c:['#b57bff','#4de3ff','#ff4fd8','#ffffff']},{id:'strom',n:'Starkstrom',s:32,c:['#ffffff','#4de3ff','#ffe14d']},{id:'sonne',n:'Sonnenfeuer',s:40,c:['#ffffff','#ffd23e','#ff7a2e','#ff4f3a']}];
 /* ===== Kampf-Regeln ohne Bildschirm (in node testbar: data.js + engine.js laden) ===== */
 const TAU=Math.PI*2,clp=(v,a,b)=>v<a?a:v>b?b:v;
-const LCD=.5,SHOCK_T=4.5,SHOT_V=900,SHOCK_V=640; // Laser-Pause, Ladezeit Shock Shot, Tempo
-function mkF(o){const R=RANKS[o.rank],B=BOSSES[o.boss],F={W:o.W,H:o.H,R,B,ri:o.rank,bi:o.boss,lv:B.lv,traps:[],t:0,clock:0,state:'intro',it:0,ev:[],shots:[],bul:[],drones:[],foes:[],hand:[null,null],tap:0,ko:!!o.ko,packs:[],lcd:0,charge:.5,cyc:0,gap:1.1,atk:null,hits:0,fired:0,taken:0,
-  p:{x:o.W/2,y:0,hp:R.hp,max:R.hp,inv:0,vx:0,swirl:0,small:0,net:0},
+const SHOCK_T=4.5,SHOT_V=900,SHOCK_V=640; // Laser-Pause, Ladezeit Shock Shot, Tempo
+function mkF(o){const R=RANKS[o.rank],B=BOSSES[o.boss],F={W:o.W,H:o.H,R,B,ri:o.rank,bi:o.boss,lv:B.lv,traps:[],ray:null,rock:[],t:0,clock:0,state:'intro',it:0,ev:[],shots:[],bul:[],drones:[],foes:[],hand:[null,null],tap:0,ko:!!o.ko,packs:[],lcd:0,charge:.5,cyc:0,gap:1.1,atk:null,hits:0,fired:0,taken:0,
+  p:{x:o.W/2,y:0,hp:R.hp,max:R.hp,inv:0,vx:0,swirl:0,small:0,net:0,sh:0,sc:.5},
   b:{x:o.W/2,y:0,hp:B.hp,max:B.hp,ph:0,mid:false,heal:(B.heal||[]).slice(),rage:false,roar:0,shield:false,sh:B.shield.slice(),hit:0,look:0}};
   fitF(F,o.W,o.H);F.p.y=F.y1-10;return F}
 function fitF(F,W,H){const fx=F.p.x/F.W;F.W=W;F.H=H;F.wide=W>H;F.k=F.wide?F.B.gd?.7:.8:clp(H/720,.85,1.08);F.sf=clp(H/740,.74,1.05);
@@ -755,15 +776,19 @@ const ATK={
   const e=a.q,o=Math.sin(a.t*3)*26*(1-e);p.x=hx+(a.px-hx)*e+o;p.y=hy+(a.py-hy)*e;
   if(a.q<=0){p.inv=0;F.ev.push({k:'suck',x:hx,y:hy});hurt(F,F.ko?p.hp:DMG.hole);p.inv=1.4;p.x=a.px;p.y=a.py;return true}
   if(a.t>W+D){F.ev.push({k:'free'});return true}return false}};
-function hurt(F,d){const p=F.p;if(p.inv>0||F.state!=='fight')return false;p.hp=Math.max(0,p.hp-d);p.inv=.85;F.taken+=d;F.ev.push({k:'hurt',d,x:p.x,y:p.y});
+function hurt(F,d){const p=F.p;if(p.sh>0){if(F.state==='fight'&&F.clock-(F.lb||0)>.15){F.lb=F.clock;F.ev.push({k:'abwehr',x:p.x,y:p.y})}return false}if(p.inv>0||F.state!=='fight')return false;p.hp=Math.max(0,p.hp-d);p.inv=.85;F.taken+=d;F.ev.push({k:'hurt',d,x:p.x,y:p.y});
   if(p.hp<=0){F.state='lose';F.it=0;F.ev.push({k:'lose'})}return true}
 function hitBoss(F,d,x,y,sh){const b=F.b;if(b.shield||b.roar>0){F.ev.push({k:'block',x,y,sh});return}
   b.hp=Math.max(0,b.hp-d);b.hit=1;F.hits++;F.ev.push({k:'hit',d,x,y,sh});
-  if(b.hp<=0){F.state='win';F.it=0;F.bul.length=0;F.drones.length=0;F.foes.length=0;F.traps.length=0;F.hand=[null,null];F.atk=null;F.ev.push({k:'win'});return}
+  if(b.hp<=0){F.state='win';F.it=0;F.bul.length=0;F.drones.length=0;F.foes.length=0;F.traps.length=0;F.rock.length=0;F.ray=null;F.hand=[null,null];F.atk=null;F.ev.push({k:'win'});return}
   if(!b.rage&&b.hp<=b.max/2){b.rage=true;b.roar=1.3;stopA(F);F.cyc=0;F.bul.length=0;F.traps.length=0;F.packs.push({x:clp(b.x,50,F.W-50),y:b.y+50,t:0});F.ev.push({k:'rage'})}
   if(F.B.mid&&!b.mid&&!b.rage&&b.hp<=b.max*.7){b.mid=true;b.roar=.9;stopA(F);F.cyc=0;F.traps.length=0;F.ev.push({k:'stufe'})}
   if(b.heal.length&&b.hp<=b.max*b.heal[0]){b.heal.shift();F.packs.push({x:clp(b.x,50,F.W-50),y:b.y+50,t:0})}
   if(b.sh.length&&b.hp<=b.max*b.sh[0]){b.sh.shift();b.shield=true;for(const s of [-1,1])F.drones.push({s,h:2,x:b.x,y:b.y,t:0,hit:0});if(F.lv===2&&b.sh.length)F.packs.push({x:clp(b.x,50,F.W-50),y:b.y+50,t:0});F.ev.push({k:'shield'})}}
+/* Space Tank: Schock springt vom Treffer auf den nächsten Gegner */
+function kette(F,s,not){let b=null,q=110;for(const e of F.foes)if(e!==not&&!e.off){const d=Math.hypot(e.x-s.x,e.y-s.y);if(d<q){q=d;b=e}}if(!b)return;b.hit=1;if(b.sd>0)b.sd--;else b.h--;if(b.h<=0)b.off=1;F.ev.push({k:'kette',x:s.x,y:s.y,x2:b.x,y2:b.y});if(b.off)F.ev.push({k:'foe',x:b.x,y:b.y,t:b.k,dead:true})}
+/* Space Commander: UFO sucht sich ein Ziel */
+function ufo(F,s,dt){const b=F.b;s.t+=dt;let g=null,q=190;for(const e of F.foes)if(!e.off&&e.y<s.y+30){const d=Math.hypot(e.x-s.x,e.y-s.y);if(d<q){q=d;g=e}}g=g||(b.shield&&F.drones[0])||b;const w=Math.atan2(g.y-s.y,g.x-s.x),d=Math.atan2(Math.sin(w-s.a),Math.cos(w-s.a));s.a+=clp(d,-6.5*dt,6.5*dt);s.x+=Math.cos(s.a)*s.v*dt;s.y+=Math.sin(s.a)*s.v*dt;if(s.t>3.5||s.y<-50||s.x<-60||s.x>F.W+60)s.off=1}
 function stopA(F){F.atk=null;F.hand=[null,null];F.gap=.5}
 function stepF(F,dt,inp){F.dt=dt;F.clock+=dt;F.it+=dt;const p=F.p,b=F.b,W=F.W,k=F.k;
   if(F.state==='intro'){b.y=F.by-Math.pow(Math.max(0,1-F.it/1.1),2)*(F.by+160);b.x=W/2;p.y+=(Math.min(F.y1,F.y1)-10-p.y)*Math.min(1,dt*4);if(F.it>=2.3){F.state='fight';F.it=0;b.ph=0;F.ev.push({k:'go'})}}
@@ -772,6 +797,7 @@ function stepF(F,dt,inp){F.dt=dt;F.clock+=dt;F.it+=dt;const p=F.p,b=F.b,W=F.W,k=
   if(inp&&inp.tap){F.tap+=inp.tap;F.tapped=1;inp.tap=0}
   p.net=Math.max(0,p.net-dt);if(p.net>0&&inp){inp.tx=p.x;inp.ty=p.y}
   if(F.state!=='lose'&&!held&&!(p.net>0)&&inp&&inp.tx!=null){inp.tx=clp(inp.tx,20,W-20);inp.ty=clp(inp.ty,F.y0,F.y1);const sw=p.swirl>0?Math.min(1,p.swirl)*52:0,dx=clp(inp.tx+Math.sin(F.clock*7)*sw,20,W-20)-p.x,dy=clp(inp.ty+Math.cos(F.clock*5.5)*sw*.4,F.y0,F.y1)-p.y,d=Math.hypot(dx,dy),m=(p.small>0?330:1000)*dt,q=d>m?m/d:1;p.x+=dx*q;p.y+=dy*q;p.vx+=((dx*q)/dt-p.vx)*Math.min(1,dt*12)}else p.vx*=1-Math.min(1,dt*8);
+  if(F.R.id==='c'&&F.state==='fight'){if(p.sh>0){p.sh=Math.max(0,p.sh-dt);if(!p.sh)F.ev.push({k:'schildweg'})}else if(p.sc<1){p.sc=Math.min(1,p.sc+dt/SHIELD_CD);if(p.sc>=1)F.ev.push({k:'sready'})}if(inp&&inp.guard){if(p.sc>=1&&!(p.sh>0)){p.sc=0;p.sh=SHIELD_T;p.net=0;p.swirl=0;F.ev.push({k:'schild',x:p.x,y:p.y})}else F.ev.push({k:'sempty'})}}
   p.inv=Math.max(0,p.inv-dt);b.hit=Math.max(0,b.hit-dt*7);
   if(F.state==='fight'){F.t+=dt;
     /* Boss fliegt */
@@ -782,11 +808,22 @@ function stepF(F,dt,inp){F.dt=dt;F.clock+=dt;F.it+=dt;const p=F.p,b=F.b,W=F.W,k=
     if(!b.roar){if(F.atk){const a=F.atk;a.p=a.t;a.t+=dt;if(ATK[a.k](F,a)){F.atk=null;F.gap=F.B.gap*(b.rage?.6:1)}}
       else if((F.gap-=dt)<=0){const C=b.rage?F.B.wut:b.mid?F.B.mid:F.B.cyc,q=C[F.cyc++%C.length];F.atk={k:q,t:0,p:0};F.ev.push({k:'atk',a:q})}}
     /* Schießen */
-    F.lcd-=dt;if(inp&&(held?F.tapped:inp.fire)&&F.lcd<=0){F.lcd=LCD;F.fired++;F.shots.push({x:p.x,y:p.y-34,v:SHOT_V,d:F.R.laser,r:6});F.ev.push({k:'laser',x:p.x,y:p.y-34})}
+    F.lcd-=dt;if(inp&&(held?F.tapped:inp.fire)&&F.lcd<=0){F.lcd=F.R.lcd;F.fired++;if(F.R.id==='c'){const s=F.fired%2?1:-1;F.shots.push({k:'ufo',x:p.x+s*20,y:p.y-26,a:-Math.PI/2+s*.7,v:520,d:F.R.laser,r:13,t:0});F.ev.push({k:'ufo',x:p.x+s*20,y:p.y-26})}else{F.shots.push({k:F.R.id==='t'?'zap':'',x:p.x,y:p.y-34,v:SHOT_V,d:F.R.laser,r:6});F.ev.push({k:'laser',x:p.x,y:p.y-34})}}
     if(F.charge<1){F.charge=Math.min(1,F.charge+dt/SHOCK_T);if(F.charge>=1)F.ev.push({k:'ready'})}
-    if(inp&&inp.shock&&!held){if(F.charge>=1){F.charge=0;F.shots.push({x:p.x,y:p.y-38,v:SHOCK_V,d:F.R.shock,r:22,sh:true});F.ev.push({k:'shock',x:p.x,y:p.y-38})}else F.ev.push({k:'empty'})}
+    if(inp&&inp.shock&&!held){if(F.charge>=1){F.charge=0;if(F.R.id==='t'){F.ray={t:0,D:.95,hit:new Set()};F.ev.push({k:'ray',x:p.x,y:p.y-38})}
+      else if(F.R.id==='c'){for(let i=0;i<3;i++)F.rock.push({b:1,o:(i-1)*36,t:0,D:.4+i*.2,y:-40});F.foes.slice(0,4).forEach((e,i)=>F.rock.push({e,o:0,t:0,D:.35+i*.1,y:-40,x:e.x}));F.ev.push({k:'strike'})}
+      else{F.shots.push({x:p.x,y:p.y-38,v:SHOCK_V,d:F.R.shock,r:22,sh:true});F.ev.push({k:'shock',x:p.x,y:p.y-38})}}else F.ev.push({k:'empty'})}
   }
-  F.tapped=0;if(inp)inp.shock=false;
+  /* Tank: Strahl geht bis nach oben und trifft jeden einmal */
+  if(F.ray){const r=F.ray;r.t+=dt;if(r.t>r.D||F.state!=='fight')F.ray=null;else{const y=p.y-30;for(const u of F.bul)if(!u.off&&u.k!=='crown'&&u.y<y&&Math.abs(u.x-p.x)<u.r+26){u.off=1;F.ev.push({k:'zap',x:u.x,y:u.y})}
+    for(const e of F.foes)if(!e.off&&!r.hit.has(e)&&e.y<y&&Math.abs(e.x-p.x)<46){r.hit.add(e);e.sd=0;e.h-=e.k==='planet'?9:3;e.hit=1;if(e.h<=0)e.off=1;F.ev.push({k:'foe',x:e.x,y:e.y,t:e.k,dead:e.h<=0})}
+    for(const d of F.drones)if(!d.off&&!r.hit.has(d)&&Math.abs(d.x-p.x)<46){r.hit.add(d);d.h-=2;d.hit=1;if(d.h<=0)d.off=1;F.ev.push({k:'drone',x:d.x,y:d.y,dead:d.h<=0})}
+    if(!r.hit.has(b)&&!b.shield&&!(b.roar>0)&&Math.abs(b.x-p.x)<68*k*(F.B.big||1)+20){r.hit.add(b);hitBoss(F,F.R.shock,p.x,b.y,true)}}}
+  /* Commander: Raketen von oben */
+  for(const q of F.rock){q.t+=dt;if(q.t<q.D||q.b&&(b.roar>0))continue;if(!q.go){q.go=1;F.ev.push({k:'rock'})}if(q.b)q.x=b.x+q.o;else if(q.e&&!q.e.off)q.x=q.e.x;const ty=q.b?b.y-20*k:q.e.y;q.y+=1050*F.sf*dt;
+    if(q.y>=ty){q.off=1;F.ev.push({k:'krach',x:q.x,y:ty});if(q.b)hitBoss(F,F.R.shock/3,q.x,ty,true);else if(!q.e.off){q.e.sd=0;q.e.h-=9;q.e.hit=1;q.e.off=1;F.ev.push({k:'foe',x:q.e.x,y:q.e.y,t:q.e.k,dead:true})}if(F.state!=='fight')break}}
+  F.rock=F.rock.filter(q=>!q.off);
+  F.tapped=0;if(inp)inp.shock=inp.guard=false;
   /* Drohnen halten den Schild */
   for(const d of F.drones){d.t+=dt;d.hit=Math.max(0,d.hit-dt*6);const q=Math.min(1,d.t*1.8);d.x=clp(b.x+d.s*(Math.min(118,W*.3)*k+Math.sin(d.t*2)*8)*q,26,W-26);d.y=b.y+(72*k+Math.sin(d.t*3+d.s)*12)*q}
   /* Minions fliegen herunter, Aliens verfolgen dich */
@@ -797,13 +834,14 @@ function stepF(F,dt,inp){F.dt=dt;F.clock+=dt;F.it+=dt;const p=F.p,b=F.b,W=F.W,k=
     else if(e.k==='ward'){const q=clp(p.x+e.s*(F.foes.some(o=>o!==e&&o.k==='ward')?62:12),30,W-30),gy=(b.y+80*k+F.y0)/2+18;if(e.t<11){e.x+=clp(q-e.x,-95*dt,95*dt);e.y+=(gy+Math.sin(e.t*3)*5-e.y)*Math.min(1,dt*3);if(e.t>e.th){e.th=e.t+(b.rage?1.7:2.1);F.bul.push({k:'lance',x:e.x+17,y:e.y+20,vx:0,vy:330*F.sf,r:8,d:DMG.guard,t:0});F.ev.push({k:'shard',x:e.x,y:e.y})}}else{e.y-=260*dt;if(e.y<-40)e.off=1}}
     else{const v=(105+F.lv*12)*F.sf,g=Math.atan2(p.y-e.y,p.x-e.x);if(e.t<.6){e.x+=e.s*150*dt;e.y+=60*dt}else if(e.t<7){e.x+=Math.cos(g)*v*dt;e.y+=Math.sin(g)*v*dt}else e.y-=300*dt;if(e.t>8.5)e.off=1}
     if(e.y>F.H+30)e.off=1;
+    if(p.sh>0&&!e.off&&e.k!=='ward'&&Math.hypot(e.x-p.x,e.y-p.y)<48){e.off=1;F.ev.push({k:'foe',x:e.x,y:e.y,t:e.k,dead:true})}
     if(!e.off&&!held&&Math.hypot(e.x-p.x,e.y-p.y)<(e.k==='alien'?31:e.k==='ward'?34:e.k==='planet'?35:e.k==='crab'?23:26)&&hurt(F,DMG[e.k==='ward'?'guard':e.k])){if(e.k!=='ward')e.off=1;if(e.k==='alien'){p.small=5;F.ev.push({k:'small'})}}}
   /* eigene Schüsse */
-  for(const s of F.shots){s.y-=s.v*dt;if(s.y<-40)s.off=1;if(s.off||F.state!=='fight')continue;
+  for(const s of F.shots){if(s.k==='ufo')ufo(F,s,dt);else s.y-=s.v*dt;if(s.y<-40)s.off=1;if(s.off||F.state!=='fight')continue;
     if(s.sh)for(const u of F.bul)if(!u.off&&u.k!=='crown'&&Math.hypot(u.x-s.x,u.y-s.y)<s.r+u.r+8){u.off=1;F.ev.push({k:'zap',x:u.x,y:u.y})}
-    let done=false;for(const e of F.foes)if(!e.off&&Math.abs(s.x-e.x)<(e.k==='alien'?25:e.k==='ward'?22:e.k==='planet'?26:18)+s.r*.6&&Math.abs(s.y-e.y)<22&&!(s.hit&&s.hit.has(e))){if(s.sh)(s.hit=s.hit||new Set()).add(e);if(e.sd>0&&!s.sh){e.sd--;F.ev.push({k:'block',x:e.x,y:e.y+20});done=true;break}e.sd=0;e.h-=s.sh?e.k==='planet'?9:2:1;e.hit=1;F.ev.push({k:'foe',x:e.x,y:e.y,t:e.k,dead:e.h<=0});if(e.h<=0)e.off=1;if(!s.sh){done=true;break}}
+    let done=false;for(const e of F.foes)if(!e.off&&Math.abs(s.x-e.x)<(e.k==='alien'?25:e.k==='ward'?22:e.k==='planet'?26:18)+s.r*.6&&Math.abs(s.y-e.y)<22&&!(s.hit&&s.hit.has(e))){if(s.sh)(s.hit=s.hit||new Set()).add(e);if(e.sd>0&&!s.sh){e.sd--;F.ev.push({k:'block',x:e.x,y:e.y+20});done=true;break}e.sd=0;e.h-=s.sh?e.k==='planet'?9:2:s.k==='ufo'?2:1;e.hit=1;F.ev.push({k:'foe',x:e.x,y:e.y,t:e.k,dead:e.h<=0});if(e.h<=0)e.off=1;if(!s.sh){done=true;if(s.k==='zap')kette(F,s,e);break}}
     if(!done)for(const d of F.drones)if(!d.off&&Math.abs(s.x-d.x)<22+s.r*.6&&Math.abs(s.y-d.y)<26){d.h-=s.sh?2:1;d.hit=1;done=true;F.ev.push({k:'drone',x:d.x,y:d.y,dead:d.h<=0});if(d.h<=0)d.off=1;break}
-    if(!done&&Math.abs(s.x-b.x)<68*k*(F.B.big||1)+s.r*.5&&s.y<b.y+42*k&&s.y>b.y-80*k){done=true;hitBoss(F,s.d,s.x,s.y,s.sh)}
+    if(!done&&Math.abs(s.x-b.x)<68*k*(F.B.big||1)+s.r*.5&&s.y<b.y+42*k&&s.y>b.y-80*k){done=true;hitBoss(F,s.d,s.x,s.y,s.sh);if(s.k==='zap'){F.ev.push({k:'funk',x:s.x,y:s.y});kette(F,s)}}
     if(done)s.off=1}
   F.shots=F.shots.filter(s=>!s.off);
   if(F.drones.some(d=>d.off)){F.drones=F.drones.filter(d=>!d.off);if(!F.drones.length&&b.shield){b.shield=false;F.ev.push({k:'unshield'})}}
@@ -816,7 +854,7 @@ function stepF(F,dt,inp){F.dt=dt;F.clock+=dt;F.it+=dt;const p=F.p,b=F.b,W=F.W,k=
     else if(u.k==='up'){if(now)F.ev.push({k:'spike',x:u.x,y:F.y1+20});if(u.t>=u.W&&u.t<u.W+u.D&&Math.abs(p.x-u.x)<27&&p.y>F.y1-72)hurt(F,DMG.spike);if(u.t>u.W+u.D+.25)u.off=1}
     else{if(u.t<.55){const q=Math.min(1,dt*9);u.x+=(p.x-u.x)*q;u.y+=(p.y-u.y)*q}if(now){F.ev.push({k:'slam',x:u.x,y:u.y});if(Math.hypot(p.x-u.x,p.y-u.y)<AIM_R)hurt(F,DMG.spear)}if(u.t>u.W+.45)u.off=1}}
   F.traps=F.traps.filter(u=>!u.off);
-  for(const u of F.bul){u.t+=dt;if(u.k==='swirl'){u.vx+=(p.x-u.x)*2.6*dt;u.vx=clp(u.vx,-230,230);u.vy=Math.min(235*F.sf,u.vy+60*dt)}
+  for(const u of F.bul){u.t+=dt;if(p.sh>0&&u.k!=='crown'&&Math.hypot(u.x-p.x,u.y-p.y)<u.r+38){u.off=1;F.ev.push({k:'abwehr',x:u.x,y:u.y});continue}if(u.k==='swirl'){u.vx+=(p.x-u.x)*2.6*dt;u.vx=clp(u.vx,-230,230);u.vy=Math.min(235*F.sf,u.vy+60*dt)}
     if(u.k==='crown'){const g=u.t/u.T,s=Math.sin(Math.PI*g),hx=u.x0+(b.x-u.x0)*g,nx=hx+(u.tx-hx)*s+u.s*Math.min(120,W*.28)*Math.sin(TAU*g),ny=u.y0+(u.ty-u.y0)*s;u.vx=(nx-u.x)/dt;u.vy=(ny-u.y)/dt;if(g>=1)u.off=1}u.x+=u.vx*dt;u.y+=u.vy*dt;if((u.k!=='comet'&&(u.x<-20||u.x>W+20))||u.y>F.H+20||u.y<-60)u.off=1;else if(!u.off&&Math.hypot(u.x-p.x,u.y-p.y)<u.r+(p.small>0?8:12)&&!held&&hurt(F,u.d)){u.off=u.k!=='crown';if(u.k==='swirl'){p.swirl=2.6;F.ev.push({k:'swirly'})}if(u.k==='net'&&F.state==='fight'){p.net=1;p.inv=1.5;F.ev.push({k:'netted'})}}}
   F.bul=F.bul.filter(u=>!u.off);
   for(const q of F.packs){q.t+=dt;q.y+=115*F.sf*dt;q.x+=Math.sin(q.t*3)*20*dt;if(q.y>F.H+30)q.off=1;else if(F.state==='fight'&&Math.hypot(q.x-p.x,q.y-p.y)<36){q.off=1;const h=Math.min(5,p.max-p.hp);p.hp+=h;F.ev.push({k:'heal',d:h,x:p.x,y:p.y})}}
@@ -1045,7 +1083,7 @@ function agentS(i){return sprite('A'+i+cyb(),()=>{const S=4,R=RANKS[i],e=mkC(84*
   if(i===1){part(x,P('M-33-6Q-36 14-24 28Q-15 14-17-8Z'),d,{...o,neon:c});part(x,P('M33-6Q36 14 24 28Q15 14 17-8Z'),d,{...o,neon:c})}
   /* Arme und Laser Blaster nach oben */
   const gun=q=>{x.save();x.translate(q,0);part(x,P('M-5-10V-34Q-5-37-2-37H2Q5-37 5-34V-10Z'),i===2?'#ffe9a8':'#9fb0d8',{...o,neon:c});part(x,P('M-3-37V-46H3V-37Z'),d,{...o,neon:'#ff2bd6',lw:1.6});x.fillStyle=cyb()?'#ff2bd6':mix(c,.45);x.fillRect(-2,-31,4,13);x.restore()};
-  if(i===1){gun(-20);gun(20)}else gun(0);
+  if(i===1){gun(-20);gun(20)}else if(i===2){/* Funkgerät für UFOs und Raketen */x.save();part(x,P('M-5-12V-30Q-5-33 0-33Q5-33 5-30V-12Z'),'#9fb0d8',{...o,neon:c});part(x,P('M-9-40Q0-31 9-40Q8-32 0-32Q-8-32-9-40Z'),'#ffe9a8',{...o,neon:c,lw:1.8});x.fillStyle='#ff5a6e';x.beginPath();x.arc(0,-42,3,0,TAU);x.fill();x.restore()}else gun(0);
   part(x,P('M-15-4Q-24-10-20-22L-13-26Q-8-20-9-10Z'),wt,{...o,neon:c});part(x,P('M15-4Q24-10 20-22L13-26Q8-20 9-10Z'),wt,{...o,neon:c});
   part(x,P('M-16-6Q0-14 16-6L13 17Q0 23-13 17Z'),c,o);
   if(i)for(const s of [-1,1]){x.save();x.scale(s,1);part(x,P('M10-9Q22-17 28-5Q27 4 17 4Z'),i===2?'#ffd23e':d,{...o,neon:c});x.restore()}
@@ -1087,8 +1125,25 @@ function skyBG(B,W,H){return sprite('S'+B.id+(W|0)+'x'+(H|0)+cyb(),()=>{const S=
 const STARS=Array.from({length:70},(_,i)=>[(i*73%101)/101,(i*47%97)/97,.3+(i*29%31)/31]);
 function drawStars(x,W,H,t,v){x.fillStyle='#fff';for(const [a,b,d] of STARS){const y=((b+t*d*.05*v)%1)*H;x.globalAlpha=.25+.6*d*Math.abs(Math.sin(t*1.3+a*40));const s=d*2.4;x.fillRect(a*W,y,s,s*(1+v*d*.8))}x.globalAlpha=1}
 /* ---------- eigene Schüsse ---------- */
+function bolt(x,x1,y1,x2,y2,c,w,z){const d=Math.hypot(x2-x1,y2-y1),n=Math.max(3,d/16|0),nx=-(y2-y1)/d,ny=(x2-x1)/d,p=[[x1,y1]];for(let i=1;i<n;i++){const q=i/n,o=(Math.random()-.5)*z;p.push([x1+(x2-x1)*q+nx*o,y1+(y2-y1)*q+ny*o])}p.push([x2,y2]);x.lineCap=x.lineJoin='round';for(const [s,l] of [[c,w],['#fff',w*.4]]){x.strokeStyle=s;x.lineWidth=l;x.beginPath();p.forEach((a,i)=>i?x.lineTo(a[0],a[1]):x.moveTo(a[0],a[1]));x.stroke()}}
+function drawZap(x,z,cols){x.save();x.globalCompositeOperation='lighter';x.globalAlpha=1-z.t/.2;const c=cols[0];if(z.x2!=null){bolt(x,z.x,z.y,z.x2,z.y2,c,6,22);glowAt(x,c,z.x2,z.y2,34)}else{glowAt(x,c,z.x,z.y,34,.8);for(let i=0;i<4;i++){const a=z.a+i*TAU/4;bolt(x,z.x,z.y,z.x+Math.cos(a)*32,z.y+Math.sin(a)*32,c,4,14)}}x.restore()}
+/* Space Tank: riesiger Schock-Strahl bis nach oben */
+function drawRay(x,px,y,r,cols,t){const q=Math.min(1,r.t/.08)*Math.min(1,(r.D-r.t)/.16),c=cols[Math.floor(t*14)%cols.length],w=(34+Math.sin(t*55)*4)*q;x.save();x.globalCompositeOperation='lighter';for(const [f,s] of [[1.7,rgba(c,.22)],[1.05,rgba(c,.6)],[.5,'#ffffff']]){x.fillStyle=s;x.beginPath();x.moveTo(px-7,y);x.quadraticCurveTo(px-w*f,y-16,px-w*f,y-52);x.lineTo(px-w*f,-20);x.lineTo(px+w*f,-20);x.lineTo(px+w*f,y-52);x.quadraticCurveTo(px+w*f,y-16,px+7,y);x.fill()}
+  for(const s of [-1,1])bolt(x,px+s*8,y,px+s*w*(1+Math.random()*.5),-10,mix(c,.3),5,44);glowAt(x,c,px,y-6,64*q,1);x.restore()}
+/* Space Commander: kleines Roboter-UFO */
+const ufoS=c=>sprite('uf'+c+cyb(),()=>{const S=4,e=mkC(46*S,38*S),x=e.getContext('2d');x.scale(S,S);x.translate(23,22);const o={neon:c,x0:-18,x1:18,y0:-16,y1:10,lw:2.2};x.strokeStyle=cyb()?c:'#120a36';x.lineWidth=2;x.beginPath();x.moveTo(0,-12);x.lineTo(0,-18);x.stroke();x.fillStyle='#ff5a6e';x.beginPath();x.arc(0,-18.5,2.6,0,TAU);x.fill();
+  part(x,P('M-10-1Q-11-14 0-14Q11-14 10-1Z'),'#cfe0ff',o);x.fillStyle='#0a0620';x.beginPath();x.roundRect(-7.5,-9.5,15,6.5,3);x.fill();x.fillStyle=c;for(const s of [-1,1]){x.beginPath();x.arc(s*3.4,-6.2,2,0,TAU);x.fill()}
+  part(x,P('M-20 3Q-12-4 0-4Q12-4 20 3Q12 10 0 10Q-12 10-20 3Z'),'#ffc93a',{...o,y0:-5,y1:11});for(const a of [-11,0,11]){x.fillStyle=c;x.strokeStyle='#120a36';x.lineWidth=1.2;x.beginPath();x.arc(a,4-(a?1:0),2.4,0,TAU);x.fill();x.stroke()}return e});
+function drawUfo(x,s,cols,t){const c=cols[Math.floor(t*8)%cols.length];x.save();x.translate(s.x,s.y);glowAt(x,c,-Math.cos(s.a)*16,-Math.sin(s.a)*16,22,.9);glowAt(x,c,0,2,28,.6);x.rotate(clp(Math.cos(s.a)*.5,-.5,.5)+Math.sin(t*14)*.08);x.drawImage(ufoS(cols[0]),-23,-22,46,38);x.restore()}
+/* Air Strike: Zielkreuz und Rakete von oben */
+function drawRock(x,q,F,t){const b=F.b,X=q.b?b.x+q.o:q.e.x,Y=q.b?b.y-10*F.k:q.e.y;x.save();x.strokeStyle='#ff5a6e';x.lineWidth=2.6;x.translate(X,Y);x.rotate(t*3);x.beginPath();x.arc(0,0,14,0,TAU);for(let i=0;i<4;i++){const a=i*Math.PI/2;x.moveTo(Math.cos(a)*9,Math.sin(a)*9);x.lineTo(Math.cos(a)*20,Math.sin(a)*20)}x.stroke();x.restore();if(!q.go)return;
+  x.save();x.translate(q.x,q.y);x.save();x.globalCompositeOperation='lighter';glowAt(x,'#ff9a3d',0,-34,30,1);x.fillStyle='#ffe14d';x.beginPath();x.moveTo(-6,-22);x.quadraticCurveTo(0,-62-Math.random()*22,6,-22);x.fill();x.restore();x.drawImage(rockS(),-14,-30,28,56);x.restore()}
+const rockS=()=>sprite('rk'+cyb(),()=>{const S=4,e=mkC(28*S,56*S),x=e.getContext('2d');x.scale(S,S);x.translate(14,30);const o={neon:'#ff5a6e',x0:-9,x1:9,y0:-22,y1:24,lw:2.2};part(x,P('M-6-14L-12-24V-10L-6-4ZM6-14L12-24V-10L6-4Z'),'#ff5a6e',o);part(x,P('M-7-20H7V8Q7 18 0 24Q-7 18-7 8Z'),'#f1f5ff',o);part(x,P('M-7 9H7Q6 18 0 24Q-6 18-7 9Z'),'#ff5a6e',o);x.fillStyle='#ffc93a';star(x,0,-4,5);return e});
+function drawSchild(x,p,t){const e=p.sh<1.2&&Math.floor(p.sh*8)%2?.35:1,r=43+Math.sin(t*6)*1.5;x.save();x.translate(p.x,p.y-2);x.globalAlpha=e;glowAt(x,'#4de3ff',0,0,r*1.5,.7);const g=x.createRadialGradient(0,0,r*.5,0,0,r);g.addColorStop(0,'rgba(125,243,255,.05)');g.addColorStop(1,'rgba(125,243,255,.42)');x.fillStyle=g;x.beginPath();for(let i=0;i<6;i++)x.lineTo(Math.cos(i*TAU/6+t*.5)*r,Math.sin(i*TAU/6+t*.5)*r);x.closePath();x.fill();x.strokeStyle='#d8fbff';x.lineWidth=3;x.lineJoin='round';x.stroke();
+  x.strokeStyle='#ffe14d';x.lineWidth=4;x.lineCap='round';x.beginPath();x.arc(0,0,r+8,-Math.PI/2,-Math.PI/2+TAU*p.sh/SHIELD_T);x.stroke();x.restore()}
 function drawShot(x,s,cols,t){const c=cols[Math.floor((s.y/70)+99)%cols.length];x.save();x.globalCompositeOperation='lighter';
   if(s.sh){glowAt(x,c,s.x,s.y,60,.95);x.fillStyle='#fff';x.beginPath();x.arc(s.x,s.y,13+Math.sin(t*40)*2,0,TAU);x.fill();x.strokeStyle=mix(c,.4);x.lineWidth=3;for(let i=0;i<5;i++){const a=t*9+i*TAU/5;x.beginPath();x.moveTo(s.x+Math.cos(a)*10,s.y+Math.sin(a)*10);for(let j=1;j<4;j++){const b=a+(Math.random()-.5)*.9;x.lineTo(s.x+Math.cos(b)*(10+j*9),s.y+Math.sin(b)*(10+j*9))}x.stroke()}}
+  else if(s.k==='zap'){glowAt(x,c,s.x,s.y,30,.9);bolt(x,s.x,s.y+20,s.x,s.y-16,c,8,16)}
   else{glowAt(x,c,s.x,s.y,24,.8);x.lineCap='round';x.strokeStyle=c;x.lineWidth=7;x.beginPath();x.moveTo(s.x,s.y-12);x.lineTo(s.x,s.y+16);x.stroke();x.strokeStyle='#fff';x.lineWidth=3;x.stroke()}x.restore()}
 /* ===== Galaxy Man: Menü, Steuerung, Effekte, Ergebnis ===== */
 const me=i=>G.name(i||0),prog=()=>load('prog',{}),starsOf=(n,k)=>(prog()[n]||{})[k]||0;
@@ -1099,16 +1154,18 @@ const beat=(n,b)=>RANKS.some(r=>starsOf(n,BOSSES[b].id+r.id)>0);
 const pos=b=>ORD.indexOf(b),MAX=BOSSES.length*9,vor=b=>ORD[pos(b)-1];
 if(!load('alt')){const a={},p=prog();for(const n in p)if(beat(n,0))a[n]=1;save('alt',a)}
 const canB=(n,b)=>pos(b)===0||ORD.slice(pos(b)-1).some(q=>beat(n,q))||b===1&&!!(load('alt')||{})[n];
-/* Space Tank nach Galaxy Man, Space Commander nach dem Guardian (oder einem späteren Boss) */
-const RB=[null,0,4],canR=(n,i)=>i===0||ORD.slice(pos(RB[i])).some(q=>beat(n,q));
+/* Agent Rank Points: 'rp' zählt Siege (+2), 'own' = Rang, den jemand schon vor den Punkten hatte (bleibt) */
+if(!load('own')){const a={},p=prog(),r=load('rp',{})||{};for(const n in p)if(!r[n]){const w=b=>ORD.slice(pos(b)).some(q=>beat(n,q));if(w(4))a[n]=2;else if(w(0))a[n]=1}save('own',a)}
+const pts=n=>RANKS[Math.min(2,(load('own',{})||{})[n]||0)].rp+(+(load('rp',{})||{})[n]||0),canR=(n,i)=>pts(n)>=RANKS[i].rp;
+const rpBar=(p,z)=>`<i class="rpb"><u style="width:${Math.min(100,p/z*100)}%"></u></i>`;
 const who=()=>(G.players===2?[0,1]:[0]).map(me),openR=i=>who().some(n=>canR(n,i)),openB=b=>who().some(n=>canB(n,b));
 let sel={r:0,b:ORD[0]},page='menu',F=null,duel=null,rematch=null,paused=false,fx=[],nums=[],shake=0,flash=0,slow=1,done=false,last=0,stars=0,banT=0,acc=0;
-const inp={tx:null,ty:null,fire:false,shock:false,tap:0};
+const inp={tx:null,ty:null,fire:false,shock:false,guard:false,tap:0};
 const beamOf=n=>{const id=(load('beam',{})||{})[n],b=BEAMS.find(q=>q.id===id);return b&&total(n)>=b.s?b:BEAMS[0]};
 const secs=(t,d)=>t.toFixed(d).replace('.',',');
 const subK=()=>BOSSES[sel.b].id+RANKS[sel.r].id;
 window.__gm={sub:subK,subName:()=>BOSSES[sel.b].n+' · '+RANKS[sel.r].n,close(){rematch=null;toMenu()}};
-CFG.scoreExtra=()=>`<div class="pl">⭐ ${total(me(0))} von ${MAX}</div>`;
+CFG.scoreExtra=()=>`<div class="pl" data-notr title="Sterne und Agent Rank Points">⭐ ${total(me(0))} &nbsp;🎖️ ${pts(me(0))}</div>`;
 const setPage=p=>{page=p;$('menu').hidden=p==='fight';$('fight').hidden=p!=='fight';document.body.classList.toggle('gmp',p==='fight')};
 const urlS=(k,f)=>{const q='url'+k+cyb();return sprite(q,()=>f().toDataURL())},agentURL=i=>urlS('a'+i,()=>agentS(i));
 const starHTML=n=>'★'.repeat(n)+(n<3?'<em>'+'★'.repeat(3-n)+'</em>':'');
@@ -1117,7 +1174,7 @@ function saveSel(){const a=load('sel',{})||{};a[me(0)]=sel;save('sel',a);G.reloa
 function toMenu(){F=null;duel=null;paused=false;overlay('');stopMusic();ban('');setPage('menu');pickSel();draw()}
 function draw(){const n=me(0),B=BOSSES[sel.b],bm=beamOf(n);
   $('menu').innerHTML=`<div class="hero"><canvas id="hcv"></canvas><div class="hn">${B.n}<small>❤️ ${B.hp} Leben</small></div><button class="bm" id="bmBtn"><span class="dot" style="${dotS(bm)}"></span>Laser-Farbe</button></div>
-  <div class="trio">${RANKS.map((r,i)=>{const o=openR(i);return `<button class="rk${sel.r===i?' on':''}${o?'':' lock'}" data-r="${i}" aria-pressed="${sel.r===i}"><img src="${agentURL(i)}" alt=""><b>${r.n}</b>${o?`<span class="vals" data-notr><span>❤️${r.hp}</span><span>🔫${r.laser}</span><span>⚡${r.shock}</span></span>`:`<span class="lk">🔒 Besiege ${BOSSES[RB[i]].n}</span>`}</button>`}).join('')}</div>
+  <div class="trio">${RANKS.map((r,i)=>{const o=openR(i);return `<button class="rk${sel.r===i?' on':''}${o?'':' lock'}" data-r="${i}" aria-pressed="${sel.r===i}"><img src="${agentURL(i)}" alt=""><b>${r.n}</b>${o?`<span class="vals" data-notr><span>❤️${r.hp}</span><span>${r.w[0]}${r.laser}</span><span>${r.w[1]}${r.shock}</span></span>`:`<span class="lk">🔒 ${Math.max(...who().map(pts))} von ${r.rp} Punkten</span>${rpBar(Math.max(...who().map(pts)),r.rp)}`}</button>`}).join('')}</div>
   <div class="trio quad">${ORD.map(i=>{const b=BOSSES[i],o=openB(i),k=b.id+RANKS[sel.r].id,t=(load('best-'+k,{})||{})[n];return `<button class="bo${sel.b===i?' on':''}${o?'':' lock'}" data-b="${i}" aria-pressed="${sel.b===i}"><b>${o?'':'🔒 '}${b.n}</b>${o?`<span><small>${t!=null?'⏱ '+CFG.fmt(t):'❤️ '+b.hp}</small><s aria-label="${starsOf(n,k)} Sterne" data-notr>${starHTML(starsOf(n,k))}</s></span>`:`<small>Besiege ${BOSSES[vor(i)].n}</small>`}</button>`}).join('')}</div>
   <button class="fightb" id="goF">🚀 KÄMPFEN!<small>${G.players===2?'Nacheinander: Wer besiegt ihn schneller?':B.neu}</small></button>`}
 const dotS=b=>`--g:${b.c.length>1?`linear-gradient(135deg,${b.c.join(',')})`:b.c[0]};--g1:${b.c[0]}`;
@@ -1137,14 +1194,15 @@ function size(){const w=innerWidth,h=innerHeight,a=w/h,d=Math.min(2,devicePixelR
 addEventListener('resize',()=>{if(page==='fight')size()});
 function go(){duel=G.players===2?{i:0,res:[]}:null;if(duel)G.handOver(0,begin,`${me(0)} fängt an!`,'Besiege den Boss so schnell du kannst.');else begin()}
 function begin(){const i=duel?duel.i:0;if(duel)G.setTurn(i);setPage('fight');overlay('');F=null;size();F=mkF({W:scr.W,H:scr.H,rank:sel.r,boss:sel.b,ko:G.opt('hole')==='ko'});F.who=me(i);F.beam=beamOf(F.who).c;
-  inp.tx=F.p.x;inp.ty=F.y1-10;inp.fire=inp.shock=false;inp.tap=0;ptr=null;keys.clear();fx=[];nums=[];shake=flash=0;slow=1;done=false;paused=false;acc=0;last=performance.now();
-  $('bn').textContent=F.B.n;$('mn').textContent=F.who;$('shock').style.setProperty('--sc',F.beam[0]);
+  inp.tx=F.p.x;inp.ty=F.y1-10;inp.fire=inp.shock=inp.guard=false;inp.tap=0;ptr=null;keys.clear();fx=[];nums=[];zaps=[];shake=flash=0;slow=1;done=false;paused=false;acc=0;last=performance.now();
+  $('bn').textContent=F.B.n;$('mn').textContent=F.who;$('shock').style.setProperty('--sc',F.beam[0]);$('shock').querySelector('b').textContent=F.R.w[1];$('shock').querySelector('small').textContent=F.R.w[2];$('schild').hidden=F.R.id!=='c';
   ban(F.B.n,2.1,F.B.neu);clearTimeout(events.h);$('hint').textContent='Finger halten = schießen · ziehen = ausweichen';$('hint').classList.toggle('on',!ORD.slice(1).some(b=>beat(F.who,b)));setTimeout(()=>$('hint').classList.remove('on'),6500);
   [196,185,174,130].forEach((f,k)=>setTimeout(()=>G.beep(f,.4,'sawtooth',.06),k*330));hud(true);music()}
 function ban(t,d,sub,tap){const e=$('ban');e.className='ban';e.innerHTML=t?esc(t)+(sub?`<small>${esc(sub)}</small>`:''):'';if(!t)return;void e.offsetWidth;e.style.setProperty('--d',(d||1.2)+'s');e.classList.add(tap?'tap':'on')}
 const hc={};const setT=(id,v)=>{if(hc[id]!==v){hc[id]=v;$(id).textContent=v}},setS=(id,v)=>{v=Math.round(v*1000)/1000;if(hc[id]!==v){hc[id]=v;$(id).style.transform=`scaleX(${v})`}};
 function hud(all){if(all)for(const k in hc)delete hc[k];const b=F.b,p=F.p;setT('bhp',`${b.hp} / ${b.max}`);setT('mhp',`${p.hp} / ${p.max}`);setT('tm',secs(F.t,1));setS('bbar',b.hp/b.max);setS('bsoft',b.hp/b.max);setS('mbar',p.hp/p.max);setS('msoft',p.hp/p.max);
-  $('bbox').className='bar boss'+(b.rage?' rage':'')+(b.shield?' sh':'');$('mbox').className='bar mine'+(p.hp<=p.max*.3?' low':'');const s=$('shock');s.classList.toggle('rdy',F.charge>=1);const q=Math.round(F.charge*50)/50;if(hc.q!==q){hc.q=q;s.style.setProperty('--q',q)}}
+  $('bbox').className='bar boss'+(b.rage?' rage':'')+(b.shield?' sh':'');$('mbox').className='bar mine'+(p.hp<=p.max*.3?' low':'');const s=$('shock');s.classList.toggle('rdy',F.charge>=1);const q=Math.round(F.charge*50)/50;if(hc.q!==q){hc.q=q;s.style.setProperty('--q',q)}
+  if(F.R.id==='c'){const g=$('schild'),v=Math.round((p.sh>0?p.sh/SHIELD_T:p.sc)*50)/50;g.classList.toggle('rdy',p.sc>=1);g.classList.toggle('an',p.sh>0);if(hc.g!==v){hc.g=v;g.style.setProperty('--q',v)}}}
 /* ---------- Steuerung: 1. Finger zieht und schießt, 2. Finger oder Knopf = Shock Shot ---------- */
 let ptr=null;const keys=new Set();
 const tapIt=()=>{if(F&&F.atk&&F.atk.k==='hole')inp.tap++};
@@ -1154,8 +1212,10 @@ cv.addEventListener('pointerdown',e=>{if(!F||paused)return;e.preventDefault();ta
 cv.addEventListener('pointermove',e=>{if(!F||paused)return;if(e.pointerType==='mouse'){inp.tx=e.clientX/scr.s;inp.ty=e.clientY/scr.s;return}if(!ptr||ptr.id!==e.pointerId)return;inp.tx+=(e.clientX-ptr.x)/scr.s*1.3;inp.ty+=(e.clientY-ptr.y)/scr.s*1.3;ptr.x=e.clientX;ptr.y=e.clientY});
 const up=e=>{if(ptr&&ptr.id===e.pointerId){ptr=null;inp.fire=false}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('contextmenu',e=>e.preventDefault());
 $('shock').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(!F||paused)return;tapIt();if(!(F.atk&&F.atk.k==='hole'))inp.shock=true});
+$('schild').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(!F||paused)return;tapIt();inp.guard=true});$('schild').addEventListener('contextmenu',e=>e.preventDefault());
 $('shock').addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('keydown',e=>{if(page!=='fight'||!F)return;const k=e.key.toLowerCase();if(k==='escape'||k==='p'){pause();return}if(paused)return;
+  if((k==='shift'||k==='e')&&!e.repeat){inp.guard=true;return}
   if(['arrowleft','arrowright','arrowup','arrowdown',' ','a','d','w','s'].includes(k)){e.preventDefault();if(!e.repeat)tapIt();if(k===' '){if(!e.repeat&&!(F.atk&&F.atk.k==='hole'))inp.shock=true}else keys.add(k)}});
 addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
 $('quit').onclick=()=>pause();
@@ -1173,12 +1233,20 @@ function burst(x,y,c,n,v,r){if(fx.length>260)return;for(let i=0;i<n;i++){const a
 const ring=(x,y,c,r)=>fx.push({ring:r,x,y,t:0,l:.45,c});
 const num=(x,y,s,c,z)=>nums.push({x:x+(Math.random()-.5)*26,y,s,c,z:z||22,t:0});
 const slide=(f1,f2,d,ty,v)=>{const n=6;for(let i=0;i<n;i++)setTimeout(()=>G.beep(f1+(f2-f1)*i/n,d/n+.03,ty,v),i*d/n*1000)};
-const b0=()=>F.b;
+let zaps=[];const b0=()=>F.b;
 function events(){const B=F.B,m=F.b.rage?'#ff3b4e':B.c,bc=F.beam;
   for(const e of F.ev){switch(e.k){
     case'go':ban('LOS!',.8);G.beep(880,.25,'square',.06);break;
     case'laser':G.beep(980,.05,'square',.03);setTimeout(()=>G.beep(620,.05,'square',.025),35);burst(e.x,e.y,bc[0],3,90,3);break;
     case'shock':slide(300,1500,.22,'sawtooth',.07);G.noise(.25,.2);G.vibe(30);ring(e.x,e.y,bc[0],70);shake=Math.max(shake,4);break;
+    case'ufo':G.beep(700,.06,'sine',.05);setTimeout(()=>G.beep(1050,.06,'sine',.04),50);burst(e.x,e.y,bc[0],3,80,3);break;
+    case'funk':zaps.push({x:e.x,y:e.y,t:0,a:Math.random()*TAU});G.beep(1700,.03,'sawtooth',.025);break;case'kette':zaps.push({x:e.x,y:e.y,x2:e.x2,y2:e.y2,t:0});G.beep(1400,.06,'sawtooth',.04);break;
+    case'ray':slide(200,1400,.25,'sawtooth',.09);G.noise(.95,.3);G.vibe([40,20,120]);shake=Math.max(shake,12);flash=Math.max(flash,.12);break;
+    case'strike':ban('AIR STRIKE!',.8);[880,660,880].forEach((f,i)=>setTimeout(()=>G.beep(f,.12,'square',.05),i*110));break;case'rock':slide(900,300,.25,'sawtooth',.045);break;
+    case'krach':G.noise(.45,.4);G.beep(75,.3,'sawtooth',.13);G.vibe(40);shake=Math.max(shake,13);ring(e.x,e.y,'#ffd23e',95);burst(e.x,e.y,'#ff9a3d',18,340,6);break;
+    case'schild':ban('SCHILD!',.7);slide(400,1200,.35,'triangle',.1);ring(e.x,e.y,'#7df3ff',90);break;case'schildweg':slide(900,400,.25,'triangle',.07);break;case'sready':G.beep(1180,.1,'triangle',.07);break;
+    case'sempty':{const s=$('schild');s.classList.remove('no');void s.offsetWidth;s.classList.add('no');G.beep(150,.08,'square',.05);break}
+    case'abwehr':burst(e.x,e.y,'#7df3ff',7,190,3.5);G.beep(1500,.05,'triangle',.05);break;
     case'ready':G.beep(1320,.09,'triangle',.08);setTimeout(()=>G.beep(1760,.12,'triangle',.08),80);break;
     case'empty':{const s=$('shock');s.classList.remove('no');void s.offsetWidth;s.classList.add('no');G.beep(150,.08,'square',.05);break}
     case'hit':num(e.x,e.y-14,'−'+e.d,e.sh?'#ffe14d':'#fff',e.sh?44:23);burst(e.x,e.y,e.sh?'#ffe14d':bc[0],e.sh?26:6,e.sh?330:170,e.sh?5:3.4);if(e.sh){ring(e.x,e.y,'#ffe14d',120);shake=Math.max(shake,11);G.noise(.4,.35);G.beep(90,.35,'sawtooth',.12);G.vibe(45)}else G.beep(240,.05,'square',.035);break;
@@ -1207,7 +1275,7 @@ function events(){const B=F.B,m=F.b.rage?'#ff3b4e':B.c,bc=F.beam;
     case'lose':slow=.35;stopMusic();ban('');burst(F.p.x,F.p.y,'#fff',30,260,5);G.sad();break}}
   F.ev.length=0;
   const hole=F.atk&&F.atk.k==='hole';if(!hole&&$('ban').classList.contains('tap'))ban('')}
-function stepFx(dt){for(const p of fx){p.t+=dt;if(!p.ring){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=1-dt*2.2;p.vy*=1-dt*2.2}}fx=fx.filter(p=>p.t<p.l);for(const n of nums)n.t+=dt;nums=nums.filter(n=>n.t<.95);shake*=Math.pow(.015,dt);flash=Math.max(0,flash-dt*1.6)}
+function stepFx(dt){for(const z of zaps)z.t+=dt;zaps=zaps.filter(z=>z.t<.2);for(const p of fx){p.t+=dt;if(!p.ring){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=1-dt*2.2;p.vy*=1-dt*2.2}}fx=fx.filter(p=>p.t<p.l);for(const n of nums)n.t+=dt;nums=nums.filter(n=>n.t<.95);shake*=Math.pow(.015,dt);flash=Math.max(0,flash-dt*1.6)}
 /* ---------- Bild ---------- */
 function render(){const x=cx,W=scr.W,H=scr.H,t=F.clock,B=F.B,b=F.b,p=F.p,k=F.k,m=b.rage?'#ff3b4e':B.c;x.setTransform(scr.s*scr.d,0,0,scr.s*scr.d,0,0);
   x.drawImage(skyBG(B,W,H),0,0,W,H);drawStars(x,W,H,t,1.6);
@@ -1224,11 +1292,12 @@ function render(){const x=cx,W=scr.W,H=scr.H,t=F.clock,B=F.B,b=F.b,p=F.p,k=F.k,m
   for(const d of F.drones){x.save();x.globalCompositeOperation='lighter';x.strokeStyle='rgba(125,243,255,.7)';x.lineWidth=3;x.beginPath();x.moveTo(d.x,d.y);x.lineTo(b.x+(d.x-b.x)*.4,b.y-10*k);x.stroke();glowAt(x,'#7df3ff',d.x,d.y,38,.8);x.restore();x.drawImage(minionS(B),d.x-27,d.y-29,54,54);if(d.hit){x.globalAlpha=d.hit*.7;glowAt(x,'#ffffff',d.x,d.y,30);x.globalAlpha=1}}
   if(a&&a.k==='hole'){const hx=b.x,hy=holeY(F);if(!B.uni)drawHole(x,hx,hy,44*Math.min(1,a.w*1.2),t,1);if(a.live){x.save();x.globalCompositeOperation='lighter';x.strokeStyle='rgba(201,150,255,.55)';x.lineWidth=2.5;for(let i=0;i<5;i++){const q=(t*1.7+i/5)%1;x.beginPath();x.moveTo(p.x+(hx-p.x)*q+(i-2)*9*(1-q),p.y+(hy-p.y)*q);x.lineTo(p.x+(hx-p.x)*Math.min(1,q+.1)+(i-2)*8*(1-q),p.y+(hy-p.y)*Math.min(1,q+.1));x.stroke()}x.restore()}}
   for(const q of F.packs){const s=1+Math.sin(q.t*7)*.08;glowAt(x,'#6dffa0',q.x,q.y,38,.9);x.save();x.translate(q.x,q.y);x.scale(s,s);x.fillStyle='#fff';x.beginPath();x.roundRect(-15,-15,30,30,9);x.fill();x.fillStyle='#1fc96a';x.fillRect(-4,-10,8,20);x.fillRect(-10,-4,20,8);x.restore()}
-  for(const s of F.shots)drawShot(x,s,F.beam,t);
+  if(F.ray)drawRay(x,p.x,p.y-36,F.ray,F.beam,t);for(const s of F.shots)s.k==='ufo'?drawUfo(x,s,F.beam,t):drawShot(x,s,F.beam,t);for(const q of F.rock)drawRock(x,q,F,t);for(const z of zaps)drawZap(x,z,F.beam);
   for(const e of F.foes){x.save();x.translate(e.x,e.y);if(e.k==='alien'){x.rotate(Math.sin(e.t*4)*.14);glowAt(x,'#7dea4c',0,0,44,.6);x.drawImage(alienS(),-35,-36,70,64)}else if(e.k==='crab'){x.rotate(Math.sin(e.t*22)*.12);glowAt(x,B.c,0,0,26,.6);x.drawImage(crabS(),-25,-21+Math.abs(Math.sin(e.t*16))*-3,50,42)}else if(e.k==='planet'){glowAt(x,PLC[e.s],0,0,56,.7);x.rotate(e.t*1.2);x.drawImage(planetS(e.s),-42,-42,84,84)}else if(e.k==='ward'){glowAt(x,'#c98bff',0,0,50,.55);x.drawImage(wardS(e.sd>0),-36,-42,72,84)}else{x.rotate(Math.sin(e.t*6)*.15);glowAt(x,B.c,0,14,24,.7);x.drawImage(minionS(B),-24,-26,48,48)}if(e.hit){x.globalAlpha=e.hit*.8;glowAt(x,'#ffffff',0,0,32)}x.restore()}
   for(const u of F.bul)if(u.k==='net')drawNet(x,u.x,u.y,28,t,1);else if(u.k==='crown'){x.save();x.translate(u.x,u.y);glowAt(x,'#ffd23e',0,0,50,.8);x.rotate(u.t*13);x.drawImage(crownS(),-33,-24,66,48);x.restore()}else if(u.k==='comet')drawComet(x,u,t);else if(u.k==='shard'||u.k==='lance')drawShard(x,u,B.c);else if(u.k==='swirl'){x.save();x.translate(u.x,u.y);glowAt(x,'#ff4fd8',0,0,42,.8);x.rotate(u.t*7);x.drawImage(galaxy('#ff8fe6','#8a4dff',96),-25,-25,50,50);x.restore()}else x.drawImage(ballS(m),u.x-29,u.y-29,58,58);
   /* Agent */
   if(!(F.state==='lose'&&F.it>.5)){const live=a&&a.live,q=live?a.q:1;if(p.inv<=0||live||Math.floor(p.inv*14)%2===0||win)drawAgent(x,F.ri,p.x,p.y,{t,k:1.05*(p.small>0?.58:1)*(live?.35+.65*q:1),rot:live?(1-q)*Math.sin(t*9)*1.4:clp(p.vx/2200,-.3,.3)+(p.swirl>0?Math.sin(t*9)*.7*Math.min(1,p.swirl):0)});
+    if(p.sh>0)drawSchild(x,p,t);
     if(p.net>0)drawNet(x,p.x,p.y-4,44,t*.3,Math.min(1,p.net*4));
     if(p.swirl>0){x.fillStyle='#ffe14d';for(let i=0;i<4;i++){const g=t*6+i*TAU/4;star(x,p.x+Math.cos(g)*26,p.y-34+Math.sin(g)*8,6)}}}
   for(const u of F.traps)if(u.k==='aim')drawAim(x,F,u,t);else if(u.k==='sun')drawSun(x,F,u,t);
@@ -1252,16 +1321,18 @@ function loop(now){requestAnimationFrame(loop);const rd=Math.min(.1,(now-last)/1
   hud();render()}
 let keyT=-1e9;
 /* ---------- Ergebnis ---------- */
+const rpHTML=p=>{const z=RANKS.map(r=>r.rp).find(v=>v>=p&&v>0);return `<div class="rpl"><b>🎖️ <span data-notr>+${RP_WIN}</span> <span>Rang-Punkte</span></b>${z?`<small>${p} von ${z}</small>${rpBar(p,z)}`:`<small>${p} Punkte</small>`}</div>`};
 function result(){const w=F.state==='win',s=Math.round(F.t*100),i=duel?duel.i:0,n=me(i),k=subK();
-  let st=0;const frei=()=>[1,2].map(j=>canR(n,j)).concat(BOSSES.map((b,j)=>canB(n,j))),was=frei(),t0=total(n);if(w){const g=GOLD[F.bi][F.ri];st=F.t<=g[1]?3:F.t<=g[0]?2:1;const p=prog();p[n]=p[n]||{};p[n][k]=Math.max(p[n][k]||0,st);save('prog',p)}
-  if(duel){duel.res[i]={w,s,hp:F.b.hp};overlay(`<div class="rb"><h2>${w?'Besiegt!':'K.O.!'}</h2>${w?`<div class="time" data-notr>${CFG.fmt(s)}</div>`:`<p>${F.B.n} hatte noch ${F.b.hp} Leben.</p>`}<div class="row"><button class="go" data-a="${i?'end':'swap'}">${i?'Wer hat gewonnen?':'Weitergeben'}</button></div></div>`);return}
+  let st=0;const frei=()=>[1,2].map(j=>canR(n,j)).concat(BOSSES.map((b,j)=>canB(n,j))),was=frei(),t0=total(n);if(w){const g=GOLD[F.bi][F.ri];st=F.t<=g[1]?3:F.t<=g[0]?2:1;const rp=load('rp',{})||{};rp[n]=(+rp[n]||0)+RP_WIN;save('rp',rp);const p=prog();p[n]=p[n]||{};p[n][k]=Math.max(p[n][k]||0,st);save('prog',p)}
+  if(duel){duel.res[i]={w,s,hp:F.b.hp};overlay(`<div class="rb"><h2>${w?'Besiegt!':'K.O.!'}</h2>${w?`<div class="time" data-notr>${CFG.fmt(s)}</div>`:`<p>${F.B.n} hatte noch ${F.b.hp} Leben.</p>`}${w?rpHTML(pts(n)):''}<div class="row"><button class="go" data-a="${i?'end':'swap'}">${i?'Wer hat gewonnen?':'Weitergeben'}</button></div></div>`);return}
   if(!w){overlay(`<div class="rb"><h2>K.O.!</h2><p>${F.b.hp<=F.b.max*.25?'So knapp!':'Gleich nochmal!'} Er hatte noch ${F.b.hp} von ${F.b.max} Leben.</p><p>${tip()}</p><div class="row"><button class="chip" data-a="menu">Menü</button><button class="go" data-a="again">Nochmal!</button></div></div>`);return}
   const rec=G.record(s),g=GOLD[F.bi][F.ri],jetzt=frei(),neuR=[1,2].filter(j=>jetzt[j-1]&&!was[j-1]),neuB=BOSSES.map((b,j)=>j).filter(j=>jetzt[j+2]&&!was[j+2]),t1=total(n),bm=BEAMS.filter(b=>b.s>t0&&b.s<=t1);F.next=neuB[0]??ORD[0];G.confetti();G.fanfare();
-  overlay(`<div class="rb"><h2>${esc(F.B.n)} besiegt!</h2><div class="stars">${[1,2,3].map(j=>`<span class="${j<=st?'on':''}" style="animation-delay:${j*.18}s">★</span>`).join('')}</div><div class="time" data-notr>${CFG.fmt(s)}</div>${rec?'<div class="rec">🏆 Neuer Rekord!</div>':''}<p>${st<3?`Für ${st+1} Sterne: unter ${g[st-1]} Sekunden`:'Volle Punktzahl, Agent!'}</p>${F.B.uni?'<div class="unl"><span>🌌 Du hast das Universum gerettet!</span></div>':''}${neuR.map(j=>`<div class="unl"><img src="${agentURL(j)}" alt=""><span>Befördert zum ${RANKS[j].n}!</span></div>`).join('')}${neuB.length?`<div class="unl"><span>👾 ${neuB.length>1?'Neue Bosse':'Neuer Boss'}: ${neuB.map(j=>BOSSES[j].n).join(' + ')}</span></div>`:''}${bm.map(b=>`<div class="unl"><span class="dot" style="${dotS(b)}"></span><span>Neue Laser-Farbe: ${b.n}</span></div>`).join('')}<div class="row"><button class="chip" data-a="menu">Menü</button><button class="${neuB.length?'chip':'go'}" data-a="again">Nochmal</button>${neuB.length?'<button class="go" data-a="next">Nächster Boss</button>':''}</div></div>`)}
+  overlay(`<div class="rb"><h2>${esc(F.B.n)} besiegt!</h2><div class="stars">${[1,2,3].map(j=>`<span class="${j<=st?'on':''}" style="animation-delay:${j*.18}s">★</span>`).join('')}</div><div class="time" data-notr>${CFG.fmt(s)}</div>${rec?'<div class="rec">🏆 Neuer Rekord!</div>':''}<p>${st<3?`Für ${st+1} Sterne: unter ${g[st-1]} Sekunden`:'Volle Punktzahl, Agent!'}</p>${F.B.uni?'<div class="unl"><span>🌌 Du hast das Universum gerettet!</span></div>':''}${rpHTML(pts(n))}${neuR.map(j=>`<div class="unl"><img src="${agentURL(j)}" alt=""><span>Befördert zum ${RANKS[j].n}!</span></div>`).join('')}${neuB.length?`<div class="unl"><span>👾 ${neuB.length>1?'Neue Bosse':'Neuer Boss'}: ${neuB.map(j=>BOSSES[j].n).join(' + ')}</span></div>`:''}${bm.map(b=>`<div class="unl"><span class="dot" style="${dotS(b)}"></span><span>Neue Laser-Farbe: ${b.n}</span></div>`).join('')}<div class="row"><button class="chip" data-a="menu">Menü</button><button class="${neuB.length?'chip':'go'}" data-a="again">Nochmal</button>${neuB.length?'<button class="go" data-a="next">Nächster Boss</button>':''}</div></div>`)}
 const TIPS=['Lauert ein Alien? Zwei Laser-Treffer und es ist weg.','Der Shock Shot räumt Kugeln und Minions aus dem Weg.','Beim Blackhole ganz schnell tippen, egal wo.','Die Attacken kommen immer in der gleichen Reihenfolge. Merk sie dir!','Ziel ein bisschen voraus, dahin, wo er hinfliegt.'];
 const GTIPS=['Der Shock Shot fliegt durch das Schild vom Kristall-Wächter.','Kristalle aus dem Boden? Flieg hoch oder zwischen die Spalten.','Die Krone kommt zurück. Bleib nicht in der Schleife!','Der Speer-Kreis bleibt am Ende stehen. Dann schnell raus!'];
 const UTIPS=['Bei der Sonne: sofort raus aus dem großen Kreis!','Der Shock Shot macht Planeten mit einem Schuss kaputt.','In jeder Sternen-Welle ist eine Lücke. Flieg hindurch!','Beim Blackhole ganz schnell tippen, egal wo.'];
-const tip=()=>{const T=F.B.uni?UTIPS:F.B.gd?GTIPS:F.B.bot?TIPS.slice(3):TIPS;return 'Tipp: '+T[Math.floor(Math.random()*T.length)]};
+const RT=[[],['Der Schock-Strahl trifft alles in seiner Bahn. Bleib unter dem Boss!','Dein Laser springt als Schock auf Gegner in der Nähe.'],['Heb dir den Schild für die stärkste Attacke auf.','Deine UFOs suchen sich ihr Ziel selbst. Kümmere dich ums Ausweichen!']];
+const tip=()=>{const T=F.ri&&Math.random()<.4?RT[F.ri]:F.B.uni?UTIPS:F.B.gd?GTIPS:F.B.bot?TIPS.slice(3):TIPS;return 'Tipp: '+T[Math.floor(Math.random()*T.length)]};
 function endDuel(){const [a,b]=duel.res,w=a.w&&b.w?(a.s===b.s?-1:a.s<b.s?0:1):a.w?0:b.w?1:a.hp===b.hp?-1:a.hp<b.hp?0:1,f=(r,i)=>`${me(i)}: ${r.w?CFG.fmt(r.s):'noch '+r.hp+' Leben beim Boss'}`;overlay('');F=null;duel=null;setPage('menu');pickSel();draw();rematch=true;G.finish(w,null,f(a,0)+' · '+f(b,1))}
 CFG.onLook=()=>{if(page==='menu')draw()};
 const GAME={start(){const r=rematch;rematch=null;toMenu();if(r&&G.players===2)go()}};
