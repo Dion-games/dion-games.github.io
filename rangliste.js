@@ -129,7 +129,7 @@ function draw(){window.RANG.neu();const W=winners(),S=stats(tab),act=S.rank.filt
   if(tab==='month'||tab==='year'){const mo=tab==='month',w=mo?W.lmW:W.lyW;
     if(w)h+=`<p class="rl-last">${av(w)}<span><span>${mo?mname(W.lm):W.ly}:</span> ${nm(w)} 👑</span></p>`;
     h+=`<div class="rl-pr">${cup(mo?'m':'y',mo?ds(new Date()).slice(5,7)+'/'+ds(new Date()).slice(2,4):ds(new Date()).slice(0,4))}${window.PROFIL?PROFIL.fig(mo?'goldhamster':'diamantdrache'):''}<span><b>${mo?'🎁 Preis für den Spieler des Monats':'🎁 Preis für den Spieler des Jahres'}</b><small>${mo?'Die silberne Trophäe, der Gold-Hamster und eine Truhe mit 3 Stickern. Dazu einen Monat lang ein goldener Rahmen.':'Eine goldene Trophäe, die jedes Jahr anders aussieht. Der Diamant-Drache und der Champion-Saal für immer. Eine Riesen-Truhe mit 25 Stickern und 3 Joker. Dazu ein Jahr lang das Champion-Schild auf der Startseite und ein funkelnder Rahmen.'}</small><small>${left(mo)}</small></span></div>`}
-  if(window.RANG.schrank)h=`<button class="pf-me alt ts-open" data-ts="${window.HUB.names.indexOf(window.HUB.me)}">🏆 Mein Trophäen-Schrank</button>`+h;
+  if(window.RANG.schrank)h=`<button class="pf-me alt ts-open" data-ts="${window.HUB.names.indexOf(window.HUB.me)}">🏆 Mein Trophäen-Schrank</button>${window.RANG.erfolge?`<button class="pf-me alt" data-er="${window.HUB.names.indexOf(window.HUB.me)}"><span>🏅 Erfolge</span> <span data-notr>${window.RANG.erfolge.num(window.HUB.me)} / ${window.RANG.erfolge.ERF.length}</span></button>`:''}`+h;
   if(!act.length){$('rlB').innerHTML=h+`<div class="rl-em"><b>🎮</b>${tab==='day'?'Heute hat noch niemand gespielt.':'Hier ist noch nichts.'}<br>Spiel eine Runde, dann geht es los!</div>`;return}
   const po=(p,i)=>p?`<div class="rl-p p${i}">${i===1?'<span class="kr">👑</span>':''}${av(p.n)}<b>${nm(p.n)}</b><div class="rl-s"><span>${p.pts}</span><small>Punkte</small></div></div>`:'<div></div>';
   h+=`<p class="rl-t">${act[1]&&act[1].r===1?'Gleichstand!':T}</p><div class="rl-pod">${po(act[1],2)}${po(act[0],1)}${po(act[2],3)}</div>`;
@@ -333,6 +333,7 @@ function draw(){const n=who,d=document.getElementById('tsDlg'),k=look(n),me=n===
    ${H.names.length>1?`<div class="ts-w" role="group" aria-label="Spieler">${H.names.map((x,i)=>`<button data-w="${i}" class="${x===n?'on':''}" aria-pressed="${x===n}">${av(x)}${nm(x)}</button>`).join('')}</div>`:''}
    <div class="ts-b"><div class="ts-c" style="${vars(k)}"><div class="ts-top">${k[5]} ${av(n)}<span>${nm(n)}<small><span>${sum===1?'1 Preis':sum+' Preise'}</span> · <span data-notr>⭐ ${sr}</span>${R.events.jokers(n)?` · <span data-notr>🃏 ${R.events.jokers(n)}</span>`:''}</small></span> ${k[5]}</div><div class="ts-in">
    ${row('y','🥇 Spieler des Jahres',2,g(cup('y',y)))}${row('m','🥈 Spieler des Monats',3,g(cup('m','')))}${row('w','🏅 Spieler der Woche',4,g(cup('w','')))}${row('e','🎪 Events',4,q)}${row('f','🐹 Preis-Figuren',4,q)}</div></div>
+   ${R.erfolge?`<button class="pf-me alt" style="margin:12px 0 0" data-er="${H.names.indexOf(n)}"><span>🏅 Erfolge</span> <span data-notr>${R.erfolge.num(n)} / ${R.erfolge.ERF.length}</span></button>`:''}
    ${(()=>{const A=album(n),c=Object.keys(A.m).length;return`${A.zu.length&&me?`<h3>🎁 Deine Truhen</h3><div class="ts-tr">${A.zu.slice(0,6).map(x=>`<button data-c="${x.id}">${chest(x.k)}<span>${esc(x.t)}</span><small>${x.c===1?'1 Sticker':x.c+' Sticker'}</small></button>`).join('')}</div>${A.zu.length>6?`<p class="ts-h">Und noch ${A.zu.length-6} Truhen</p>`:''}`:''}
    <details class="ts-al"${alb?' open':''}><summary><span>📒 Sticker-Album</span><span data-notr>${c} / ${STK.length}</span></summary>${PAGES.map((p,j)=>`<h4><span>${p[0]}</span></h4><div class="ts-sg">${p[1].map((_,i)=>stk(j*16+i,A.m[j*16+i]||0)).join('')}</div>`).join('')}<p class="ts-h">Für jeden Preis bekommst du eine Truhe mit Stickern.</p></details>`})()}
    ${more?'<button class="pf-me alt" data-a="all" style="margin:12px 0 0">Alle Preise zeigen</button>':''}
@@ -355,4 +356,104 @@ R.schrank=open;
 const m=document.querySelector('.pf-me');if(m){const b=document.createElement('button');b.className='pf-me alt';b.id='tsBtn';b.textContent='🏆 Mein Trophäen-Schrank';b.onclick=()=>{const w=document.getElementById('whoDlg');if(w)w.classList.remove('show');open(H.me)};m.after(b)}
 const od=H.onDraw;H.onDraw=()=>{od();badgeBtn()};badgeBtn();
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ts]');if(b)open(H.names[+b.dataset.ts])});
+})();
+/* ===== Erfolge für alle Spiele + News mit Applaus (Dion 2026-12-30), hängt hinter schrank.js =====
+   Alles wird aus den Spielständen berechnet, nichts gespeichert. Gefeiert: ng-auf-erf {Name:{id:1}} (nur Gerät). Applaus: zt-klat {Name:{News-Id:Zahl}} (wird addiert).
+   Ids nie umbenennen. Stufe: 1 Bronze, 2 Silber, 3 Gold, 4 Diamant, 5 Champion. */
+(()=>{
+const R=window.RANG,H=window.HUB,P=window.PROFIL;if(!P||!R.truhen)return;const {esc,ds,back,nm,av,gname,GID,cup,mname,dur}=R._;
+const O=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{},J=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+/* Je Spiel: [Silber-Titel, Ziel, Gold-Titel, Ziel]. r = Rekord mindestens, l = Rekord höchstens, n = Runden, t = Minuten, e = Galaxy-Man-Erfolge */
+const G={gman:['Agenten-Ass',['e',5],'Legende der Galaxie',['e',15]],aim:['Ruhige Hand',['n',10],'Adlerauge',['t',60]],bowl:['Pin-Schreck',['r',100],'Bowling-König',['r',150]],bridge:['Brücken-Bauer',['r',12],'Meister-Architekt',['r',25]],
+ bs:['Guter Kapitän',['l',40],'Admiral',['l',28]],chess:['Matt gesetzt',['r',1],'Großmeister',['r',10]],dm:['Schlaues Köpfchen',['n',10],'Super-Gedächtnis',['n',40]],drift:['Kurven-Künstler',['n',10],'Drift-Legende',['n',40]],
+ flip:['Flaschen-Profi',['r',12],'Flip-Gott',['r',30]],footy:['Känguru-Kicker',['r',30],'Footy-Star',['r',50]],fk:['Mauer-Überlister',['r',8],'Freistoß-Gott',['r',14]],gflip:['Schwerkraft? Egal!',['r',300],'Decken-Läufer',['r',1000]],
+ golf:['Rasen-Profi',['l',20],'Golf-Gott',['l',16]],hg:['Show-Talent',['n',10],'TV-Star',['t',60]],hr:['Schnelle Pfoten',['n',10],'Turbo-Hamster',['t',60]],kar:['Kampf-Hamster',['n',10],'Hamster-Sensei',['t',60]],
+ lab:['Münz-Sammler',['r',15],'Spiele-Erfinder',['r',30]],laser:['Licht-Lenker',['r',45],'Laser-Genie',['r',85]],orb:['Welt-Eroberer',['r',3],'Kugel-Kaiser',['r',8]],pen:['Elfer-Held',['r',5],'Elfer-Legende',['r',25]],
+ pin:['Kugel-Zauberer',['r',50000],'Flipper-König',['r',250000]],react:['Blitz-Finger',['l',350],'Schneller als der Blitz',['l',250]],robo:['Roboter-Trainer',['r',15],'Code-Genie',['r',34]],run:['Flitzer',['r',200],'Nicht zu fangen',['r',600]],
+ sball:['Strikeball-Star',['r',3],'Echter GOAT',['r',15]],slf:['Wörter-Fuchs',['r',100],'Wörter-König',['r',200]],slfo:['Online-Denker',['n',5],'Stadt-Land-Boss',['n',20]],spin:['Party-Gast',['n',3],'Party-König',['n',10]],
+ strike:['Liga-Schreck',['r',200],'Liga-Meister',['r',500]],tower:['Turm-Bauer',['r',10],'Wolken-Kratzer',['r',20]],ttt:['Drei gewinnt!',['r',5],'Kreuz-König',['r',25]],wire:['Ruhige Finger',['n',10],'Nerven aus Stahl',['t',60]]};
+const LOW=k=>G[k]&&(G[k][1][0]==='l');
+const TXT={r:z=>`Schaffe einen Rekord von ${z.toLocaleString(document.documentElement.lang==='en'?'en-GB':'de-DE')} oder mehr.`,l:z=>`Schaffe einen Rekord von ${z} oder weniger.`,n:z=>`Spiele ${z} Runden.`,t:z=>`Spiele insgesamt ${z} Minuten.`,e:z=>`Hol ${z} Erfolge im Spiel.`};
+const CNTX={chess:1,pen:1,ttt:1,sball:1};
+/* Längste Serie an Tagen */
+const run=D=>{let m=0;for(const d of D){const x=new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8));if(D.has(ds(back(x,1))))continue;let c=0;while(D.has(ds(back(x,-c))))c++;m=Math.max(m,c)}return m};
+/* Allgemeine Erfolge: [id, Bild, Stufe, Name, Aufgabe, x → [hat, braucht]] */
+const ALL=[
+ ['champ','👑',5,'CHAMPION DES JAHRES','Werde Spieler des Jahres.',x=>[x.Y,1]],
+ ['mon','🥈',3,'König des Monats','Werde Spieler des Monats.',x=>[x.M,1]],['mon3','🌙',4,'Monats-Maschine','Werde 3-mal Spieler des Monats.',x=>[x.M,3]],
+ ['wo','🏅',2,'Held der Woche','Werde Spieler der Woche.',x=>[x.W,1]],['wo5','🎖️',3,'Medaillen-Jäger','Werde 5-mal Spieler der Woche.',x=>[x.W,5]],
+ ['ent','🧭',1,'Neugierig','Spiele 5 verschiedene Spiele.',x=>[x.ng,5]],['ent2','🗺️',2,'Entdecker','Spiele 15 verschiedene Spiele.',x=>[x.ng,15]],['ent3','🌍',4,'Alles-Zocker','Spiele 30 verschiedene Spiele.',x=>[x.ng,30]],
+ ['zeit','⏱️',1,'Warm gespielt','Spiele insgesamt 1 Stunde.',x=>[x.h,1]],['zeit2','⏰',2,'Dauer-Brenner','Spiele insgesamt 10 Stunden.',x=>[x.h,10]],['zeit3','🕰️',3,'Zeit-Reisender','Spiele insgesamt 50 Stunden.',x=>[x.h,50]],
+ ['ser','🔥',1,'Es brennt!','Spiele 3 Tage nacheinander.',x=>[x.st,3]],['ser2','☄️',3,'Feuer und Flamme','Spiele 7 Tage nacheinander.',x=>[x.st,7]],
+ ['stern','⭐',1,'Sternen-Sammler','Hol 3 Sterne bei den Challenges.',x=>[x.s,3]],['stern2','🌟',3,'Sternen-Fänger','Hol 30 Sterne bei den Challenges.',x=>[x.s,30]],
+ ['ev','🎪',2,'Event-Gewinner','Hol alle 3 Sterne bei einem Event.',x=>[x.ev,1]],['ev6','🎡',4,'Event-Legende','Gewinne alle 6 Event-Figuren.',x=>[x.ev,6]],
+ ['stk','📒',2,'Sticker-Fan','Sammle 20 verschiedene Sticker.',x=>[x.stk,20]],['stk2','💎',4,'Album voll','Sammle alle 80 Sticker.',x=>[x.stk,80]],
+ ['bes','🥇',2,'Familien-Bester','Sei in 3 Spielen der Beste.',x=>[x.win,3]]];
+const ERF=[...ALL];
+for(const k in GID){const q=G[k];if(!q)continue;const goal=c=>x=>{const v=c[0]==='n'?(x.g[k]?x.g[k].mal:0):c[0]==='t'?(x.g[k]?x.g[k].sec/60:0):c[0]==='e'?x.gm:x.b[k]||0;return c[0]==='l'?[v>0&&v<=c[1]?1:0,1,v]:[v,c[1]]};
+  ERF.push([k+'1','🎮',1,'Neu dabei',TXT.n(3),goal(['n',3]),k],[k+'2','🎯',2,q[0],CNTX[k]?`Gewinne ${q[1][1]}-mal gegen den Computer.`:TXT[q[1][0]](q[1][1]),goal(q[1]),k],[k+'3','🏆',3,q[2],CNTX[k]?`Gewinne ${q[3][1]}-mal gegen den Computer.`:TXT[q[3][0]](q[3][1]),goal(q[3]),k])}
+let C=null;
+/* Stand eines Spielers: {id:[hat,braucht,ok]} */
+function base(){if(C)return C;const S=R.stats('all'),w=R.winners(),B={};
+  for(let i=0;i<localStorage.length;i++){const q=localStorage.key(i),m=/^([a-z]+)-best(-|$)/.exec(q);if(!m||!G[m[1]])continue;const o=O(J(q)),b=B[m[1]]||(B[m[1]]={});
+    for(const n in o){const v=o[n];if(typeof v!=='number'||!isFinite(v)||v<=0)continue;b[n]=b[n]===undefined?v:LOW(m[1])?Math.min(b[n],v):Math.max(b[n],v)}}
+  const gm=O(J('gman-erf')),c=(o,n)=>Object.values(o).filter(x=>x===n).length;C={};
+  for(const p of S.rank){const n=p.n,ev=new Set(R.events.history(n).filter(x=>x.s===3).map(x=>x.ev.E.id)),b={};for(const k in B)if(B[k][n])b[k]=B[k][n];
+    const x={Y:c(w.Y,n),M:c(w.M,n),W:c(w.W,n),ng:p.ng,h:p.sec/3600,st:run(p.days),s:R.events.stars(n),ev:ev.size,stk:Object.keys(R.truhen.album(n).m).length,win:p.win.length,g:p.g,b,gm:Object.keys(O(gm[n])).length},r=C[n]={};
+    for(const e of ERF){const v=e[5](x);r[e[0]]=[v[0],v[1],v[0]>=v[1]]}}
+  return C}
+const ok=(n,id)=>{const s=base()[n];return!!(s&&s[id]&&s[id][2])},num=n=>ERF.filter(e=>ok(n,e[0])).length;
+const CSS=`.er-m{position:relative;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;flex:none;font-size:25px;line-height:1;box-shadow:inset 0 0 0 4px rgba(255,255,255,.55),0 3px 5px rgba(0,0,0,.3)}.er-m i{font:400 1em/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}.er-m.t1{background:linear-gradient(150deg,#f0b27a,#a85e2a)}.er-m.t2{background:linear-gradient(150deg,#f4f7fc,#8d9bb8)}.er-m.t3{background:linear-gradient(150deg,#ffe98a,#e09a00)}.er-m.t4{background:linear-gradient(150deg,#aef3ff,#6a7bff 55%,#d77bff)}.er-m.no{background:#9aa3bd55;box-shadow:inset 0 0 0 3px #8b95b566}.er-m.no i{filter:grayscale(1);opacity:.4}
+#erDlg .box{max-width:560px;padding:0;max-height:94dvh;overflow:auto;overscroll-behavior:contain}#erDlg h2{font-size:24px!important}
+.er-ch{position:relative;overflow:hidden;display:grid;justify-items:center;text-align:center;gap:4px;border-radius:22px;padding:16px 12px 18px;margin-bottom:12px;color:#3a2203;background:radial-gradient(circle at 50% 35%,#fffbe0,#ffcf3a 45%,#d98f00);box-shadow:inset 0 0 0 5px #fff3b0,0 5px 0 #8a5a00;font-weight:800}.er-ch>*{position:relative;z-index:1}.er-ch::before{content:"";position:absolute;left:50%;top:38%;width:900px;height:900px;margin:-450px;background:repeating-conic-gradient(#ffffff70 0 10deg,transparent 10deg 20deg);animation:erd 24s linear infinite}@keyframes erd{to{transform:rotate(1turn)}}.er-ch .rl-cup{width:120px}.er-ch b{font-size:25px;line-height:1.1;letter-spacing:.02em}.er-ch.no{background:linear-gradient(#3a4266,#20264a);color:#fff;box-shadow:inset 0 0 0 4px #6b769f}.er-ch.no::before{display:none}.er-ch.no .rl-cup{filter:brightness(0) opacity(.45)}
+.er-r{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;background:var(--soft);border-radius:16px;padding:9px 12px;margin-bottom:7px;font-weight:800;line-height:1.2}.er-r small{display:block;font-weight:600;font-size:14px}.er-r.ok{box-shadow:inset 0 0 0 3px var(--mint)}.er-r .rl-bar{margin:5px 0 0}
+.er-g{background:var(--soft);border-radius:16px;margin-bottom:8px}.er-g summary{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:58px;padding:7px 12px 7px 8px;cursor:pointer;list-style:none;font-weight:800;line-height:1.2}.er-g summary::-webkit-details-marker{display:none}.er-g summary svg{display:block;width:64px;height:40px;border-radius:9px}.er-g .er-m{width:28px;height:28px;font-size:14px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}.er-3{display:flex;gap:4px}.er-g>div{padding:0 8px 4px}.er-g .er-r{background:var(--panel);padding:8px 10px}.er-g .er-r .er-m{width:46px;height:46px;font-size:22px}
+.nw{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;max-width:1100px;margin:0 auto 12px;box-sizing:border-box;min-height:64px;padding:7px 8px 7px 12px;border-radius:20px;background:#fff;color:#14204a;box-shadow:0 4px 0 rgba(0,0,0,.18);font-weight:800;line-height:1.2}.nw .av{width:44px;height:44px;font-size:20px}.nw small{display:block;font-size:12.5px;font-weight:800;color:#d2246b!important;opacity:1!important}.nw>span{animation:nwi .35s}@keyframes nwi{from{transform:translateX(14px);opacity:0}}.nw-k{display:grid;justify-items:center;align-content:center;min-width:76px;min-height:50px;padding:4px 8px;border-radius:14px;background:var(--sun);color:#14204a;font-size:14px;font-weight:800;line-height:1.1}.nw-k b{font-size:20px;line-height:1.1}.nw-k:active{transform:scale(.92)}.nw-h{position:fixed;z-index:9;font-size:30px;pointer-events:none;animation:nwh 1.5s ease-out forwards}@keyframes nwh{0%{transform:scale(.4)}20%{transform:translateY(-30px) scale(1.25) rotate(-12deg)}40%{transform:translateY(-70px) scale(1) rotate(12deg)}100%{transform:translateY(-190px) rotate(-10deg);opacity:0}}
+html.cyber .er-ch,html.cyber .er-r,html.cyber .er-g,html.cyber .nw,html.cyber .nw-k,html.cyber .er-g summary svg{border-radius:0}html.cyber .nw{background:#0d0f12;color:#e8ecef;box-shadow:inset 0 0 0 2px #39ff88}html.cyber .nw small{color:#39ff88!important}html.cyber .nw-k{background:#39ff88;color:#050607}html.edel .nw{background:var(--panel);color:var(--ink);border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);font-weight:600}html.edel .nw small{color:var(--sun)!important}html.edel .nw-k{background:transparent;color:var(--sun);box-shadow:inset 0 0 0 1px var(--sun);border-radius:10px}html.edel .er-r,html.edel .er-g summary{font-weight:600}
+@media (prefers-reduced-motion:reduce){.er-ch::before,.nw>span{animation:none}.nw-h{display:none}}`;
+{const s=document.createElement('style');s.textContent=CSS;document.head.appendChild(s)}
+/* ---------- Konfetti + Klatschen ---------- */
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+function konfetti(m=90){if(calm())return;m=Math.min(m,Math.max(0,260-document.querySelectorAll('.rl-co').length));for(let i=0;i<m;i++){const c=document.createElement('i');c.className='rl-co';c.style.cssText=`left:${Math.random()*100}vw;border-radius:${i%3?2:50}%;background:${['#ffcc1f','#ff4f8b','#2fd6a3','#7fe3ff','#b28cff','#ff7a1a'][i%6]};animation-duration:${1.7+Math.random()*2}s;animation-delay:${Math.random()*.6}s`;document.body.appendChild(c);setTimeout(()=>c.remove(),4500)}}
+let ax=null;
+function klatsch(){try{ax=ax||new AudioContext();if(ax.state==='suspended')ax.resume();const L=2.4,sr=ax.sampleRate,b=ax.createBuffer(1,sr*L,sr),d=b.getChannelData(0);
+  for(let i=0;i<230;i++){const u=Math.random(),at=Math.pow(u,.8)*(L-.1),am=(.16+Math.random()*.3)*Math.min(1,at*5+.3)*Math.min(1,(L-at)*.9),s=at*sr|0,len=.018*sr|0;for(let j=0;j<len*4&&s+j<d.length;j++)d[s+j]+=(Math.random()*2-1)*am*Math.exp(-j/(len*.55))}
+  const s=ax.createBufferSource(),f=ax.createBiquadFilter(),g=ax.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=1500;f.Q.value=.6;g.gain.value=.55;s.connect(f);f.connect(g);g.connect(ax.destination);s.start()}catch(e){}}
+/* ---------- News: wer hat gewonnen? ---------- */
+function news(){const w=R.winners(),n=new Date(),t=ds(n),l=[],mo=back(n,(n.getDay()+6)%7+7),wk=ds(mo);
+  if(w.lyW&&t.slice(5)<='01-31')l.push({id:'y'+w.ly,n:w.lyW,v:'ist',t:`Spieler des Jahres ${w.ly}!`,i:'👑'});
+  if(w.lmW&&n.getDate()<=14)l.push({id:'m'+w.lm,n:w.lmW,v:'ist',t:'Spieler des Monats!',i:'🥈'});
+  if(w.W[wk])l.push({id:'w'+wk,n:w.W[wk],v:'ist',t:'Spieler der Woche!',i:'🏅'});
+  for(const p of H.names)for(const x of R.events.history(p))if(x.s===3&&ds(back(n,7))<=x.ev.a)l.push({id:x.ev.key,n:p,v:'hat gewonnen:',t:`${x.ev.E.n}!`,i:x.ev.E.i});
+  return l}
+const claps=x=>+O(O(J('zt-klat'))[x.n])[x.id]||0;
+let ni=0,NL=[];
+function bar(){let b=document.getElementById('nwBar');NL=news();if(!NL.length){if(b)b.remove();return}if(!b){b=document.createElement('div');b.id='nwBar';b.className='nw';b.addEventListener('click',e=>{if(!e.target.closest('.nw-k'))return;clap(e.target.closest('.nw-k'))})}
+  const m=document.querySelector('main'),ch=document.getElementById('chBan');if(ch)ch.after(b);else m.prepend(b);show()}
+function show(){const b=document.getElementById('nwBar');if(!b||!NL.length)return;const x=NL[ni%NL.length],c=claps(x);b.innerHTML=`${av(x.n)}<span><small>📰 News</small>${nm(x.n)} <span>${x.v}</span> <span>${esc(x.t)}</span> ${x.i}</span><button class="nw-k" aria-label="Applaus"><b>👏</b><span>${c?`<span data-notr>${c}</span>`:'Applaus'}</span></button>`}
+function clap(btn){const x=NL[ni%NL.length];hold=Date.now();const o=O(J('zt-klat')),p=O(o[x.n]);p[x.id]=(+p[x.id]||0)+1;o[x.n]=p;try{localStorage.setItem('zt-klat',JSON.stringify(o))}catch(e){}
+  btn.lastElementChild.innerHTML=`<span data-notr>${p[x.id]}</span>`;klatsch();konfetti(60);try{navigator.vibrate&&navigator.vibrate([15,30,15,30,15])}catch(e){}
+  if(!calm()){const r=btn.getBoundingClientRect();for(let i=0;i<7;i++){const h=document.createElement('span');h.className='nw-h';h.textContent='👏';h.style.cssText=`left:${Math.max(4,r.left-120+Math.random()*(r.width+110))}px;top:${r.top}px;animation-delay:${i*.09}s`;document.body.appendChild(h);setTimeout(()=>h.remove(),2400)}}}
+let hold=0;setInterval(()=>{if(document.hidden||NL.length<2||Date.now()-hold<6000)return;ni++;show()},6000);
+/* ---------- Fenster ---------- */
+let who=null;
+const med=(e,o)=>`<span class="er-m t${e[2]}${o?'':' no'}"><i data-notr>${e[1]}</i></span>`;
+const row=(e,s)=>{const [v,z,o]=s;return`<div class="er-r${o?' ok':''}">${med(e,o)}<span><span>${esc(e[3])}</span><small>${esc(e[4])}</small>${o||z<=1?'':`<div class="rl-bar"><i style="width:${Math.min(100,100*v/z)}%"></i></div>`}</span></div>`};
+function draw(){const n=who,s=base()[n],d=document.getElementById('erDlg').firstElementChild,E=ALL[0],c=s.champ[2],w=R.winners(),yr=Object.keys(w.Y).filter(y=>w.Y[y]===n).sort().pop();
+  const op=new Set([...d.querySelectorAll('details[open]')].map(x=>x.dataset.k));
+  d.innerHTML=`<div class="rl-h"><h2>🏅 Erfolge</h2><button class="rl-x" aria-label="Schließen">✕</button></div>${H.names.length>1?`<div class="ts-w" role="group" aria-label="Spieler">${H.names.map((x,i)=>`<button data-w="${i}" class="${x===n?'on':''}" aria-pressed="${x===n}">${av(x)}${nm(x)}</button>`).join('')}</div>`:''}
+  <div class="ts-b"><div class="er-ch${c?'':' no'}">${cup('y',yr||ds(new Date()).slice(0,4))}<b>👑 ${E[3]} 👑</b><span>${c?'Der fetteste Erfolg von allen. Geschafft!':'Werde Spieler des Jahres.'}</span></div>
+  <h3 class="ev-sec" style="margin-top:4px!important"><span>⭐ Allgemein</span><small data-notr>${num(n)} / ${ERF.length}</small></h3><div class="rl-bar"><i style="width:${100*num(n)/ERF.length}%"></i></div>${ALL.slice(1).map(e=>row(e,s[e[0]])).join('')}
+  <h3>🎮 In den Spielen</h3>${Object.keys(GID).filter(k=>G[k]).map(k=>{const l=ERF.filter(e=>e[6]===k);return`<details class="er-g" data-k="${k}"${op.has(k)?' open':''}><summary>${H.art(GID[k])}<span>${esc(gname(k))}</span><span class="er-3">${l.map(e=>med(e,s[e[0]][2])).join('')}</span></summary><div>${l.map(e=>row(e,s[e[0]])).join('')}</div></details>`}).join('')}</div>`}
+function open(n){who=H.names.includes(n)?n:H.me;C=null;let d=document.getElementById('erDlg');if(!d){d=document.createElement('div');d.className='dlg';d.id='erDlg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Erfolge');d.innerHTML='<div class="box"></div>';const cl=()=>d.classList.remove('show');
+    d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.rl-x'))return cl();if(e.target.closest('.er-ch:not(.no)')){klatsch();konfetti(120);return}const b=e.target.closest('[data-w]');if(b){who=H.names[+b.dataset.w];H.beep(740,.06);draw();d.firstElementChild.scrollTop=0}});addEventListener('keydown',e=>{if(e.key==='Escape')cl()})}
+  document.body.appendChild(d);draw();d.classList.add('show');d.firstElementChild.scrollTop=0;H.beep(660,.07);setTimeout(()=>H.beep(990,.1),80)}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-er]');if(b)open(H.names[+b.dataset.er])});
+/* ---------- Neue Erfolge feiern ---------- */
+function party(){if(document.querySelector('.pf-dlg,.dlg.show,.sy-dlg,.ts-z'))return;const k='ng-auf-erf',o=O(J(k)),me=H.me,had=o[me],l=ERF.filter(e=>ok(me,e[0]));if(!l.length)return;const nw=had?l.filter(e=>!had[e[0]]):l;if(!nw.length)return;
+  o[me]=Object.fromEntries(l.map(e=>[e[0],1]));try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}
+  if(nw[0][0]==='champ'){const y=R.winners().ly;R.win(`<div class="er-ch">${cup('y',y)}<b>👑 ${nw[0][3]} 👑</b><span>Der fetteste Erfolg von allen. Geschafft!</span></div>`);klatsch();konfetti(170);return}
+  const t=document.createElement('button');t.className='ev-to er-to';t.innerHTML=nw.length===1?`<span>🏅 Neuer Erfolg:</span> <span>${esc(nw[0][3])}</span>`:`<span>🏅 ${nw.length} neue Erfolge!</span>`;t.onclick=()=>{t.remove();open(me)};document.body.appendChild(t);setTimeout(()=>t.remove(),6000);if(nw.some(e=>e[2]>2))konfetti(80);[660,880,1175].forEach((f,i)=>setTimeout(()=>H.beep(f,.14),i*90))}
+R.erfolge={ERF,base,num,ok,open,news,konfetti};
+const od=H.onDraw,on=R.neu;R.neu=()=>{on();C=null};H.onDraw=()=>{od();bar()};bar();setTimeout(party,6000);
 })();
