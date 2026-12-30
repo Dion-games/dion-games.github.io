@@ -458,6 +458,15 @@ html.cyber .onames .chip.on{color:#000}
 .oplist.many li b{font-size:16px}
 .oplist.many .av.big{width:30px;height:30px;font-size:16px}
 
+/* KI-Mitspieler */
+.oki{border:0;box-shadow:inset 0 0 0 3px var(--mint)}
+.oki2{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
+.oki2 b{flex:1 0 100%;font-size:15px}
+.oki2 .chip{flex:1 1 0;min-width:0;min-height:44px;padding:4px 2px;font-size:14px;white-space:nowrap}
+.oplist.many .okil{font-size:0}.oplist.many .okil::first-letter{font-size:15px}
+/* Nur KI im Raum: Mitspieler und Start zuerst, Einladen darunter */
+.kil .ocodebox,.kil .oshare,.kil .oqrbox{order:2}.kil .oleave{order:3}
+
 /* ===== Stadt Land Fluss Online ===== */
 #setList>div:first-child{display:none}
 .who #p1,.who #vs,.who #p2,.who #cpu{display:none!important}
@@ -607,6 +616,7 @@ html.edel .ooff{font-weight:600}
 html.edel .ooff small{font-weight:600;opacity:.75}
 html.edel .onames .chip.on{background:var(--sun);color:var(--on)}
 html.edel .onren{background:var(--panel)}
+html.edel .oki{border:0;box-shadow:inset 0 0 0 2px var(--mint)}
 html.edel .oans.mine{box-shadow:inset 0 0 0 2px var(--mint),0 0 0 2px var(--sun)}
 html.edel .oans.mine:not(.on){box-shadow:inset 0 0 0 2px var(--red),0 0 0 2px var(--sun)}
 html.edel .oans.empty{box-shadow:none}
@@ -1122,11 +1132,17 @@ const R=p=>FB.ref(db,'rooms/'+code+(p?'/'+p:''));
 const urlCode=()=>(new URLSearchParams(location.search).get('raum')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
 const plist=()=>room&&room.players?Object.entries(room.players).map(([id,p])=>({id,...p})).sort((a,b)=>(a.j||0)-(b.j||0)||(a.id<b.id?-1:1)):[];
 const online=()=>plist().filter(p=>p.on);
+/* KI-Mitspieler (Dion 2026-12-30): stehen wie Spieler im Raum (bot = Stärke 1–3). Das Handy vom Raum-Chef spielt für sie, sie werden nie Chef */
+const humans=()=>online().filter(p=>!p.bot),bots=()=>online().filter(p=>p.bot);
+const BN=['Robo','Pixel','Turbo','Chip','Byte','Laser','Nano','Zapp','Atom','Bolt','Gizmo','Funki'],BL=['','😊 Leicht','😎 Mittel','🔥 Schwer'];
+const mkBot=(lv,pl)=>{const u=Object.values(pl||{}).map(p=>p.n),f=BN.filter(n=>!u.includes(n)),n=(f.length?f:BN)[Math.floor(Math.random()*(f.length||BN.length))];return['bot'+Math.random().toString(36).slice(2,9),{n,j:now()+Object.keys(pl||{}).length,on:true,bot:lv,...(opt.bots.rec||{})}]};
+function addBot(lv){if(!isHost()||online().length>=(opt.max||8))return;const [id,p]=mkBot(lv,room.players);FB.set(R('players/'+id),p).catch(e=>G.status('⚠️ '+errText(e)));G.beep(520+lv*140,.09,'square',.06);vib(20)}
 const hostId=()=>room&&room.meta?room.meta.host:null;
 const isHost=()=>hostId()===me;
 const nameOf=id=>{const p=room&&room.players&&room.players[id];return p?p.n:'?'};
+const isBot=id=>!!(room&&room.players&&room.players[id]&&room.players[id].bot);
 const colorOf=id=>COLS[Math.max(0,plist().findIndex(p=>p.id===id))%COLS.length];  // nach Beitritt: bis 12 Spieler alle verschieden
-const av=(id,big)=>`<i class="av${big?' big':''}" style="--pc:${colorOf(id)}">${esc((nameOf(id)||'?').trim().charAt(0).toUpperCase()||'?')}</i>`;
+const av=(id,big)=>`<i class="av${big?' big':''}" style="--pc:${colorOf(id)}">${isBot(id)?'🤖':esc((nameOf(id)||'?').trim().charAt(0).toUpperCase()||'?')}</i>`;
 const vib=ms=>G.vibe(ms);
 /* ---------- Verbindung ---------- */
 let conP=null;
@@ -1162,7 +1178,7 @@ const setMe=v=>{named=true;try{localStorage.setItem('ng-named','1')}catch(e){}if
 const clean=v=>String(v||'').trim().replace(/\s+/g,' ').slice(0,20);
 const taken=(pl,v)=>Object.entries(pl||{}).some(([id,p])=>id!==me&&p.on&&String(p.n).toLowerCase()===v.toLowerCase());
 const takenMsg=v=>`Den Namen ${v} hat hier schon jemand. Nimm bitte einen anderen.`;
-async function create(){
+async function create(ki){
   if(busy)return;busy=true;msg='';draw();
   try{
     if(!await connect())return draw();
@@ -1170,7 +1186,9 @@ async function create(){
       const c=Array.from({length:4},()=>ABC[Math.floor(Math.random()*ABC.length)]).join('');
       const old=(await FB.get(FB.ref(db,'rooms/'+c+'/meta'))).val();
       if(old&&old.created>now()-12*3600e3)continue;
-      await FB.set(FB.ref(db,'rooms/'+c),{meta:{host:me,created:FB.serverTimestamp(),game:opt.game},players:{[me]:{n:myName(),j:FB.serverTimestamp(),on:true}},st:Object.assign({ph:'lobby',g:0},opt.initSt())});
+      const pl={[me]:{n:myName(),j:now()-1000,on:true}};
+      if(ki)for(const lv of opt.bots.start){const [id,p]=mkBot(lv,pl);pl[id]=p}
+      await FB.set(FB.ref(db,'rooms/'+c),{meta:{host:me,created:FB.serverTimestamp(),game:opt.game},players:pl,st:Object.assign({ph:'lobby',g:0},opt.initSt())});
       G.fanfare();vib([20,30,20]);return enter(c);
     }
     msg='Kein freier Raum gefunden. Nochmal versuchen!';
@@ -1202,9 +1220,9 @@ function enter(c){
   unsub=FB.onValue(R(''),s=>{room=s.val();onRoom()},e=>{msg=errText(e);leave(true)});
 }
 async function leave(silent){
-  const c=code;if(!c)return;
+  const c=code;if(!c)return;const bs=bots().map(p=>p.id),mine=isHost(),others=humans().some(p=>p.id!==me);
   if(unsub){unsub();unsub=null}
-  try{const r=FB.ref(db,'rooms/'+c+'/players/'+me);await FB.onDisconnect(FB.ref(db,'rooms/'+c+'/players/'+me+'/on')).cancel();if(!silent)await FB.remove(r)}catch(e){}
+  try{const r=FB.ref(db,'rooms/'+c+'/players/'+me);await FB.onDisconnect(FB.ref(db,'rooms/'+c+'/players/'+me+'/on')).cancel();if(!silent){if(!others&&mine)for(const id of bs)await FB.remove(FB.ref(db,'rooms/'+c+'/players/'+id));await FB.remove(r)}}catch(e){}
   code=null;room=null;save('room',null);
   try{history.replaceState(null,'',location.pathname)}catch(e){}
   opt.onLeave&&opt.onLeave();draw();
@@ -1220,7 +1238,7 @@ function onRoom(){
 }
 function hostCheck(){
   const h=hostId(),hp=h&&room.players[h];if(hp&&hp.on)return;
-  const o=online();if(!o.length||o[0].id!==me)return;
+  const o=humans();if(!o.length||o[0].id!==me)return;
   FB.runTransaction(R('meta/host'),cur=>{const cp=cur&&room.players[cur];return(!cp||!cp.on)?me:undefined}).catch(()=>{});
 }
 /* ---------- Anzeige ---------- */
@@ -1253,6 +1271,7 @@ function entry(){
     <p class="omsg" id="onMsg" role="status">${esc(msg)}</p>
     ${uc?`<button class="go obtn" id="onJoinUrl">🚪 Raum ${esc(uc)} beitreten</button>`:''}
     <button class="${uc?'chip':'go'} obtn" id="onNew">✨ Neuen Raum aufmachen</button>
+    ${opt.bots||opt.cpu?`<button class="chip obtn oki" id="onKi">🤖 <span>Gegen die KI spielen</span></button>`:''}
     <div class="oor"><span>oder mit Code</span></div>
     <div class="ojoin"><input type="text" id="onCode" class="otxt ocode" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABCD" value="${esc(uc)}" aria-label="Raum-Code"><button class="go" id="onJoin">Beitreten</button></div>
     <p class="odim obusy" id="onBusy"${busy?'':' hidden'}>Verbinde …</p>
@@ -1267,14 +1286,16 @@ function lobby(){
   if(ren&&el.querySelector('#onRen'))return drawNet();  // beim Umbenennen nichts unter den Fingern neu zeichnen
   const ps=plist(),host=isHost(),hn=nameOf(hostId()),on=online().length,err=host&&opt.canStart?opt.canStart(room):'';
   const keepQr=document.getElementById('onQrBox');const qrOpen=keepQr?!keepQr.hidden:false;
-  el.innerHTML=`<div class="card ocard lob">
+  el.innerHTML=`<div class="card ocard lob${bots().length&&humans().length<2?' kil':''}">
     <div class="onet" id="onNet" hidden>📡 Verbindung weg … ich versuche es weiter.</div>
     <div class="ocodebox"><small>Raum-Code</small><div class="ocodel">${[...code].map((ch,i)=>`<span style="animation-delay:${i*.06}s">${ch}</span>`).join('')}</div></div>
     <div class="row oshare"><button class="chip" id="onShare">📤 Link schicken</button><button class="chip" id="onCopy">📋 Kopieren</button><button class="chip" id="onQr" aria-expanded="${qrOpen}">▦ QR-Code</button></div>
     <div id="onQrBox" class="oqrbox"${qrOpen?'':' hidden'}>${qrSvg(link())}<small>Mit der Handy-Kamera scannen</small></div>
     <h4 class="osub">Mitspieler <span class="odim">${on} online</span></h4>
-    <ul class="oplist${ps.length>5?' many':''}">${ps.map(p=>p.id===me&&ren?`<li class="oren">${av(p.id,1)}<input type="text" id="onRen" class="otxt" maxlength="20" autocomplete="nickname" enterkeyhint="done" value="${esc(p.n)}" placeholder="Dein Name" aria-label="Dein Name"><button class="go" id="onRenOk" aria-label="Namen speichern">✓</button></li>`:`<li class="${p.on?'':'off'}${p.id===me?' me':''}">${av(p.id,1)}<b>${esc(p.n)}${p.id===me?' <small>(du)</small>':''}</b>${p.id===me?'<button class="chip onren" id="onEdit" aria-label="Meinen Namen ändern">✏️ Name</button>':''}${p.id===hostId()?'<em>👑 Chef</em>':''}${p.on?'':'<em>💤 weg</em>'}${host&&p.id!==me?`<button class="ox" data-kick="${esc(p.id)}" aria-label="${esc(p.n)} entfernen">×</button>`:''}</li>`).join('')}</ul>
+    <ul class="oplist${ps.length>5?' many':''}">${ps.map(p=>p.id===me&&ren?`<li class="oren">${av(p.id,1)}<input type="text" id="onRen" class="otxt" maxlength="20" autocomplete="nickname" enterkeyhint="done" value="${esc(p.n)}" placeholder="Dein Name" aria-label="Dein Name"><button class="go" id="onRenOk" aria-label="Namen speichern">✓</button></li>`:`<li class="${p.on?'':'off'}${p.id===me?' me':''}">${av(p.id,1)}<b>${esc(p.n)}${p.id===me?' <small>(du)</small>':''}</b>${p.id===me?'<button class="chip onren" id="onEdit" aria-label="Meinen Namen ändern">✏️ Name</button>':''}${p.id===hostId()?'<em>👑 Chef</em>':''}${p.on?'':'<em>💤 weg</em>'}${p.bot?`<em class="okil">${BL[p.bot]||BL[2]}</em>`:''}${host&&p.id!==me?`<button class="ox" data-kick="${esc(p.id)}" aria-label="${esc(p.n)} entfernen">×</button>`:''}</li>`).join('')}</ul>
     <p class="omsg" id="onRenMsg" role="status"></p>
+    ${host&&opt.bots&&on<(opt.max||8)?`<div class="oki2"><b>🤖 <span>KI dazu:</span></b>${[1,2,3].map(l=>`<button class="chip" data-bot="${l}">${BL[l]}</button>`).join('')}</div>`:''}
+    ${host&&opt.cpu&&on<2?'<button class="chip obtn oki" id="onKi">🤖 <span>Keiner da? Gegen die KI spielen</span></button>':''}
     ${on<2?'<p class="odim owait">Schick den Link an deine Mitspieler. Sobald sie da sind, erscheinen sie hier.</p>':''}
     <div class="oset">${opt.lobbyInfo?opt.lobbyInfo(room,host):''}</div>
     ${host?`<button class="go obtn ostart" id="onStart"${err?' disabled':''}>🚀 Los geht's!</button>${err?`<p class="omsg">${esc(err)}</p>`:''}`:`<p class="owaitc">Warte auf <b>${esc(hn)}</b> 👑, bis es losgeht<span class="dots"><i>.</i><i>.</i><i>.</i></span></p>`}
@@ -1301,6 +1322,7 @@ function onClick(e){
   const t=e.target.closest('button');if(!t||!el.contains(t))return;
   switch(t.id){
     case'onNew':return readName()&&create();
+    case'onKi':if(opt.cpu){const go=()=>opt.cpu();return code?leave().then(go):go()}return readName()&&create(true);
     case'onJoin':return readName()&&join($('onCode').value);
     case'onJoinUrl':return readName()&&join(urlCode()||load('room',''));
     case'onShare':return share();
@@ -1312,6 +1334,7 @@ function onClick(e){
     case'onRenOk':return rename();
   }
   if(t.dataset.nm){const i=$('onName');i.value=t.dataset.nm;i.dataset.t=1;msg='';G.beep(760,.05,'triangle');return entryUpd()}
+  if(t.dataset.bot)return addBot(+t.dataset.bot);
   if(t.dataset.kick&&isHost()){FB.remove(R('players/'+t.dataset.kick)).catch(()=>{});G.beep(300,.08,'triangle');return}
   opt.click&&opt.click(e,t);
 }
@@ -1340,7 +1363,7 @@ async function init(o){
   }catch(e){msg=errText(e)}
   draw();
 }
-return{init,draw,leave,now,R,me:()=>me,room:()=>room,code:()=>code,fb:()=>FB,plist,online,isHost,hostId,nameOf,colorOf,av,strip,errText,ts:()=>FB.serverTimestamp()};
+return{init,draw,leave,now,R,me:()=>me,room:()=>room,code:()=>code,fb:()=>FB,plist,online,humans,bots,isBot,isHost,hostId,nameOf,colorOf,av,strip,errText,ts:()=>FB.serverTimestamp()};
 })();
 const norm=s=>String(s).toLowerCase().replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss').replace(/[^a-z]/g,'');
 const WORDS={},LIST={};
@@ -1513,7 +1536,23 @@ function updWrite(room){
   if(s.ph==='stop'&&ban){const left=Math.ceil((s.stopAt-ON.now())/1000);ban.hidden=false;
     ban.innerHTML=left>0?`✋ <b>${esc(ON.nameOf(s.stopBy))}</b> ruft STOPP! <span class="ocount">${left}</span>`:'✋ Stift weg!'}
 }
+/* ---------- KI-Mitspieler: suchen Wörter aus den eigenen Listen, Kategorien ohne Liste lassen sie leer ---------- */
+let kiPlan={},kiSpin=['',0];
+function kiTick(s,t){
+  if(!ON.isHost())return;const k=ON.code()+KEY();
+  if(s.ph==='spin'){const sp=spinner(RM());if(!sp||!sp.bot)return;if(kiSpin[0]!==k)kiSpin=[k,t+1800];else if(t>kiSpin[1]){kiSpin[1]=t+5000;doSpin()}return}
+  if(s.ph!=='write'&&s.ph!=='stop'||t<s.ws)return;
+  for(const p of ON.bots()){const l=p.bot-1,q=k+p.id,x=ansOf(p.id);let P=kiPlan[q];
+    if(!P){P=kiPlan[q]={n:-1,w:[],stop:0};let at=5000+Math.random()*4000;
+      s.cats.map((c,i)=>i).sort(()=>Math.random()-.5).forEach(i=>{const L=(LIST[s.cats[i]]||[]).map(w=>w.trim()).filter(w=>w&&w.length<=30&&first(w)===norm(s.L));at+=([7000,5000,3000][l])*(.7+Math.random()*.7);if(L.length&&Math.random()<[.55,.78,.94][l])P.w.push([at,i,L[Math.floor(Math.random()*L.length)]])});
+      if(l&&s.T&&P.w.length===s.cats.length)P.stop=Math.max([0,38000,28000][l],at+2500)}
+    const e=t-s.ws,zu=locked(s),n=P.w.filter(w=>w[0]<=e).length;
+    if(x&&x.d)continue;if(!zu&&P.n===n)continue;if(zu&&P.z)continue;P.z=zu;const m=zu?Math.max(0,P.n):n;P.n=m;const a={};for(const w of P.w.slice(0,m))a['c'+w[1]]=w[2];
+    ON.fb().set(ON.R(`g/ans/${KEY()}/${p.id}`),{a,d:zu}).catch(()=>{P.z=false})}
+  if(s.ph==='write')for(const p of ON.bots()){const P=kiPlan[k+p.id];if(P&&P.stop&&t-s.ws>P.stop&&!locked(s)){P.stop=0;stopAs(p.id);break}}
+}
 function tick(room){
+  kiTick(room.st,ON.now());
   const s=room.st,t=ON.now();
   if((s.ph==='write'&&t>=s.ws)||s.ph==='stop'){
     if(!el.querySelector('#wf')){if(t>=s.ws&&vkey.startsWith('spin2')){vkey='';ON.draw()}return}
@@ -1532,8 +1571,9 @@ let revBusy='';
 function toRev(s){const k=s.g+'_'+s.r;if(revBusy===k)return;revBusy=k;
   ON.fb().runTransaction(ON.R('st'),cur=>{if(!cur||cur.g!==s.g||cur.r!==s.r||(cur.ph!=='write'&&cur.ph!=='stop'))return;cur.ph='rev';return cur}).catch(()=>{revBusy=''})}
 async function callStop(){
-  const s=ST();if(s.ph!=='write')return;await saveMine(false);
-  try{await ON.fb().runTransaction(ON.R('st'),cur=>{if(!cur||cur.ph!=='write'||cur.g!==s.g||cur.r!==s.r)return;cur.ph='stop';cur.stopBy=ME();cur.stopAt=ON.now()+3000;return cur})}catch(e){G.status('⚠️ '+ON.errText(e))}
+  if(ST().ph!=='write')return;await saveMine(false);return stopAs(ME())}
+async function stopAs(id){const s=ST();
+  try{await ON.fb().runTransaction(ON.R('st'),cur=>{if(!cur||cur.ph!=='write'||cur.g!==s.g||cur.r!==s.r)return;cur.ph='stop';cur.stopBy=id;cur.stopAt=ON.now()+3000;return cur})}catch(e){G.status('⚠️ '+ON.errText(e))}
 }
 el.addEventListener('input',e=>{const i=e.target.closest('#wf input');if(!i)return;markInput(i);updStop();clearTimeout(saveT);saveT=setTimeout(()=>saveMine(false),400)});
 el.addEventListener('focusout',e=>{if(e.target.closest('#wf input'))saveMine(false)});
@@ -1543,7 +1583,7 @@ el.addEventListener('submit',e=>e.preventDefault());
 function calc(room,k){
   const s=room.st;k=k||KEY();const A=((room.g||{}).ans||{})[k]||{},V=((room.g||{}).veto||{})[k]||{};
   const ids=ON.plist().filter(p=>p.on||A[p.id]).map(p=>p.id);
-  const n=ids.filter(id=>A[id]).length,need=Math.max(1,Math.ceil((n-1)/2));
+  const n=ids.filter(id=>A[id]&&!ON.isBot(id)).length,need=Math.max(1,Math.ceil((n-1)/2));
   const res={ids,need,v:{},ok:{},auto:{},votes:{},pts:{},sum:{}};
   ids.forEach(id=>{res.v[id]={};res.ok[id]={};res.auto[id]={};res.votes[id]={};res.pts[id]={};res.sum[id]=0});
   s.cats.forEach((c,ci)=>{const valid=[];
@@ -1555,7 +1595,7 @@ function calc(room,k){
 function viewRev(room){
   const s=room.st,r=calc(room),me=ME(),k=KEY(),tot=gd().tot||{},host=ON.isHost();
   const sc=document.querySelector('.rlist'),top=sc?sc.scrollTop:0,open=[...el.querySelectorAll('.ex')].map(x=>[x.id,x.textContent]);
-  const rdy=ON.online().filter(p=>p.rdy===k).length,on=ON.online().length,iRdy=(RM().players[me]||{}).rdy===k;
+  const rdy=ON.humans().filter(p=>p.rdy===k).length,on=ON.humans().length,iRdy=(RM().players[me]||{}).rdy===k;
   const rank=[...r.ids].sort((a,b)=>r.sum[b]-r.sum[a]);
   el.innerHTML=`${ON.strip(p=>`<em class="pts">${(tot[p.id]||0)+(r.sum[p.id]||0)}</em>${p.rdy===k?'<em class="ok">👍</em>':''}`)}<div class="card rv">
     <div class="rhead"><div class="lt sm">${s.L}</div><b>Auswertung</b><span class="tot">Du: <i>+${r.sum[me]||0}</i></span></div>
@@ -1617,7 +1657,7 @@ function click(e,t){
 $('catOk').onclick=()=>{catEdit=false;$('catDlg').classList.remove('show');pushSettings();ON.draw()};
 const GAME={start(){
   if(ON.code()){const ph=ST()&&ST().ph;if(ph&&ph!=='lobby'&&ph!=='over'){sqGo(true);return}pushSettings();ON.draw();return}
-  vkey='';ON.init({game:'slf',title:'Stadt Land Fluss',el,max:10,offline:'../slf/',initSt:curSettings,lobbyInfo,startSt,view,tick,click,
+  vkey='';ON.init({game:'slf',title:'Stadt Land Fluss',el,max:10,offline:'../slf/',initSt:curSettings,lobbyInfo,startSt,view,tick,click,bots:{start:[1,2]},
     canStart:room=>(room.st.cats||[]).length<2?'Mindestens 2 Kategorien wählen.':'',onLeave(){vkey='';G.status('Raum aufmachen oder beitreten!')}});
   G.status('Raum aufmachen oder beitreten!');
 }};

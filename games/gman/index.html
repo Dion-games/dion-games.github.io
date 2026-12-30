@@ -506,6 +506,15 @@ html.cyber .onames .chip.on{color:#000}
 .oplist.many li.me,.oplist.many li.oren{grid-column:1/-1}
 .oplist.many li b{font-size:16px}
 .oplist.many .av.big{width:30px;height:30px;font-size:16px}
+
+/* KI-Mitspieler */
+.oki{border:0;box-shadow:inset 0 0 0 3px var(--mint)}
+.oki2{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
+.oki2 b{flex:1 0 100%;font-size:15px}
+.oki2 .chip{flex:1 1 0;min-width:0;min-height:44px;padding:4px 2px;font-size:14px;white-space:nowrap}
+.oplist.many .okil{font-size:0}.oplist.many .okil::first-letter{font-size:15px}
+/* Nur KI im Raum: Mitspieler und Start zuerst, Einladen darunter */
+.kil .ocodebox,.kil .oshare,.kil .oqrbox{order:2}.kil .oleave{order:3}
 /* ===== Online-Duell ===== */
 #duelBtn.live{background:var(--mint);color:#08372a;animation:spop 2.4s infinite}
 .duelbar{display:flex;justify-content:center;margin-top:6px}
@@ -699,6 +708,7 @@ html.edel .ooff{font-weight:600}
 html.edel .ooff small{font-weight:600;opacity:.75}
 html.edel .onames .chip.on{background:var(--sun);color:var(--on)}
 html.edel .onren{background:var(--panel)}
+html.edel .oki{border:0;box-shadow:inset 0 0 0 2px var(--mint)}
 html.edel #duelBtn.live{background:var(--mint);color:#1b3028}
 html.edel .dbar{border-radius:12px;background:rgba(243,238,227,0.2);color:#f3eee3;font-weight:600}
 html.edel .dbar span.me{color:var(--sun)}
@@ -3511,11 +3521,17 @@ const R=p=>FB.ref(db,'rooms/'+code+(p?'/'+p:''));
 const urlCode=()=>(new URLSearchParams(location.search).get('raum')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
 const plist=()=>room&&room.players?Object.entries(room.players).map(([id,p])=>({id,...p})).sort((a,b)=>(a.j||0)-(b.j||0)||(a.id<b.id?-1:1)):[];
 const online=()=>plist().filter(p=>p.on);
+/* KI-Mitspieler (Dion 2026-12-30): stehen wie Spieler im Raum (bot = Stärke 1–3). Das Handy vom Raum-Chef spielt für sie, sie werden nie Chef */
+const humans=()=>online().filter(p=>!p.bot),bots=()=>online().filter(p=>p.bot);
+const BN=['Robo','Pixel','Turbo','Chip','Byte','Laser','Nano','Zapp','Atom','Bolt','Gizmo','Funki'],BL=['','😊 Leicht','😎 Mittel','🔥 Schwer'];
+const mkBot=(lv,pl)=>{const u=Object.values(pl||{}).map(p=>p.n),f=BN.filter(n=>!u.includes(n)),n=(f.length?f:BN)[Math.floor(Math.random()*(f.length||BN.length))];return['bot'+Math.random().toString(36).slice(2,9),{n,j:now()+Object.keys(pl||{}).length,on:true,bot:lv,...(opt.bots.rec||{})}]};
+function addBot(lv){if(!isHost()||online().length>=(opt.max||8))return;const [id,p]=mkBot(lv,room.players);FB.set(R('players/'+id),p).catch(e=>G.status('⚠️ '+errText(e)));G.beep(520+lv*140,.09,'square',.06);vib(20)}
 const hostId=()=>room&&room.meta?room.meta.host:null;
 const isHost=()=>hostId()===me;
 const nameOf=id=>{const p=room&&room.players&&room.players[id];return p?p.n:'?'};
+const isBot=id=>!!(room&&room.players&&room.players[id]&&room.players[id].bot);
 const colorOf=id=>COLS[Math.max(0,plist().findIndex(p=>p.id===id))%COLS.length];  // nach Beitritt: bis 12 Spieler alle verschieden
-const av=(id,big)=>`<i class="av${big?' big':''}" style="--pc:${colorOf(id)}">${esc((nameOf(id)||'?').trim().charAt(0).toUpperCase()||'?')}</i>`;
+const av=(id,big)=>`<i class="av${big?' big':''}" style="--pc:${colorOf(id)}">${isBot(id)?'🤖':esc((nameOf(id)||'?').trim().charAt(0).toUpperCase()||'?')}</i>`;
 const vib=ms=>G.vibe(ms);
 /* ---------- Verbindung ---------- */
 let conP=null;
@@ -3551,7 +3567,7 @@ const setMe=v=>{named=true;try{localStorage.setItem('ng-named','1')}catch(e){}if
 const clean=v=>String(v||'').trim().replace(/\s+/g,' ').slice(0,20);
 const taken=(pl,v)=>Object.entries(pl||{}).some(([id,p])=>id!==me&&p.on&&String(p.n).toLowerCase()===v.toLowerCase());
 const takenMsg=v=>`Den Namen ${v} hat hier schon jemand. Nimm bitte einen anderen.`;
-async function create(){
+async function create(ki){
   if(busy)return;busy=true;msg='';draw();
   try{
     if(!await connect())return draw();
@@ -3559,7 +3575,9 @@ async function create(){
       const c=Array.from({length:4},()=>ABC[Math.floor(Math.random()*ABC.length)]).join('');
       const old=(await FB.get(FB.ref(db,'rooms/'+c+'/meta'))).val();
       if(old&&old.created>now()-12*3600e3)continue;
-      await FB.set(FB.ref(db,'rooms/'+c),{meta:{host:me,created:FB.serverTimestamp(),game:opt.game},players:{[me]:{n:myName(),j:FB.serverTimestamp(),on:true}},st:Object.assign({ph:'lobby',g:0},opt.initSt())});
+      const pl={[me]:{n:myName(),j:now()-1000,on:true}};
+      if(ki)for(const lv of opt.bots.start){const [id,p]=mkBot(lv,pl);pl[id]=p}
+      await FB.set(FB.ref(db,'rooms/'+c),{meta:{host:me,created:FB.serverTimestamp(),game:opt.game},players:pl,st:Object.assign({ph:'lobby',g:0},opt.initSt())});
       G.fanfare();vib([20,30,20]);return enter(c);
     }
     msg='Kein freier Raum gefunden. Nochmal versuchen!';
@@ -3591,9 +3609,9 @@ function enter(c){
   unsub=FB.onValue(R(''),s=>{room=s.val();onRoom()},e=>{msg=errText(e);leave(true)});
 }
 async function leave(silent){
-  const c=code;if(!c)return;
+  const c=code;if(!c)return;const bs=bots().map(p=>p.id),mine=isHost(),others=humans().some(p=>p.id!==me);
   if(unsub){unsub();unsub=null}
-  try{const r=FB.ref(db,'rooms/'+c+'/players/'+me);await FB.onDisconnect(FB.ref(db,'rooms/'+c+'/players/'+me+'/on')).cancel();if(!silent)await FB.remove(r)}catch(e){}
+  try{const r=FB.ref(db,'rooms/'+c+'/players/'+me);await FB.onDisconnect(FB.ref(db,'rooms/'+c+'/players/'+me+'/on')).cancel();if(!silent){if(!others&&mine)for(const id of bs)await FB.remove(FB.ref(db,'rooms/'+c+'/players/'+id));await FB.remove(r)}}catch(e){}
   code=null;room=null;save('room',null);
   try{history.replaceState(null,'',location.pathname)}catch(e){}
   opt.onLeave&&opt.onLeave();draw();
@@ -3609,7 +3627,7 @@ function onRoom(){
 }
 function hostCheck(){
   const h=hostId(),hp=h&&room.players[h];if(hp&&hp.on)return;
-  const o=online();if(!o.length||o[0].id!==me)return;
+  const o=humans();if(!o.length||o[0].id!==me)return;
   FB.runTransaction(R('meta/host'),cur=>{const cp=cur&&room.players[cur];return(!cp||!cp.on)?me:undefined}).catch(()=>{});
 }
 /* ---------- Anzeige ---------- */
@@ -3642,6 +3660,7 @@ function entry(){
     <p class="omsg" id="onMsg" role="status">${esc(msg)}</p>
     ${uc?`<button class="go obtn" id="onJoinUrl">🚪 Raum ${esc(uc)} beitreten</button>`:''}
     <button class="${uc?'chip':'go'} obtn" id="onNew">✨ Neuen Raum aufmachen</button>
+    ${opt.bots||opt.cpu?`<button class="chip obtn oki" id="onKi">🤖 <span>Gegen die KI spielen</span></button>`:''}
     <div class="oor"><span>oder mit Code</span></div>
     <div class="ojoin"><input type="text" id="onCode" class="otxt ocode" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABCD" value="${esc(uc)}" aria-label="Raum-Code"><button class="go" id="onJoin">Beitreten</button></div>
     <p class="odim obusy" id="onBusy"${busy?'':' hidden'}>Verbinde …</p>
@@ -3656,14 +3675,16 @@ function lobby(){
   if(ren&&el.querySelector('#onRen'))return drawNet();  // beim Umbenennen nichts unter den Fingern neu zeichnen
   const ps=plist(),host=isHost(),hn=nameOf(hostId()),on=online().length,err=host&&opt.canStart?opt.canStart(room):'';
   const keepQr=document.getElementById('onQrBox');const qrOpen=keepQr?!keepQr.hidden:false;
-  el.innerHTML=`<div class="card ocard lob">
+  el.innerHTML=`<div class="card ocard lob${bots().length&&humans().length<2?' kil':''}">
     <div class="onet" id="onNet" hidden>📡 Verbindung weg … ich versuche es weiter.</div>
     <div class="ocodebox"><small>Raum-Code</small><div class="ocodel">${[...code].map((ch,i)=>`<span style="animation-delay:${i*.06}s">${ch}</span>`).join('')}</div></div>
     <div class="row oshare"><button class="chip" id="onShare">📤 Link schicken</button><button class="chip" id="onCopy">📋 Kopieren</button><button class="chip" id="onQr" aria-expanded="${qrOpen}">▦ QR-Code</button></div>
     <div id="onQrBox" class="oqrbox"${qrOpen?'':' hidden'}>${qrSvg(link())}<small>Mit der Handy-Kamera scannen</small></div>
     <h4 class="osub">Mitspieler <span class="odim">${on} online</span></h4>
-    <ul class="oplist${ps.length>5?' many':''}">${ps.map(p=>p.id===me&&ren?`<li class="oren">${av(p.id,1)}<input type="text" id="onRen" class="otxt" maxlength="20" autocomplete="nickname" enterkeyhint="done" value="${esc(p.n)}" placeholder="Dein Name" aria-label="Dein Name"><button class="go" id="onRenOk" aria-label="Namen speichern">✓</button></li>`:`<li class="${p.on?'':'off'}${p.id===me?' me':''}">${av(p.id,1)}<b>${esc(p.n)}${p.id===me?' <small>(du)</small>':''}</b>${p.id===me?'<button class="chip onren" id="onEdit" aria-label="Meinen Namen ändern">✏️ Name</button>':''}${p.id===hostId()?'<em>👑 Chef</em>':''}${p.on?'':'<em>💤 weg</em>'}${host&&p.id!==me?`<button class="ox" data-kick="${esc(p.id)}" aria-label="${esc(p.n)} entfernen">×</button>`:''}</li>`).join('')}</ul>
+    <ul class="oplist${ps.length>5?' many':''}">${ps.map(p=>p.id===me&&ren?`<li class="oren">${av(p.id,1)}<input type="text" id="onRen" class="otxt" maxlength="20" autocomplete="nickname" enterkeyhint="done" value="${esc(p.n)}" placeholder="Dein Name" aria-label="Dein Name"><button class="go" id="onRenOk" aria-label="Namen speichern">✓</button></li>`:`<li class="${p.on?'':'off'}${p.id===me?' me':''}">${av(p.id,1)}<b>${esc(p.n)}${p.id===me?' <small>(du)</small>':''}</b>${p.id===me?'<button class="chip onren" id="onEdit" aria-label="Meinen Namen ändern">✏️ Name</button>':''}${p.id===hostId()?'<em>👑 Chef</em>':''}${p.on?'':'<em>💤 weg</em>'}${p.bot?`<em class="okil">${BL[p.bot]||BL[2]}</em>`:''}${host&&p.id!==me?`<button class="ox" data-kick="${esc(p.id)}" aria-label="${esc(p.n)} entfernen">×</button>`:''}</li>`).join('')}</ul>
     <p class="omsg" id="onRenMsg" role="status"></p>
+    ${host&&opt.bots&&on<(opt.max||8)?`<div class="oki2"><b>🤖 <span>KI dazu:</span></b>${[1,2,3].map(l=>`<button class="chip" data-bot="${l}">${BL[l]}</button>`).join('')}</div>`:''}
+    ${host&&opt.cpu&&on<2?'<button class="chip obtn oki" id="onKi">🤖 <span>Keiner da? Gegen die KI spielen</span></button>':''}
     ${on<2?'<p class="odim owait">Schick den Link an deine Mitspieler. Sobald sie da sind, erscheinen sie hier.</p>':''}
     <div class="oset">${opt.lobbyInfo?opt.lobbyInfo(room,host):''}</div>
     ${host?`<button class="go obtn ostart" id="onStart"${err?' disabled':''}>🚀 Los geht's!</button>${err?`<p class="omsg">${esc(err)}</p>`:''}`:`<p class="owaitc">Warte auf <b>${esc(hn)}</b> 👑, bis es losgeht<span class="dots"><i>.</i><i>.</i><i>.</i></span></p>`}
@@ -3690,6 +3711,7 @@ function onClick(e){
   const t=e.target.closest('button');if(!t||!el.contains(t))return;
   switch(t.id){
     case'onNew':return readName()&&create();
+    case'onKi':if(opt.cpu){const go=()=>opt.cpu();return code?leave().then(go):go()}return readName()&&create(true);
     case'onJoin':return readName()&&join($('onCode').value);
     case'onJoinUrl':return readName()&&join(urlCode()||load('room',''));
     case'onShare':return share();
@@ -3701,6 +3723,7 @@ function onClick(e){
     case'onRenOk':return rename();
   }
   if(t.dataset.nm){const i=$('onName');i.value=t.dataset.nm;i.dataset.t=1;msg='';G.beep(760,.05,'triangle');return entryUpd()}
+  if(t.dataset.bot)return addBot(+t.dataset.bot);
   if(t.dataset.kick&&isHost()){FB.remove(R('players/'+t.dataset.kick)).catch(()=>{});G.beep(300,.08,'triangle');return}
   opt.click&&opt.click(e,t);
 }
@@ -3729,7 +3752,7 @@ async function init(o){
   }catch(e){msg=errText(e)}
   draw();
 }
-return{init,draw,leave,now,R,me:()=>me,room:()=>room,code:()=>code,fb:()=>FB,plist,online,isHost,hostId,nameOf,colorOf,av,strip,errText,ts:()=>FB.serverTimestamp()};
+return{init,draw,leave,now,R,me:()=>me,room:()=>room,code:()=>code,fb:()=>FB,plist,online,humans,bots,isBot,isHost,hostId,nameOf,colorOf,av,strip,errText,ts:()=>FB.serverTimestamp()};
 })();
 /* ===== Cockpit zusammen (Dion 2026-12-30): ein Schiff, einer fliegt, die anderen schießen. Regeln ohne Bildschirm, in node testbar =====
    Alle Handys rechnen dieselbe Welt aus: jedes Ding ist eine feste Funktion der Zeit seit dem Start. Geschickt wird nur, was Menschen tun:
@@ -3817,7 +3840,7 @@ const crP=()=>(load('crew',{})||{})[meN()]||{},crSave=(k,v)=>{const a=load('crew
 const offenM=i=>i===0||(i===UE?crP().m0>0:crP()['m'+(i-1)]>0);
 /* ---------- Lobby ---------- */
 const rolle=(room,id)=>pilotOf(room)===id?'p':'s';
-function pilotOf(room){const o=ON.online().map(p=>p.id),w=o.find(id=>(room.players[id]||{}).r==='p');return w||o.find(id=>(room.players[id]||{}).r!=='s')||o[0]}
+function pilotOf(room){const o=ON.online().map(p=>p.id),w=o.find(id=>(room.players[id]||{}).r==='p');return w||o.find(id=>(room.players[id]||{}).r!=='s')||o.find(id=>ON.isBot(id))||o[0]}
 function lobbyInfo(room,host){const m=room.st.m||0,M=CRM[m],my=rolle(room,ON.me()),pl=ON.online();
   return `<h4 class="osub">Wer macht was?</h4><div class="crrl"><button data-ro="p" class="${my==='p'?'on':''}"><i data-notr>🕹️</i><b>Pilot</b><small>Du fliegst und weichst aus.</small></button><button data-ro="s" class="${my==='s'?'on':''}"><i data-notr>🎯</i><b>Schütze</b><small>Du zielst und schießt.</small></button></div>
   <p class="crwer">${pl.map(p=>`<span><span data-notr>${rolle(room,p.id)==='p'?'🕹️':'🎯'} ${esc(p.n)}</span></span>`).join('')}</p>
@@ -3828,7 +3851,7 @@ const FF={L:{k:'cockpit'},foes:[],tr:[],p:{x:0,y:0,hp:30,max:30},state:'fight',c
 const ccv=$('crCv'),cxx=ccv.getContext('2d');let sc={W:400,H:700,s:1,d:1};
 function csize(){const w=innerWidth,h=innerHeight,a=w/h,d=Math.min(2,devicePixelRatio||1);let W,H;if(a<1){W=Math.max(400,560*a);H=W/a}else{H=480;W=480*a}sc={W,H,s:w/W,d,cx:W/2,cy:H*(a<1?.37:.36)};ccv.width=Math.round(w*d);ccv.height=Math.round(h*d);FF.wide=a>1}
 addEventListener('resize',()=>{if(page==='crew')csize()});
-const send=e=>{if(!S)return;ON.fb().push(ON.R(`g/${S.g}/ev`),{...e,u:ON.me()}).catch(()=>{})};
+const send=(e,id)=>{if(!S)return;ON.fb().push(ON.R(`g/${S.g}/ev`),{...e,u:id||ON.me()}).catch(()=>{})};
 const put=(p,v)=>ON.fb().set(ON.R(`g/${S.g}/${p}`),v).catch(()=>{});
 const ctime=()=>(ON.now()-S.at)/1000*S.v;
 function cban(t,d,sub){const e=$('crBan');e.className='ban';e.innerHTML=t?`<span>${esc(t)}</span>${sub?`<small>${esc(sub)}</small>`:''}`:'';if(!t)return;void e.offsetWidth;e.style.setProperty('--d',(d||1.2)+'s');e.classList.add('on')}
@@ -3841,7 +3864,7 @@ function begin(room){const s=room.st;dlg.classList.remove('show');for(const d of
 let cmT=0,cmi=0;function cmus(){clearTimeout(cmT);if(!G.opt('mus'))return;const B=[[55,55,82,55,65,55,98,82],[49,49,73,49,58,49,87,98],[46,46,69,55,46,92,69,62],[58,87,116,87,69,104,139,104]][S.m];const f=()=>{if(page!=='crew'||!C||C.over)return;const n=B[cmi%8]*2;if(C.t>0){G.beep(n,.16,'triangle',.08);if(cmi%2)G.beep(n*4*(cmi%16>11?1.5:1),.06,'square',.011);if(cmi%4===0)G.noise(.05,.05)}cmi++;cmT=setTimeout(f,S.m===UE?Math.max(120,170-C.t*.3):160)};f()}
 /* Was aus dem Raum kommt */
 function sync(room){if(!C||!S)return;const g=((room.g||{})[S.g])||{},E=g.ev||{};for(const k in E)if(!S.done.has(k)){S.done.add(k);crewEv(C,E[k])}
-  if(g.p&&S.rol!=='p'){S.ziel.x=g.p.x;S.ziel.y=g.p.y}if(g.c)for(const id in g.c)if(id!==ON.me())S.oth[id]={...S.oth[id],zx:g.c[id].x,zy:g.c[id].y,f:g.c[id].f};S.stat=g.stat||{};if(C.over&&S.erg)ergebnis()}
+  if(g.p&&S.rol!=='p'&&!kiPil()){S.ziel.x=g.p.x;S.ziel.y=g.p.y}if(g.c)for(const id in g.c)if(id!==ON.me())S.oth[id]={...S.oth[id],zx:g.c[id].x,zy:g.c[id].y,f:g.c[id].f};S.stat=g.stat||{};if(C.over&&S.erg)ergebnis()}
 function onAny(room){if(!room){if(C)zu();bar.hidden=true;vbtn.classList.remove('live');return}
   const s=room.st;vbtn.classList.add('live');bar.hidden=true;if(s.ph==='play'){if(cur!==s.g)begin(room);else sync(room)}else if(C){zu();dlg.classList.add('show')}}
 const fast=room=>room.st.ph==='play'&&cur===room.st.g&&!!C&&(sync(room),true);
@@ -3880,22 +3903,40 @@ function evs(){const P=S.rol==='p',L=C.neu.splice(0);S.born??=performance.now();
   case'ende':clearTimeout(cmT);S.endT=performance.now();if(e.w){cban('GESCHAFFT!',1.8);[523,659,784,1047].forEach((f,i)=>setTimeout(()=>G.beep(f,.2,'triangle',.09),i*110))}else{G.sad();cban(S.m===UE?'VORBEI!':'K.O.!',1.6)}break}}
 }
 function glasHit(e){const g=FF.glas,[x,y]=glasO(sc.W,sc.H);if(e.w==='minion')g.fl.push({k:'minion',x,y,t:0,klatsch:1,a:Math.random()*.8-.4,vx:0,vy:0});else{g.riss.push({x,y,t:FF.clock,...rissM(42+e.n*8)});if(g.riss.length>6)g.riss.shift()}}
+/* ---------- KI an Bord: das Handy vom Raum-Chef fliegt oder schießt für sie ---------- */
+const kiL=id=>((ON.room().players[id]||{}).bot||2)-1,kiPil=()=>ON.isHost()&&S.rol!=='p'&&ON.isBot(S.pil);
+function kiFlieg(now,dt){const p=C.p,l=kiL(S.pil),K=S.kp||(S.kp={x:0,y:0,t:0});
+  if(now>K.t&&!C.over){K.t=now+[230,160,110][l];let b=-1e9;const X=K.x,Y=K.y;for(let j=0;j<[12,16,22][l];j++){const x=j?Math.random()*2-1:X,y=j?Math.random()*2-1:Y;let v=-Math.hypot(x-p.x,y-p.y)*.35;
+      for(const o of C.L||[]){if(!o.q||o.off||o.q.z<0)continue;const d=Math.hypot(o.q.x-x,o.q.y-y),n=o.q.z<.4?1:.35;if(o.k==='stein'&&d<.6)v-=4*n;else if(o.k==='minion'&&d<.5)v-=2*n;else if((o.k==='stern'||o.k==='herz')&&d<.34)v+=1.6*n;else if(o.k==='wand'||o.k==='tor')v-=(Math.max(0,Math.abs(o.x-x)-.2)+Math.max(0,Math.abs(o.y-y)-.1))*6*n;else if(o.k==='strahl'&&Math.abs(o.x-x)<.5)v-=5}
+      for(const k of C.B)if(Math.hypot(k.x-x,k.y-y)<.42)v-=2.5;if(v>b){b=v;K.x=x;K.y=y}}
+    if(C.t-(K.r??-9)>CROLL&&C.B.some(k=>k.z<.14&&Math.hypot(k.x-p.x,k.y-p.y)<.3)&&Math.random()<[.2,.5,.9][l]){K.r=C.t;send({k:'r'},S.pil)}}
+  const v=[2.5,3,3.4][l]*dt,dx=K.x-p.x,dy=K.y-p.y,d=Math.hypot(dx,dy),q=d>v?v/d:1,ox=p.x;p.x+=dx*q;p.y+=dy*q;p.vx+=((p.x-ox)/Math.max(.001,dt)-p.vx)*Math.min(1,dt*9);
+  if(now-S.pT>95&&(Math.abs(p.x-(S.lpx??9))>.008||Math.abs(p.y-(S.lpy??9))>.008)&&!C.over){S.pT=now;S.lpx=p.x;S.lpy=p.y;put('p',{x:+p.x.toFixed(3),y:+p.y.toFixed(3)})}}
+const kiW=o=>o.k==='minion'?o.q.z:o.k==='schloss'?o.q.z-.05:o.k==='stein'?o.q.z+.1:o.q.z+.3;
+function kiSchuss(now,dt,t){const L=(C.L||[]).filter(o=>cZiel(C,o)&&o.q&&o.q.z>.05).sort((a,b)=>kiW(a)-kiW(b)),mensch=S.ids.some(i=>i!==S.pil&&!ON.isBot(i));S.kg=S.kg||{};
+  S.ids.filter(id=>id!==S.pil&&ON.isBot(id)).forEach((id,i)=>{const l=kiL(id),B=S.kg[id]||(S.kg[id]={x:i*40-40,y:-20,cd:0,t:0,cT:0,shots:0,hits:0,stark:0});
+    if(now>B.t){B.t=now+[170,140,110][l];const n=i+(mensch?1:0),o=L.length>2?L[Math.min(L.length-1,n?Math.floor(Math.random()*Math.min(3,n+1)):0)]:L[0];B.f=!!o&&t>0&&!C.over;
+      if(B.f){const [x,y]=crewXY(C,o.q,0,0),e=[34,18,6][l];B.x=clp(B.x+(x+(Math.random()*2-1)*e-B.x)*[.35,.5,.7][l],14-sc.cx,sc.cx-14);B.y=clp(B.y+(y+(Math.random()*2-1)*e-B.y)*[.35,.5,.7][l],sc.H*.08-sc.cy,sc.H*.72-sc.cy);
+        if((o.sd||o.k==='kern')&&C.en>=(mensch?4:CSTARK)&&Math.random()<.3){B.stark++;B.shots++;send({k:'s'},id);let n=0;for(const z of L){const [X,Y]=crewXY(C,z.q,0,0);if(Math.hypot(X-B.x,Y-B.y)<Math.max(74,z.q.s*CRU*.6)){n++;send({k:'h',i:z.i,d:4,s:1},id)}}if(n)B.hits++}}}
+    B.cd-=dt*S.v;if(B.f&&B.cd<=0&&!C.over){B.cd=[.42,.3,.23][l];B.shots++;const o=crewZiel(C,sc.cx+B.x,sc.cy+B.y,sc.cx,sc.cy,30);if(o){B.hits++;send({k:'h',i:o.i,d:1},id)}}
+    if(now-B.cT>150&&!C.over){B.cT=now;put('c/'+id,{x:Math.round(B.x),y:Math.round(B.y),f:B.f?1:0})}})}
 /* ---------- Ablauf ---------- */
-function frame(now){requestAnimationFrame(frame);if(page!=='crew'||!C)return;const dt=Math.max(0,Math.min(.1,(now-lastT)/1000));lastT=now;FF.clock+=dt;const P=S.rol==='p',t=ctime(),p=C.p;
+function frame(now){requestAnimationFrame(frame);if(page!=='crew'||!C)return;const dt=Math.max(0,Math.min(.1,(now-lastT)/1000));lastT=now;FF.clock+=dt;const P=S.rol==='p',t=ctime(),p=C.p,kp=kiPil();if(ON.isHost())kiSchuss(now,dt,t);
   if(t<0){const n=Math.ceil(-t/S.v);if(n<=3&&n<S.cnt){S.cnt=n;cban(String(n),.9);G.beep(520,.12,'triangle',.09)}}else if(S.cnt<9&&S.cnt>0){S.cnt=0;cban('LOS!',.8);G.beep(1040,.3,'triangle',.09)}
   if(P){const kx=(ck.has('arrowright')||ck.has('d')?1:0)-(ck.has('arrowleft')||ck.has('a')?1:0),ky=(ck.has('arrowdown')||ck.has('s')?1:0)-(ck.has('arrowup')||ck.has('w')?1:0);S.tx=clp(S.tx+kx*dt*2.6,-1.05,1.05);S.ty=clp(S.ty+ky*dt*2.6,-1,1);
     const v=3.4*dt,dx=S.tx-p.x,dy=S.ty-p.y,d=Math.hypot(dx,dy),q=d>v?v/d:1,ox=p.x;p.x+=dx*q;p.y+=dy*q;p.vx+=((p.x-ox)/Math.max(.001,dt)-p.vx)*Math.min(1,dt*9);
     if(now-S.pT>95&&(Math.abs(p.x-(S.lx??9))>.008||Math.abs(p.y-(S.ly??9))>.008)&&!C.over){S.pT=now;S.lx=p.x;S.ly=p.y;put('p',{x:+p.x.toFixed(3),y:+p.y.toFixed(3)})}}
+  else if(kp)kiFlieg(now,dt);
   else{const ox=p.x,k=1-Math.exp(-dt*11);p.x+=(S.ziel.x-p.x)*k;p.y+=(S.ziel.y-p.y)*k;p.vx+=((p.x-ox)/Math.max(.001,dt)-p.vx)*Math.min(1,dt*9)}
   if(S.rol==='s'){const kx=(ck.has('arrowright')||ck.has('d')?1:0)-(ck.has('arrowleft')||ck.has('a')?1:0),ky=(ck.has('arrowdown')||ck.has('s')?1:0)-(ck.has('arrowup')||ck.has('w')?1:0);if(kx||ky){S.ax=clp(S.ax+kx*dt*420,14-sc.cx,sc.cx-14);S.ay=clp(S.ay+ky*dt*420,sc.H*.08-sc.cy,sc.H*.72-sc.cy)}
     const f=(S.fire||ck.has(' '))&&t>0&&!C.over;S.cd-=dt*S.v;if(f&&S.cd<=0){S.cd=.22;S.shots++;S.tr.push({x:S.ax,y:S.ay,t:0,s:S.shots%2?1:-1,c:FF.beam[S.shots%FF.beam.length]});G.beep(900+Math.random()*60,.05,'square',.022);const o=crewZiel(C,sc.cx+S.ax,sc.cy+S.ay,sc.cx,sc.cy,30);if(o){S.hits++;send({k:'h',i:o.i,d:1})}}
     if(now-S.cT>140&&!C.over&&(Math.abs(S.ax-(S.lx??1e3))>3||Math.abs(S.ay-(S.ly??1e3))>3||f!==S.lf)){S.cT=now;S.lx=S.ax;S.ly=S.ay;S.lf=f;put('c/'+ON.me(),{x:Math.round(S.ax),y:Math.round(S.ay),f:f?1:0})}}
   for(const id in S.oth){const o=S.oth[id],k=1-Math.exp(-dt*12);o.x=(o.x??o.zx)+(o.zx-(o.x??o.zx))*k;o.y=(o.y??o.zy)+(o.zy-(o.y??o.zy))*k;o.cd=(o.cd||0)-dt;if(o.f&&o.cd<=0&&!C.over){o.cd=.22;o.n=(o.n||0)+1;S.tr.push({x:o.x,y:o.y,t:0,s:o.n%2?1:-1,c:ON.colorOf(id)})}}
   for(const q of S.tr)q.t+=dt;S.tr=S.tr.filter(q=>q.t<.14);
-  crewStep(C,t,P,send);evs();if(!C||!S)return;stepFx(dt);wache(now);chud();cdraw(t);
+  crewStep(C,t,P||kp,send);evs();if(!C||!S)return;stepFx(dt);wache(now);chud();cdraw(t);
   if(C.over&&!S.erg&&performance.now()-S.endT>1700){S.erg=1;fertig()}}
 /* Pilot weg? Dann beendet der erste, der noch da ist, die Mission */
-function wache(now){if(C.over)return;const r=ON.room(),q=r&&r.players&&r.players[S.pil];if(q&&q.on){S.wegT=0;return}if(!S.wegT){S.wegT=now;cban('PILOT WEG',3,'Wir warten kurz …')}if(now-S.wegT>6000){const f=ON.online().filter(p=>S.ids.includes(p.id))[0];if(f&&f.id===ON.me()&&!S.we){S.we=1;send({k:'e',w:0,weg:1,t:C.t})}}}
+function wache(now){if(C.over)return;const r=ON.room(),q=r&&r.players&&r.players[S.pil];if(q&&q.on){S.wegT=0;return}if(!S.wegT){S.wegT=now;cban('PILOT WEG',3,'Wir warten kurz …')}if(now-S.wegT>6000){const f=ON.humans().filter(p=>S.ids.includes(p.id))[0];if(f&&f.id===ON.me()&&!S.we){S.we=1;send({k:'e',w:0,weg:1,t:C.t})}}}
 const hz={},hT=(id,v)=>{if(hz[id]!==v){hz[id]=v;$(id).textContent=v}},hS=(id,v)=>{v=Math.round(clp(v,0,1)*500)/500;if(hz[id]!==v){hz[id]=v;$(id).style.transform=`scaleX(${v})`}};
 function chud(){const M=C.M,b=M.boss&&C.t>M.boss,sec=Math.max(0,Math.round((C.over&&C.over.t||C.t)/S.v-(C.over?0:.5)));hT('crT',String(sec));let v,s;if(b){const L=C.O.filter(o=>o.k==='gen'||o.k==='kern'),K=L.find(o=>o.k==='kern');if(C.kf){v=Math.max(0,K.off?0:K.h/K.m);s='💥 '+Math.ceil(v*100)+' %'}else{const G4=L.filter(o=>o.k==='gen');v=G4.reduce((a,o)=>a+(o.off?0:Math.max(0,o.h)/o.m),0)/4;s='🛡️ '+G4.filter(o=>!o.off).length+' / 4'}}else if(M.ueb){v=1;s='👾 '+C.tot}else{const T=M.boss||M.T;v=clp(C.t/T,0,1);s='🏁 '+Math.round(v*100)+' %'}
   hS('crB',v);hT('crP',s);hS('crM',C.hp/C.max);hS('crMs',C.hp/C.max);hT('crHp',`${C.hp} / ${C.max}`);const lo=C.hp<=C.max*.3;if(hz.lo!==lo){hz.lo=lo;$('crMx').className='bar mine'+(lo?' low':'')}
@@ -3944,6 +3985,7 @@ function fertig(){const w=C.over.w,sec=Math.round((C.over.t||C.t)/S.v),mit=S.rol
   if(S.m===UE){S.rek=mit&&sec>(crP().m3||0)&&!C.over.weg;if(S.rek)crSave('m3',sec)}else if(w&&mit)crSave('m'+S.m,S.st);
   if(S.rp){const a=load('rp',{})||{},n=meN();a[n]=(+a[n]||0)+RP_WIN;save('rp',a)}
   if(mit){const u=ON.me(),me_=C.O.filter(o=>o.by===u);put('stat/'+u,S.rol==='p'?{r:'p',a:C.aus||0,s:C.sterne,b:S.abw||0,d:C.max-C.hp}:{r:'s',k:me_.filter(o=>o.k!=='schloss'&&o.k!=='gen').length,q:S.shots?Math.round(S.hits/S.shots*100):0,l:me_.filter(o=>o.k==='schloss'||o.k==='gen').length,e:S.stark})}
+  if(ON.isHost())for(const u of S.ids)if(ON.isBot(u)){const m=C.O.filter(o=>o.by===u),z=o=>o.k==='schloss'||o.k==='gen',B=(S.kg||{})[u]||{};put('stat/'+u,u===S.pil?{r:'p',a:C.aus||0,s:C.sterne,b:S.abw||0,d:C.max-C.hp}:{r:'s',k:m.filter(o=>!z(o)).length,q:B.shots?Math.round(B.hits/B.shots*100):0,l:m.filter(z).length,e:B.stark||0})}
   if(w||S.rek){G.confetti&&G.confetti();G.fanfare()}ergebnis()}
 function ergebnis(){const w=C.over.w,host=ON.isHost(),U=S.m===UE,R=S.stat||{},ids=S.ids.filter(i=>R[i]),bs=ids.filter(i=>R[i].r==='s').sort((a,b)=>R[b].k+R[b].l-R[a].k-R[a].l)[0];
   const h=`<div class="rb crerg"><h2>${C.over.weg?'Der Pilot ist weg':w?'Mission geschafft!':U?'Stark durchgehalten!':'Euer Schiff ist kaputt!'}</h2>${w?`<div class="stars">${[1,2,3].map((i)=>`<span class="${i<=S.st?'on':''}" style="animation-delay:${i*.12}s">★</span>`).join('')}</div>`:''}${U?`<div class="time" data-notr>${S.sec} s</div>${S.rek?'<div class="rec">🏆 Neuer Rekord!</div>':''}`:''}
@@ -3954,7 +3996,7 @@ function ergebnis(){const w=C.over.w,host=ON.isHost(),U=S.m===UE,R=S.stat||{},id
 /* ---------- Start und nächste Runde ---------- */
 function startSt(room,m,pil){const o=ON.online().map(p=>p.id),k=modK();return{ph:'play',g:(room.st.g||0)+1,m,pil:o.includes(pil)?pil:o[0],ids:o,seed:1+Math.floor(Math.random()*99999),at:Math.round(ON.now()+5200),v:MODI[k].v,soft:k==='e'}}
 function neu(swap,next){const r=ON.room();if(!r||!ON.isHost()||r.st.ph!=='play'||r.st.g!==S.g)return;const o=ON.online().map(p=>p.id);if(o.length<2){ON.fb().update(ON.R('st'),{ph:'lobby'}).catch(()=>{});return}let p=S.pil;if(swap){p=o[(o.indexOf(p)+1)%o.length]}const m=next?S.m+1:S.m,u={st:startSt(r,m,p),g:null};for(const id of o)u['players/'+id+'/r']=id===p?'p':'s';ON.fb().update(ON.R(''),u).catch(e=>G.status('⚠️ '+ON.errText(e)))}
-function init(){inited=true;ON.init({game:'gman-crew',title:'Galaxy Man',el:box,max:4,offline:'./',quiet:true,lateJoin:true,initSt:()=>({m:0}),canStart:()=>ON.online().length<2?'Ihr braucht mindestens 2 Spieler.':'',
+function init(){inited=true;ON.init({game:'gman-crew',title:'Galaxy Man',el:box,max:4,bots:{start:[2],rec:{r:'s'}},offline:'./',quiet:true,lateJoin:true,initSt:()=>({m:0}),canStart:()=>ON.online().length<2?'Ihr braucht mindestens 2 Spieler.':'',
   startSt:room=>{const p=pilotOf(room),m=offenM(room.st.m||0)?room.st.m||0:0;return{st:startSt(room,m,p),g:null}},lobbyInfo,fast,onAny,view(){box.innerHTML='<div class="ocard"><p class="odim">Die Mission läuft …</p><button class="chip oleave" id="onLeave">🚪 Raum verlassen</button></div>'},
   click(e,t){if(t.dataset.ro){ON.fb().update(ON.R('players/'+ON.me()),{r:t.dataset.ro}).catch(()=>{});if(t.dataset.ro==='p')for(const p of ON.online())if(p.id!==ON.me()&&p.r==='p'&&ON.isHost())ON.fb().update(ON.R('players/'+p.id),{r:'s'}).catch(()=>{});G.beep(t.dataset.ro==='p'?600:800,.08,'triangle')}else if(t.dataset.mi&&ON.isHost()){ON.fb().update(ON.R('st'),{m:+t.dataset.mi}).catch(()=>{});G.beep(700,.07,'triangle')}},onLeave(){zu()}})}
 function openD(){dlg.classList.add('show');if(!inited)init();else ON.draw()}
