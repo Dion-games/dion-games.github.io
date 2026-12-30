@@ -143,6 +143,9 @@ const CSS=`.pf-av{display:grid;place-items:center;overflow:hidden;border-radius:
 .pf-toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:8100;background:#14204a;color:#fff;font-weight:700;border-radius:18px;padding:12px 18px;width:max-content;max-width:calc(100vw - 24px);box-shadow:0 6px 20px #0005;animation:pff .25s;text-align:center;box-sizing:border-box}
 #p1.pf-has,#p2.pf-has{background-repeat:no-repeat;background-position:5px 50%;background-size:34px 34px;padding-left:45px}
 .lb .pf-av{display:inline-grid;width:30px;height:30px;font-size:15px;vertical-align:middle;margin-right:8px}
+.pf-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.pf-box .pf-pick button{position:relative;display:grid;justify-items:center;gap:6px;padding:14px 8px;font-size:18px}.pf-pick .pf-av{width:64px;height:64px;font-size:30px}.pf-pick b{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.pf-me.alt{background:var(--soft,#eef2ff);color:var(--ink,#14204a)}
+html.cyber .pf-me.alt{background:#1c2026;color:#00f0ff}html.edel .pf-me.alt{background:var(--soft);color:var(--ink)}
 .pf-lk{position:absolute;top:8px;left:9px;font-size:15px}
 .pf-me{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin:0 0 12px;font-weight:800;font-size:18px;background:var(--mint,#2fd6a3);color:#08372a;border-radius:16px}
 @media (max-height:600px){.pf-pad button{min-height:44px}.pf-big .pf-av{width:52px;height:52px;font-size:26px}.pf-pad{gap:6px}}
@@ -254,7 +257,8 @@ function edit(n,done){const D=open();
      <h3>🎨 Such dir ein Bild aus</h3><div class="pf-figs">${PFIG.map(f=>`<button data-fig="${f[0]}" class="${g.a===f[0]?'on':''}" aria-pressed="${g.a===f[0]}" aria-label="${f[1]}" title="${f[1]}">${av(n,{a:f[0]})}</button>`).join('')}</div>
      ${g.a?'<button class="pf-lnk" data-fig="">Kein Bild, nur der Buchstabe</button>':''}<h3>Farbe dahinter</h3><div class="pf-cols">${COL.map((x,i)=>`<button data-col="${i}" class="${c===i?'on':''}" aria-label="${x[1]}"><i style="--c:${x[0]};--n:${NEON[i]}"></i></button>`).join('')}</div>
      <h3>${g.p?'🔒 Dein Profil ist geschützt':'🔓 Passwort (nur wenn du möchtest)'}</h3><p style="text-align:left">${g.p?'Nur mit deinem Passwort kann man mit deinem Namen spielen.':'Mindestens 4 Zahlen. Dann kann niemand anderes mit deinem Namen spielen.'}</p>
-     <div class="pf-row">${g.p?'<button data-a="new">🔑 Passwort ändern</button><button class="pf-warn" data-a="off">Passwort weg</button>':'<button class="pf-go" data-a="new">🔒 Passwort erstellen</button>'}</div></div>`;
+     <div class="pf-row">${g.p?'<button data-a="new">🔑 Passwort ändern</button><button class="pf-warn" data-a="off">Passwort weg</button>':'<button class="pf-go" data-a="new">🔒 Passwort erstellen</button>'}</div>
+     ${window.NGSYNC?`<h3>📱 Dein Profil auf anderen Geräten</h3><p style="text-align:left">Computer, Handy, Tablet: Mit einem Code hast du überall dein Bild, dein Passwort und deine Rekorde.</p><div class="pf-row"><button data-a="sync">🔗 ${NGSYNC.fam?'Code zeigen':'Geräte verbinden'}</button></div>`:''}</div>`;
     D.firstElementChild.style.animation=y?'none':'';D.firstElementChild.scrollTop=y};
   draw();const fin=()=>{shut();done&&done();deco()};
   onKey=e=>{if(e.key==='Escape')fin()};
@@ -262,6 +266,7 @@ function edit(n,done){const D=open();
     if('fig' in b.dataset){put(n,{a:b.dataset.fig||null});beep(700,.06);setTimeout(()=>beep(1050,.09),60);vib(12);draw()}
     else if(b.dataset.col){put(n,{c:+b.dataset.col||null});beep(600,.06);draw()}
     else if(b.dataset.a==='ok')fin();
+    else if(b.dataset.a==='sync'){fin();NGSYNC.open()}
     else if(b.dataset.a==='new'){const had=locked(n);if(!await verify(n))return edit(n,done);
 
       const a=await pinPad({name:n,title:had?'Neues Passwort':'Dein Passwort',text:'Such dir 4 bis 8 Zahlen aus. Verrate sie niemandem!',back:'Abbrechen',check:async pin=>/^(\d)\1+$/.test(pin)||'0123456789'.includes(pin)?'Das errät man zu leicht. Nimm andere Zahlen!':null});
@@ -274,7 +279,15 @@ window.PROFIL={av:n=>svg(n),locked,isOpen,verify,edit,
   ask:async n=>{if(asking)return false;asking=true;const w=await ask(n);asking=false;return!!w},
   changed:n=>{if(last&&last!==n)close(last);last=n},
   drop:n=>{put(n,{a:null,c:null,p:null,r:null});close(n)}};
-const init=()=>{check();const o=new MutationObserver(()=>check());for(const id of ['p1','p2']){const s=$(id);if(s&&s.options)o.observe(s,{childList:true,attributes:true,attributeFilter:['hidden']})}
+/* Nach dem Verbinden mit einem anderen Gerät (sync.js setzt ng-wer): Wer bist du hier? */
+async function pickMe(){try{if(!sessionStorage.getItem('ng-wer'))return;sessionStorage.removeItem('ng-wer')}catch(e){return}
+  const l=names();if(l.length<2)return;asking=true;
+  for(;;){const n=await new Promise(res=>{const D=open(true);
+      D.innerHTML=`<div class="pf-box"><h2>Wer bist du?</h2><p>Tipp auf dein Profil. Dann startet dieses Gerät immer mit dir.</p><div class="pf-pick">${l.map((x,i)=>`<button data-o="${i}">${av(x)}<b data-notr>${esc(x)}</b>${locked(x)?'<span class="pf-lk">🔒</span>':''}</button>`).join('')}</div></div>`;
+      D.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b){beep(700);shut();res(l[+b.dataset.o])}})});
+    if(!isOpen(n)&&!await ask(n))continue;
+    asking=false;yay();if(n!==cur())return become(n);return}}
+const init=async()=>{await pickMe();check();const o=new MutationObserver(()=>check());for(const id of ['p1','p2']){const s=$(id);if(s&&s.options)o.observe(s,{childList:true,attributes:true,attributeFilter:['hidden']})}
   const l=$('lbList');if(l)new MutationObserver(deco).observe(l,{childList:true});new MutationObserver(deco).observe(document.documentElement,{attributes:true,attributeFilter:['class']})};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 addEventListener('pageshow',e=>{if(e.persisted)check()});
