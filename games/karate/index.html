@@ -1675,8 +1675,8 @@ function nextActive(){
   return S.active;
 }
 function checkEnd(){const t=teamsAlive();if(t.length<=1){roundOver(t.length?t[0]:-1);return true}return false}
-function endTurn(){
-  if(G.vs&&OFT){if(mineActive())G.vsPost({k:'end',n:S.tn,s:G.vs.seat,post:snap()});else{const p=POST[S.tn];if(!p){phase='osync';return}delete POST[S.tn];applySnap(p)}}
+function endTurn(old){
+  if(G.vs&&OFT){if(old)applySnap(old);else if(mineActive())G.vsPost({k:'end',n:S.tn,s:G.vs.seat,post:snap()});else{const p=POST[S.tn];if(!p){phase='osync';return}delete POST[S.tn];applySnap(p)}}
   if(G.vs&&OFT)setTimeout(pump,0);
   const b=S.b[S.active];b.r=b.r0;S.sp='';S.car=null;phase='wait';
   S.b.forEach((x,i)=>{if(!x.alive&&!x.out){x.out=true;vis[i].fade=1;burst(x.x,x.y,20,['#fff','#ddd'],300,'dot',0)}});
@@ -1996,17 +1996,21 @@ function applySnap(o){Object.assign(S,o);for(const k of ['car','tw','bh','laser'
   S.b.forEach((b,i)=>{if(b.out&&vis[i]&&!vis[i].fade&&b.alive===false)vis[i].fade=0})}
 function onlineStart(){OFT=null;ME={};POST={};Q=[];S=null;phase='intro';document.body.classList.remove('kfight');$('wr').classList.remove('fight');
   const seat=G.vs.seat,n=myName();
-  if(seat>=0){const p=POW.find(x=>x.id===pws[n]&&powOk(n,x));G.vsPost({k:'me',s:seat,f:{look:lookOf(n),belt:beltOf(n),pw:p?p.id:'wirbel',st:statOf(n)}})}
+  /* Karte VOR dem Senden zeigen: ist der Gegner schon da, startet G.vsPost den Kampf sofort und schließt sie wieder (Dion 2026-12-30: Fenster hing) */
   ov.innerHTML=`<div class="card" style="text-align:center"><h3>🌐 Online-Kampf</h3><p class="sub">${esc(G.vs.names[0])} gegen ${esc(G.vs.names[1])}</p><p class="sub">${seat<0?'Du schaust zu 👀':'Warte auf den Hamster von '+esc(G.vs.names[1-seat])+' …'}</p></div>`;ov.classList.add('show');
+  if(seat>=0){const p=POW.find(x=>x.id===pws[n]&&powOk(n,x));G.vsPost({k:'me',s:seat,f:{look:lookOf(n),belt:beltOf(n),pw:p?p.id:'wirbel',st:statOf(n)}})}
   setTimeout(pump,0)}
 function buildOnline(){const L=[0,1].map(i=>{const m=ME[i],f=mkF(G.vs.names[i],m.look,Math.min(NB,m.belt|0),m.pw,m.st||{spd:0,str:0,end:0});f.pw=POW.some(p=>p.id===m.pw)?m.pw:'wirbel';f.ctrl=i;f.team=i;f.human=1;f.r=48;f.mx=120+6*((m.st||{}).end|0);return f});
   OFT=L;startMatch();G.status(`🌐 ${G.vs.names[0]} fängt an!`)}
 window.__VS={apply(mv){if(!G.vs||!mv)return;Q.push(mv);pump()}};
 function pump(){if(!G.vs)return;
+  if(OFT&&S&&phase==='owait'&&POST[S.tn])endTurn();  // Zug ist schon fertig (nach Neuladen): nur den Endstand übernehmen
   while(Q.length){const m=Q[0];
     if(m.k==='me'){Q.shift();if(!OFT&&m.f&&(m.s===0||m.s===1)){ME[m.s]=m.f;if(ME[0]&&ME[1])buildOnline()}continue}
     if(!OFT||!S)return;
-    if(m.s===G.vs.seat&&G.vs.seat>=0){Q.shift();continue}
+    if(m.s===G.vs.seat&&G.vs.seat>=0){  // eigener Zug: nur nach Neuladen/Wiederkommen wichtig, dann den Endstand übernehmen
+      if(m.k==='end'&&phase!=='fly'&&m.n>=(S.tn||0)){if(phase==='aim'&&m.n===S.tn){Q.shift();aim=null;aimOff=null;endTurn(m.post);continue}if(phase==='wait'||phase==='owait')return}
+      Q.shift();continue}
     if(m.k==='shot'){if(Q.some(x=>x.k==='end'&&x.n===m.n)){Q.shift();continue}
       if(!(phase==='owait'&&S.tn===m.n))return;Q.shift();applySnap(m.pre);shoot(m.px,m.py);continue}
     if(m.k==='end'){Q.shift();POST[m.n]=m.post;if(phase==='osync'||(phase==='owait'&&S.tn===m.n))endTurn();continue}
