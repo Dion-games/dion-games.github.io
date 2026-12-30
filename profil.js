@@ -73,7 +73,14 @@ return[
   p('M8 42Q28 48 50 44Q72 48 92 42Q86 34 70 33L56 0Q48 8 42 6L30 33Q14 34 8 42Z','#4a35b8')+star(50,24,6,'#ffe14d')+star(40,33,3,'#fff')+star(62,33,3,'#fff')],
 ['froschpilot','Frosch-Pilot',
   p('M18 104Q20 82 50 82Q80 82 82 104Z','#8a5a3c')+p('M38 84L50 96L62 84L66 90L50 104L34 90Z','#f3eee3')+p('M14 56Q14 26 50 26Q86 26 86 56Q86 84 50 84Q14 84 14 56Z','#56cc4b')+l('M24 64Q50 84 76 64',K,3.500)+cheeks(58,31)+dot(45,54,1.800)+dot(55,54,1.800)+
-  p('M16 40Q18 10 50 10Q82 10 84 40Q50 30 16 40Z','#8a5a3c')+l('M50 11V32','#5f3b25',3)+l('M12 38H88',K,8)+c(32,36,14,'#c9d3ea')+c(68,36,14,'#c9d3ea')+c(32,36,9.500,'#aef4ff')+c(68,36,9.500,'#aef4ff')+dot(34,38,5)+dot(66,38,5)+l('M26 32L30 28M62 32L66 28','#fff',2.500)]
+  p('M16 40Q18 10 50 10Q82 10 84 40Q50 30 16 40Z','#8a5a3c')+l('M50 11V32','#5f3b25',3)+l('M12 38H88',K,8)+c(32,36,14,'#c9d3ea')+c(68,36,14,'#c9d3ea')+c(32,36,9.500,'#aef4ff')+c(68,36,9.500,'#aef4ff')+dot(34,38,5)+dot(66,38,5)+l('M26 32L30 28M62 32L66 28','#fff',2.500)],
+/* Preis-Figuren: nur für Sieger (4. Feld: m = Monat, y = Jahr), siehe rangliste.js */
+['goldhamster','Gold-Hamster',
+  p('M16 104Q18 80 50 80Q82 80 84 104Z','#e0a100')+c(24,36,11,'#ffc21a')+c(76,36,11,'#ffc21a')+c(24,36,5,'#ffe89a',0)+c(76,36,5,'#ffe89a',0)+e(50,55,36,31,'#ffd23d')+e(50,66,24,16,'#fff3c4',0)+e(34,39,9,4,'#fff',0,'opacity=".75" transform="rotate(-28 34 39)"')+dot(36,52,6)+dot(64,52,6)+e(50,61,4,3,'#c96a1a',0)+l('M50 64Q44 71 39 66M50 64Q56 71 61 66')+r(46.5,68,7,7,1,'#fff')+cheeks(62,27,'#ff9f5c')+
+  p('M29 29L26 7L39 17L50 2L61 17L74 7L71 29Q50 22 29 29Z','#fff3a8')+c(50,19,4,'#ff4f8b')+c(37,22,2.500,'#2fa8ff')+c(63,22,2.500,'#2fa8ff')+star(86,18,8)+star(13,64,6)+star(90,72,5),'m'],
+['diamantdrache','Diamant-Drache',
+  p('M18 104L30 82H70L82 104Z','#3fb6e8')+p('M28 30L14 4L42 18ZM72 30L86 4L58 18Z','#e6fbff')+p('M50 4L40 22H60Z','#ff8fe0')+p('M20 40L34 20H66L80 40L74 66L62 84H38L26 66Z','#7fe3ff')+p('M34 20L42 40L20 40ZM66 20L58 40L80 40Z','#c9f5ff','stroke="none"')+p('M42 40H58L50 58Z','#b3efff','stroke="none"')+p('M20 40L34 20H66L80 40L74 66L62 84H38L26 66Z','none')+
+  p('M32 62L50 56L68 62L62 80H38Z','#e6fbff')+dot(43,65,2.600)+dot(57,65,2.600)+l('M40 72L50 76L60 72')+p('M43 73.500L46 79L49 75.500Z','#fff')+p('M26 44L45 49L38 58L29 55Z','#fff')+p('M74 44L55 49L62 58L71 55Z','#fff')+c(37,51,3.800,'#8f3bff',0)+c(63,51,3.800,'#8f3bff',0)+star(90,40,8)+star(10,52,7)+star(84,86,6)+star(50,31,6),'y']
 ]})();
 /* ===== Profile (nur Website): Profilbild + freiwilliges Zahlen-Passwort (Dion 2026-12-30) =====
    ng-prof {Name:{a:Figur-id, c:Farb-Nr, p:'salz.hash', r:Zeit der Zurücksetz-Bitte}} – wird vom Geräte-Abgleich mitgenommen.
@@ -148,6 +155,7 @@ const CSS=`.pf-av{display:grid;place-items:center;overflow:hidden;border-radius:
 .pf-toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:8100;background:#14204a;color:#fff;font-weight:700;border-radius:18px;padding:12px 18px;width:max-content;max-width:calc(100vw - 24px);box-shadow:0 6px 20px #0005;animation:pff .25s;text-align:center;box-sizing:border-box}
 #p1.pf-has,#p2.pf-has{background-repeat:no-repeat;background-position:5px 50%;background-size:34px 34px;padding-left:45px}
 .lb .pf-av{display:inline-grid;width:30px;height:30px;font-size:15px;vertical-align:middle;margin-right:8px}
+.pf-prs{display:grid;gap:8px;margin-top:10px}.pf-prs>div{display:flex;align-items:center;gap:10px;text-align:left;font-size:15px;line-height:1.25}.pf-prs .pf-av{width:48px;height:48px;filter:grayscale(1) brightness(.75)}
 .pf-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.pf-box .pf-pick button{position:relative;display:grid;justify-items:center;gap:6px;padding:14px 8px;font-size:18px}.pf-pick .pf-av{width:64px;height:64px;font-size:30px}.pf-pick b{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .pf-me.alt{background:var(--soft,#eef2ff);color:var(--ink,#14204a)}
 html.cyber .pf-me.alt{background:#1c2026;color:#00f0ff}html.edel .pf-me.alt{background:var(--soft);color:var(--ink)}
@@ -250,6 +258,7 @@ let passDel=null;
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#names [data-n]');if(!b||HUBP)return;const s=$('p1'),o=s&&s.options[+b.dataset.n],n=o&&o.value;
   if(!n||passDel===n||!locked(n))return;e.stopImmediatePropagation();e.preventDefault();const i=b.dataset.n;
   verify(n).then(y=>{if(!y)return;passDel=n;const x=document.querySelector(`#names [data-n="${i}"]`);if(x)x.click();passDel=null})},true);
+const won=(n,t)=>!!(window.RANG&&RANG.won(n)[t]);
 const verify=async n=>!locked(n)||!!await pinPad({name:n,title:`<span data-notr>${esc(n)}</span>`,text:'Tipp dein Passwort.',back:'Abbrechen',check:pin=>tryPin(n,pin)});
 /* ---------- Bild neben dem Namen + in der Bestenliste ---------- */
 function deco(){for(const id of ['p1','p2']){const s=$(id);if(!s||!s.options)continue;const f=foto(s.value),v=f||svg(s.value),sig=s.value+'|'+v.length+v.slice(-40)+'|'+JSON.stringify(get(s.value))+cls('cyber');if(s.dataset.pf===sig)continue;s.dataset.pf=sig;
@@ -259,10 +268,11 @@ function deco(){for(const id of ['p1','p2']){const s=$(id);if(!s||!s.options)con
 function edit(n,done){const D=open();
   const draw=()=>{const g=get(n),ft=foto(n),c=+g.c||0,y=D.firstElementChild&&D.firstElementChild.scrollTop||0;
     D.innerHTML=`<div class="pf-box wide"><div class="pf-top">${av(n)}<h2 data-notr>${esc(n)}</h2><button class="pf-go" data-a="ok">Fertig</button></div>
-     <h3>🎨 Such dir ein Bild aus</h3><div class="pf-figs">${PFIG.map(f=>`<button data-fig="${f[0]}" class="${!ft&&g.a===f[0]?'on':''}" aria-pressed="${!ft&&g.a===f[0]}" aria-label="${f[1]}" title="${f[1]}">${av(n,{a:f[0]})}</button>`).join('')}</div>
+     <h3>🎨 Such dir ein Bild aus</h3><div class="pf-figs">${PFIG.filter(f=>!f[3]||g.a===f[0]||won(n,f[3])).map(f=>`<button data-fig="${f[0]}" class="${!ft&&g.a===f[0]?'on':''}" aria-pressed="${!ft&&g.a===f[0]}" aria-label="${f[1]}" title="${f[1]}">${av(n,{a:f[0]})}</button>`).join('')}</div>
+     ${window.RANG?`<div class="pf-prs">${PFIG.filter(f=>f[3]&&g.a!==f[0]&&!won(n,f[3])).map(f=>`<div>${av(n,{a:f[0]})}<span><b>🔒 ${f[1]}</b><br>${f[3]==='m'?'Werde Spieler des Monats!':'Werde Spieler des Jahres!'}</span></div>`).join('')}</div>`:''}
      <div class="pf-row" style="margin-top:10px"><button data-a="foto">📸 ${ft?'Anderes eigenes Bild':'Eigenes Bild nehmen'}</button></div>
      ${g.a||ft?'<button class="pf-lnk" data-fig="">Kein Bild, nur der Buchstabe</button>':''}<h3>Farbe dahinter</h3><div class="pf-cols">${COL.map((x,i)=>`<button data-col="${i}" class="${c===i?'on':''}" aria-label="${x[1]}"><i style="--c:${x[0]};--n:${NEON[i]}"></i></button>`).join('')}</div>
-     <h3>${g.p?'🔒 Dein Profil ist geschützt':'🔓 Passwort (nur wenn du möchtest)'}</h3><p style="text-align:left">${g.p?'Nur mit deinem Passwort kann man mit deinem Namen spielen.':'Mindestens 4 Zahlen. Dann kann niemand anderes mit deinem Namen spielen.'}</p>
+     ${window.RANG&&RANG.shelf(n)?`<h3>🏆 Deine Preise</h3>${RANG.shelf(n)}`:''}<h3>${g.p?'🔒 Dein Profil ist geschützt':'🔓 Passwort (nur wenn du möchtest)'}</h3><p style="text-align:left">${g.p?'Nur mit deinem Passwort kann man mit deinem Namen spielen.':'Mindestens 4 Zahlen. Dann kann niemand anderes mit deinem Namen spielen.'}</p>
      <div class="pf-row">${g.p?'<button data-a="new">🔑 Passwort ändern</button><button class="pf-warn" data-a="off">Passwort weg</button>':'<button class="pf-go" data-a="new">🔒 Passwort erstellen</button>'}</div>
      ${window.NGSYNC?`<h3>📱 Dein Profil überall</h3><p style="text-align:left">App, Browser, Computer, Tablet: Mit einem Code hast du überall dein Profil, dein Passwort und deine Rekorde.</p><div class="pf-row"><button data-a="sync">🔗 ${NGSYNC.fam?'Code zeigen':'Profil verbinden'}</button></div>`:''}</div>`;
     D.firstElementChild.style.animation=y?'none':'';D.firstElementChild.scrollTop=y};
@@ -307,7 +317,7 @@ function crop(n,m,done){const D=open(),W=520,w=m.naturalWidth,h=m.naturalHeight,
     if(b.dataset.a==='yes'){const o=document.createElement('canvas');o.width=o.height=192;put1(o.getContext('2d'),192/W);
       if(setFoto(n,o.toDataURL('image/jpeg',.85)))yay();else toast('Der Speicher ist voll. Das Bild wurde nicht gespeichert.')}
     edit(n,done)});draw()}
-window.PROFIL={av:n=>pic(n),locked,isOpen,verify,edit,
+window.PROFIL={av:n=>pic(n),fig:id=>`<span class="pf-av" aria-hidden="true">${svg('',{a:id,c:id==='goldhamster'?4:7})}</span>`,locked,isOpen,verify,edit,
   ask:async n=>{if(asking)return false;asking=true;const w=await ask(n);asking=false;return!!w},
   changed:n=>{if(last&&last!==n)close(last);last=n},
   drop:n=>{setFoto(n,null);put(n,{a:null,c:null,p:null,r:null});close(n)}};
@@ -323,4 +333,28 @@ const init=async()=>{await pickMe();check();const o=new MutationObserver(()=>che
   const l=$('lbList');if(l)new MutationObserver(deco).observe(l,{childList:true});new MutationObserver(deco).observe(document.documentElement,{attributes:true,attributeFilter:['class']})};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 addEventListener('pageshow',e=>{if(e.persisted)check()});
+})();
+/* ===== Spielzeit-Zähler (Dion 2026-12-30: große Rangliste), läuft in jedem Spiel, nicht auf der Startseite =====
+   zt-zeit {Name:{Tag:{Spiel-Key:Sekunden}}}, zt-mal {Name:{Tag:{Spiel-Key:Besuche}}}. Eigener Prefix zt, damit der Geräte-Abgleich
+   offene Seiten nicht neu laden will (Klasse cnt = Zähler addieren). Zählt nur, wenn die Seite sichtbar ist und in den letzten 60 s jemand getippt hat. */
+(()=>{
+const K=(document.currentScript.dataset.k||'');if(!K||K==='ng')return;
+const IDLE=60000,rd=k=>{try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}catch(e){return{}}};
+const day=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let last=0,t0=0,acc={},sum={},cnt={};
+const hit=()=>{last=Date.now()};
+for(const e of ['pointerdown','pointermove','keydown','touchmove','wheel'])addEventListener(e,hit,{capture:true,passive:true});
+const vis=i=>{const e=document.getElementById(i);return e&&!e.hidden};
+function who(){const a=document.getElementById('p1'),b=document.getElementById('p2'),l=[];if(a&&a.value)l.push(a.value);
+  if(b&&!b.hidden&&b.value&&b.value!==a.value&&!vis('vsBar'))l.push(b.value);return l}
+const add=(k,n,d,v)=>{const o=rd(k),p=Object.prototype.hasOwnProperty.call(o,n)&&o[n]||{};const t=p[d]||(p[d]={});t[K]=(t[K]||0)+v;Object.defineProperty(o,n,{value:p,enumerable:true,configurable:true,writable:true});try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}};
+function flush(){for(const k in acc){const i=k.indexOf('|'),d=k.slice(0,i),n=k.slice(i+1),s=Math.floor(acc[k]);if(s<1)continue;acc[k]-=s;add('zt-zeit',n,d,s);
+    sum[n]=(sum[n]||0)+s;if(sum[n]>=20&&!cnt[n]){cnt[n]=1;add('zt-mal',n,d,1)}}}
+let n=0;
+setInterval(()=>{const now=Date.now(),dt=Math.min(6,(now-t0)/1000);t0=now;
+  if(document.visibilityState!=='visible'||!last||now-last>IDLE||dt<=0||document.querySelector('.pf-dlg')){if(Object.values(acc).some(v=>v>=1))flush();return}
+  for(const w of who()){const k=day()+'|'+w;acc[k]=(acc[k]||0)+dt}
+  if(++n%6===0)flush()},5000);
+addEventListener('pagehide',flush);addEventListener('ng-reload',flush);document.addEventListener('visibilitychange',()=>{t0=Date.now();if(document.visibilityState==='hidden')flush()});
+t0=Date.now();
 })();

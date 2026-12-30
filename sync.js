@@ -37,7 +37,7 @@ const dec=k=>{try{return decodeURIComponent(k)}catch(e){return k}};
 function classOf(k){const p=pre(k),s=k.slice(p.length+1);
   if(s==='best'||s.startsWith('best-'))return LB[p]==='count'?'cnt':'best';
   if(s==='log')return'log';
-  if(s==='wins'||(p==='pin'&&s==='total')||(p==='strike'&&s==='goals')||(p==='footy'&&s==='goals')||(p==='sball'&&(s==='goals'||s==='siege'))||(p==='kar'&&s==='stats')||(p==='hg'&&s==='won')||(p==='gman'&&s==='rp'))return'cnt';
+  if(p==='zt'||s==='wins'||(p==='pin'&&s==='total')||(p==='strike'&&s==='goals')||(p==='footy'&&s==='goals')||(p==='sball'&&(s==='goals'||s==='siege'))||(p==='kar'&&s==='stats')||(p==='hg'&&s==='won')||(p==='gman'&&s==='rp'))return'cnt';
   if(s==='names'||s==='matelist')return'set';
   if(/^(prog|belt|arc|own|sol|v)$/.test(s)||p==='gman'&&(s==='erf'||s==='crew'))return'max';
   if(s==='troph'||(p==='hr'&&s==='cups'))return'min';
@@ -179,6 +179,15 @@ function listen(){if(!PK||!FB||!fam||unsub)return;
   unsub=FB.onValue(R('p/'+PK),s=>{const v=s.val()||{};for(const ek in v){const k=dec(ek),c=v[ek];if(!eligible(k)||!c||typeof c.v!=='string')continue;
       const m=meta.k[k],rv=parse(c.v);if(!m||hc(rv)!==m.rh){if(ls.getItem(k)==null&&!(m&&m.lh)){busyN++;syncKey(k,rv).catch(fail).finally(()=>{busyN--;ui()})}else Q.add(k)}}
     pump()},fail)}
+/* Für die Rangliste: Stände anderer Geräte jetzt holen (sonst kommt jedes Spiel erst beim Öffnen dran). true = etwas ist neu */
+let pullT=0;
+async function pull(f){if(!fam||Date.now()-pullT<20000)return false;pullT=Date.now();
+  try{for(let i=0;i<40&&!FB;i++)await new Promise(r=>setTimeout(r,200));if(!FB)return false;
+    const all=(await FB.get(R('p'))).val()||{},todo=[];
+    for(const p in all)for(const ek in all[p]){const k=dec(ek),c=all[p][ek];if(!eligible(k)||own(k)||!f(k)||!c||typeof c.v!=='string')continue;
+      const m=meta.k[k],rv=parse(c.v);if(!m||hc(rv)!==m.rh)todo.push([k,rv])}
+    for(let i=0;i<todo.length;i+=8)await Promise.all(todo.slice(i,i+8).map(([k,rv])=>syncKey(k,ls.getItem(k)==null&&!(meta.k[k]&&meta.k[k].lh)?rv:undefined)));
+    return todo.length>0}catch(e){fail(e);return false}}
 async function start(){if(!fam)return;state='wait';ui();
   try{await connect();listen();scanAll();hello()}catch(e){fail(e);setTimeout(()=>{if(fam&&!FB)start()},15000)}}
 
@@ -324,5 +333,5 @@ addEventListener('hashchange',()=>{if(/sync=/.test(location.hash))boot()});
 addEventListener('online',()=>{if(fam&&!FB)start()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&fam&&FB)scanAll()});
 if(fam)setTimeout(start,30);
-window.NGSYNC={open,get fam(){return fam},_merge:merge,_classOf:classOf};
+window.NGSYNC={open,pull,get fam(){return fam},_merge:merge,_classOf:classOf};
 })();
