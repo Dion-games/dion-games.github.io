@@ -268,13 +268,13 @@ function draw(){if(!dlg)return;const b=dlg.querySelector('.sy-in-box');let h='<b
   else if(view==='join'){h+=`<h2>🔄 Gerät verbinden?</h2><p>Dieses Gerät mit dem Familien-Code verbinden? Die Stände von hier und vom anderen Gerät werden zusammengelegt.</p><div class="sy-code" data-notr>${esc(fmtCode(msg))}</div><button class="sy-b" data-a="dojoin">✅ Ja, verbinden</button><button class="sy-b alt" data-a="x">Abbrechen</button>`}
   else if(fam){const url=ROOT+'#sync='+fam;
     h+=`<h2>🔄 Geräte-Abgleich</h2><div>${badge()}</div><p>Auf jedem verbundenen Gerät gibt es die gleichen Spieler, Rekorde, Bestenlisten und Freischaltungen.</p>
-    <p style="margin-bottom:4px"><b>Weiteres Gerät verbinden:</b> QR-Code mit der Kamera scannen oder den Code dort unter ⚙️ → 🔄 eingeben.</p>${qrSvg(url)}<div class="sy-code" data-notr>${fmtCode(fam)}</div>
+    <p style="margin-bottom:4px"><b>Weiteres Gerät verbinden:</b> QR-Code mit der Kamera scannen oder den Code dort unter ⚙️ → 🔄 eingeben.</p>${qrSvg(url)}<div class="sy-code" data-notr>${fmtCode(fam)}</div><button class="sy-b" data-a="copy">📋 Code kopieren</button>
     <p style="margin:12px 0 2px"><b>Verbundene Geräte</b></p><ul class="sy-dev">${devs?devs.map(d=>`<li><span>${d.id===dev?'👉 ':''}${esc(d.n||'Gerät')}${d.id===dev?' <small>(dieses)</small>':''}</span><small>${ago(d.t)}</small></li>`).join(''):'<li><small>lädt …</small></li>'}</ul>
     <p class="sy-small">Zuletzt abgeglichen: ${ago(lastOk)}</p>
     <div class="sy-row" style="margin-top:12px"><button class="sy-b alt" data-a="now">🔄 Jetzt abgleichen</button><button class="sy-b warn" data-a="off">Trennen</button></div>`}
   else{h+=`<h2>🔄 Geräte verbinden</h2><p>Spielst du auf Handy <i>und</i> Tablet? Verbinde die Geräte, dann sind Spieler, Rekorde, Bestenlisten und Freischaltungen überall gleich.</p>
     <p style="margin-bottom:4px"><b>Dein Profil ist schon hier?</b></p><button class="sy-b" data-a="new">✨ Familien-Code erstellen</button>
-    <div class="sy-or">oder</div><p style="margin-bottom:4px"><b>Dein Profil ist auf dem anderen Gerät? Code von dort eingeben:</b></p>
+    <div class="sy-or">oder</div><p style="margin-bottom:4px"><b>Dein Profil ist woanders (App, Browser, anderes Gerät)? Code von dort eingeben:</b></p>
     <div class="sy-row"><input class="sy-in" id="syIn" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" inputmode="text"><button class="sy-b" data-a="join">Los</button></div>
     <div class="sy-msg">${esc(msg)}</div><p class="sy-small">Bisherige Stände bleiben erhalten: es wird immer der bessere Wert übernommen.</p>`}
   b.innerHTML=h;const inp=b.querySelector('#syIn');if(inp){inp.oninput=()=>{const c=clean(inp.value).slice(0,12);const f=c.length>8?fmtCode(c).replace(/-$/,''):c.length>4?c.slice(0,4)+'-'+c.slice(4):c;if(inp.value!==f)inp.value=f};inp.onkeydown=e=>{if(e.key==='Enter')act('join')}}}
@@ -285,6 +285,9 @@ function close(){if(dlg){dlg.remove();dlg=null}view=''}
 function progress(a,n){prog=[a,n];if(view==='busy')draw()}
 async function act(a){
   if(a==='x'){if(view!=='busy')close();return}
+  if(a==='copy'){const b=dlg.querySelector('[data-a=copy]'),t=fmtCode(fam);let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){
+      try{const i=document.createElement('textarea');i.value=t;i.style.cssText='position:fixed;opacity:0';b.after(i);i.select();ok=document.execCommand('copy');i.remove()}catch(x){}}
+    vib(15);b.textContent=ok?'✓ Kopiert':'Bitte den Code abtippen';return}
   if(a==='reload'){close();try{sessionStorage.setItem('ng-wer','1')}catch(e){}location.reload();return}
   if(a==='now'){err='';if(!FB)start();else scanAll();loadDevs();draw();return}
   if(a==='off'){if(confirm('Dieses Gerät vom Abgleich trennen? Die Stände auf diesem Gerät bleiben erhalten.')){unpair();open('off')}return}

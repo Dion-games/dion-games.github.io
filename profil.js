@@ -264,7 +264,7 @@ function edit(n,done){const D=open();
      ${g.a||ft?'<button class="pf-lnk" data-fig="">Kein Bild, nur der Buchstabe</button>':''}<h3>Farbe dahinter</h3><div class="pf-cols">${COL.map((x,i)=>`<button data-col="${i}" class="${c===i?'on':''}" aria-label="${x[1]}"><i style="--c:${x[0]};--n:${NEON[i]}"></i></button>`).join('')}</div>
      <h3>${g.p?'🔒 Dein Profil ist geschützt':'🔓 Passwort (nur wenn du möchtest)'}</h3><p style="text-align:left">${g.p?'Nur mit deinem Passwort kann man mit deinem Namen spielen.':'Mindestens 4 Zahlen. Dann kann niemand anderes mit deinem Namen spielen.'}</p>
      <div class="pf-row">${g.p?'<button data-a="new">🔑 Passwort ändern</button><button class="pf-warn" data-a="off">Passwort weg</button>':'<button class="pf-go" data-a="new">🔒 Passwort erstellen</button>'}</div>
-     ${window.NGSYNC?`<h3>📱 Dein Profil auf anderen Geräten</h3><p style="text-align:left">Computer, Handy, Tablet: Mit einem Code hast du überall dein Bild, dein Passwort und deine Rekorde.</p><div class="pf-row"><button data-a="sync">🔗 ${NGSYNC.fam?'Code zeigen':'Geräte verbinden'}</button></div>`:''}</div>`;
+     ${window.NGSYNC?`<h3>📱 Dein Profil überall</h3><p style="text-align:left">App, Browser, Computer, Tablet: Mit einem Code hast du überall dein Profil, dein Passwort und deine Rekorde.</p><div class="pf-row"><button data-a="sync">🔗 ${NGSYNC.fam?'Code zeigen':'Profil verbinden'}</button></div>`:''}</div>`;
     D.firstElementChild.style.animation=y?'none':'';D.firstElementChild.scrollTop=y};
   draw();const fin=()=>{shut();done&&done();deco()};
   onKey=e=>{if(e.key==='Escape')fin()};

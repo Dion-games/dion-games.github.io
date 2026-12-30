@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <script defer src="count.js?v=a3eb8d10"></script>
-<script src="sync.js?v=7f94ed98" data-k="ng"></script>
-<script src="profil.js?v=9cec40f3" data-k="ng"></script>
+<script src="sync.js?v=bf87f628" data-k="ng"></script>
+<script src="profil.js?v=3573af12" data-k="ng"></script>
 <script src="i18n.js"></script>
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -1028,7 +1028,7 @@ function setMe(n){if(n===me)return;if(PF&&!PF.isOpen(n)){PF.ask(n).then(ok=>{if(
 function addPerson(){const v=$('pTxt').value.trim().slice(0,20);if(!v)return;if(!pnames.includes(v)){pnames.push(v);save('ng-names',pnames)}$('pTxt').value='';setMe(v);drawPeople()}
 $('whoBtn').onclick=openWho;
 if(PF){const b=document.createElement('button');b.className='pf-me';b.textContent='🎨 Mein Bild & Passwort';b.onclick=()=>PF.edit(me,()=>{draw();drawPeople()});$('pGrid').before(b);
-  const s=document.createElement('button');s.className='pf-me alt';s.textContent='🔗 Mein Profil von einem anderen Gerät holen';s.style.fontSize='16px';s.onclick=()=>{$('whoDlg').classList.remove('show');NGSYNC.open()};
+  const s=document.createElement('button');s.className='pf-me alt';s.textContent='🔗 Ich habe schon ein Profil';s.style.fontSize='16px';s.onclick=()=>{$('whoDlg').classList.remove('show');NGSYNC.open()};
   if(window.NGSYNC&&!NGSYNC.fam)$('pGrid').after(s)}
 $('whoOk').onclick=()=>$('whoDlg').classList.remove('show');
 $('whoDlg').addEventListener('click',e=>{if(e.target.id==='whoDlg'){e.target.classList.remove('show');return}
