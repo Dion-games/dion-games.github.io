@@ -331,7 +331,7 @@ function crop(n,m,done){const D=open(),W=520,w=m.naturalWidth,h=m.naturalHeight,
     if(b.dataset.a==='yes'){const o=document.createElement('canvas');o.width=o.height=192;put1(o.getContext('2d'),192/W);
       if(setFoto(n,o.toDataURL('image/jpeg',.85)))yay();else toast('Der Speicher ist voll. Das Bild wurde nicht gespeichert.')}
     edit(n,done)});draw()}
-window.PROFIL={look:(n,v)=>v===undefined?get(n).s:put(n,{s:v}),av:n=>pic(n),fig:id=>`<span class="pf-av" aria-hidden="true">${svg('',{a:id,c:EVC[id]})}</span>`,locked,isOpen,verify,edit,
+window.PROFIL={look:(n,v,k='s')=>v===undefined?get(n)[k]:put(n,{[k]:v}),av:n=>pic(n),fig:id=>`<span class="pf-av" aria-hidden="true">${svg('',{a:id,c:EVC[id]})}</span>`,locked,isOpen,verify,edit,
   ask:async n=>{if(asking)return false;asking=true;const w=await ask(n);asking=false;return!!w},
   changed:n=>{if(last&&last!==n)close(last);last=n},
   drop:n=>{setFoto(n,null);put(n,{a:null,c:null,p:null,r:null});close(n)}};
