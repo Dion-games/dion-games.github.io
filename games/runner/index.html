@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script defer src="../../count.js?v=a3eb8d10" data-g="runner"></script>
-<script src="../../sync.js?v=ae5029d2" data-k="run"></script>
+<script src="../../sync.js?v=651e1c24" data-k="run"></script>
 <script src="../../i18n.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hamster-Flitzer</title>
@@ -949,6 +949,7 @@ function onRoom(){
   if(!room.players||!room.players[me]){if(Date.now()-joinGuard<3000)return;msg='Du bist nicht mehr im Raum.';return leave(true)}
   hostCheck();
   const p=room.players[me];if(p.n!==myName()&&!busy&&known())FB.update(R('players/'+me),{n:myName()}).catch(()=>{});
+  if(opt.fast&&opt.fast(room))return;  // Echtzeit-Spiele: nicht bei jeder Bewegung alles neu zeichnen
   draw();
 }
 function hostCheck(){
