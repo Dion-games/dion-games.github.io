@@ -1618,7 +1618,7 @@ async function join(c){
     if(!r||!r.meta){msg=`Den Raum ${c} gibt es nicht. Stimmt der Code?`;G.sad();return}
     if(r.meta.game&&r.meta.game!==opt.game){msg=`Raum ${c} ist für ein anderes Spiel.`;G.sad();return}
     const pl=r.players||{},mine=pl[me];
-    if(!mine&&Object.values(pl).filter(p=>p.on).length>=(opt.max||8)){msg=`Raum ${c} ist schon voll.`;G.sad();return}
+    if(!mine&&Object.values(pl).filter(p=>p.on).length>=(opt.maxJ?opt.maxJ(r):opt.max||8)){msg=`Raum ${c} ist schon voll.`;G.sad();return}
     if(!mine&&opt.lateJoin===false&&r.st&&r.st.ph!=='lobby'){msg=`In Raum ${c} läuft gerade ein Spiel. Warte, bis es vorbei ist.`;G.sad();return}
     if(taken(pl,myName())){msg=takenMsg(myName());G.sad();setTimeout(()=>{const i=$('onName');if(i){i.focus();i.select()}},30);return}
     code=c;
