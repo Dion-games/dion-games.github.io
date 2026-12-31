@@ -39,7 +39,7 @@ function classOf(k){const p=pre(k),s=k.slice(p.length+1);
   if(s==='log')return'log';
   if(p==='zt'||s==='wins'||(p==='pin'&&s==='total')||(p==='strike'&&s==='goals')||(p==='footy'&&s==='goals')||(p==='sball'&&(s==='goals'||s==='siege'))||(p==='kar'&&s==='stats')||(p==='hg'&&s==='won')||(p==='gman'&&s==='rp'))return'cnt';
   if(s==='names'||s==='matelist')return'set';
-  if(/^(prog|belt|arc|own|sol|v)$/.test(s)||p==='gman'&&(s==='erf'||s==='crew'||s==='bx'||s==='sd'))return'max';
+  if(/^(prog|belt|arc|own|sol|v)$/.test(s)||p==='gman'&&(s==='erf'||s==='crew'||s==='bx'||s==='sd'||s==='ra'))return'max';
   if(s==='troph'||(p==='hr'&&s==='cups'))return'min';
   return'lww'}
 function unionArr(a,b){const A=new Set(a.map(canon)),B=new Set(b.map(canon));
