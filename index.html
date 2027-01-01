@@ -375,6 +375,72 @@ html.edel :is(.syb,.rldb){background:var(--soft);border-radius:10px;font-weight:
 @media (max-width:480px){html.edel .top h1{font-size:28px;white-space:nowrap}html.edel .top{gap:0}}
 html.edel #ecSeg button{padding:6px 4px}html.edel #ecSeg .esw{margin-right:6px;width:16px;height:16px}
 
+/* „i“ an jedem Spiel: Fenster mit Bildern und Geschichte (Dion 2027-01-01) */
+.iov{position:absolute;left:0;right:0;top:0;aspect-ratio:16/10;pointer-events:none;z-index:2}
+.ib{position:absolute;right:0;bottom:0;width:50px;height:50px;min-height:0;padding:0;background:none;pointer-events:auto;display:grid;place-items:center;border-radius:50%}
+.ib span{width:34px;height:34px;border-radius:50%;background:#fff;color:#2f6df6;display:grid;place-items:center;font:800 23px/1 "Baloo 2",system-ui,sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.18);transition:transform .12s}
+.ib:active span{transform:scale(.88)}
+.tiles .ib{width:44px;height:44px}.tiles .ib span{width:30px;height:30px;font-size:20px}
+.list .iov{right:auto;width:112px;top:50%;transform:translateY(-50%)}
+.list .ib span{width:28px;height:28px;font-size:19px}.list .ib{width:44px;height:44px}
+#info{position:fixed;inset:0;z-index:20;display:none;align-items:flex-end;justify-content:center;background:rgba(10,15,40,.6)}
+#info.show{display:flex;animation:infF .2s}
+.isheet{position:relative;width:100%;max-width:560px;max-height:min(94vh,820px);max-height:min(94dvh,820px);display:flex;flex-direction:column;background:var(--panel);color:var(--ink);border-radius:28px 28px 0 0;overflow:hidden;animation:infU .32s cubic-bezier(.2,1.1,.4,1)}
+@keyframes infF{from{opacity:0}}@keyframes infU{from{transform:translateY(60px);opacity:0}}
+.ihead{display:flex;align-items:center;gap:10px;padding:14px 14px 10px 20px}
+.ihead h2{margin:0;flex:1;font-size:28px;line-height:1.1;font-weight:800;outline:0}
+.ihead button{width:46px;height:46px;min-height:0;padding:0;border-radius:50%;background:var(--soft);color:var(--ink);font-size:20px;flex:none}
+.ibody{overflow-y:auto;overscroll-behavior:contain;padding-bottom:18px;flex:1 1 auto}
+.ipics{position:relative}
+.istrip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 20px 4px;scroll-padding:0 20px;overscroll-behavior-x:contain}
+.istrip::-webkit-scrollbar{display:none}
+.istrip figure{margin:0;flex:none;scroll-snap-align:center;display:flex;flex-direction:column;gap:8px;width:min-content}
+.istrip img,.istrip .icov{height:clamp(200px,36vh,350px);width:auto;max-width:none;display:block;border-radius:20px;background:var(--soft)}
+.istrip .icov{aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden}.istrip .icov svg{width:100%;display:block}
+.istrip figcaption{font-size:15px;line-height:1.25;font-weight:600;opacity:.8;text-align:center}
+.iarr{position:absolute;top:calc(clamp(200px,36vh,350px)/2 - 20px);width:44px;height:44px;min-height:0;padding:0;border-radius:50%;background:#fff;color:#14204a;font-size:18px;box-shadow:0 3px 10px rgba(0,0,0,.35);display:none}
+.iarr.l{left:10px}.iarr.r{right:10px}
+@media (hover:hover) and (pointer:fine){.ipics.multi .iarr{display:block}.iarr[disabled]{visibility:hidden}}
+.itx{padding:12px 20px 0}
+.itx p{margin:0 0 12px;font-size:18px;line-height:1.45}
+.itx ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.itx li{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:16px;padding:9px 14px;font-weight:600;line-height:1.3}
+.itx li b{font-size:22px;line-height:1;flex:none;font-weight:400}
+.ifoot{display:flex;gap:10px;padding:12px 16px max(14px,env(safe-area-inset-bottom));box-shadow:0 -1px 0 var(--soft)}
+.ifoot button{min-height:54px;font-size:18px;border-radius:18px}
+.iread{background:var(--soft);color:var(--ink);white-space:nowrap}
+.iread.on{background:var(--sun);color:#14204a}
+.iplay{flex:1;background:var(--mint);color:#08372a;font-size:21px!important;box-shadow:0 4px 0 #1a9e76}
+.iplay:active{transform:translateY(3px);box-shadow:0 1px 0 #1a9e76}
+@media (min-width:600px){#info{align-items:center;padding:20px}.isheet{border-radius:28px}}
+@media (max-height:520px) and (orientation:landscape){#info{padding:0;align-items:stretch}.isheet{max-width:860px;max-height:100dvh;border-radius:0}.ihead{padding:8px 14px 6px 20px}.ihead h2{font-size:22px}
+ .ibody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden;padding-bottom:0}.itx{overflow-y:auto;padding:0 16px 10px 16px}.itx p{font-size:16px}
+ .istrip{padding-right:12px}.istrip img,.istrip .icov{height:calc(100dvh - 180px)}.iarr{top:calc((100dvh - 180px)/2 - 20px)}.ifoot{padding:8px 16px}.ifoot button{min-height:46px}}
+html.cyber .ib{clip-path:none;border-radius:0}
+html.cyber .ib span{border-radius:0;background:#0d0f12;color:var(--sun);box-shadow:inset 0 0 0 2px var(--sun);font:800 17px/1 Orbitron,sans-serif;text-transform:none;letter-spacing:0;clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)}
+html.cyber #info{background:rgba(0,0,0,.8)}
+html.cyber .isheet{border-radius:0;background:#0d0f12;box-shadow:inset 0 2px 0 var(--sun),0 0 40px #00f0ff44}
+html.cyber .ihead h2{font-family:Orbitron,sans-serif;text-transform:uppercase;color:var(--sun);font-size:21px;letter-spacing:.04em}
+html.cyber .istrip img,html.cyber .istrip .icov{border-radius:0;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
+html.cyber .itx li{border-radius:0;background:#14171b;box-shadow:inset 2px 0 0 var(--pink)}
+html.cyber .iarr{background:var(--sun);color:#000}
+html.cyber .iread{background:#1c2026;color:var(--ink);font-size:16px}html.cyber .iread.on,html.cyber .iplay{background:var(--sun);color:#000;box-shadow:none}
+html.cyber .iplay{font-family:Orbitron,sans-serif;font-size:17px!important}
+html.edel .ib{background:transparent}
+html.edel .ib span{background:#0006;color:#fffdf6;box-shadow:inset 0 0 0 1.5px #fffdf6cc;font:italic 400 19px/1 Georgia,"Times New Roman",serif}
+html.edel #info{background:rgba(5,8,9,.72)}
+html.edel .isheet{border-radius:18px 18px 0 0;box-shadow:inset 0 1px 0 #ffffff1a}
+html.edel .ihead h2{font-family:var(--serif);font-weight:400;font-size:27px}
+html.edel .ihead button{border-radius:10px;font-size:17px}
+html.edel .istrip img,html.edel .istrip .icov{border-radius:10px}
+html.edel .istrip figcaption{font-weight:400;color:var(--dim);opacity:1}
+html.edel .itx p{font-size:17px}
+html.edel .itx li{background:transparent;border-radius:0;padding:8px 2px;font-weight:500;box-shadow:0 1px 0 var(--line)}html.edel .itx li b{color:var(--sun);font-size:19px}
+html.edel .ifoot{box-shadow:0 -1px 0 var(--line)}html.edel .ifoot button{border-radius:12px}
+html.edel .iread.on{background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 2px var(--sun)}
+html.edel .iplay{background:var(--sun);color:var(--on);box-shadow:none;font-size:18px!important}
+@media (min-width:600px){html.edel .isheet{border-radius:18px}}
+
 /* Neu laden (Dion 2026-12-20): Knopf in ⚙️ + Hilfe-Pille nach Absturz */
 #rldPill{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:90;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 16px;border-radius:999px;background:#14204a;color:#fff;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,1.4,.4,1);max-width:calc(100vw - 20px)}
 #rldPill.show{transform:translate(-50%,0)}
@@ -914,7 +980,7 @@ function draw(){
       <p>${esc(g.text)}</p>
       <div class="tags">${g.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
       <div class="play"><small>${when(seen[g.id])}</small><strong>Spielen ▶</strong></div>
-    </div></a><button class="fav${on?' on':''}" data-fav="${esc(g.id)}" aria-pressed="${on}" aria-label="${on?'Aus Lieblingen entfernen':'Zu Lieblingen'}: ${esc(g.name)}">${HEART}${LIKES&&n?`<b>${n}</b>`:''}</button></div>`};
+    </div></a><button class="fav${on?' on':''}" data-fav="${esc(g.id)}" aria-pressed="${on}" aria-label="${on?'Aus Lieblingen entfernen':'Zu Lieblingen'}: ${esc(g.name)}">${HEART}${LIKES&&n?`<b>${n}</b>`:''}</button>${iBtn(g)}</div>`};
   let html='';
   if(tab==='top'){
     html+=`<div class="sec">🔥 Am meisten Herzen <small>von allen Spielern</small></div>`;
@@ -1072,6 +1138,222 @@ $('viewSeg').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||b.dataset.v
 $('tabSeg').onclick=e=>{const b=e.target.closest('[data-t]');if(!b||b.dataset.t===tab)return;tab=b.dataset.t;save('ng-tab',tab);beep(tab==='top'?880:620,.07);try{navigator.vibrate&&navigator.vibrate(10)}catch(err){}draw();scrollTo({top:Math.min(scrollY,$('grid').offsetTop-90),behavior:'smooth'})};
 $('ecSeg').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;EC_SET(b.dataset.v);beep(660,.08);applyLook()};
 $('lookSeg').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;look=b.dataset.v;save('ng-style',look);beep(look==='cyber'?440:740,.1);applyLook()};
+
+/* Texte für das „i“-Fenster der Startseite: worum geht es im Spiel?
+   Je Spiel (id wie in GAMES): n = Anzahl Bilder (info/<id>-1.webp …), de/en = {t: Geschichte, b: [drei Besonderheiten], c: [Bild-Texte]}.
+   Neues Spiel: hier einen Eintrag ergänzen und Bilder in src/_info/bilder ablegen. Ohne Eintrag zeigt das Fenster Titelbild + Kurztext. */
+const INFO={
+blocks:{n:2,
+ de:{t:'Bunte Blöcke fallen vom Himmel, und du musst Ordnung schaffen! Dreh sie, schieb sie in die Lücken und mach volle Reihen. Auf der Reise kämpfst du dich durch 5 Welten bis in die Galaxie.',
+  b:['🗺️ 30 Level und 5 Bosse','🤖 Duell gegen den Computer, vom Hamster bis zum GOAT','🎨 9 Block-Designs zum Freischalten'],c:['Volle Reihen verschwinden','Die Reise durch 5 Welten']},
+ en:{t:'Colourful blocks are falling from the sky, and you have to tidy up! Turn them, slide them into the gaps and fill whole rows. On the journey you fight your way through 5 worlds all the way to the galaxy.',
+  b:['🗺️ 30 levels and 5 bosses','🤖 Duel the computer, from hamster to GOAT','🎨 9 block designs to unlock'],c:['Full rows disappear','The journey through 5 worlds']}},
+gman:{n:4,
+ de:{t:'Weit draußen im Weltall bewachen die Space Agents die Planeten. Dann taucht Galaxy Man auf, eine lebendige Galaxie mit leuchtenden Augen! Du steigst als Agent in den Kampf, weichst Attacken aus und besiegst einen Boss nach dem anderen, so schnell du kannst. Dions eigene Idee!',
+  b:['👾 Jeder Boss hat eigene Attacken','🪐 Reise zu Planeten aus Eis, Lava, Wüste und mehr','🛠️ Bau dein eigenes Raumschiff, deinen Agenten und deinen Boss'],c:['Kampf gegen Galaxy Man','Der Frost-Wolf auf dem Eis-Planeten','Fliegen im Cockpit','Die Raumschiff-Werkstatt']},
+ en:{t:'Far out in space, the Space Agents guard the planets. Then Galaxy Man appears, a living galaxy with glowing eyes! You join the fight as an agent, dodge attacks and beat one boss after another as fast as you can. Dion\'s own idea!',
+  b:['👾 Every boss has its own attacks','🪐 Travel to planets of ice, lava, desert and more','🛠️ Build your own spaceship, agent and boss'],c:['Fighting Galaxy Man','The Frost Wolf on the ice planet','Flying in the cockpit','The spaceship workshop']}},
+orb:{n:3,
+ de:{t:'Zwei Kugeln mit Länder-Flaggen sausen durch eine Neon-Arena. Irgendwo liegt eine Säge. Wer sie holt, bekommt Zacken und kann dem anderen Leben abnehmen. Aber Vorsicht, die Säge kann man klauen!',
+  b:['🌍 Welttour mit 20 Duellen','🏳️ 32 Länder und eigene Kugeln','👀 Zuschau-Modus: Tippe, wer gewinnt'],c:['Deutschland gegen Australien','Schilde und Sägen einsammeln','Such dir ein Spiel aus']},
+ en:{t:'Two balls with country flags race around a neon arena. There is a saw somewhere. Whoever grabs it gets spikes and can take lives from the other one. But watch out, the saw can be stolen!',
+  b:['🌍 World tour with 20 duels','🏳️ 32 countries and your own balls','👀 Watch mode: guess who wins'],c:['Germany against Australia','Collect shields and saws','Pick a mode']}},
+hg:{n:3,
+ de:{t:'Willkommen im Fernsehstudio der Hamster! Du bist Kandidat in vielen verrückten Gameshows und gewinnst Spielgeld. Die größte Show heißt Z’ Games: Du trittst gegen 1000 andere an, und nur einer bleibt übrig.',
+  b:['📺 16 Shows, zum Beispiel Geldregen und Koffer-Deal','🏟️ Z’ Games mit 13 Runden, geplant von Dion','🏡 Kauf dir von deinem Spielgeld Sachen für deine Villa'],c:['Deine Hamster-Bühne','Z’ Games: Welche Falltür geht auf?','Gleich startet der Geldregen']},
+ en:{t:'Welcome to the hamsters\' TV studio! You are a contestant in lots of crazy game shows and win play money. The biggest show is called Z’ Games: you face 1000 others, and only one is left at the end.',
+  b:['📺 16 shows, like Money Rain and Case Deal','🏟️ Z’ Games with 13 rounds, planned by Dion','🏡 Spend your play money on things for your villa'],c:['Your hamster stage','Z’ Games: which trapdoor will open?','Money Rain is about to start']}},
+spin:{n:3,
+ de:{t:'Das Party-Spiel für alle! Legt das Handy in die Mitte und dreht die Flasche. Auf wen sie zeigt, der muss eine verrückte Aufgabe machen. Trau dich, dann gibt es Mut-Punkte. Oder kneifst du?',
+  b:['🎉 Für 2 bis 12 Spieler','🤪 Über 160 Aufgaben und eure eigenen Ideen','🍾 Neue Flaschen und Tische zum Freischalten'],c:['Papa muss ran!','Wen trifft die Flasche?','Sucht aus, welche Aufgaben kommen']},
+ en:{t:'The party game for everyone! Put the phone in the middle and spin the bottle. Whoever it points at has to do a crazy challenge. Be brave and you get courage points. Or will you chicken out?',
+  b:['🎉 For 2 to 12 players','🤪 Over 160 challenges plus your own ideas','🍾 New bottles and tables to unlock'],c:['It\'s Dad\'s turn!','Who will the bottle hit?','Choose which challenges you want']}},
+bowl:{n:3,
+ de:{t:'Ab auf die Bowlingbahn! Wisch die Kugel los und räum alle zehn Pins ab. Wischst du krumm, macht die Kugel eine Kurve. Später rollst du auf Eis, auf einem schaukelnden Piratenschiff und im Weltall.',
+  b:['🎳 30 Level auf 5 verrückten Bahnen','🏆 Klassisch mit 10 Runden und echter Wertung','🔮 10 Kugeln zum Freischalten'],c:['Mitten rein in die Pins!','Die Eis-Bahn','Level, Bahnen und Kugeln']},
+ en:{t:'Off to the bowling alley! Swipe to roll the ball and knock down all ten pins. Swipe in a curve and the ball curves too. Later you bowl on ice, on a rocking pirate ship and in space.',
+  b:['🎳 30 levels on 5 crazy lanes','🏆 Classic mode with 10 frames and real scoring','🔮 10 balls to unlock'],c:['Right into the pins!','The ice lane','Levels, lanes and balls']}},
+footy:{n:3,
+ de:{t:'Australian Football ist in Australien riesig: ein Ei als Ball, vier Stangen als Tor und ganz viel Action. Hier spielst du mit deinem Team eine ganze Saison und willst ins Grand Final.',
+  b:['🏉 Durch die Mitte gibt es 6 Punkte','🎯 Torschuss-Challenge für zwischendurch','🏟️ Teams, Stadien und Bälle zum Freischalten'],c:['Anlauf zum Torschuss','Goal! 6 Punkte','Ein ganzes Spiel auf dem großen Feld']},
+ en:{t:'Australian Football is huge in Australia: an egg-shaped ball, four posts as a goal and lots of action. Here you play a whole season with your team and aim for the Grand Final.',
+  b:['🏉 Through the middle is worth 6 points','🎯 Goal-kicking challenge for quick rounds','🏟️ Teams, stadiums and balls to unlock'],c:['Lining up a shot','Goal! 6 points','A full match on the big field']}},
+golf:{n:3,
+ de:{t:'Minigolf, aber in wilden Welten! Zieh zurück, lass los und triff mit so wenigen Schlägen wie möglich ins Loch. Im Weg sind Wasser, Lava, Teleporter und sogar Schwarze Löcher.',
+  b:['⛳ 36 Löcher in 6 Welten','🏆 Platzrunde mit Bestenliste','🎾 10 Bälle zum Freischalten'],c:['Die Piratenbucht','Neon-City mit Teleportern','Der Pilzwald']},
+ en:{t:'Mini golf, but in wild worlds! Pull back, let go and get the ball into the hole with as few shots as you can. Water, lava, teleporters and even black holes are in your way.',
+  b:['⛳ 36 holes in 6 worlds','🏆 Full round with a leaderboard','🎾 10 balls to unlock'],c:['Pirate bay','Neon City with teleporters','The mushroom forest']}},
+flip:{n:3,
+ de:{t:'Kennst du den Flaschen-Trick? Flasche hochwerfen, sie dreht sich, und zack, sie steht! Hier machst du das von Brett zu Brett, immer höher, vom Kinderzimmer bis in die Raumstation.',
+  b:['🍾 40 Level in 5 Welten','♾️ Endlos-Turm: Wie hoch kommst du?','🥤 10 Flaschen zum Freischalten'],c:['Gleich muss sie stehen!','In der Raumstation ist wenig Schwerkraft','Welten und Flaschen']},
+ en:{t:'Do you know the bottle trick? Throw the bottle, it spins and, boom, it stands! Here you do it from shelf to shelf, higher and higher, from the bedroom to the space station.',
+  b:['🍾 40 levels in 5 worlds','♾️ Endless tower: how high can you go?','🥤 10 bottles to unlock'],c:['It has to land upright!','Low gravity in the space station','Worlds and bottles']}},
+pin:{n:3,
+ de:{t:'Ein Flipper wie in der Spielhalle! Schieß die Kugel hoch und halte sie mit den zwei Flippern im Spiel. Überall blinkt es, und jeder Treffer bringt Punkte. Mit Glück rollen mehrere Kugeln gleichzeitig.',
+  b:['🐉 6 Tische, von der Neon-Stadt bis zur Drachenburg','✨ Multiball und Jackpot','🔮 Neue Kugeln zum Freischalten'],c:['Die Drachenburg','Alle 6 Tische','Die Neon-Stadt']},
+ en:{t:'A pinball machine like in the arcade! Shoot the ball up and keep it in play with the two flippers. Lights flash everywhere and every hit scores points. With luck, several balls roll at once.',
+  b:['🐉 6 tables, from Neon City to the Dragon Castle','✨ Multiball and jackpot','🔮 New balls to unlock'],c:['The Dragon Castle','All 6 tables','Neon City']}},
+sball:{n:3,
+ de:{t:'Strikeball ist Dions eigene Sportart! Zwei Teams mit je 16 Spielern, drei Tore auf jeder Seite, und Gegner kann man abwerfen wie beim Völkerball. Hier läuft das wie im Fernsehen, mit Kommentatoren, Fans und Wiederholungen.',
+  b:['🏆 Liga, WM, Pokal und der Weg zum GOAT','🎟️ Geh als Fan ins Stadion','🌧️ Wetter, Wind und lustige Kommentatoren'],c:['Die Kommentatoren begrüßen dich','Die Teams laufen ein','Mitten im Spiel']},
+ en:{t:'Strikeball is Dion\'s very own sport! Two teams of 16 players, three goals on each side, and you can knock opponents out by throwing the ball at them, like in dodgeball. It looks just like on TV, with commentators, fans and replays.',
+  b:['🏆 League, World Cup, cup and the road to GOAT','🎟️ Visit the stadium as a fan','🌧️ Weather, wind and funny commentators'],c:['The commentators say hello','The teams walk in','In the middle of a match']}},
+strike:{n:3,
+ de:{t:'Die schnelle Version von Strikeball, Dions eigener Sportart. 16 gegen 16, drei Tore pro Seite, und wer getroffen wird, fliegt raus. Fang den Ball aus der Luft, dann kommt dein Team zurück!',
+  b:['⚡ 15 Gegner in der Liga','🥅 Das mittlere Tor zählt doppelt','🧑‍🤝‍🧑 Auch zu zweit an einem Gerät'],c:['Angriff auf die drei Tore','Ball abgefangen!','Such dir deinen Gegner aus']},
+ en:{t:'The fast version of Strikeball, Dion\'s very own sport. 16 against 16, three goals per side, and whoever gets hit is out. Catch the ball in the air and your team comes back!',
+  b:['⚡ 15 opponents in the league','🥅 The middle goal counts double','🧑‍🤝‍🧑 Two players on one device too'],c:['Attacking the three goals','Intercepted!','Choose your opponent']}},
+aim:{n:3,
+ de:{t:'Hast du eine ruhige Hand? Spann die Schleuder oder den Bogen, ziel genau und lass los. Du triffst Scheiben, Dosen, Ballons und Gongs. Pass auf den Wind auf, der schiebt deinen Schuss zur Seite!',
+  b:['🎯 30 Level in 5 Welten','🏹 Schleuder, Bogen, Schneeball-Kanone und Laser-Bogen','⏱️ Zeitjagd: 60 Sekunden Vollgas'],c:['Mit dem Bogen am Strand','Zeitjagd bei Nacht','Die 5 Welten']},
+ en:{t:'Do you have a steady hand? Pull back the slingshot or the bow, aim carefully and let go. You hit targets, cans, balloons and gongs. Watch the wind, it pushes your shot sideways!',
+  b:['🎯 30 levels in 5 worlds','🏹 Slingshot, bow, snowball cannon and laser bow','⏱️ Time attack: 60 seconds flat out'],c:['With the bow on the beach','Time attack at night','The 5 worlds']}},
+karate:{n:3,
+ de:{t:'Hamster können Karate! Zieh deinen Hamster zurück wie eine Schleuder und lass ihn auf den Gegner fliegen. BAMM! So kämpfst du dich vom weißen Gürtel bis zur Karate-Legende.',
+  b:['🥋 21 Gürtel-Prüfungen','💥 Verrückte Kräfte wie Klonen und Schwarzes Loch','🏟️ 8 lustige Arenen'],c:['BAMM! Volltreffer','Zurückziehen und zielen','Gürtel-Weg und viele Modi']},
+ en:{t:'Hamsters can do karate! Pull your hamster back like a slingshot and let it fly at the opponent. BAM! Fight your way from the white belt to karate legend.',
+  b:['🥋 21 belt tests','💥 Crazy powers like cloning and black hole','🏟️ 8 funny arenas'],c:['BAM! Direct hit','Pull back and aim','Belt path and many modes']}},
+lab:{n:2,
+ de:{t:'Ein Spiel, bei dem DU der Programmierer bist. Du läufst, springst und sammelst Münzen, und dabei änderst du die Regeln: weniger Schwerkraft wie auf dem Mond oder Sprünge wie auf dem Trampolin.',
+  b:['🎚️ Regeln mit Reglern ändern','💻 Oder mit echtem Code','✨ Fertige Vorlagen zum Ausprobieren'],c:['Regler für die Regeln','Hier änderst du den Code']},
+ en:{t:'A game where YOU are the programmer. You run, jump and collect coins, and you change the rules while you play: low gravity like on the moon or jumps like on a trampoline.',
+  b:['🎚️ Change the rules with sliders','💻 Or with real code','✨ Ready-made templates to try'],c:['Sliders for the rules','This is where you change the code']}},
+robo:{n:2,
+ de:{t:'Der kleine Roboter will alle Sterne einsammeln, aber er macht nur genau das, was du ihm sagst. Leg Befehle hintereinander, drück auf Start und schau, ob dein Programm klappt.',
+  b:['🤖 12 Level, von leicht bis knifflig','🔁 Lerne Wiederholungen und Funktionen','🆚 Code-Duell zu zweit'],c:['Level 8: vier Ecken, vier Sterne','So fängt es an']},
+ en:{t:'The little robot wants to collect all the stars, but it only does exactly what you tell it. Line up commands, press start and see if your program works.',
+  b:['🤖 12 levels, from easy to tricky','🔁 Learn loops and functions','🆚 Code duel for two'],c:['Level 8: four corners, four stars','This is how it starts']}},
+drift:{n:2,
+ de:{t:'Gas geben, einlenken und quer durch die Kurve! Du siehst die Strecke von oben und jagst die beste Zeit. Dein schnellstes Rennen fährt als Geisterwagen mit. Kannst du dich selbst schlagen?',
+  b:['🏁 3 Strecken: Oval, Stadtkurs und Schlange','👻 Rennen gegen deinen Geisterwagen','⏱️ Jagd auf die beste Runde'],c:['Drift in der ersten Kurve','Der Stadtkurs']},
+ en:{t:'Hit the gas, steer in and slide through the corner! You see the track from above and chase the best time. Your fastest race drives along as a ghost car. Can you beat yourself?',
+  b:['🏁 3 tracks: oval, city and snake','👻 Race against your ghost car','⏱️ Chase the best lap'],c:['Drifting in the first corner','The city track']}},
+laser:{n:2,
+ de:{t:'Ein Laserstrahl schießt geradeaus los, aber die Ziele liegen um die Ecke. Setz Spiegel an die richtigen Stellen und lenk den Strahl um. Nur die Bomben darf er nie treffen!',
+  b:['🧠 30 Level zum Knobeln','🛠️ Bau eigene Level','🔗 Schick deine Level an Freunde'],c:['Der Strahl geht um die Ecke','30 Level warten']},
+ en:{t:'A laser beam shoots straight ahead, but the targets are around the corner. Place mirrors in the right spots and redirect the beam. It must never hit the bombs!',
+  b:['🧠 30 brain-teasing levels','🛠️ Build your own levels','🔗 Send your levels to friends'],c:['The beam goes around the corner','30 levels are waiting']}},
+gflip:{n:2,
+ de:{t:'Dein kleiner Würfel rennt und rennt. Mit einem Tipp drehst du die Schwerkraft um, und schwupps, läuft er an der Decke! So weichst du Lücken, Stacheln und Sägen aus.',
+  b:['🙃 Ein Finger reicht','💎 Kristalle geben Extra-Meter','🏃 Es wird immer schneller'],c:['Achtung, Lücke!','Ab an die Decke']},
+ en:{t:'Your little cube runs and runs. One tap flips gravity and, whoosh, it runs on the ceiling! That is how you dodge gaps, spikes and saws.',
+  b:['🙃 One finger is enough','💎 Crystals give extra metres','🏃 It gets faster and faster'],c:['Watch out, a gap!','Up to the ceiling']}},
+bridge:{n:3,
+ de:{t:'Zwischen den Säulen geht es tief runter! Halte den Finger, dann wächst ein Stab. Lass genau im richtigen Moment los, damit er zur Brücke wird. Zu kurz oder zu lang, und du fällst.',
+  b:['🎯 Triffst du die Mitte, gibt es Bonus','🐹 9 Figuren zum Freischalten','🌋 6 Welten, von der Wüste bis zum Vulkan'],c:['Perfekt getroffen!','Der Stab wächst','Wähle deine Figur']},
+ en:{t:'It is a long way down between the pillars! Hold your finger and a stick grows. Let go at exactly the right moment so it becomes a bridge. Too short or too long, and you fall.',
+  b:['🎯 Hit the middle for a bonus','🐹 9 characters to unlock','🌋 6 worlds, from the desert to the volcano'],c:['A perfect hit!','The stick is growing','Choose your character']}},
+react:{n:2,
+ de:{t:'Wer hat die schnellsten Finger? Legt das Handy zwischen euch und wartet auf das grüne JETZT. Aber lass dich nicht reinlegen: Wer zu früh tippt, schenkt dem anderen einen Punkt!',
+  b:['🚦 Startsignal, Farbfalle und Tipp-Sprint','⏱️ Zeigt deine Zeit in Millisekunden','🤖 Auch allein gegen den Computer'],c:['Jetzt schnell tippen!','Oh nein, der Computer war schneller']},
+ en:{t:'Who has the fastest fingers? Put the phone between you and wait for the green NOW. But don\'t be fooled: tap too early and the other player gets a point!',
+  b:['🚦 Start signal, colour trap and tap sprint','⏱️ Shows your time in milliseconds','🤖 Play alone against the computer too'],c:['Tap fast now!','Oh no, the computer was faster']}},
+freekick:{n:2,
+ de:{t:'Freistoß, gute Position, aber die Mauer steht im Weg! Wisch den Ball drüber oder mit einer Kurve außen herum. In den Winkel gibt es Extra-Punkte.',
+  b:['⚽ 10 Schüsse pro Runde','🌀 Krumm wischen macht Effet','🛡️ Spiel mit deinem Lieblings-Club'],c:['TOR!','Die Linie zeigt, wie du gewischt hast']},
+ en:{t:'Free kick, great position, but the wall is in the way! Swipe the ball over it or curl it around the side. The top corner gives extra points.',
+  b:['⚽ 10 shots per round','🌀 Swipe in a curve to add spin','🛡️ Play with your favourite club'],c:['GOAL!','The line shows how you swiped']}},
+wire:{n:2,
+ de:{t:'Nichts für Zappel-Finger! Führ den Ring am krummen Draht entlang bis zur Fahne. Berührst du den Draht, macht es Bzzzt, und du verlierst ein Herz.',
+  b:['🤏 Ganz ruhig bleiben','➰ Jedes Level wird enger und kurviger','❤️ 3 Herzen pro Versuch'],c:['Am Start: ganz ruhig','Bzzzt! Berührt']},
+ en:{t:'Not for wobbly fingers! Guide the ring along the bendy wire to the flag. Touch the wire and it goes bzzzt, and you lose a heart.',
+  b:['🤏 Stay very calm','➰ Every level gets narrower and curvier','❤️ 3 hearts per try'],c:['At the start: nice and calm','Bzzzt! You touched it']}},
+hrace:{n:1,
+ de:{t:'Auf die Plätze, fertig, Hamster! Je schneller du tippst, desto schneller rennt dein Hamster. Trainiere ihn, zieh ihm coole Sachen an und hol dir goldene Pokale.',
+  b:['🏆 Cups und K.-o.-Tour','🏊 Es wird auch geschwommen und geflogen','🎨 Gestalte deinen eigenen Hamster'],c:['Tippen, tippen, tippen!']},
+ en:{t:'Ready, steady, hamster! The faster you tap, the faster your hamster runs. Train it, dress it up and win golden trophies.',
+  b:['🏆 Cups and a knockout tour','🏊 There is swimming and flying too','🎨 Design your own hamster'],c:['Tap, tap, tap!']}},
+slf:{n:3,
+ de:{t:'Der Klassiker für schlaue Köpfe! Das Rad zeigt einen Buchstaben, und du brauchst schnell eine Stadt, ein Land, einen Fluss und mehr damit. Die Zeit läuft!',
+  b:['🤪 Auch lustige Kategorien','✏️ Mach deine eigenen Kategorien','👥 Allein oder zu zweit an einem Handy'],c:['Alles mit M!','Jede Antwort gibt Punkte','Welcher Buchstabe kommt?']},
+ en:{t:'The classic for clever heads! The wheel shows a letter, and you quickly need a city, a country, a river and more that start with it. The clock is ticking!',
+  b:['🤪 Funny categories too','✏️ Make your own categories','👥 Alone or for two on one phone'],c:['Everything with M!','Every answer scores points','Which letter will it be?']}},
+slfo:{n:2,
+ de:{t:'Stadt Land Fluss mit deinen Freunden, und jeder spielt auf seinem eigenen Handy. Mach einen Raum auf, schick den Link, und los geht es für alle gleichzeitig.',
+  b:['🌐 Bis zu 10 Spieler','🔗 Mitspielen mit Link oder Code','🤖 Niemand da? Spiel gegen die KI'],c:['Raum aufmachen oder beitreten','Finde schnell passende Wörter']},
+ en:{t:'City, country, river with your friends, and everyone plays on their own phone. Open a room, send the link and everybody starts at the same time.',
+  b:['🌐 Up to 10 players','🔗 Join with a link or code','🤖 Nobody around? Play against the AI'],c:['Open or join a room','Quickly find matching words']}},
+penalty:{n:2,
+ de:{t:'Das Stadion ist voll, alle halten die Luft an: Elfmeter! Erst schießt du, dann stehst du selbst im Tor und musst halten. Wer nach 5 Schüssen mehr Tore hat, gewinnt.',
+  b:['🎉 Party-Modus mit verrücktem Glücksrad','🏆 Cups mit Pokalen für deinen Schrank','🛠️ Bau dein eigenes Team mit Wappen'],c:['Du schießt!','Jetzt bist du Torwart']},
+ en:{t:'The stadium is full and everyone holds their breath: penalty! First you shoot, then you are in goal and have to save. Whoever has more goals after 5 shots wins.',
+  b:['🎉 Party mode with a crazy wheel','🏆 Cups with trophies for your cabinet','🛠️ Build your own team with a crest'],c:['You shoot!','Now you are the goalkeeper']}},
+runner:{n:2,
+ de:{t:'Dein Hamster ist ausgebüxt und flitzt durch den Garten! Spring über Blumentöpfe und Katzen und sammle Kerne. Wie weit kommst du, bevor es rumst?',
+  b:['🐹 Ein Finger reicht','🦘 In der Luft nochmal tippen: Doppelsprung','🌻 Jeder Kern gibt 10 Punkte'],c:['Hoch das Pfötchen!','Autsch, der Blumentopf']},
+ en:{t:'Your hamster has escaped and is dashing through the garden! Jump over flower pots and cats and collect seeds. How far can you get before the crash?',
+  b:['🐹 One finger is enough','🦘 Tap again in the air: double jump','🌻 Every seed gives 10 points'],c:['Up you go!','Ouch, the flower pot']}},
+memory:{n:3,
+ de:{t:'Wo war nochmal der zweite Hamster? Dreh immer zwei Karten um und merk dir, was du gesehen hast. Findest du alle Paare mit wenigen Zügen?',
+  b:['🐹 Hamster, Dinos, Weltall, Fußball und mehr','📷 Mach Karten aus deinen eigenen Bildern','👥 Allein oder zu zweit'],c:['Die Hamster-Karten','Das Dino-Thema','Hund und Löwe, leider kein Paar']},
+ en:{t:'Where was that second hamster again? Turn over two cards at a time and remember what you saw. Can you find all the pairs in just a few moves?',
+  b:['🐹 Hamsters, dinos, space, football and more','📷 Make cards from your own pictures','👥 Alone or for two'],c:['The hamster cards','The dino theme','Dog and lion, not a pair']}},
+ships:{n:2,
+ de:{t:'Irgendwo auf dem Meer versteckt sich die Flotte deines Gegners. Tipp auf ein Feld und schieß! Platsch oder Bumm? Wer zuerst alle Schiffe versenkt, ist Kapitän des Tages.',
+  b:['🌊 Ein Meer in 3D','💥 Getroffen? Dann darfst du nochmal','👥 Gegen den Computer oder zu zweit'],c:['Zwei Treffer brennen schon','Deine Flotte']},
+ en:{t:'Your opponent\'s fleet is hiding somewhere on the sea. Tap a square and fire! Splash or boom? Whoever sinks all the ships first is captain of the day.',
+  b:['🌊 A sea in 3D','💥 A hit? Then you go again','👥 Against the computer or for two'],c:['Two hits are already burning','Your fleet']}},
+tower:{n:2,
+ de:{t:'Der bunte Turm steht noch, aber wie lange? Zieh vorsichtig einen Klotz nach dem anderen heraus. Mit jedem Zug wackelt er mehr. Wer ihn umwirft, hat verloren!',
+  b:['🧱 Ein Turm in 3D, den du drehen kannst','😬 Die Anzeige verrät, wie wackelig er ist','👥 Zu zweit richtig spannend'],c:['Schon zwei Klötze geschafft','Etwas wackelig …']},
+ en:{t:'The colourful tower is still standing, but for how long? Carefully pull out one block after another. It wobbles more with every move. Knock it over and you lose!',
+  b:['🧱 A 3D tower that you can turn','😬 The meter shows how wobbly it is','👥 Really exciting for two'],c:['Two blocks done already','A bit wobbly …']}},
+chess:{n:2,
+ de:{t:'Zwei Armeen, ein Brett, und am Ende zählt nur der König. Schach ist das berühmteste Denkspiel der Welt. Plane deine Züge und stell dem Gegner eine Falle.',
+  b:['💡 Der Tipp-Knopf hilft dir','↩️ Falscher Zug? Einfach zurück','💾 Dein Spiel wird gespeichert'],c:['Die Punkte zeigen, wohin du darfst','Mitten in der Partie']},
+ en:{t:'Two armies, one board, and in the end only the king counts. Chess is the most famous thinking game in the world. Plan your moves and set a trap for your opponent.',
+  b:['💡 The hint button helps you','↩️ Wrong move? Just go back','💾 Your game is saved'],c:['The dots show where you can go','In the middle of a game']}},
+ttt:{n:2,
+ de:{t:'Kurz, einfach und trotzdem spannend! Setz abwechselnd Kreuze und Kreise. Wer zuerst drei in einer Reihe hat, gewinnt. Perfekt für eine schnelle Runde.',
+  b:['⚡ In einer Minute gespielt','🤖 Gegen den Computer','👥 Oder zu zweit an einem Handy'],c:['Papa gegen Dion','Wer macht die Reihe voll?']},
+ en:{t:'Short, simple and still exciting! Take turns placing crosses and circles. Whoever gets three in a row first wins. Perfect for a quick round.',
+  b:['⚡ Done in a minute','🤖 Against the computer','👥 Or for two on one phone'],c:['Dad against Dion','Who will complete the row?']}}
+};
+/* ===== „i“-Fenster: worum geht es? Texte in texte.js, Bilder in bilder/ (liegen neben der Seite unter info/) ===== */
+const IEN=!!(window.I18N&&I18N.lang==='en'),IT=(d,e)=>IEN?e:d;
+const iBtn=g=>{const n=IEN&&window.I18N?I18N.tr(g.name):g.name;return `<div class="iov" data-notr><button class="ib" data-info="${esc(g.id)}" aria-haspopup="dialog" aria-label="${esc(IT('Worum geht es? ','What is it about? ')+n)}"><span aria-hidden="true">i</span></button></div>`};
+document.body.insertAdjacentHTML('beforeend',`<div id="info" role="dialog" aria-modal="true" aria-labelledby="infT" data-notr><div class="isheet"><div class="ihead"><h2 id="infT" tabindex="-1"></h2><button id="infX" aria-label="${IT('Schließen','Close')}">✕</button></div><div class="ibody" id="infB"></div><div class="ifoot"><button class="iread" id="infR"></button><button class="iplay" id="infP">${IT('Spielen ▶','Play ▶')}</button></div></div></div>`);
+const SPK=window.speechSynthesis&&window.SpeechSynthesisUtterance?speechSynthesis:null;
+let iId=null,iFrom=null,iUt=null,iMsg=0;
+const iRead=(on,msg)=>{const b=$('infR');b.hidden=!SPK;b.classList.toggle('on',on);b.textContent=msg||(on?IT('⏹ Stopp','⏹ Stop'):IT('🔊 Vorlesen','🔊 Read aloud'))};
+function iStop(){clearTimeout(iMsg);iUt=null;if(SPK)SPK.cancel();iRead(false)}
+const iClean=s=>s.replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu,'').trim();
+function iSpeak(){
+  if(iUt){iStop();return}
+  let off=false;try{off=localStorage.getItem('ng-sound')==='0'}catch(e){}
+  if(off){iRead(false,IT('🔇 Ton ist aus','🔇 Sound is off'));clearTimeout(iMsg);iMsg=setTimeout(()=>iRead(false),2200);return}
+  const t=[...$('infB').querySelectorAll('.itx p,.itx li span')].map(e=>iClean(e.textContent)).map(s=>/[.!?…]$/.test(s)?s:s+'.').join(' ');
+  const u=new SpeechSynthesisUtterance(t);u.lang=IT('de-DE','en-GB');u.rate=1;
+  const v=SPK.getVoices().filter(v=>v.lang.slice(0,2)===u.lang.slice(0,2));if(v.length)u.voice=v.find(x=>x.localService)||v[0];
+  u.onend=u.onerror=()=>{if(iUt===u){iUt=null;iRead(false)}};
+  SPK.cancel();iUt=u;SPK.speak(u);iRead(true);
+}
+function iOpen(id,from){
+  const g=GAMES.find(x=>x.id===id);if(!g)return;iId=id;iFrom=from||null;
+  const I=INFO[id],tr=s=>IEN&&window.I18N?I18N.tr(s):s,X=I?I[IEN?'en':'de']:{t:tr(g.text),b:[],c:[]};
+  const cover=`<figure><div class="icov">${HUB.art(id)}</div></figure>`;
+  const pics=I?X.c.map((c,i)=>`<figure><img src="info/${id}-${i+1}.webp" alt="${esc(c)}" decoding="async"><figcaption>${esc(c)}</figcaption></figure>`).join(''):'';
+  $('infT').textContent=tr(g.name);
+  $('infB').innerHTML=`<div class="ipics${I&&I.n>1?' multi':''}"><div class="istrip" tabindex="0" role="group" aria-label="${IT('Bilder aus dem Spiel','Pictures from the game')}">${pics||cover}</div><button class="iarr l" aria-label="${IT('Bild zurück','Previous picture')}" disabled>◀</button><button class="iarr r" aria-label="${IT('Nächstes Bild','Next picture')}">▶</button></div>
+  <div class="itx"><p>${esc(X.t)}</p>${X.b.length?`<ul>${X.b.map(s=>{const k=s.indexOf(' ');return `<li><b aria-hidden="true">${s.slice(0,k)}</b><span>${esc(s.slice(k+1))}</span></li>`}).join('')}</ul>`:''}</div>`;
+  const st=$('infB').querySelector('.istrip'),[l,r]=$('infB').querySelectorAll('.iarr');
+  const ar=()=>{l.disabled=st.scrollLeft<8;r.disabled=st.scrollLeft+st.clientWidth>st.scrollWidth-8};
+  const go=d=>st.scrollBy({left:d*st.clientWidth*.6,behavior:'smooth'});
+  st.onscroll=ar;l.onclick=()=>go(-1);r.onclick=()=>go(1);
+  st.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(e.key==='ArrowRight'?1:-1)}};
+  /* fehlt ein Bild (offline), bleibt das Titelbild */
+  for(const im of st.querySelectorAll('img')){im.onload=ar;im.onerror=()=>{im.closest('figure').remove();if(!st.children.length)st.innerHTML=cover;ar()}}
+  iStop();$('info').classList.add('show');$('infB').scrollTop=0;document.documentElement.style.overflow='hidden';ar();$('infT').focus({preventScroll:true});
+  beep(740,.07);setTimeout(()=>beep(1110,.1),70);try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
+}
+function iClose(){if(!$('info').classList.contains('show'))return;iStop();$('info').classList.remove('show');document.documentElement.style.overflow='';const b=document.querySelector(`.ib[data-info="${iId}"]`);if(b&&iFrom)b.focus({preventScroll:true})}
+$('infX').onclick=iClose;$('infR').onclick=iSpeak;
+$('infP').onclick=()=>{const a=document.querySelector(`.game[data-id="${iId}"]`);iClose();if(a)a.click()};
+$('info').addEventListener('click',e=>{if(e.target.id==='info')iClose()});
+$('info').addEventListener('keydown',e=>{if(e.key!=='Tab')return;const f=[...$('info').querySelectorAll('button,[tabindex="0"]')].filter(x=>!x.disabled&&x.offsetParent);const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}});
+addEventListener('keydown',e=>{if(e.key==='Escape')iClose()});
+addEventListener('pagehide',()=>{if(SPK)SPK.cancel()});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.ib');if(b){e.preventDefault();iOpen(b.dataset.info,b)}});
 
 sky();applyLook();
 }
