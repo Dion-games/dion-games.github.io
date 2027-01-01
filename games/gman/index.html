@@ -5210,8 +5210,10 @@ function stepBa(F,dt,inp){const p=F.p;F.dt=dt;F.clock+=dt;F.it+=dt;if(p.ra==null
  F.foes=F.foes.filter(e=>!e.off);for(const e of F.expl){e.t+=dt;e.z-=B.v*dt/BAT;posK(F,e);if(e.t>.75)e.off=1}F.expl=F.expl.filter(e=>!e.off);
  F.b.max=100;F.b.hp=Math.ceil(clp(1-B.d/B.end,0,1)*100);if(F.state==='fight'&&B.d>=B.end&&p.hp>0){F.foes.length=0;F.state='win';F.it=0;F.ev.push({k:'win'})}if(F.state==='win')B.d+=dt/BAT;
  if(F.pov){const [cx,cy]=fluP(F);for(const e of F.ev)if(e.x===p.x){e.x=cx;e.y=cy+(e.y-p.y)}}}
-/* direkt vor der Muschel, die in der Basis wartet; „Regen über dem Meer“ fällt weg */
-REI.tr[4]={...REI.tr[6],sk:'tr7'};REI.tr[6]={...REI.tr[10],sk:'tr11'};REI.tr[10]={sk:'tr5',k:'kurs',o:'trop',l:1,s:2,e:['brocken'],x:[],n:'Rein in die Basis!',basis:1,d:'Durch den Wald, Turrets weg und mitten hinein!'};
+/* Dion 2027-01-01: die Level in der Sturm-Bucht gehören zur Unterwasser-Welt, sie warten in REW auf REI.wa. Ihre Plätze (und Sterne) auf den Tropen übernehmen zwei Insel-Level */
+const REW=[REI.tr[6],REI.tr[10]];REI.tr[4]={...REI.tr[4],sk:'tr7'};REI.tr[6]={k:'deck',o:'basis',l:1,s:2,e:['ward','robo','turm'],x:['riese'],n:'Vor dem Basis-Tor',sk:'tr11'};
+/* direkt vor der Muschel, die in der Basis wartet */
+REI.tr[10]={sk:'tr5',k:'kurs',o:'trop',l:1,s:2,e:['brocken'],x:[],n:'Rein in die Basis!',basis:1,d:'Durch den Wald, Turrets weg und mitten hinein!'};
 /* ===== Sturm-Muschel (Dion 2027-01-01): „erst Roboter, und dann ist er sein echten Form“, „Roboter Minions“, „eine Perle, den er rausspuckt und es prallt hin und her bis es wieder in seinem Mund rein geht“ ===== */
 Object.assign(DMG,{prall:3});Object.assign(ATKN,{prall:'Prall-Perle'});
 Object.assign(BOSSES.tmu,{lv:0,robo:1,cyc:['minion','prall','pfeil'],mid:['prall','blitzk','minion','pfeil'],wut:['auges','prall','wirb','perlen','blitzs','boe','blub'],neu:'Ist das etwa ein Roboter?',mehr:'DER ROBOTER DREHT AUF!',nm:{...BOSSES.tmu.nm,minion:'Roboter-Minions',pfeil:'Zahnrad-Werfer'}});
