@@ -40,6 +40,7 @@ function classOf(k){const p=pre(k),s=k.slice(p.length+1);
   if(p==='zt'||s==='wins'||(p==='pin'&&s==='total')||(p==='strike'&&s==='goals')||(p==='footy'&&s==='goals')||(p==='sball'&&(s==='goals'||s==='siege'))||(p==='kar'&&s==='stats')||(p==='hg'&&s==='won')||(p==='gman'&&(s==='rp'||s==='krx')))return'cnt';
   if(s==='names'||s==='matelist')return'set';
   if(/^(prog|belt|arc|own|sol|v)$/.test(s)||p==='gman'&&(s==='erf'||s==='crew'||s==='bx'||s==='sd'||s==='ra'||s==='rei'||s==='lag'))return'max';
+  if(k==='ng-eins')return'max';
   if(s==='troph'||(p==='hr'&&s==='cups'))return'min';
   return'lww'}
 function unionArr(a,b){const A=new Set(a.map(canon)),B=new Set(b.map(canon));
@@ -78,8 +79,73 @@ function lww(l,r,m,lt,rt){
   if(isO(l)&&isO(r)&&m.lb&&m.rb){const o={};for(const k of new Set(Object.keys(r).concat(Object.keys(l)))){
       const lk=hc(l[k])!==(m.lb[k]||''),rk=hc(r[k])!==(m.rb[k]||'');const v=!lk?r[k]:!rk?l[k]:(lt>=rt?l[k]:r[k]);if(v!==undefined)o[k]=v}return o}
   return lt>=rt?l:r}
+/* ---------- Zwei Profile sind dieselbe Person (Seb 2027-01-01: Papa + Seb) ----------
+   Key ng-eins {AlterName:{m:NeuerName, t:Zeit, pk:{Key:1}, W:{Zeitraum:Sieger}}} wird mit abgeglichen und nie gelöscht.
+   fold(Key,Wert) legt den alten Namen in den neuen. Läuft beim Laden jeder Seite (vor dem Spielstart) und bei jedem Abgleich auf beiden Seiten.
+   Muss wiederholbar sein: auf schon zusammengelegten Werten ändert fold nichts. Zähler bleiben richtig, weil fold(R)+fold(L)-fold(Basis)=fold(R+L-Basis).
+   pk: bei diesen Karrieren war die des alten Namens weiter und gilt. W: schon vergebene Wochen-/Monats-/Jahres-Sieger bleiben. */
+const EINSK='ng-eins',own1=(o,k)=>Object.prototype.hasOwnProperty.call(o,k),setP=(o,k,v)=>Object.defineProperty(o,k,{value:v,enumerable:true,configurable:true,writable:true});
+let EINS={};
+const loadEins=()=>{const e=rd(EINSK,{});if(isO(e))EINS=Object.assign({},EINS,e)};
+const ziel=n=>{let s=0;while(own1(EINS,n)&&EINS[n]&&typeof EINS[n].m==='string'&&EINS[n].m!==n&&s++<20)n=EINS[n].m;return n};
+const ADDL={v:(a,b)=>typeof a==='number'&&typeof b==='number'?a+b:a,arr:unionArr};
+/* Liste je Key: was passiert, wenn beide Namen etwas haben? a = neuer Name, b = alter Name */
+const over=(a,b,f)=>isO(a)&&isO(b)?Object.assign({},b,a,f&&f(a,b)):a;
+const neuer=(x)=>(a,b,pk)=>pk?b:a;
+const COMB={
+  'kar-wallet':(a,b)=>join(a,b,ADDL),'hr-kern':(a,b)=>join(a,b,ADDL),'sball-titles':(a,b)=>join(a,b,ADDL),'orb-tip':(a,b)=>join(a,b,ADDL),'sball-fan':(a,b)=>join(a,b,ADDL),
+  'gman-sd':(a,b)=>over(a,b,()=>{const o={};for(const k in a)if(k in b)o[k]=/^t/.test(k)?a[k]||b[k]:(+a[k]||0)+(+b[k]||0);return o}),
+  'gman-erz':(a,b)=>over(a,b,()=>{const o={};for(const k of ['o','f'])if(a[k]||b[k])o[k]=(+a[k]||0)+(+b[k]||0);if(a.tp||b.tp)o.tp=Object.assign({},b.tp,a.tp);return o}),
+  'gman-sb':(a,b)=>over(a,b,()=>a.own||b.own?{own:Object.assign({},b.own,a.own)}:null),
+  'gman-ham':(a,b)=>over(a,b,()=>a.own||b.own?{own:Object.assign({},b.own,a.own)}:null),
+  'gman-bau':(a,b)=>over(a,b,()=>({L:Object.assign({},b.L,a.L)})),
+  'gman-lvo':(a,b)=>{const o={};for(const k in a)if(k in b)o[k]=Math.max(a[k],b[k]);return o},
+  'hr-hams':(a,b)=>over(a,b,()=>a.st||b.st?{st:join(a.st,b.st,MAXL)}:null),
+  'hr-ghost':(a,b)=>b&&a&&b.t<a.t?b:a,'chess-save':(a,b)=>(b&&b.ts||0)>(a&&a.ts||0)?b:a,
+  'robo-codes':(a,b)=>over(a,b),'sball-goat':neuer(),'sball-kingc':neuer(),
+  'sball-season':(a,b)=>a&&a.done&&b&&!b.done?b:a,'sball-cup':(a,b)=>a&&(a.out||a.won)&&b&&!b.out&&!b.won?b:a,
+  'ng-prof':(a,b)=>over(a,b,()=>{const o={};for(const k of ['o','j'])if(a[k]||b[k])o[k]=join(a[k],b[k],MAXL);return o})};
+for(const k of ['gman-lv','gman-ende','gman-film','gman-frei9','gman-reh','gman-rat','ng-favs'])COMB[k]=(a,b)=>join(a,b,MAXL);
+const comb=(k,a,b,pk)=>{if(a==null)return b;if(b==null)return a;if(COMB[k])return COMB[k](a,b,pk);
+  const c=classOf(k);return c==='cnt'?join(a,b,ADDL):c==='best'?join(a,b,bestL(LB[pre(k)]==='low')):c==='max'?join(a,b,MAXL):c==='min'?join(a,b,MINL):a};
+const hatN=(s,n)=>String(s).includes(J(n).slice(1,-1));
+function fold1(k,v,f,first){
+  const e=EINS[f]||{},t=ziel(f),s=k.slice(pre(k).length+1);if(t===f)return v;
+  const one=x=>x===f?t:x,arr=a=>{const o=[];for(const x of a){const y=one(x);if(y===t&&o.includes(t))continue;o.push(y)}return o};
+  if(typeof v==='string')return s==='p1'||s==='p2'||k==='ng-me'?one(v):v;
+  if(Array.isArray(v)){
+    if(s==='names'||s==='off'||s==='matelist')return v.includes(f)?arr(v):v;
+    if(s==='mates')return v.map(one);
+    if(s==='log'){if(!v.some(r=>r&&r.n===f))return v;
+      /* erstes Mal: alle Runden behalten. Später (ein Gerät schickt alte Einträge nochmal): nichts doppelt */
+      const c=new Map();if(!first)for(const r of v)if(r&&r.n===t){const q=canon(r);c.set(q,(c.get(q)||0)+1)}
+      const o=[];for(const r of v){if(!r||r.n!==f){o.push(r);continue}const x=Object.assign({},r,{n:t}),q=canon(x),m=c.get(q)||0;if(m)c.set(q,m-1);else o.push(x)}return o}
+    return v}
+  if(!isO(v)||k===EINSK)return v;
+  if(k==='spin-cur'){const c=v.c;if(!Array.isArray(c)||!c.includes(f))return v;return c.includes(t)?null:v}
+  const key=q=>{if(q===f)return t;if(!q.includes(f))return q;if(q==='👑'+f)return'👑'+t;
+    if(q.includes(' – ')){const p=q.split(' – ');if(p.includes(f))return p.map(one).sort().join(' – ')}
+    if(q.includes('|')){const p=q.split('|');if(p.includes(f)||p[0]==='👑'+f)return p.map(x=>x==='👑'+f?'👑'+t:one(x)).join('|')}return q};
+  const walk=(o,d)=>{let ch=false;const r={},late=[];
+    for(const q of Object.keys(o)){let w=o[q];if(d<2&&isO(w)&&q!==f&&q!==t){const z=walk(w,d+1);if(z!==w){w=z;ch=true}}
+      const m=key(q);if(m!==q){ch=true;late.push([m,w])}else setP(r,q,w)}
+    for(const[m,w]of late)setP(r,m,own1(r,m)?comb(k,r[m],w,e.pk&&e.pk[k]):w);return ch?r:o};
+  return walk(v,0)}
+function fold(k,v,first){if(v==null||k===EINSK)return v;for(const f in EINS)if(k==='ng-me'||typeof v==='string'||hatN(J(v),f))v=fold1(k,v,f,first);return v}
+const foldable=k=>k===('ng-me')||k==='ng-foto'||eligible(k)&&k!==EINSK;
+/* Alle Stände auf diesem Gerät zusammenlegen. T (Änderungs-Zeit) bleibt, damit eine echte neuere Änderung gewinnt */
+function foldLocal(first){const n=Object.keys(EINS);if(!n.length)return[];const ks=[];for(let i=0;i<ls.length;i++)ks.push(ls.key(i));const done=[];
+  for(const k of ks){if(!foldable(k))continue;const s=ls.getItem(k);if(!s||!n.some(f=>hatN(s,f)))continue;const v=parse(s),o=fold(k,v,first);if(o===v)continue;
+    try{if(o==null)rem0.call(ls,k);else set0.call(ls,k,J(o));done.push(k)}catch(e){}}
+  return done}
+/* Ohne gespeicherte Namensliste würde das Spiel mit ['Dion','Papa'] starten */
+function foldStart(){if(!PK||ziel('Papa')==='Papa')return;const k=PK+'-names';if(ls.getItem(k)==null){const l=[...new Set(['Dion',ziel('Papa')])];if(l.length>1)try{set0.call(ls,k,J(l))}catch(e){}}}
+
 function merge(k,l,r,m,lt,rt){
   const c=classOf(k);
+  if(Object.keys(EINS).length){const l0=l,r0=r;l=fold(k,l);r=fold(k,r);
+    if(c==='lww'&&l!=null&&r!=null&&m&&m.rh&&m.lh){if(hc(r0)===m.rh)return l;if(hc(l0)===m.lh)return r}   // nur eine Seite geändert
+    if(m&&m.lp!==undefined)m=Object.assign({},m,{lp:fold(k,m.lp)})}
   // r===undefined: auf dem Server (noch) nicht vorhanden; r===null: dort gelöscht (Grabstein)
   if(r===undefined)return l;
   if(c==='lww'){
@@ -110,11 +176,12 @@ const setBase=(k,lv,rv)=>{const m=meta.k[k]||(meta.k[k]={}),c=classOf(k);
   if(!m.lb)delete m.lb;if(!m.rb)delete m.rb};
 
 /* Vorgemerkte Stände vom anderen Gerät jetzt (vor dem Spielstart) übernehmen */
-(()=>{if(!fam)return;const P=rd(PENDK,null);if(!isO(P))return;let ch=false;
+function applyPend(){if(!fam)return;const P=rd(PENDK,null);if(!isO(P))return;let ch=false;
   for(const k in P){const e=P[k];if(!e)continue;const cur=ls.getItem(k);
     if(hs(cur)===e.lh){try{if(e.v==null)rem0.call(ls,k);else set0.call(ls,k,e.v);const v=parse(e.v);setBase(k,v,v);ch=true}catch(x){}}
     delete P[k]}
-  try{rem0.call(ls,PENDK)}catch(e){}if(ch)saveMeta()})();
+  try{rem0.call(ls,PENDK)}catch(e){}if(ch)saveMeta()}
+applyPend();loadEins();foldLocal();foldStart();
 
 /* Jede Änderung merken (Zeit + Abgleich anstoßen) */
 let tT=0,ownW=0;
@@ -137,8 +204,12 @@ async function connect(){
   db=m.getDatabase(app);if(cfg.emulator)m.connectDatabaseEmulator(db,'127.0.0.1',9000);
   await auth.authStateReady();
   if(!auth.currentUser)await m.signInAnonymously(auth);
-  m.onValue(m.ref(db,'.info/connected'),s=>{conn=!!s.val();if(conn&&fam){scanAll();hello()}ui()});
+  m.onValue(m.ref(db,'.info/connected'),s=>{conn=!!s.val();if(conn&&fam){einsZuerst().then(()=>{scanAll();hello()})}ui()});
   FB=m;return true}
+/* Vor jedem anderen Abgleich wissen, welche Profile zusammengehören (sonst kämen alte Einträge doppelt zurück) */
+let einsP=null;
+function einsZuerst(){return einsP||(einsP=(async()=>{const s=await FB.get(KR(EINSK)),c=s.val(),r=c&&typeof c.v==='string'?parse(c.v):null;
+  if(isO(r))EINS=join(EINS,r,MAXL);if(isO(r)||ls.getItem(EINSK))await syncKey(EINSK,r===null?undefined:r)})().catch(e=>{einsP=null;fail(e)}))}
 const R=(p)=>FB.ref(db,'sync/'+fam+(p?'/'+p:''));
 const KR=k=>R('p/'+pre(k)+'/'+enc(k));
 function hello(){if(!FB||!fam)return;FB.update(R('dev/'+dev),{n:devName(),t:FB.serverTimestamp()}).catch(fail)}
@@ -160,7 +231,7 @@ function syncKey(k,known){   // je Key immer nur ein Abgleich gleichzeitig (sons
 async function syncKey0(k,known){
   const Ls=ls.getItem(k),l=parse(Ls),lt=T[k]||0,m=meta.k[k];
   let r;
-  if(l==null&&known!==undefined&&!(m&&m.lh)){r=known}            // nur auf anderem Gerät vorhanden
+  if(l==null&&known!==undefined&&!(m&&m.lh)&&fold(k,known)===known){r=known}            // nur auf anderem Gerät vorhanden
   else{
     const res=await FB.runTransaction(KR(k),cur=>{
       const rv=cur?parse(cur.v):undefined,rt=cur&&cur.t||0,o=merge(k,l,rv,m,lt,rt);
@@ -179,6 +250,27 @@ function listen(){if(!PK||!FB||!fam||unsub)return;
   unsub=FB.onValue(R('p/'+PK),s=>{const v=s.val()||{};for(const ek in v){const k=dec(ek),c=v[ek];if(!eligible(k)||!c||typeof c.v!=='string')continue;
       const m=meta.k[k],rv=parse(c.v);if(!m||hc(rv)!==m.rh){if(ls.getItem(k)==null&&!(m&&m.lh)){busyN++;syncKey(k,rv).catch(fail).finally(()=>{busyN--;ui()})}else Q.add(k)}}
     pump()},fail)}
+/* Vor dem Zusammenlegen zweier Profile: wirklich alles vom Server holen und warten, bis nichts mehr läuft */
+const ruhe=async()=>{for(let i=0;i<100&&(Q.size||running||busyN||IN.size);i++)await new Promise(r=>setTimeout(r,100));if(Q.size||running||IN.size)throw new Error('net')};
+async function holAlles(){if(!fam)return;for(let i=0;i<40&&!(FB&&conn);i++)await new Promise(r=>setTimeout(r,200));if(!FB||!conn)throw new Error('net');
+  err='';await einsZuerst();scanAll();await ruhe();const all=(await FB.get(R('p'))).val()||{},todo=[];
+  for(const p in all)for(const ek in all[p]){const k=dec(ek),c=all[p][ek];if(!eligible(k)||!c||typeof c.v!=='string')continue;const m=meta.k[k],rv=parse(c.v);if(!m||hc(rv)!==m.rh)todo.push([k,rv])}
+  for(let i=0;i<todo.length;i+=8)await Promise.all(todo.slice(i,i+8).map(([k,rv])=>syncKey(k,ls.getItem(k)==null&&!(meta.k[k]&&meta.k[k].lh)?rv:undefined)));
+  await ruhe();if(err)throw new Error(err);applyPend()}
+/* Sicherheitskopie aller betroffenen Stände (nur auf diesem Gerät, IndexedDB ng-sicher) */
+const sicher=d=>new Promise((res,rej)=>{const q=indexedDB.open('ng-sicher',1);q.onupgradeneeded=()=>q.result.createObjectStore('k',{keyPath:'t'});q.onerror=()=>rej(new Error('sicher'));
+  q.onsuccess=()=>{const x=q.result.transaction('k','readwrite');x.objectStore('k').put(d);x.oncomplete=()=>{q.result.close();res()};x.onerror=x.onabort=()=>rej(new Error('sicher'))}});
+/* Altes Profil f in t zusammenlegen. W = bisherige Sieger. Danach muss die Seite neu laden */
+async function eins(f,t,W){
+  if(f===t||ziel(t)!==t||typeof f!=='string'||typeof t!=='string'||!f||!t)throw new Error('name');
+  await holAlles();const keys={};for(let i=0;i<ls.length;i++){const k=ls.key(i),s=ls.getItem(k);if((foldable(k)||k===EINSK)&&s&&(hatN(s,f)||hatN(s,t)))keys[k]=s}
+  await sicher({t:Date.now(),von:f,zu:t,keys});
+  const g=rd('sball-goat',{}),q=rd('sball-kingc',{}),pk={},spiele=x=>x&&(x.games||0)||0;
+  if(spiele(g[f])>spiele(g[t]))pk['sball-goat']=1;if(spiele(q[f])>spiele(q[t]))pk['sball-kingc']=1;
+  const beide=[g,q].map((o,i)=>o[f]&&o[t]?i:-1).filter(i=>i>=0);
+  const alt=EINS,E=Object.assign({},EINS);setP(E,f,{m:t,t:Date.now(),pk,W:typeof W==='function'?W():W||{}});EINS=E;
+  try{ls.setItem(EINSK,J(E))}catch(e){EINS=alt;throw new Error('voll')}
+  const done=foldLocal(true);return{n:done.length,beide}}
 /* Für die Rangliste: Stände anderer Geräte jetzt holen (sonst kommt jedes Spiel erst beim Öffnen dran). true = etwas ist neu */
 let pullT=0;
 async function pull(f){if(!fam||Date.now()-pullT<20000)return false;pullT=Date.now();
@@ -189,7 +281,7 @@ async function pull(f){if(!fam||Date.now()-pullT<20000)return false;pullT=Date.n
     for(let i=0;i<todo.length;i+=8)await Promise.all(todo.slice(i,i+8).map(([k,rv])=>syncKey(k,ls.getItem(k)==null&&!(meta.k[k]&&meta.k[k].lh)?rv:undefined)));
     return todo.length>0}catch(e){fail(e);return false}}
 async function start(){if(!fam)return;state='wait';ui();
-  try{await connect();listen();scanAll();hello()}catch(e){fail(e);setTimeout(()=>{if(fam&&!FB)start()},15000)}}
+  try{await connect();await einsZuerst();listen();scanAll();hello()}catch(e){fail(e);setTimeout(()=>{if(fam&&!FB)start()},15000)}}
 
 /* ---------- Koppeln ---------- */
 const ABC='23456789ABCDEFGHJKMNPQRSTUVWXYZ';
@@ -206,6 +298,7 @@ async function pair(code,create){
   const all=(await FB.get(R('p'))).val()||{},keys=new Map();
   for(const p in all)for(const ek in all[p]){const k=dec(ek),c=all[p][ek];if(eligible(k)&&c&&typeof c.v==='string')keys.set(k,parse(c.v))}
   for(let i=0;i<ls.length;i++){const k=ls.key(i);if(eligible(k)&&!keys.has(k))keys.set(k,undefined)}
+  einsP=null;await einsZuerst();keys.delete(EINSK);
   const list=[...keys];let done=0;progress(0,list.length);
   const work=async([k,rv])=>{await syncKey(k,ls.getItem(k)==null?rv:undefined);progress(++done,list.length)};
   for(let i=0;i<list.length;i+=8)await Promise.all(list.slice(i,i+8).map(work));
@@ -333,5 +426,5 @@ addEventListener('hashchange',()=>{if(/sync=/.test(location.hash))boot()});
 addEventListener('online',()=>{if(fam&&!FB)start()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&fam&&FB)scanAll()});
 if(fam)setTimeout(start,30);
-window.NGSYNC={open,pull,get fam(){return fam},_merge:merge,_classOf:classOf};
+window.NGSYNC={open,pull,eins,ziel,einsW(){const o={};for(const f of Object.keys(EINS).sort((a,b)=>(EINS[a].t||0)-(EINS[b].t||0)))for(const k in EINS[f].W||{})if(!(k in o))o[k]=ziel(EINS[f].W[k]);return o},_fold:fold,get fam(){return fam},_merge:merge,_classOf:classOf};
 })();

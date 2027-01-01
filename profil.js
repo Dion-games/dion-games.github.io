@@ -278,6 +278,26 @@ const verify=async n=>!locked(n)||!!await pinPad({name:n,title:`<span data-notr>
 function deco(){for(const id of ['p1','p2']){const s=$(id);if(!s||!s.options)continue;const f=foto(s.value),v=f||svg(s.value),sig=s.value+'|'+v.length+v.slice(-40)+'|'+JSON.stringify(get(s.value))+cls('cyber');if(s.dataset.pf===sig)continue;s.dataset.pf=sig;
     s.classList.toggle('pf-has',!!v);s.style.backgroundImage=f?`url("${f}")`:v?`url("data:image/svg+xml,${encodeURIComponent(v)}")`:''}
   for(const x of document.querySelectorAll('#lbList li>span.m+span')){if(x.querySelector('.pf-av'))continue;const n=x.textContent;if(get(n).a||foto(n))x.insertAdjacentHTML('afterbegin',av(n))}}
+/* ---------- Zwei Profile zu einem machen (Seb 2027-01-01). Rechnen: sync.js/eins.js ---------- */
+const doppel=n=>HUBP&&window.NGSYNC&&NGSYNC.eins&&window.RANG?names().filter(x=>x!==n&&x!=='Gast'):[];
+async function zusammen(n,done){
+  const zeig=h=>{const D=open();D.innerHTML=`<div class="pf-box">${h}</div>`;return D},nm=x=>`<b data-notr>${esc(x)}</b>`;
+  const f=await new Promise(r=>{const l=doppel(n),D=zeig(`<div class="pf-big">${av(n)}</div><h2>Welches Profil bist du auch?</h2><p>Es kommt zu ${nm(n)} dazu.</p><div class="pf-pick">${l.map((x,i)=>`<button data-o="${i}">${locked(x)?'<span class="pf-lk">🔒</span>':''}${av(x)}<b data-notr>${esc(x)}</b></button>`).join('')}</div><button class="pf-lnk" data-x>Abbrechen</button>`);
+    onKey=e=>{if(e.key==='Escape')r(null)};D.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;r(b.dataset.o?l[+b.dataset.o]:null)})});
+  if(!f||!await verify(n)||!await verify(f))return edit(n,done);
+  const ja=await new Promise(r=>{const D=zeig(`<div class="pf-row" style="align-items:center;gap:14px"><div class="pf-big" style="opacity:.55">${av(f)}</div><span style="font-size:28px">➜</span><div class="pf-big">${av(n)}</div></div><h2><span data-notr>${esc(f)}</span> ➜ <span data-notr>${esc(n)}</span></h2>
+    <ul style="text-align:left;line-height:1.4;margin:10px 0;padding-left:22px"><li>Bei Rekorden zählt der bessere.</li><li>Punkte, Siege, Münzen und Spielzeit werden addiert.</li><li>Alles Freigeschaltete bleibt.</li><li>Bild und Passwort bleiben von ${nm(n)}.</li><li>${nm(f)} gibt es danach nicht mehr, auch nicht auf den verbundenen Geräten.</li></ul><p><b>Das kann man nicht rückgängig machen.</b> Mach es nur, wenn beide Profile dir gehören.</p>
+    <div class="pf-row"><button class="pf-go" data-j style="flex-basis:100%">✅ Zusammenlegen</button><button data-n>Abbrechen</button></div>`);
+    onKey=e=>{if(e.key==='Escape')r(false)};D.addEventListener('click',e=>{const b=e.target.closest('button');if(b)r('j' in b.dataset)})});
+  if(!ja)return edit(n,done);
+  zeig(`<div class="pf-big">${av(n)}</div><h2>Lege zusammen …</h2><p role="status">Bitte kurz warten und die Seite offen lassen.</p>`);
+  const fv=rd(localStorage,'ng-favs',{})[f]||{};let r;
+  try{r=await NGSYNC.eins(f,n,()=>{RANG.neu();const w=RANG.winners(),o={};for(const k in w.W)o['w'+k]=w.W[k];return Object.assign(o,w.M,w.Y)})}
+  catch(e){const m=String(e&&e.message),D=zeig(`<div class="pf-big">${av(n)}</div><h2>Das hat nicht geklappt</h2><p role="alert">${/voll|sicher/.test(m)?'Der Speicher ist voll oder gesperrt.':'Dafür braucht dieses Gerät Internet, damit nichts verloren geht.'} Es wurde nichts verändert.</p><div class="pf-row"><button class="pf-go">OK</button></div>`);D.addEventListener('click',e=>{if(e.target.closest('button'))edit(n,done)});return}
+  if(window.NGLIKES)for(const g in fv)try{NGLIKES.set(g,n,true);NGLIKES.set(g,f,false)}catch(e){}
+  if(!foto(n)&&!get(n).a)deco();yay();vib([30,30,60]);
+  const D=zeig(`<div class="pf-big">${av(n)}</div><h2>🎉 Geschafft!</h2><p>Alles ist jetzt bei ${nm(n)}.</p>${r.beide.length?'<p>Bei der Strikeball-Karriere gilt die, in der mehr gespielt wurde.</p>':''}${NGSYNC.fam?'<p>Die anderen Geräte machen das beim nächsten Öffnen von allein.</p>':''}<div class="pf-row"><button class="pf-go">👍 Super</button></div>`);
+  D.addEventListener('click',e=>{if(e.target.closest('button'))become(n)});onKey=e=>{if(e.key==='Enter'||e.key==='Escape')become(n)}}
 /* ---------- Mein Profil: Bild, Farbe, Passwort ---------- */
 function edit(n,done){const D=open();
   const draw=()=>{const g=get(n),ft=foto(n),c=+g.c||0,y=D.firstElementChild&&D.firstElementChild.scrollTop||0;
@@ -288,7 +308,7 @@ function edit(n,done){const D=open();
      ${g.a||ft?'<button class="pf-lnk" data-fig="">Kein Bild, nur der Buchstabe</button>':''}<h3>Farbe dahinter</h3><div class="pf-cols">${COL.map((x,i)=>`<button data-col="${i}" class="${c===i?'on':''}" aria-label="${x[1]}"><i style="--c:${x[0]};--n:${NEON[i]}"></i></button>`).join('')}</div>
      ${window.RANG&&RANG.shelf(n)?`<h3>🏆 Deine Preise</h3>${RANG.shelf(n)}`:''}<h3>${g.p?'🔒 Dein Profil ist geschützt':'🔓 Passwort (nur wenn du möchtest)'}</h3><p style="text-align:left">${g.p?'Nur mit deinem Passwort kann man mit deinem Namen spielen.':'Mindestens 4 Zahlen. Dann kann niemand anderes mit deinem Namen spielen.'}</p>
      <div class="pf-row">${g.p?'<button data-a="new">🔑 Passwort ändern</button><button class="pf-warn" data-a="off">Passwort weg</button>':'<button class="pf-go" data-a="new">🔒 Passwort erstellen</button>'}</div>
-     ${window.NGSYNC?`<h3>📱 Dein Profil überall</h3><p style="text-align:left">App, Browser, Computer, Tablet: Mit einem Code hast du überall dein Profil, dein Passwort und deine Rekorde.</p><div class="pf-row"><button data-a="sync">🔗 ${NGSYNC.fam?'Code zeigen':'Profil verbinden'}</button></div>`:''}</div>`;
+     ${window.NGSYNC?`<h3>📱 Dein Profil überall</h3><p style="text-align:left">App, Browser, Computer, Tablet: Mit einem Code hast du überall dein Profil, dein Passwort und deine Rekorde.</p><div class="pf-row"><button data-a="sync">🔗 ${NGSYNC.fam?'Code zeigen':'Profil verbinden'}</button></div>`:''}${doppel(n).length?'<h3>👥 Bist du zweimal da?</h3><p style="text-align:left">Dann mach aus zwei Profilen eins. Alle Rekorde und Punkte kommen zusammen.</p><div class="pf-row"><button data-a="eins">👥 Profile zusammenlegen</button></div>':''}</div>`;
     D.firstElementChild.style.animation=y?'none':'';D.firstElementChild.scrollTop=y};
   draw();const fin=()=>{shut();done&&done();deco()};
   onKey=e=>{if(e.key==='Escape')fin()};
@@ -298,6 +318,7 @@ function edit(n,done){const D=open();
     else if(b.dataset.a==='ok')fin();
     else if(b.dataset.a==='foto')choose(n,done);
     else if(b.dataset.a==='sync'){fin();NGSYNC.open()}
+    else if(b.dataset.a==='eins')zusammen(n,done)
     else if(b.dataset.a==='new'){const had=locked(n);if(!await verify(n))return edit(n,done);
 
       const a=await pinPad({name:n,title:had?'Neues Passwort':'Dein Passwort',text:'Such dir 4 bis 8 Zahlen aus. Verrate sie niemandem!',back:'Abbrechen',check:async pin=>/^(\d)\1+$/.test(pin)||'0123456789'.includes(pin)?'Das errät man zu leicht. Nimm andere Zahlen!':null});

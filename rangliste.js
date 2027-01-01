@@ -47,6 +47,8 @@ function winners(){if(WC)return WC;const now=ds(new Date()),set=new Set(),days=n
   for(const y of new Set([...set].map(m=>m.slice(0,4))))if(/^\d{4}$/.test(y)&&y<now.slice(0,4)){const w=one(y+'-01-01',y+'-12-31');if(w)Y[y]=w}
   const wk=new Set();for(const x of days){const q=new Date(+x.slice(0,4),+x.slice(5,7)-1,+x.slice(8));wk.add(ds(back(q,(q.getDay()+6)%7)))}
   const tw=ds(monday());for(const m of wk)if(m<tw){const q=new Date(+m.slice(0,4),+m.slice(5,7)-1,+m.slice(8)),w=one(m,ds(back(q,-6)));if(w)W[m]=w}
+  /* Profile zusammengelegt: schon vergebene Preise bleiben bei dem, der sie gewonnen hat */
+  const E=window.NGSYNC&&NGSYNC.einsW?NGSYNC.einsW():{};for(const k in E)(k[0]==='w'?W:k.length===4?Y:M)[k.replace('w','')]=E[k];
   const d=new Date(),lm=ds(new Date(d.getFullYear(),d.getMonth()-1,1)).slice(0,7),ly=String(d.getFullYear()-1);
   return WC={W,M,Y,lm,ly,lmW:M[lm]||null,lyW:Y[ly]||null}}
 const won=n=>{const w=winners();return{m:Object.values(w.M).filter(x=>x===n).length,y:Object.values(w.Y).filter(x=>x===n).length}};
