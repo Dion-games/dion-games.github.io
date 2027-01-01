@@ -18,7 +18,8 @@
     const hsh=s=>{let x=5381;for(const c of String(s).trim().toLowerCase())x=(x*33+c.codePointAt(0))>>>0;return x.toString(36)};
     const key=n=>uid+'_'+hsh(n);
     const put=(g,k,v)=>{if(ok(g))m.set(m.ref(db,'likes/'+g+'/'+k),v).catch(()=>{})};
-    window.NGLIKES={uid,key,set(g,n,on){put(g,key(n),on?true:null)},drop(g,k){put(g,k,null)}};
+    window.NGLIKES={uid,key,base:{m,db,key},set(g,n,on){put(g,key(n),on?true:null)},drop(g,k){put(g,k,null)}};
+    if(window.NGFEED_SRC){const s=document.createElement('script');s.src=window.NGFEED_SRC;document.head.appendChild(s)}   /* Feedback im i-Fenster */
     m.onValue(m.ref(db,'likes'),s=>{
       const v=s.val()||{},c={},own={};
       for(const g in v){const o=v[g]||{},ks=Object.keys(o);c[g]=ks.length;

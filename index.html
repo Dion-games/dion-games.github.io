@@ -440,6 +440,22 @@ html.edel .ifoot{box-shadow:0 -1px 0 var(--line)}html.edel .ifoot button{border-
 html.edel .iread.on{background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 2px var(--sun)}
 html.edel .iplay{background:var(--sun);color:var(--on);box-shadow:none;font-size:18px!important}
 @media (min-width:600px){html.edel .isheet{border-radius:18px}}
+/* Feedback + Kommentare im „i“-Fenster */
+.feed{margin-top:22px}.feed h3{margin:0;font-size:22px;line-height:1.2}.feed .fchips+h3{margin-top:22px}
+.feed .fsub,.feed .fhint{font-size:15px;opacity:.75;margin:2px 0 0}
+.ftit{font-weight:700;margin:12px 0 6px}
+.fchips{display:flex;flex-wrap:wrap;gap:8px}
+.fchips button{background:var(--soft);color:var(--ink);min-height:46px;padding:6px 14px;border-radius:23px;font-size:16px;display:flex;align-items:center;gap:8px}
+.fchips button.on{background:var(--sun);color:#14204a}
+.fchips b{font-size:14px;min-width:22px;padding:1px 6px;border-radius:11px;background:rgba(127,127,127,.22);text-align:center}
+.fk{position:relative;background:var(--soft);border-radius:16px;padding:10px 48px 10px 14px;margin-top:8px}.fk p{margin:0!important;font-size:16px!important;overflow-wrap:anywhere}
+.fk.wait{opacity:.85}.fk button{position:absolute;top:2px;right:2px;width:44px;height:44px;min-height:0;padding:0;background:none;color:inherit;opacity:.6}
+.fneu{display:grid;gap:8px;margin-top:8px}.fneu textarea{font:inherit;font-size:17px;padding:10px 14px;border-radius:16px;border:2px solid var(--soft);background:var(--panel);color:var(--ink);resize:none;width:100%}
+.fneu button{background:var(--mint);color:#08372a;min-height:48px;justify-self:end;padding:6px 22px}
+html.cyber .feed h3{font-family:Orbitron,sans-serif;font-size:17px;color:var(--sun);text-transform:uppercase}html.cyber .fchips button,html.cyber .fk,html.cyber .fneu textarea,html.cyber .fchips b{border-radius:0}
+html.cyber .fchips button{background:#1c2026;text-transform:none;letter-spacing:.02em}html.cyber .fchips button.on{background:var(--sun);color:#000}
+html.edel .feed h3{font-family:var(--serif);font-weight:400;font-size:21px}html.edel .ftit{font-weight:600;color:var(--dim)}
+html.edel .fchips button{background:transparent;box-shadow:inset 0 0 0 1px var(--line);border-radius:10px;font-weight:500}html.edel .fchips button.on{background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 2px var(--sun)}
 
 /* Neu laden (Dion 2026-12-20): Knopf in ⚙️ + Hilfe-Pille nach Absturz */
 #rldPill{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:90;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 16px;border-radius:999px;background:#14204a;color:#fff;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,1.4,.4,1);max-width:calc(100vw - 20px)}
@@ -462,7 +478,7 @@ a.ic.hlp{display:grid;place-items:center;text-decoration:none;border-radius:16px
 .syb{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;margin:4px 0;padding:8px 14px;border:0;border-radius:14px;background:var(--soft);color:var(--ink);font:inherit;font-weight:800;font-size:17px;text-decoration:none;cursor:pointer;box-sizing:border-box}
 html.cyber .syb{border-radius:0;background:#1c2026;color:var(--sun);box-shadow:inset 0 0 0 2px var(--line)}
 </style>
-<script>window.NGLIKES_ON=1</script>
+<script>window.NGLIKES_ON=1;window.NGFEED_SRC="feedback.js?v=0b410f09"</script>
 </head>
 <body>
 <header>
@@ -1322,7 +1338,7 @@ function iSpeak(){
   if(iUt){iStop();return}
   let off=false;try{off=localStorage.getItem('ng-sound')==='0'}catch(e){}
   if(off){iRead(false,IT('🔇 Ton ist aus','🔇 Sound is off'));clearTimeout(iMsg);iMsg=setTimeout(()=>iRead(false),2200);return}
-  const t=[...$('infB').querySelectorAll('.itx p,.itx li span')].map(e=>iClean(e.textContent)).map(s=>/[.!?…]$/.test(s)?s:s+'.').join(' ');
+  const t=[...$('infB').querySelectorAll('.itx>p,.itx>ul li span')].map(e=>iClean(e.textContent)).map(s=>/[.!?…]$/.test(s)?s:s+'.').join(' ');
   const u=new SpeechSynthesisUtterance(t);u.lang=IT('de-DE','en-GB');u.rate=1;
   const v=SPK.getVoices().filter(v=>v.lang.slice(0,2)===u.lang.slice(0,2));if(v.length)u.voice=v.find(x=>x.localService)||v[0];
   u.onend=u.onerror=()=>{if(iUt===u){iUt=null;iRead(false)}};
@@ -1343,10 +1359,11 @@ function iOpen(id,from){
   st.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(e.key==='ArrowRight'?1:-1)}};
   /* fehlt ein Bild (offline), bleibt das Titelbild */
   for(const im of st.querySelectorAll('img')){im.onload=ar;im.onerror=()=>{im.closest('figure').remove();if(!st.children.length)st.innerHTML=cover;ar()}}
-  iStop();$('info').classList.add('show');$('infB').scrollTop=0;document.documentElement.style.overflow='hidden';ar();$('infT').focus({preventScroll:true});
+  iStop();if(window.NGFEED)NGFEED.open(id,$('infB').querySelector('.itx'));$('info').classList.add('show');$('infB').scrollTop=0;document.documentElement.style.overflow='hidden';ar();$('infT').focus({preventScroll:true});
   beep(740,.07);setTimeout(()=>beep(1110,.1),70);try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
 }
-function iClose(){if(!$('info').classList.contains('show'))return;iStop();$('info').classList.remove('show');document.documentElement.style.overflow='';const b=document.querySelector(`.ib[data-info="${iId}"]`);if(b&&iFrom)b.focus({preventScroll:true})}
+function iClose(){if(!$('info').classList.contains('show'))return;iStop();if(window.NGFEED)NGFEED.close();$('info').classList.remove('show');document.documentElement.style.overflow='';const b=document.querySelector(`.ib[data-info="${iId}"]`);if(b&&iFrom)b.focus({preventScroll:true})}
+HUB.infoOpen=()=>{if($('info').classList.contains('show'))NGFEED.open(iId,$('infB').querySelector('.itx'))};
 $('infX').onclick=iClose;$('infR').onclick=iSpeak;
 $('infP').onclick=()=>{const a=document.querySelector(`.game[data-id="${iId}"]`);iClose();if(a)a.click()};
 $('info').addEventListener('click',e=>{if(e.target.id==='info')iClose()});
@@ -1385,7 +1402,7 @@ addEventListener('error',e=>{if(shown||!e||!e.message||/^Script error|ResizeObse
 </script>
 
 <script>(()=>{const w=document.getElementById('langSw');for(const b of w.children){b.classList.toggle('on',b.dataset.l===I18N.lang);b.setAttribute('aria-pressed',b.dataset.l===I18N.lang)}w.onclick=e=>{const b=e.target.closest('[data-l]');if(b&&b.dataset.l!==I18N.lang)I18N.set(b.dataset.l)}})()</script>
-<script type="module" src="likes.js?v=1842b447"></script>
+<script type="module" src="likes.js?v=8ba6828d"></script>
 <script src="rangliste.js?v=cb31708e"></script>
 </body>
 </html>

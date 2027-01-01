@@ -75,6 +75,70 @@
           ".validate": false
         }
       }
+    },
+    "feed": {
+      ".read": "auth != null",
+      "$game": {
+        ".validate": "$game.matches(/^[a-z]{2,12}$/)",
+        "$id": {
+          ".write": "auth != null && ($id === auth.uid || $id.beginsWith(auth.uid + '_'))",
+          ".validate": "newData.isString() && newData.val().matches(/^[a-l]{1,12}$/)"
+        }
+      }
+    },
+    "mods": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.isString() && root.child('modcode').isString() && root.child('modcode').val().length >= 8 && newData.val() === root.child('modcode').val()"
+      }
+    },
+    "kom": {
+      "ein": {
+        ".read": "auth != null && root.child('mods/' + auth.uid).exists()",
+        "$game": {
+          ".validate": "$game.matches(/^[a-z]{2,12}$/)",
+          "$id": {
+            ".read": "auth != null && ($id === auth.uid || $id.beginsWith(auth.uid + '_'))",
+            ".write": "auth != null && (($id === auth.uid || $id.beginsWith(auth.uid + '_')) || (root.child('mods/' + auth.uid).exists() && !newData.exists()))",
+            ".validate": "newData.hasChildren(['n','t','z'])",
+            "z": {
+              ".validate": "newData.val() === now"
+            },
+            "n": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 20"
+            },
+            "t": {
+              ".validate": "newData.isString() && newData.val().length >= 3 && newData.val().length <= 200 && !newData.val().toLowerCase().contains('@') && !newData.val().toLowerCase().contains('http') && !newData.val().toLowerCase().contains('www') && !newData.val().matches(/[0-9][0-9 \\/-]{4,}[0-9]/)"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      },
+      "ok": {
+        ".read": "auth != null",
+        "$game": {
+          ".validate": "$game.matches(/^[a-z]{2,12}$/)",
+          "$id": {
+            ".write": "auth != null && (root.child('mods/' + auth.uid).exists() || (($id === auth.uid || $id.beginsWith(auth.uid + '_')) && !newData.exists()))",
+            ".validate": "newData.hasChildren(['n','t','z'])",
+            "z": {
+              ".validate": "newData.isNumber()"
+            },
+            "n": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 20"
+            },
+            "t": {
+              ".validate": "newData.isString() && newData.val().length >= 3 && newData.val().length <= 200 && !newData.val().toLowerCase().contains('@') && !newData.val().toLowerCase().contains('http') && !newData.val().toLowerCase().contains('www') && !newData.val().matches(/[0-9][0-9 \\/-]{4,}[0-9]/)"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      }
     }
   }
 }
