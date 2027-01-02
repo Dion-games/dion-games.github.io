@@ -1746,7 +1746,7 @@ function nextTurn0(){
   if(AR[S.ar].traffic&&Math.random()<.5){const mp=Math.random()<.4,w=mp?120:210,h=mp?60:84,v=(mp?980:760)*(Math.random()<.5?1:-1),lead=(.5+Math.random()*1.1)*Math.abs(v);S.car={k:mp?'moped':'car',w,h,v,x0:v>0?-w-lead:W+lead,col:mp?'#2fd6a3':['#e5383b','#2f6df6','#ff7a1a','#7b2cbf'][Math.random()*4|0]}}
   if(G.players===2&&f.ctrl>=0&&f.ctrl<=1)G.setTurn(f.ctrl);
   if(b.frz>0){b.frz--;banner('🧊 Eingefroren!','#7fd8ff');G.status(`${f.name} ist eingefroren und setzt aus!`);G.beep(1200,.3,'triangle',.08);hud();setTimeout(()=>{if(phase!=='wait')return;S.active=nextActive();nextTurn()},1500);return}
-  const sx=(MS.party&&S.tw?`${S.tw.e} ${S.tw.n} · `:'')+(MS.m==='belt'?`Runde ${SER.n} · ${SER.w[0]}:${SER.w[1]} · `:'')+(MS.m==='surv'?`Welle ${wave+1} · `:'')+(MS.m==='cup'?`${cupD().e} ${STG[CUPST.st]} · `:'');
+  const sx=(MS.party&&S.tw?`${S.tw.e} ${S.tw.n} · `:'')+rnTxt()+(MS.m==='surv'?`Welle ${wave+1} · `:'')+(MS.m==='cup'?`${cupD().e} ${STG[CUPST.st]} · `:'');
   if(G.vs&&OFT&&f.ctrl!==G.vs.seat){phase='owait';G.status(`${sx}🌐 ${f.name} zielt …`);$('hint').textContent='';hud();return}
   if(f.cpu){if(!S.noKi&&b.ki>=100){const L=leftSet(b);if(L.length&&Math.random()<.6)pickPow(b,L[Math.random()*L.length|0]);else{b.pick='rnd'};resolvePow(b)}phase='cpu';G.status(`${sx}🤖 ${f.name} zielt …`);$('hint').textContent='';setTimeout(()=>{if(phase!=='cpu')return;const p=aiPlan();cpuA={px:p.px,py:p.py,t:0}},500)}
   else{phase='aim';const who=G.players===2||S.b.length>2?`${f.bud?FT.find(x=>x.ctrl===f.ctrl&&!x.bud).name+': ':''}${f.name} ist dran!`:'Du bist dran!';if(!S.noKi&&b.ki>=100&&!b.pick&&!b.rz)b.pick='rnd';G.status(sx+who+(!S.noKi&&b.ki>=100?` ${kiP(b).e} Kraft bereit!`:'')+(b.sl>0?' 🟢 Schleim: nur 60 %':''));$('hint').textContent='Irgendwo hinziehen (nach hinten) und loslassen – je weiter, desto stärker!'}
@@ -1759,7 +1759,7 @@ function startRound(){
   const teams=[...new Set(S.b.map(b=>b.team))].sort((a,b)=>a-b),st=G.players===2&&!G.vs&&MS.m!=='surv'&&MS.m!=='boss'?load('round',0)%2:0;if(G.players===2&&!G.vs)save('round',load('round',0)+1);
   const t0=teams[st%teams.length];S.active=S.b.findIndex(b=>b.team===t0);S.last[t0]=S.active;
   phase='wait';hud();
-  setTimeout(()=>{if(phase==='wait'){banner(MS.m==='belt'?`Runde ${SER.n}!`:MS.m==='cup'?STG[CUPST.st]+'!':'Kampf!','#ffcc1f');nextTurn()}},1400);
+  setTimeout(()=>{if(phase==='wait'){banner(MS.m==='belt'||rnN()>1?(SER.n>rnN()?'Entscheidungsrunde!':`Runde ${SER.n}!`):MS.m==='cup'?STG[CUPST.st]+'!':'Kampf!','#ffcc1f');nextTurn()}},1400);
 }
 function newWave(){
   wave++;S.b.forEach(b=>{if(b.team===0&&b.alive){b.hp=Math.min(b.mx,b.hp+40);b.ki=Math.min(100,b.ki+20)}});
@@ -1769,8 +1769,15 @@ function newWave(){
   phase='wait';S.active=S.b.findIndex(b=>b.team===0&&b.alive);setTimeout(()=>{phase='fly';S.t=0;S.done=false;S.restT=0},300);
   const wait=()=>{if(phase==='fly'&&S.done){phase='wait';nextTurn()}else if(phase==='fly')setTimeout(wait,200)};setTimeout(wait,600);
 }
+/* Runden pro Kampf (Dion 2027-01-02): Gürtel 3 (wer zuerst 2 hat), Freundschaft/Eigener Kampf 3/6/9/12 (kar-opts.rn), Gleichstand am Ende = Entscheidungsrunde */
+const RNO=[3,6,9,12];
+function rnN(m=MS?MS.m:mode()){if(MS&&MS.online)return 1;if(m==='belt')return 3;if(m==='free'||m==='custom')return RNO.includes(opts.rn)?opts.rn:3;return 1}
+function rnTxt(){const N=rnN();if(N<2)return'';return SER.n>N?`Entscheidungsrunde · ${SER.w[0]}:${SER.w[1]} · `:`Runde ${SER.n} von ${N} · ${SER.w[0]}:${SER.w[1]} · `}
 function finishRound(team){
-  const m=MS.m;
+  const m=MS.m,N=rnN();
+  if(N>1&&m!=='belt'){if(team>=0)SER.w[team]=(SER.w[team]||0)+1;const a=SER.w[0]||0,b=SER.w[1]||0,left=Math.max(0,N-SER.n);
+    if(Math.abs(a-b)<=left||a===b){SER.n++;phase='wait';const P2=G.players===2;const tf=FT.find(f=>f.team===team);banner(team<0?'Unentschieden! 🤝':!P2&&team===0?'Runde gewonnen! 💪':!P2&&tf&&tf.cpu?'Runde verloren! 😮':`Runde für ${tf?tf.name:'Team '+(team+1)}! 💪`,team===0?'#2fd6a3':team<0?'#ffcc1f':'#ff4757');G.status(`Stand ${a} : ${b}${SER.n>N?' – Entscheidungsrunde!':` – Runde ${SER.n} von ${N}`}`);setTimeout(startRound,1900);return}
+    team=a>b?0:1}
   if(m==='belt'&&team>=0){SER.w[team]++;if(SER.w[team]<2){SER.n++;phase='wait';banner(team===0?'Runde gewonnen! 💪':'Runde verloren! 😮',team===0?'#2fd6a3':'#ff4757');G.status(`Gürtelprüfung: ${SER.w[0]} : ${SER.w[1]} – gleich geht's weiter!`);setTimeout(startRound,1900);return}}
   if(m==='surv'&&team===0){newWave();return}
   finishMatch(team);
@@ -1880,6 +1887,7 @@ function showIntro(){
     const ml=MODES.find(x=>x[0]===m);h+=`<h3>${ml[1]} ${ml[2]}</h3><p class="sub">${MDESC[m]}</p>`;
     if(m==='boss')h+=`<div class="foe"><img src="${foeImg(BOSS,7)}" alt="" style="width:130px"><div><b>${BOSS.n}</b><div>${P2?560:400} Lebenspunkte · Kraft ⚡ Donner</div><div class="gain">Sieg: +15 Münzen, +5 Goldbarren, +1 Diamant!</div></div></div>`;
     if(m==='custom')h+=`<div class="cus">${CUO.filter(o=>!(P2&&o[0]==='lvl')).map(([k,l,list])=>`<div class="lbl">${l}</div><div class="opts">${list.map(([v,t])=>`<button class="chip${cust[k]==v?' on':''}" data-cu="${k}" data-v="${v}">${t}</button>`).join('')}</div>`).join('')}</div>`;
+    if(m==='free'||m==='custom')h+=`<div class="lbl">Runden pro Kampf</div><div class="opts">${RNO.map(v=>`<button class="chip${(RNO.includes(opts.rn)?opts.rn:3)===v?' on':''}" data-rn="${v}">${v}</button>`).join('')}</div>`;
     h+=`<div class="lbl">Arena</div>${arenaPick()}`;
     if(!P2&&m!=='custom'&&m!=='surv'&&m!=='boss')h+=`<p class="sub">Computer: Stufe ${'●'.repeat(G.opt('lvl'))}${'○'.repeat(3-G.opt('lvl'))} <button class="chip mini" data-lv="1">${G.opt('lvl')}→${G.opt('lvl')%3+1}</button></p>`;
     if(seatMode(m)||m==='t2'||m==='t4')h+=seatPick(m);
@@ -1896,6 +1904,7 @@ ov.addEventListener('click',e=>{
   if(t.dataset.cu){const v=+t.dataset.v;cust[t.dataset.cu]=v;save('custom',cust);G.beep(620,.05,'triangle');const sc=ov.scrollTop;showIntro();ov.scrollTop=sc;return}
   if(t.dataset.xs){cycleSeat(+t.dataset.xs);G.beep(620,.05,'triangle');const sc=ov.scrollTop;showIntro();ov.scrollTop=sc;return}
   if(t.dataset.cup){const c=CUPS.find(x=>x.id===t.dataset.cup);if(cupLocked(c)){G.beep(200,.1,'square',.05);G.status(`🔒 Gewinne zuerst ${c.lock} Cups!`);return}save('cupsel',c.id);G.beep(620,.05,'triangle');const sc=ov.scrollTop;showIntro();ov.scrollTop=sc;return}
+  if(t.dataset.rn){opts.rn=+t.dataset.rn;save('opts',opts);G.beep(620,.05,'triangle');const sc=ov.scrollTop;showIntro();ov.scrollTop=sc;return}
   if(t.dataset.lv){opts.lvl=G.opt('lvl')%3+1;save('opts',opts);G.beep(620,.05,'triangle');const sc=ov.scrollTop;showIntro();ov.scrollTop=sc;return}
 });
 window.__karSub=()=>G.opt('mode')==='surv'&&G.players===1?'surv':'';
