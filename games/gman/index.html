@@ -635,6 +635,7 @@ html.mpix #fight::after{content:"";position:absolute;inset:0;pointer-events:none
 .rk.vr{border-style:dashed;border-color:#ff8fd0}.rk.vr.on{border-style:solid;border-color:var(--sun)}
 
 #uOg{margin:0 0 10px;padding:8px 10px 10px;border-radius:16px;background:var(--soft)}#uOg .ugr{margin:0 0 6px}.uog{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:5px 0}.uog>b{flex:1 1 130px;font-size:15px}.uos{display:flex;flex:1 1 210px;gap:5px}.uos button{flex:1 1 0;min-width:0;min-height:44px;padding:4px 6px;border-radius:12px;border:3px solid transparent;background:rgba(120,120,160,.2);color:var(--ink);font-weight:700;font-size:14px;line-height:1.1}.uos button.on{border-color:#ff4f86;background:rgba(255,79,134,.2)}html.cyber #uOg,html.cyber .uos button{border-radius:0}html.cyber #uOg{background:#0d1117}html.cyber .uos button.on{border-color:#ff2bd6;background:rgba(255,43,214,.16)}
+#uBody .wgr button.zu canvas{filter:grayscale(.85) brightness(.55)}#uBody h3 small{font-size:14px;opacity:.75}
 
 /* ===== Online-Kern ===== */
 [hidden]{display:none!important}
@@ -1163,6 +1164,8 @@ html.edel .rk.vr.on{border-color:var(--sun)}
 html.edel #uOg{border-radius:12px;background:var(--soft)}
 html.edel .uos button{border-radius:12px;border:3px solid transparent;background:rgba(127,126,145,0.2);color:var(--ink);font-weight:600}
 html.edel .uos button.on{border-color:#d2728e;background:rgba(210,114,141,0.2)}
+html.edel #uBody .wgr button.zu canvas{filter:grayscale(.85) brightness(.55)}
+html.edel #uBody h3 small{opacity:.75}
 html.edel .odim{opacity:.72;font-weight:600}
 html.edel .olab{font-weight:600}
 html.edel .otxt{font-weight:600;border-radius:12px;border:3px solid #acb7e0;background:transparent;color:var(--ink)}
@@ -1797,8 +1800,11 @@ const BTL={k:[['robo','Roboter'],['titan','Titan'],['kristall','Kristall'],['lav
  o:[['ohne','Ohne'],['krone','Krone'],['horn','Hörner'],['iro','Zacken'],['zauber','Zauberhut'],['pirat','Piraten-Hut'],['antenne','Antennen'],['ring','Heiligenschein'],['kristall','Kristalle'],['koch','Kochmütze']],
  f:[['faust','Fäuste'],['klaue','Klauen'],['schere','Scheren'],['boxen','Boxhandschuhe'],['kristall','Kristalle'],['kugel','Energie'],['hammer','Hämmer'],['kanone','Kanonen']],
  r:[['ohne','Ohne'],['drache','Drachen-Flügel'],['engel','Engels-Flügel'],['umhang','Umhang'],['tentakel','Tentakel'],['rakete','Raketen'],['stachel','Stacheln'],['sonne','Sonne'],['ring','Planeten-Ring']],
- u:[['duese','Düse'],['beine','Beine'],['geist','Geist'],['ufo','UFO'],['wolke','Wolke'],['kette','Ketten'],['spinne','Spinne'],['ohne','Ohne']]};
-const BTN={k:['🫀','Körper'],h:['🐲','Kopf'],e:['👀','Augen'],m:['🦷','Mund'],o:['👑','Auf dem Kopf'],f:['✊','Hände'],r:['🦋','Rücken'],u:['🦿','Unten']};
+ u:[['duese','Düse'],['beine','Beine'],['geist','Geist'],['ufo','UFO'],['wolke','Wolke'],['kette','Ketten'],['spinne','Spinne'],['ohne','Ohne']],
+ sw:[['ohne','Ohne'],['drache','Drache'],['teufel','Teufel'],['katze','Katze'],['affe','Affe'],['dino','Dino'],['fuchs','Fuchs'],['hase','Puschel']]};
+/* Boss-Merkmale (zzmerk.js) stehen auch in BTL, ihre ID beginnt mit b_. Zufall nimmt nur, was man schon hat */
+let bmFrei=()=>false;
+const BTN={sw:['🦎','Schwanz'],k:['🫀','Körper'],h:['🐲','Kopf'],e:['👀','Augen'],m:['🦷','Mund'],o:['👑','Auf dem Kopf'],f:['✊','Hände'],r:['🦋','Rücken'],u:['🦿','Unten']};
 const BWE=[['all','Weltall','🌌'],['dsch','Dschungel-Planet','🌴'],['wueste','Wüsten-Planet','🏜️'],['eis','Eis-Planet','❄️'],['lava','Lava-Planet','🌋'],['wasser','Unterwasser-Planet','🌊'],['pilz','Pilz-Planet','🍄'],['suess','Süßigkeiten-Planet','🍭'],['trop','Tropen-Insel','🏝️'],['basis','Riesen-Basis','🏭'],['labor','Labor','🧪'],['bot','Roboter-Basis','🤖'],['b1','Galaxie-Reich','🪐'],['b2','Weltall-Stadt','🏙️'],['guard','Kristall-Palast','💎'],['b3','Zerbrochenes Reich','💔'],['koe','Goldener Palast','👑']];
 /* Regler: Name, kleinster, größter Wert, Wörter dazu */
 const BRG={hp:['❤️','Leben',20,500],tp:['💨','Tempo',1,5,['Schnecke','Langsam','Normal','Schnell','Blitz']],pz:['⏱️','Wie oft er angreift',1,5,['Selten','Manchmal','Normal','Oft','Ohne Pause']],st:['💪','Attacken-Größe',1,3,['Klein','Groß','Riesig']],dm:['💥','Schaden',1,3,['Halb','Normal','Doppelt']],gr:['📏','Körper-Größe',1,3,['Klein','Normal','Riesig']]};
@@ -1807,8 +1813,8 @@ const BATX={minion:'Kleine Flieger stürzen herunter',ball:'Kugeln fliegen auf d
 /* bei welchem Boss man die Attacke bekommt */
 const BAQ=k=>BAF.includes(k)?null:typeof BAQN!=='undefined'&&BAQN[k]||ORD.find(b=>BXL[BOSSES[b].id].includes(k));
 /* diese Attacken macht dein Boss selbst; og = Liste, wo lieber das Original kommen soll (Dion 2027-01-02: „ob man wirklich einfach dein Boss oder den Wurm haben möchte“) */
-const BOG='schnapp biss sprint sturzf stossf tauch einr schere zange klat pranke ranke fang acht hopps krall gplum riesb'.split(' ');let BOZ=false;
-const BSTART={n:'Drako',k:'titan',h:'drache',e:'boese',m:'grins',o:'horn',f:'klaue',r:'drache',u:'beine',c1:'#d6336c',c2:'#3b1d6e',c3:'#ffd23e',w:'b1',hp:80,tp:3,pz:3,st:1,dm:2,gr:2,sd:0,sl:0,a:['ball','fist','komet']};
+const BOG='schnapp biss sprint sturzf stossf tauch einr schere zange klat pranke ranke fang acht hopps krall gplum riesb stich schwanz'.split(' ');let BOZ=false;
+const BSTART={n:'Drako',k:'titan',h:'drache',e:'boese',m:'grins',o:'horn',f:'klaue',r:'drache',u:'beine',sw:'ohne',c1:'#d6336c',c2:'#3b1d6e',c3:'#ffd23e',w:'b1',hp:80,tp:3,pz:3,st:1,dm:2,gr:2,sd:0,sl:0,a:['ball','fist','komet']};
 function bauFix(a){const q={...BSTART,...a};for(const k in BTL)if(!BTL[k].some(z=>z[0]===q[k]))q[k]=BSTART[k];for(const k in BRG)q[k]=clp(Math.round(+q[k])||BSTART[k],BRG[k][2],BRG[k][3]);for(const c of ['c1','c2','c3'])if(!/^#[0-9a-f]{6}$/i.test(q[c]))q[c]=BSTART[c];if(!BWE.some(z=>z[0]===q.w))q.w='all';
   q.a=(Array.isArray(q.a)?q.a:[]).filter((k,i,L)=>BXA[k]&&L.indexOf(k)===i).slice(0,BAMAX);if(!q.a.length)q.a=['ball'];q.n=String(q.n||'').replace(/[<>&"'`]/g,'').slice(0,14)||'Mein Boss';q.lv=lbFixW(q.lv);q.wg=Math.max(0,+q.wg|0);q.sd=q.sd?1:0;q.sl=q.sl?1:0;q.og=(Array.isArray(q.og)?q.og:[]).filter(k=>BOG.includes(k));return q}
 const BGP=[1.6,1.15,.8,.55,.32],BGT=[.45,.85,1.25,1.8,2.4],BGD=[.5,1,2];
@@ -1819,7 +1825,8 @@ function bauRein(a){BOSSES.bau=bauBoss(a);BXL.bau=a.a.slice();BXP.bau=BXP.b1;BXM
 const bauG=a=>{const s=a.hp/90+(a.tp-1)*.2+(a.pz-1)*.45+(a.st-1)*.45+(a.dm-1)*.7+a.a.reduce((q,k)=>q+(DMG[k]||3),0)/a.a.length*.22+a.sd*.3+a.sl*.7;return clp(Math.floor(s/1.25),1,5)};
 const BGN=['Baby-Boss','Leicht','Knifflig','Schwer','Albtraum'];
 const BNA=['Mega','Ultra','Doktor','Käpt’n','König','Turbo','Super','Professor','Graf','Riesen'],BNB=['Zorg','Krater','Blitz','Krax','Wumms','Glibber','Drako','Nebel','Zack','Bröckel','Funk','Knurr'];
-function bauZufall(frei){const z=L=>L[Math.random()*L.length|0],a={};for(const k in BTL)a[k]=z(BTL[k])[0];const C=FARBEN;a.c1=z(C);do a.c2=z(C);while(a.c2===a.c1);do a.c3=z(C);while(a.c3===a.c1);a.w=z(BWE)[0];for(;;){a.n=z(BNA)+' '+z(BNB);if(a.n.length<=14)break}a.hp=40+(Math.random()*13|0)*10;for(const k of ['tp','pz'])a[k]=2+(Math.random()*3|0);a.st=1+(Math.random()*2|0);a.dm=2;a.gr=1+(Math.random()*3|0);const L=frei.slice(),A=[];while(A.length<4&&L.length)A.push(L.splice(Math.random()*L.length|0,1)[0]);a.a=A;return bauFix(a)}
+const k0=a=>a.h.startsWith('b_');
+function bauZufall(frei){const z=L=>L[Math.random()*L.length|0],a={};for(const k in BTL)a[k]=z(BTL[k].filter(q=>!q[0].startsWith('b_')||Math.random()<.5&&bmFrei(q)))[0];if(k0(a))a.o='ohne';const C=FARBEN;a.c1=z(C);do a.c2=z(C);while(a.c2===a.c1);do a.c3=z(C);while(a.c3===a.c1);a.w=z(BWE)[0];for(;;){a.n=z(BNA)+' '+z(BNB);if(a.n.length<=14)break}a.hp=40+(Math.random()*13|0)*10;for(const k of ['tp','pz'])a[k]=2+(Math.random()*3|0);a.st=1+(Math.random()*2|0);a.dm=2;a.gr=1+(Math.random()*3|0);const L=frei.slice(),A=[];while(A.length<4&&L.length)A.push(L.splice(Math.random()*L.length|0,1)[0]);a.a=A;return bauFix(a)}
 /* ===== Bild vom selbst gebauten Boss, aus Bausteinen. Mitte 0,0, Kopf um -78, Schultern ±54,-32 ===== */
 const oo=(y0,y1,o)=>({y0,y1,...o});
 function bauQ(x,a){const C=cyb(),q={x,C,a:a.c1,b:a.c2,g:a.c3,ln:C?a.c3:'#120a36',
@@ -1891,8 +1898,9 @@ const BHA={/* Hand, Mitte 0,0, Gelenk oben. Für die rechte Seite */
  kanone(q){q.o(0,-22,16,q.b);q.p('M-15-24H15L18 22H-18Z',q.a,oo(-24,24));q.p('M-22 14H22V30H-22Z',q.b,oo(14,30));q.d(0,-6,6,q.g);q.p('M-13 26H13V31H-13Z',q.g,{lw:1.6,neon:q.g,...oo(26,31)})}};
 const BAW=340,BAH0=350,BAX=170,BAY=190;
 function bauHinten(x,a){BAH[a.r](bauQ(x,a))}
-function bauKoerp(x,a){const q=bauQ(x,a);BAU[a.u](q);q.p('M-14-56H14V-36H-14Z',a.c2,{neon:a.c2,y0:-56,y1:-36});BAK[a.k](q);if(a.r==='ring')bauRing(q,1)}
-function bauKopf(x,a){const q=bauQ(x,a);BKOPF[a.h](q);x.save();if(a.o!=='ohne')x.translate(0,{alien:-8,kristall:-10,hai:-6,flamme:-14,drache:-3}[a.h]||0);BOB[a.o](q);x.restore()}
+function bauKoerp(x,a){const q=bauQ(x,a);BAU[a.u](q);q.p('M-14-56H14V-36H-14Z',a.c2,{neon:a.c2,y0:-56,y1:-36});BAK[a.k](q);if(a.r==='ring')bauRing(q,1);if(a.r==='b_uni')bmDisc(x,1)}
+const BKME=a=>a.h.startsWith('b_');
+function bauKopf(x,a,R){const q=bauQ(x,a);q.R=R;BKOPF[a.h](q);x.save();if(a.o!=='ohne')x.translate(0,{alien:-8,kristall:-10,hai:-6,flamme:-14,drache:-3}[a.h]||BMO[a.h]||0);BOB[a.o](q);x.restore()}
 /* Gesicht: lebt, darum jedes Mal frisch gezeichnet. st: look,t,rage,dead,w */
 function bauGes(x,a,st){const C=cyb(),t=st.t,R=st.rage,g=R?'#ff3b4e':a.c3,D='#120a36',L=clp(st.look||0,-1,1)*3.5,bl=!R&&!st.dead&&(t%3.7)<.12?.12:1,e=a.e,dk=(X,Y,r,ry)=>{x.fillStyle=C?'#050608':D;x.beginPath();x.ellipse(X,Y,r,ry||r,0,0,TAU);x.fill();if(C){x.strokeStyle=g;x.lineWidth=2;x.stroke()}};
   x.save();x.translate(0,-82);x.lineCap=x.lineJoin='round';
@@ -1922,9 +1930,10 @@ function bauArm(x,a,h,s,k,t){const C=cyb(),X=s*58,Y=-32,ex=(X+h.x)/2+s*22,ey=(Y+
 /* alles zusammen; Hände in Boss-Koordinaten. L(name,fn) gibt die feste Schicht (im Kampf vorgezeichnet).
    Z = Haltung aus bauz.js: Kopf kx ky kr ks, Maul mo, Flügel fl, Augen au, Hände a[0|1]={x,y,r,weg}, kopf weg = kw */
 function bauHals(x,a,Z){const d=Math.hypot(Z.kx,Z.ky);if(d<16)return;const X=Z.kx,Y=Z.ky-84,p=new Path2D(),o=clp((d-90)/170,0,1);p.moveTo(0,-44);p.bezierCurveTo(-X*.12,-60-90*o,X*.9,-90-70*o,X,Y);x.lineCap=x.lineJoin='round';for(const [c,w] of cyb()?[[a.c1,33],['#0d1117',27]]:[['#120a36',36],[a.c1,29],[mix(a.c1,.32),9]]){x.strokeStyle=c;x.lineWidth=w;x.stroke(p)}const B=(t,a,b,c,d)=>(1-t)**3*a+3*(1-t)**2*t*b+3*(1-t)*t*t*c+t**3*d;x.fillStyle=a.c3;for(let i=1;i<9;i++){const t=i/9,u=B(t,0,-X*.12,X*.9,X),v=B(t,-44,-60-90*o,-90-70*o,Y);x.beginPath();x.arc(u,v,4.2,0,TAU);x.fill()}}
-function bauKopfA(x,a,st,Z,L){x.save();if(Z){bauHals(x,a,Z);x.translate(Z.kx,Z.ky-58);x.rotate(Z.kr);x.scale(Z.ks,Z.ks);x.translate(0,58)}L('k',bauKopf);bauGes(x,a,Z?{...st,mo:Z.mo,au:Z.au}:st);x.restore()}
-function bauAlles(x,a,st,H,L,Z){const t=st.t,fl=(/drache|engel/.test(a.r)?1+Math.sin(t*(st.rage?7:3.4))*.05:1)*(Z?1+Z.fl*(/drache|engel|umhang|tentakel/.test(a.r)?1:.3):1);if(Z)H=H.map((h,i)=>h.go?h:{x:h.x+Z.a[i].x,y:h.y+Z.a[i].y,r:Z.a[i].r,weg:Z.a[i].weg});x.save();x.scale(fl,1+(Z?Math.abs(Z.fl)*.12:0));if(a.r==='sonne'||a.r==='stachel'){const p=1+Math.sin(t*3)*.025;x.translate(0,-20);x.scale(p,p);x.translate(0,20)}L('h',bauHinten);x.restore();
-  for(const s of [-1,1])if(!H[s<0?0:1].weg)bauArm(x,a,H[s<0?0:1],s,1,t);L('v',bauKoerp);const vorn=Z&&Math.hypot(Z.kx,Z.ky)>34;if(!vorn&&!(Z&&Z.kw))bauKopfA(x,a,st,Z,L);
+function bauKopfA(x,a,st,Z,L){x.save();if(Z){bauHals(x,a,Z);x.translate(Z.kx,Z.ky-58);x.rotate(Z.kr);x.scale(Z.ks,Z.ks);x.translate(0,58)}if(BKME(a)){L(st.rage&&!st.dead?'kr':'k',(x,a)=>bauKopf(x,a,st.rage&&!st.dead));bmGes(x,a,Z?{...st,mo:Z.mo,au:Z.au}:st);x.restore();return}L('k',bauKopf);bauGes(x,a,Z?{...st,mo:Z.mo,au:Z.au}:st);x.restore()}
+const BFL=/drache|engel|^b_(esd|tpa|peu|guard|fas)$/,BMO={};/* BMO: so viel höher sitzt ein Hut auf einem Boss-Kopf */
+function bauAlles(x,a,st,H,L,Z){const t=st.t,fl=(BFL.test(a.r)?1+Math.sin(t*(st.rage?7:3.4))*.05:1)*(Z?1+Z.fl*((BFL.test(a.r)||/umhang|tentakel|b_ukr/.test(a.r))?1:.3):1);if(Z)H=H.map((h,i)=>h.go?h:{x:h.x+Z.a[i].x,y:h.y+Z.a[i].y,r:Z.a[i].r,weg:Z.a[i].weg});x.save();x.scale(fl,1+(Z?Math.abs(Z.fl)*.12:0));if(a.r==='sonne'||a.r==='stachel'){const p=1+Math.sin(t*3)*.025;x.translate(0,-20);x.scale(p,p);x.translate(0,20)}L('h',bauHinten);x.restore();
+  if(a.sw&&a.sw!=='ohne'&&!(Z&&Z.sw))bauSchw(x,a,st,Z);for(const s of [-1,1])if(!H[s<0?0:1].weg)bauArm(x,a,H[s<0?0:1],s,1,t);L('v',bauKoerp);const vorn=Z&&Math.hypot(Z.kx,Z.ky)>34;if(!vorn&&!(Z&&Z.kw))bauKopfA(x,a,st,Z,L);
   for(const s of [-1,1]){const h=H[s<0?0:1];if(h.weg)continue;x.save();x.translate(h.x,h.y);if(h.go){x.globalCompositeOperation='lighter';for(let i=1;i<5;i++)glowAt(x,i<3?'#ffd23e':'#ff5a2a',0,-26-i*16,28-i*3,.9-i*.15);x.globalCompositeOperation='source-over'}x.scale(s,1);x.rotate(-.1+Math.sin(t*2)*.07+(h.r||0));L('f',(x,a)=>BHA[a.f](bauQ(x,a)));x.restore()}
   if(vorn&&!Z.kw)bauKopfA(x,a,st,Z,L)}
 const bauS=(B,n,f,w)=>sprite('bau'+n+(w?'w':'')+cyb(),()=>{const S=2.1,e=mkC(BAW*S,BAH0*S),x=e.getContext('2d');x.scale(S,S);x.translate(BAX,BAY);f(x,B.bau);if(w){x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-atop';x.fillStyle='#fff';x.fillRect(0,0,e.width,e.height)}return e});
@@ -1934,7 +1943,7 @@ let bauPose=()=>null;/* kommt aus zzbau.js */
 function drawBau(x,B,st,hands){const a=B.bau,k=st.k*B.big,H=hands.map(h=>({x:(h.x-st.x)/k,y:(h.y-st.y)/k,go:h.go})),Z=st.Z||bauPose(B,st,k);x.save();x.translate(st.x,st.y);if(Z)x.translate(Z.bx*k,Z.by*k);x.scale(k,k);x.rotate(clp((st.vx||0)/2200,-.1,.1)+(Z?Z.br:0));if(Z&&Z.sq){x.translate(0,90);x.scale(1+Z.sq*.14,1-Z.sq*.14);x.translate(0,-90)}glowAt(x,st.rage?'#ff2a1f':a.c3,0,-16,170,cyb()?.35:.5);
   bauAlles(x,a,st,H,bauL(x,B,st),Z);x.restore()}
 /* Standbild für Kacheln und Liste, ohne Zwischenspeicher. nah = nur der Kopf */
-function bauBild(c,a,nah){const x=c.getContext('2d'),w=c.width,h=c.height,s=nah?w/118:Math.min(w/286,h/290);x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,w,h);x.translate(w/2,nah?h*.5+90*s:h/2+30*s);x.scale(s,s);bauAlles(x,a,{t:1,look:0},[{x:-98,y:28},{x:98,y:28}],(n,f)=>{x.save();f(x,a);x.restore()})}
+function bauBild(c,a,nah){const x=c.getContext('2d'),w=c.width,h=c.height,s=nah?w/118:Math.min(w/286,h/290);x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,w,h);x.translate(w/2,nah?h*.5+90*s:h/2+30*s);x.scale(s,s);if(!nah&&a.sw&&a.sw!=='ohne'){x.scale(.92,.92);x.translate(-11,0)}bauAlles(x,a,{t:1,look:0},[{x:-98,y:28},{x:98,y:28}],(n,f)=>{x.save();f(x,a);x.restore()})}
 /* ===== Boss-Baukasten: Werkstatt, Liste, Kampf und Ergebnis (Regeln bossx.js, Bild bossy.js) ===== */
 let bauM=null,bauRe=null,uA=null,uId='',uTab='look',uKat='h',uWut=0,uR=0,uSagT=0;
 const bauAll=n=>(load('bau',{})||{})[n]||{L:{}},bauPut=(n,v)=>{const a=load('bau',{})||{};a[n]=v;save('bau',a)},UMAX=12;
@@ -1949,18 +1958,22 @@ const uSag=t=>{const e=$('uSag');e.textContent=t;e.classList.add('on');clearTime
 function uKopf(){const g=bauG(uA);$('uPkt').innerHTML=`<b><span>Gefahr:</span> <span>${BGN[g-1]}</span></b><small data-notr class="ug">${'🔥'.repeat(g)}<i>${'🔥'.repeat(5-g)}</i></small>`;$('uVal').innerHTML=`<span>❤️ ${uA.hp}</span><span>${uA.a.map(k=>BXA[k].i).join('')}</span>${uA.s?`<span>🏆 ${uA.s.n}× · ${CFG.fmt(uA.s.t)}</span>`:''}`}
 const uReg=k=>{const [i,n,x,y,w]=BRG[k],v=uA[k],s=k==='hp'?10:1;return `<div class="wreg"><div class="wrl"><span data-notr>${i}</span><b>${n}</b><strong id="uv_${k}"${w?'':' data-notr'}>${w?w[v-1]:v}</strong></div><div class="wrr"><button data-st="${k}" data-d="${-s}" aria-label="Weniger">−</button><input type="range" data-rg="${k}" min="${x}" max="${y}" step="${s}" value="${v}" aria-label="${n}"><button data-st="${k}" data-d="${s}" aria-label="Mehr">+</button></div></div>`};
 function uSetz(k,v){const [,,x,y,w]=BRG[k];v=clp(v,x,y);if(v===uA[k])return false;uA[k]=v;uSave(1);const r=$('uBody').querySelector(`[data-rg=${k}]`);r.value=v;$('uv_'+k).textContent=w?w[v-1]:v;uKopf();return true}
+/* Teil einsetzen: ein Boss-Kopf kommt ohne Hut, ein Körper mit Beinen ohne „Unten“ */
+const uNimm=(a,k,v)=>{if(k==='h'&&v!==a.h&&v.startsWith('b_'))a.o='ohne';if(k==='k'&&v!==a.k){if(v.startsWith('b_')&&bmBein(v))a.u='ohne';else if(a.u==='ohne'&&a.k.startsWith('b_')&&bmBein(a.k))a.u='beine'}a[k]=v;return a};
+const uTeil=q=>{const f=bmFrei(q),o=uA[uKat]===q[0];return `<button data-v="${q[0]}" class="${o?'on':''}${f?'':' zu'}" aria-pressed="${o}"><canvas width="172" height="180"></canvas><b>${f?'':'<span data-notr>🔒 </span>'}${q[1]}</b></button>`},
+ uMerk=()=>{const L=BTL[uKat].filter(q=>q[0].startsWith('b_')&&bmZeig(q)).sort((a,b)=>bmFrei(b)-bmFrei(a));return L.length?`<h3><span data-notr>⭐</span> <span>Boss-Merkmale</span> <small data-notr>${L.filter(bmFrei).length}/${L.length}</small></h3><p class="uh">Teile von den echten Bossen. Besiege sie, dann bekommst du ihre Teile!</p><div class="wgr">${L.map(uTeil).join('')}</div>`:''};
 /* Wer macht die Attacke: der eigene Boss oder das Original */
-const uOgH=()=>{const L=uA.a.filter(k=>BOG.includes(k));return L.length?`<div id="uOg"><h4 class="ugr"><span data-notr>🎭</span> <span>Wer macht es?</span></h4>${L.map(k=>{const o=uA.og.includes(k);return `<div class="uog"><b><span data-notr>${BXA[k].i}</span> <span>${ATKN[k]}</span></b><span class="uos"><button data-og="${k}" data-o="0" class="${o?'':'on'}" aria-pressed="${!o}">Dein Boss</button><button data-og="${k}" data-o="1" class="${o?'on':''}" aria-pressed="${o}">${BOSSES[BAQ(k)].n}</button></span></div>`}).join('')}</div>`:''};
+const uOgH=()=>{const L=uA.a.filter(k=>BOG.includes(k)&&(uA.sw&&uA.sw!=='ohne'||!/^(stich|schwanz)$/.test(k)));return L.length?`<div id="uOg"><h4 class="ugr"><span data-notr>🎭</span> <span>Wer macht es?</span></h4>${L.map(k=>{const o=uA.og.includes(k);return `<div class="uog"><b><span data-notr>${BXA[k].i}</span> <span>${ATKN[k]}</span></b><span class="uos"><button data-og="${k}" data-o="0" class="${o?'':'on'}" aria-pressed="${!o}">Dein Boss</button><button data-og="${k}" data-o="1" class="${o?'on':''}" aria-pressed="${o}">${BOSSES[BAQ(k)].n}</button></span></div>`}).join('')}</div>`:''};
 function uDraw(){$('uTabs').querySelectorAll('[data-t]').forEach(b=>{const o=b.dataset.t===uTab;b.classList.toggle('on',o);b.setAttribute('aria-selected',o)});const e=$('uBody'),y=e.scrollTop,og0=$('uOg')?$('uOg').offsetHeight:0;if(uTab!=='lv'){lbA=null;lbFe=false}
-  e.innerHTML=uTab==='lv'?lbHTML():uTab==='look'?`<div class="wkat">${Object.keys(BTL).map(k=>`<button data-k="${k}" class="${k===uKat?'on':''}"><span data-notr>${BTN[k][0]}</span> <span>${BTN[k][1]}</span></button>`).join('')}</div><div class="wgr">${BTL[uKat].map(q=>`<button data-v="${q[0]}" class="${uA[uKat]===q[0]?'on':''}" aria-pressed="${uA[uKat]===q[0]}"><canvas width="172" height="180"></canvas><b>${q[1]}</b></button>`).join('')}</div>`
+  e.innerHTML=uTab==='lv'?lbHTML():uTab==='look'?`<div class="wkat">${Object.keys(BTL).map(k=>`<button data-k="${k}" class="${k===uKat?'on':''}"><span data-notr>${BTN[k][0]}</span> <span>${BTN[k][1]}</span></button>`).join('')}</div>${(uKat==='e'||uKat==='m')&&k0(uA)?'<p class="uh">Dein Boss-Kopf hat schon sein eigenes Gesicht. Augen und Mund gehen bei den anderen Köpfen.</p>':''}<div class="wgr">${BTL[uKat].filter(q=>!q[0].startsWith('b_')).map(uTeil).join('')}</div>${uMerk()}`
    :uTab==='farbe'?[['c1','Körper'],['c2','Zweite Farbe'],['c3','Leuchten']].map(([k,n])=>`<h3>${n}</h3><div class="wfa">${FARBEN.map(c=>`<button data-c="${k}" data-h="${c}" class="${uA[k]===c?'on':''}" style="background:${c}" aria-label="Farbe"></button>`).join('')}</div>`).join('')+`<h3>Wo wohnt er?</h3><div class="wli wgi">${BWE.map(q=>`<button data-w="${q[0]}" class="${uA.w===q[0]?'on':''}" aria-pressed="${uA.w===q[0]}"><i data-notr>${q[2]}</i><b>${q[1]}</b></button>`).join('')}</div>`
    :uTab==='att'?`<h3>Seine Attacken <span data-notr>(${uA.a.length}/${BAMAX})</span></h3><p class="uh">Die Zahl zeigt, wann sie dran ist.</p>${uOgH()}${bauGrp().map(([gi,gn,gl],_,G)=>`${G.length>1?`<h4 class="ugr"><span data-notr>${gi}</span> <span>${gn}</span> <small data-notr>${gl.filter(bauFrei).length}/${gl.length}</small></h4>`:''}<div class="wli wgi">${gl.map(k=>{const f=bauFrei(k),i=uA.a.indexOf(k);return `<button data-a="${k}" class="${i>=0?'on':''}${f?'':' zu'}" aria-pressed="${i>=0}">${i>=0?`<em data-notr>${i+1}</em>`:''}<i data-notr>${BXA[k].i}</i><b>${ATKN[k]}</b><small>${f?BATX[k]:'🔒 '+BOSSES[BAQ(k)].n}</small></button>`}).join('')}</div>`).join('')}`
    :`${uReg('hp')}${uReg('tp')}${uReg('pz')}${uReg('dm')}${uReg('st')}${uReg('gr')}<h3>Extras</h3><div class="wli wgi">${[['sd','🛡️','Schild','Zwei Minions beschützen ihn'],['sl','💚','Heil-Säulen','Vier Säulen heilen ihn']].map(q=>`<button data-x="${q[0]}" class="${uA[q[0]]?'on':''}" aria-pressed="${!!uA[q[0]]}"><i data-notr>${q[1]}</i><b>${q[2]}</b><small>${q[3]}</small></button>`).join('')}</div>`;
-  if(uTab==='look')e.querySelectorAll('[data-v]').forEach(b=>bauBild(b.querySelector('canvas'),{...uA,[uKat]:b.dataset.v},uKat==='h'||uKat==='e'||uKat==='m'||uKat==='o'));
+  if(uTab==='look')e.querySelectorAll('[data-v]').forEach(b=>uKat==='sw'&&b.dataset.v!=='ohne'?swBild(b.querySelector('canvas'),{...uA,sw:b.dataset.v}):bauBild(b.querySelector('canvas'),uNimm({...uA},uKat,b.dataset.v),uKat==='h'||uKat==='e'||uKat==='m'||uKat==='o'));
   const kt=e.querySelector('.wkat'),ko=kt&&kt.querySelector('.on');if(ko)kt.scrollLeft=ko.offsetLeft-kt.clientWidth/2+ko.offsetWidth/2;e.scrollTop=y?y+($('uOg')?$('uOg').offsetHeight:0)-og0:0;uKopf();lbFuss()}
 function uKlick(e){const b=e.target.closest('button');if(!b)return;const D=b.dataset;if(uTab==='lv'){lbKlick(b);return}
   if(D.k){uKat=D.k;$('uBody').scrollTop=0;G.beep(660,.05,'triangle');uDraw()}
-  else if(D.v){uA[uKat]=D.v;uSave();G.beep(880,.07,'triangle');uDraw()}
+  else if(D.v){const q=BTL[uKat].find(z=>z[0]===D.v);if(!bmFrei(q)){uNein(b,`Besiege ${BOSSES[q[2]].n}, dann bekommst du das!`);return}uNimm(uA,uKat,D.v);uSave();G.beep(880,.07,'triangle');uDraw()}
   else if(D.c){uA[D.c]=D.h;uSave();G.beep(980,.06,'triangle');uDraw()}
   else if(D.w){uA.w=D.w;uSave();G.beep(740,.08,'triangle');uDraw()}
   else if(D.og){uA.og=uA.og.filter(k=>k!==D.og);if(D.o==='1')uA.og.push(D.og);uSave();G.beep(D.o==='1'?590:880,.07,'triangle');uDraw()}
@@ -6608,8 +6621,10 @@ Object.assign(RTR,{
 const SNR=60,WIG=.55;
 /* ===== Journey of Elements: Bilder der Dschungel-Bosse, ihrer Attacken und vom Maya-Tempel ===== */
 const RO=(n,b)=>({lw:3,neon:n,x0:-60,x1:60,y0:-90,y1:90,...b}),RK=()=>cyb()?null:'#120a36';
+/* RWR = alle Schichten der Bosse nach Name; BMK = ab dieser Schicht neu anfangen (für die Boss-Merkmale im Baukasten, bauz2) */
+const RWR={};let BMK=null;
 const reW=(n,f,B,H,cx,cy,S)=>{const m=w=>sprite('RE'+n+(w?'w':'')+cyb(),()=>{const e=mkC(B*S,H*S),x=e.getContext('2d');x.scale(S,S);x.translate(cx,cy);x.lineJoin=x.lineCap='round';f(x);if(w){x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-atop';x.fillStyle='#fff';x.fillRect(0,0,e.width,e.height)}return e});
-  return (x,hit)=>{x.drawImage(m(),-cx,-cy,B,H);if(hit>0){const o=x.globalAlpha;x.globalAlpha=o*Math.min(.6,hit*.6);x.drawImage(m(1),-cx,-cy,B,H);x.globalAlpha=o}}};
+  return RWR[n]=(x,hit)=>{if(BMK===n){BMK=null;x.save();x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,x.canvas.width,x.canvas.height);x.restore()}x.drawImage(m(),-cx,-cy,B,H);if(hit>0){const o=x.globalAlpha;x.globalAlpha=o*Math.min(.6,hit*.6);x.drawImage(m(1),-cx,-cy,B,H);x.globalAlpha=o}}};
 /* dicker Schlauch mit Rand: Ranke, Schlangen-Körper */
 const schlauch=(x,p,w,c,n,hi)=>{if(mdR()){mrSchl(x,p,w,c);return}x.lineCap='round';x.lineJoin='round';for(const [l,k] of cyb()?[[w+3,n],[w-2,'#0b1210']]:[[w+6,'#120a36'],[w,c],[w*.36,hi||mix(c,.4)]]){x.strokeStyle=k;x.lineWidth=l;if(k===(hi||0)||l===w*.36){x.save();x.translate(-w*.14,-w*.14);x.stroke(p);x.restore()}else x.stroke(p)}};
 /* ---------- Riesen-Fressblume: hängt an einer dicken Ranke aus den Baumkronen ---------- */
@@ -8967,7 +8982,8 @@ const rgba=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&
 const mix=(h,k,t)=>{const a=parseInt(h.slice(1),16),b=parseInt((t||'#ffffff').slice(1),16),m=s=>Math.round((a>>s&255)+((b>>s&255)-(a>>s&255))*k);return '#'+(1<<24|m(16)<<16|m(8)<<8|m(0)).toString(16).slice(1)};
 function sprite(k,f){let s=SPR.get(k);if(!s){if(SPR.size>200)SPR.clear();s=f();SPR.set(k,s)}return s}
 let glow=c=>sprite('g'+c,()=>{const e=mkC(64),x=e.getContext('2d'),g=x.createRadialGradient(32,32,2,32,32,32);g.addColorStop(0,rgba(c,.95));g.addColorStop(.4,rgba(c,.38));g.addColorStop(1,rgba(c,0));x.fillStyle=g;x.fillRect(0,0,64,64);return e});
-const glowAt=(x,c,px,py,r,a)=>{const o=x.globalAlpha;x.globalAlpha=o*(a==null?1:a);x.drawImage(glow(c),px-r,py-r,r*2,r*2);x.globalAlpha=o};
+let GLX=1e9;/* größere Leuchten weglassen (Boss-Merkmale ausschneiden) */
+const glowAt=(x,c,px,py,r,a)=>{if(r>GLX)return;const o=x.globalAlpha;x.globalAlpha=o*(a==null?1:a);x.drawImage(glow(c),px-r,py-r,r*2,r*2);x.globalAlpha=o};
 const P=s=>{const p=new Path2D(s);p._s=s;return p};
 /* Ein Bauteil: Bunt = Verlauf mit dunkler Kontur, Cyber = schwarz mit Neonkante */
 function part(x,path,c,o){o=o||{};const C=cyb();x.lineJoin='round';
@@ -10465,7 +10481,7 @@ bauPose=(B,st,k)=>{const t=st.t,im=eigZ(B,st),key=im?F:B;let S=ZBS.get(key);if(!
   let w=0,hit=0;for(const u of F.traps)if(BGR[u.k]||a&&u.k===a.k){if(u.t<u.W)w=Math.max(w,clp(u.t/Math.max(.2,u.W*.55),0,1));if(u.t>=u.W&&!u.zb){u.zb=1;hit=1}}
   const n=F.bul.length;if(a&&n>S.nb){hit=1}S.nb=n;if(hit){if(S.im<.35)S.h^=1;S.im=1}else S.im=Math.max(0,S.im-dt*3.4);
   if(a)w=Math.max(w,clp(a.t/.35,0,1)*.9);S.w=w;let g=a?BGR[a.k]:null;if(!g&&F.traps.length)for(const u of F.traps)if(BGR[u.k]&&u.t<u.W+.3)g=BGR[u.k];if(a&&!g&&a.k!=='fist')g='ruf';if(g)S.g=g;else if(S.im>0)g=S.g;
-  if(b.roar>0){g='ruf';w=1}if(g&&g!=='ruh')zbZiel(z,g,w,S.im,S.h,L,t);if(S.im>.8)r=34;
+  const sW=B.bau.sw&&B.bau.sw!=='ohne'&&F.traps.find(u=>(u.k==='stich'||u.k==='schwanz')&&u.t<u.W+u.D+.3&&!eigO(F,u.k));if(sW){g='blick';w=clp(sW.t/.25,0,1)}S.sw=!!sW&&(sW.k==='stich'||sW.t>sW.W-.1);if(b.roar>0){g='ruf';w=1}if(g&&g!=='ruh')zbZiel(z,g,w,S.im,S.h,L,t);if(S.im>.8)r=34;
   /* Kopf fliegt zum Ziel und beißt zu */
   const M=(X,Y,o)=>{z.kx=(X-st.x)/k;z.ky=(Y-st.y)/k+46;z.mo=o;z.by=z.sq=0;r=38};
   for(const u of F.traps){if(eigO(F,u.k))continue;if(u.k==='schnapp'){const e=u.t-u.W;if(e>-.13&&e<.2){M(u.x,u.y,e<.03?1:.2);z.ks=1.5/Math.max(.8,B.big);z.kr=Math.sin(e*40)*.06}else if(e>=.2)r=11}
@@ -10474,13 +10490,13 @@ bauPose=(B,st,k)=>{const t=st.t,im=eigZ(B,st),key=im?F:B;let S=ZBS.get(key);if(!
    else if(/^(schere|zange|klat|pranke|ranke)$/.test(u.k)&&u.t>u.W-.15&&u.t<u.W+u.D+.3)S.weg=.12}
   S.weg=Math.max(0,(S.weg||0)-dt)}
  else if(st.demo!==0){/* Werkstatt: zeigt nacheinander, was er bei seinen Attacken macht */const A=B.bau.a,T=2.6,q=t%T,g=BGR[A[(t/T|0)%A.length]]||'wurf';if(st.rage)zbZiel(z,'ruf',1,0,0,L,t);else if(q<1.35)zbZiel(z,g,clp(q/.4,0,1)*(1-clp((q-1.1)/.25,0,1)),q>.7?Math.max(0,1-(q-.7)*2.4):0,(t/T|0)%2,Math.sin(t),t);if(g==='kopf'&&q>.68&&q<1&&!st.rage){z.kx=Math.sin(t*3)*30;z.ky=92;z.ks=1.3;z.mo=q<.84?1:.15;r=30}}
- const f=1-Math.exp(-r*dt),v=S.v;for(const c in z)v[c]+=(z[c]-v[c])*f;return{...v,a:[{x:v.lx,y:v.ly,r:v.lr,weg:S.weg>0},{x:v.rx,y:v.ry,r:v.rr,weg:S.weg>0}]}};
+ const f=1-Math.exp(-r*dt),v=S.v;for(const c in z)v[c]+=(z[c]-v[c])*f;return{...v,sw:im&&S.sw,a:[{x:v.lx,y:v.ly,r:v.lr,weg:S.weg>0},{x:v.rx,y:v.ry,r:v.rr,weg:S.weg>0}]}};
 /* ---------- Seine eigenen Teile für die großen Attacken ---------- */
 const zbL=(x,F)=>bauL(x,F.B,{hit:0});
 /* ganzer Boss an einer anderen Stelle, w = Drehung, Z = Haltung */
 function zbIch(x,F,X,Y,k,w,t,Z){x.save();x.translate(X,Y);x.rotate(w);drawBau(x,F.B,{x:0,y:0,k,t,vx:0,look:0,rage:F.b.rage,hit:0,w:0,Z:{...ZB0(),...Z,a:(Z&&Z.a)||[{x:0,y:0,r:0},{x:0,y:0,r:0}]}},[{x:-98*k*F.B.big,y:26*k*F.B.big},{x:98*k*F.B.big,y:26*k*F.B.big}]);x.restore()}
 /* Kopf mit Hals, Maul-Mitte bei X,Y; s = Größe */
-function zbKopf(x,F,p,X,Y,s,w,mo,t){const a=F.B.bau;if(p)schlauch(x,p,30*s,a.c1,a.c3);x.save();x.translate(X,Y);x.rotate(w);x.scale(s,s);x.translate(0,46);zbL(x,F)('k',bauKopf);bauGes(x,a,{t,look:0,rage:F.b.rage,hit:0,mo,au:0});x.restore()}
+function zbKopf(x,F,p,X,Y,s,w,mo,t){const a=F.B.bau;if(p)schlauch(x,p,30*s,a.c1,a.c3);x.save();x.translate(X,Y);x.rotate(w);x.scale(s,s);x.translate(0,46);bauKopfA(x,a,{t,look:0,rage:F.b.rage,hit:0},{kx:0,ky:0,kr:0,ks:1,mo,au:0},zbL(x,F));x.restore()}
 /* Arm von X0,Y0 nach X,Y, Finger-Spitzen am Ziel, h = Höhe der Hand */
 function zbArm(x,F,X0,Y0,X,Y,h,o){const a=F.B.bau,d=Math.hypot(X-X0,Y-Y0)||1,c=(X-X0)/d,s=(Y-Y0)/d,z=h/50,mx=X-c*25*z,my=Y-s*25*z,g=(o&&o.p)||P(`M${X0} ${Y0}L${mx-c*18*z} ${my-s*18*z}`);schlauch(x,g,h*.34,a.c2,a.c3);x.save();x.translate(mx,my);x.rotate(Math.atan2(s,c)-Math.PI/2+((o&&o.w)||0));x.scale(((o&&o.s)||1)*z,z);zbL(x,F)('f',(x,a)=>BHA[a.f](bauQ(x,a)));x.restore()}
 {const eig=(k,f)=>{const a=RTB[k];if(a)RTB[k]=(x,F,u,t,o)=>{if(!eigB(F))return a(x,F,u,t,o);x.save();try{f(x,F,u,t,o,()=>a(x,F,u,t,o))}finally{x.restore()}}},zu=(u,d=.3)=>u.t>u.W+u.D?clp((u.t-u.W-u.D)/d,0,1):0,rn=(x,F,X,Y,n,c,v,b)=>{if(v>=1)return;for(let i=0;i<n;i++){const a=Math.PI+i*Math.PI/(n-1);x.globalAlpha=1-v;x.fillStyle=i%2?c:mix(c,.5);x.beginPath();x.arc(X+Math.cos(a)*(b*.4+v*90),Y+Math.sin(a)*v*80,9*(1-v*.5),0,TAU);x.fill()}x.globalAlpha=1};
@@ -10496,8 +10512,107 @@ function zbArm(x,F,X0,Y0,X,Y,h,o){const a=F.B.bau,d=Math.hypot(X-X0,Y-Y0)||1,c=(
  eig('klat',(x,F,u,t,o,alt)=>{if(!o)return alt();const w=u.t<u.W,q=clp(u.t/u.W,0,1),v=u.t-u.W,b=u.o?klaB:klaH(F),M=u.o?F.H:F.W,c=u.o?F.y0+RZ(F)*.5:M/2,z=v<0?0:v<.07?v/.07:1-clp((v-.3)/.3,0,1),l0=40+q*16+(calm?0:Math.sin(t*26)*2*q);x.globalAlpha=Math.min(1,u.t*4);for(const s of [-1,1]){const l=s<0?l0+(c-2-l0)*z:M-l0-(M-c-2-l0)*z,e=s<0?-80:M+80;if(u.o)zbArm(x,F,u.x,e,u.x,l,b*2,{s});else zbArm(x,F,e,u.y,l,u.y,b*2,{s})}});
  eig('ranke',(x,F,u,t,o,alt)=>{if(o)return;const h=yH(F);if(u.t<u.W){const q=u.t/u.W,e=u.s>0?-50:F.W+50;lane(x,0,u.y-h,F.W,h*2,q,t,u.s*-t*110);return zbArm(x,F,e,u.y,u.s>0?6+20*q:F.W-6-20*q,u.y+Math.sin(t*13)*3,h*1.9,{s:-u.s})}const X=rankX(F,u),X0=u.s>0?-50:F.W+50,p=new Path2D(),n=14;x.globalAlpha=1-zu(u,.25);for(let i=0;i<=n;i++){const v=i/n;p[i?'lineTo':'moveTo'](X0+(X-u.s*26-X0)*v,u.y+Math.sin(v*9-t*24)*h*.4*v*(1-v*.6))}zbArm(x,F,X0,u.y,X,u.y,h*1.9,{p,s:-u.s})});
  const ah=armHoch;armHoch=(x,F,X,q,t,i,r=17)=>{if(!eigB(F))return ah(x,F,X,q,t,i,r);const a=F.H+26,L=(a-F.y0+26)*q;if(L>8)zbArm(x,F,X,a+30,X+Math.sin(t*5+i*2)*5*(q<.3?.4:1),a-L,r*2.9,{s:i%2?1:-1})};
+ /* Dion: „Und das dein Schwanz einfach sticht!“ – sein eigener Schwanz holt über der Schulter aus und sticht in den Kreis */
+ const swI=F=>F.B.bau.sw&&F.B.bau.sw!=='ohne';
+ eig('stich',(x,F,u,t,o,alt)=>{if(!swI(F))return alt();if(!o&&u.t<u.W-.1)kreisW(x,u,t,'#e0a0ff');if(F.traps.find(v=>v.k==='stich'&&v.t<v.W+v.D+.3)!==u)return;const a=F.B.bau,s=BSW[a.sw],K=F.k*(F.B.big||1),b=F.b,q=clp((u.t-u.W+.16)/.16,0,1),z=zu(u),v=q*q*(1-z),e=clp(u.t/.28,0,1),d=u.x<b.x?-1:1,X0=b.x+22*K,Y0=b.y+58*K,W=Math.sin(t*15)*(calm?2:5)*(1-v),
+   HX=b.x+d*58*K+W,HY=b.y-(70+44*e)*K,CX=b.x+d*(118-50*v)*K,CY=b.y-(150+60*v)*K,Q=K*(1+.25*v),l=Math.hypot(u.x-CX,u.y-CY)||1,tx=u.x-(u.x-CX)/l*26*Q,ty=u.y-(u.y-CY)/l*26*Q,EX=HX+(tx-HX)*v,EY=HY+(ty-HY)*v,n=18,p=[];
+   if(o&&v>.9){glowAt(x,a.c3,u.x,u.y,60,.8)}for(let i=0;i<=n;i++){const m=i/n,A=(1-m)**3,B=3*m*(1-m)**2,C=3*m*m*(1-m),D=m**3;p.push([A*X0+B*(b.x+d*150*K)+C*CX+D*EX,A*Y0+B*(b.y+40*K)+C*CY+D*EY,Math.max(4,bsR(s,m))*Q])}/* hinter dem Boss ganz, davor nur das vordere Stück */bauSZ(x,a,bsP2(s,p),t,Q,o?.3:0);if(o&&u.t>=u.W)rn(x,F,u.x,u.y,7,a.c3,(u.t-u.W)/.4,16)});
+ eig('schwanz',(x,F,u,t,o,alt)=>{if(!swI(F)||u.t<u.W)return alt();if(!o)return;const a=F.B.bau,s=BSW[a.sw],y=schwY(F),H=F.y1-y,q=clp((u.t-u.W)/(u.D*.7),0,1),L=(F.W+40)*q,Y=(y+F.y1)/2+6,X0=u.s>0?-60:F.W+60,n=22,Q=H*.36/Math.max(12,s.r[0]),p=[];const g=zu(u),sh=u.s*g*g*(F.W+180);for(let i=0;i<=n;i++){const v=i/n;p.push([sh+X0+u.s*L*v,Y+Math.sin(v*5-t*13)*H*.13*v,Math.max(5,bsR(s,v))*Q])}bauSZ(x,a,bsP2(s,p),t,Q);rn(x,F,p[n][0],F.y1-6,6,'#cdbfae',(t*3)%1,18)});
  for(const k of BOG){const f=RTB[k];if(f)RTB[k]=(x,F,u,t,o)=>{const a=BOZ;BOZ=!!eigO(F,k);try{f(x,F,u,t,o)}finally{BOZ=a}}}
  const N=/^(biss|sprint|tauch|sturzf|stossf|einr)$/,d=drawBau;drawBau=(x,B,st,h)=>{if(!st.Z&&eigB(F)&&B===F.B&&F.atk&&N.test(F.atk.k)){const q=bWeg(F);if(q>=1)return;if(q>0){const e=q*q*(st.y+250*st.k);st={...st,y:st.y-e};h=h.map(z=>({...z,y:z.y-e}))}}d(x,B,st,h)}}
+/* ===== Boss-Merkmale im Baukasten (Dion 2027-01-02: „das die eigentliche Bosses im Spiel auch ihre Köpfe haben, ihre schwänze, ihre Körper, ihre Beine“) =====
+   Alles kommt aus den echten Boss-Bildern: RWR = Schichten der Planeten-Bosse, bmK = ausgeschnitten aus dem ganzen Boss. IDs b_… nie umbenennen */
+/* Schicht n an Stelle X,Y, Größe s, gedreht w, c = Ausschnitt in Schicht-Maßen */
+const bmL=(x,n,X=0,Y=0,s=1,c,w=0)=>{x.save();x.translate(X,Y);x.rotate(w);x.scale(s,s);if(c)x.clip(P(c));RWR[n](x,0);x.restore()};
+/* linke Hälfte gespiegelt (ohne Schweif an der Seite) */
+const bmSp=(x,n,X,Y,s,c)=>{for(const r of [1,-1]){x.save();x.scale(r,1);bmL(x,n,X,Y,s,c);x.restore()}};
+/* Ausschnitt aus dem echten Boss b. mk = ab dieser Schicht, c = Form, e = Rand an der Schnitt-Kante, B = [links, oben, breit, hoch] */
+const bmS=(b,mk,c,e,B,R)=>sprite('bmk'+b+mk+B+(R?1:0)+cyb()+(mdR()?1:0),()=>{const S=1.7,f=F,cv=mkC(B[2]*S,B[3]*S),x=cv.getContext('2d'),O=BOSSES[b],Y=420;x.scale(S,S);x.translate(-B[0],-B[1]-Y);F=null;BMK=mk||null;GLX=58;
+ try{x.save();(O.rb?RBILD[O.rb]:O.gd?drawGuard:O.uni?drawUni:O.koe?drawKoe:drawFoe)(x,O,{x:0,y:Y,k:1/(O.rb?1:O.big||1),t:1,vx:0,look:0,rage:!!R,hit:0,w:0},[{x:-2e3,y:Y},{x:2e3,y:Y}]);x.restore()}finally{F=f;BMK=null;GLX=1e9}
+ x.setTransform(S,0,0,S,-B[0]*S,-B[1]*S);x.globalAlpha=1;x.globalCompositeOperation='destination-in';if(c){x.fillStyle='#000';x.fill(P(c))}x.globalCompositeOperation='source-over';if(e){x.strokeStyle=cyb()?'#4df3ff':'#120a36';x.lineWidth=3.4;x.lineCap='round';x.stroke(P(e))}return cv});
+const bmK=(x,b,mk,c,e,B,R)=>x.drawImage(bmS(b,mk,c,e,B,R),B[0],B[1],B[2],B[3]);
+/* ---------- Köpfe: Boss, Schicht, halbe Breite, oben, Kinn, Größe, Mund-Höhe, Mund-Größe, Form, Rand ---------- */
+const BMH={b1:[0,'',54,-162,-49,.9,-62,.8,'M-52-165H52V-62L34-50H-34L-52-62Z'],b2:[1,'',54,-162,-49,.9,-62,.8,'M-52-165H52V-62L34-50H-34L-52-62Z'],b3:[2,'',54,-162,-49,.9,-62,.8,'M-52-165H52V-62L34-50H-34L-52-62Z'],
+ bot:[3,'',62,-142,-42,.92,-50,.7,'M-62-145H62V-60L36-42H-36L-62-60Z'],guard:[4,'',74,-168,-41,.84,-54,.9,'M-72-130L-66-128Q-60-90-34-78L-34-40H34L34-78Q60-90 66-128L72-130V-175H-72Z'],uni:[5,'',84,-94,68,.56,15,1.6,'M-80-12A80 80 0 1 1 80-12A80 80 0 1 1-80-12Z'],koe:[7,'',46,-164,-44,.95,-74,.7,'M-44-170H44V-105L32-88L26-62L0-24L-26-62L-32-88L-44-105Z'],
+ dsb:['dsb','blr',132,-130,128,.44,2,2],dsg:['dsg','gok',52,-146,-24,.88,-43,1],dss:['dss','sck',82,-102,57,.62,30,1.3],dsr:['dsr','rik',112,-196,-40,.52,-57,1.4],
+ esy:['esy','yek',66,-136,-8,.8,-42,1.1],ess:['ess','spk',50,-32,78,.95,31,.9,'M-46 2Q-42-26 0-26Q42-26 46 2Q48 40 30 50L26 80H-26L-30 50Q-48 40-46 2Z'],esw:['esw','wok',72,-146,2,.74,-10,1],esd:['esd','drt',96,-200,-12,.56,-30,1.2,'M-95-205H95V-70L40-62L30-12H-30L-40-62L-95-70Z'],
+ wsk:['wsk','skl',46,-14,78,.9,53,.9,'M-44 32A44 44 0 1 0 44 32A44 44 0 1 0-44 32Z'],wka:['wka','kak',62,-130,-21,.92,-39,.9],wsw:['wsw','',90,-118,20,.62,-47,2.6,'M-52-47L-62-115H92V-47A66 62 0 0 1-52-47Z'],wsx:['wsx','spk2',88,-142,-8,.62,-35,.9,'M-90-150H90V-6H-90Z'],
+ lsa:['lsa','sak',96,-106,10,.62,-9,1.7],lge:['lge','gek',62,-114,12,.68,-12,1],lti:['lti','tik',72,-168,-6,.76,-35,1.2],
+ tkr:['tkr','krh',78,-152,50,.5,36,1.3,'M-78-155H78V-5L60 30Q0 64-60 30L-78-5Z'],tpa:['tpa','pak',70,-142,3,.76,-24,.9],ttk:['ttk','tik2',76,-142,100,.5,55,2],tmu:['tmu','mru',120,-162,110,.38,10,2.4,'M-116-165H116V112H-116Z'],
+ ukf:['ukf','',122,-98,92,.5,32,1.3],uqu:['uqu','qug',102,-94,42,.54,12,1.5,'M-102-98H102V42H-102Z'],ukr:['ukr','krkk',92,-126,72,.47,40,1.5,'M-90-128H90V30L62 45L50 74H-50L-62 45L-90 30Z'],
+ pkr:['pkr','krot',102,-110,40,.5,20,2,'M-102-112H102V10Q60 38 0 38Q-60 38-102 10Z','M-94 12Q-58 38 0 38Q58 38 94 12'],peu:['peu','eulk',78,-116,20,.76,4,1,'M-80-118H80V-5Q40 18 0 18Q-40 18-80-5Z','M-62 4Q-36 18 0 18Q36 18 62 4'],ppi:['ppi','mutk',124,-122,94,.45,62,1.4,'M-124-125H124V10L90 30L70 40L55 92H-55L-70 40L-90 30L-124 10Z'],
+ sgu:['sgu','gumk',72,-106,-20,.88,-40,1,'M-72-108H72V-40Q40-22 0-22Q-40-22-72-40Z','M-44-34Q-26-22 0-22Q26-22 44-34'],slo:['slo','lolk',64,-142,-25,.95,-38,.9,'M-64-145H64V-45L36-27H-36L-64-45Z'],sdo:['sdo','dosk',70,-110,14,.68,-10,1.4],sto:['sto','torm',88,-144,38,.54,18,1.1],
+ fmx:['fmx','',112,-162,-37,.8,-45,.8,'M-88-165H112V-75L62-62L36-38H-36L-62-62L-88-75Z'],fas:['fas','',78,-172,70,.52,42,1.4,'M-62-62L-76-125V-175H76V-125L62-62A71 71 0 1 1-62-62Z']};
+/* ---------- Körper, Hände, Rücken, Beine ---------- */
+const BMW={b1:'M-74-52H74V-20L46 60L50 130H-52L-38 60L-74-20Z'},bmR=x=>Math.PI/2,
+ BMKO={b1:[0,(x)=>bmK(x,0,'','M-72-52H72V-22L44 34L42 62H-42L-44 34L-72-22Z','',[-75,-60,150,130])],bot:[3,x=>bmK(x,3,'','M-102-92H-64L-44-48H44L64-92H102V-12L60-4L48 36L26 76H-26L-48 36L-60-4L-102-12Z','',[-104,-94,208,174])],guard:[4,x=>{x.save();x.scale(.92,.92);bmK(x,4,'','M-60-12L-30-47H30L60-12L42 50L0 113L-42 50Z','',[-62,-50,124,166]);x.restore()}],koe:[7,x=>{x.save();x.translate(0,8);x.scale(.9,.9);bmK(x,7,'','M-95-80H-50L-30-50H30L50-80H95V-35L50-26L42 40L36 58H-36L-42 40L-50-26L-95-35Z','',[-98,-84,196,150]);x.restore()}],
+ dsg:[,(x,u)=>bmL(x,'gol',0,4,.95,u&&'M-120-130H120V58H-120Z'),1],dsr:[,(x,u)=>bmL(x,'ril',0,2,.92,u&&'M-120-130H120V58H-120Z'),1],esy:[,(x,u)=>bmL(x,'yel',0,4,.92,u&&'M-120-130H120V62H-120Z'),1],esd:[,x=>bmL(x,'drt',0,0,.8)],esw:[,(x,u)=>bmSp(x,'wol',0,-6,.95,u?'M-120-100H.6V34H-120Z':'M-120-100H.6V130H-120Z'),1],
+ wka:[,(x,u)=>bmL(x,'kal',0,0,1,u&&'M-120-130H120V78H-120Z'),1],wsx:[,x=>bmL(x,'spl',0,-22,.9)],lsa:[,x=>bmL(x,'sab',0,-10,1.02),1],lti:[,x=>bmL(x,'til',0,0,.78)],lge:[,x=>{x.save();x.translate(0,-34);x.scale(1,1.02);bmK(x,'lge','','M-60 2Q0 22 60 2L66 30L64 120H-66L-66 30Z','',[-75,-6,150,126]);x.restore()}],
+ tmu:[,x=>{bmL(x,'mru',0,4,.66);bmL(x,'mro',0,4,.66)}],ukf:[,x=>{bmL(x,'kus',0,2,.8);bmL(x,'kuk',0,2,.8)}],psn:[,x=>bmL(x,'snh',0,0,.95)],peu:[,x=>bmL(x,'eulk',0,-22,1.05,'M-90-16H90V130H-90Z'),1],tpa:[,x=>bmL(x,'pal',0,-12,1.3,'M-60-60H60V58H-60Z')],
+ sgu:[,(x,u)=>bmL(x,'gumk',0,-10,1.02,u?'M-90-34H90V46H-90Z':'M-90-34H90V130H-90Z'),1],slo:[,(x,u)=>bmL(x,'lolk',0,-12,1.02,u?'M-90-30H90V54H-90Z':'M-90-30H90V130H-90Z'),1],sto:[,x=>{bmL(x,'toru',0,-16,.72);bmL(x,'torm',0,-14,.72)}],fmx:[,x=>bmL(x,'kapk',0,4,.98,'M-90-46H90V130H-90Z'),1]},
+ BMHA={dsg:['gof',0,-4,1],dsr:['rif',0,-4,1],esy:['yef',0,-4,1.15],esd:['drp',0,-4,1.35],wka:['kaf',0,-2,1.05],wsx:['spp',0,4,.72],lti:['tif',0,-2,1],lkr:['krz',0,2,.85,bmR()],tkr:['krs',0,2,.85,bmR()],ttk:['tih',0,-2,1.05],ukf:['kuf',0,-22,1.1,bmR()],usf:['sws',0,-24,.95,bmR()],ukr:['kan',0,0,.85],pkr:['kroa',0,4,1.15],slo:['kek',0,0,.9],sto:['torh',0,-26,.95,bmR()],fmx:['kapa',2,0,.72]},
+ bmW=(x,n,X,Y,s,w=0)=>{for(const r of [-1,1]){x.save();x.scale(r,1);bmL(x,n,X,Y,s,'',w);x.restore()}},
+ BMR={esd:x=>bmW(x,'drf',26,-14,.8),tpa:x=>bmW(x,'paf',34,-16,1.3,-.2),peu:x=>bmW(x,'eulf',34,-16,1.05,-.2),guard:[4,x=>{for(const s of [-1,1]){x.save();x.scale(s*.84,.84);x.translate(20,-14);x.rotate(-.1);x.drawImage(wingS(false),-14,-120,170,190);x.restore()}}],uni:[5,x=>bmDisc(x,0)],dsb:x=>bmL(x,'blr',0,-26,1.02),ukf:x=>bmL(x,'kus',0,-18,1.15),psn:x=>bmL(x,'snh',0,-22,1.5),
+  dsg:x=>bmL(x,'gol',0,0,1.1,'M-120-140H120V-30H-120Z'),ukr:x=>{x.save();x.translate(0,-14);x.scale(.8,.8);for(const i of [0,1,2,3])armZ(x,kraA(1,i,1,0),i%2?-1:1);x.restore()},fas:x=>{x.save();x.translate(0,-16);x.scale(.82,.82);GLX=58;try{astro(x,0,0,1,1,'o')}finally{GLX=1e9}x.restore()}},
+ BMU={dsg:x=>bmL(x,'gol',0,-6,1.02,'M-120 52H120V130H-120Z'),dsr:x=>bmL(x,'ril',0,2,.95,'M-120 34H120V130H-120Z'),esy:x=>bmL(x,'yel',0,-6,1.02,'M-120 52H120V130H-120Z'),esw:x=>bmSp(x,'wol',0,-4,.98,'M-120 30H.6V130H-120Z'),ess:x=>{x.save();x.translate(0,36);x.scale(.8,.7);for(const s of [-1,1])for(let i=0;i<4;i++)bein(x,s*22,24+i*4,s*[112,104,84,52][i],[62,92,106,112][i],.92,s,[40,36,28,16][i]);x.restore()},esd:x=>bmW(x,'drp',40,84,1.45),
+  wsk:x=>bmL(x,'skl',0,14,.95),wsw:x=>{for(let i=0;i<5;i++)wurmR(x,Math.sin(i*.9)*4,100-i*15,46-i*2,0,0);sandH(x,0,104,74,1)},lsa:x=>bmL(x,'sab',0,4,.95),lkr:x=>bmL(x,'krl',0,8,.95,'M-120 28H120V130H-120Z'),wsx:x=>bmW(x,'spp',38,78,1),tkr:x=>bmL(x,'krk',0,8,.95),tmu:x=>bmL(x,'mru',0,44,.74),uqu:x=>{for(let i=0;i<9;i++){const s=i-4,g=new Path2D();for(let j=0;j<=10;j++){const v=j/10;g[j?'lineTo':'moveTo'](s*11*(1+v*.5)+Math.sin(i*1.7-v*5)*8*v,26+v*(i%2?76:92))}schlauch(x,g,i%2?12:5,i%2?(i%4===1?'#ff8ae0':'#b98aff'):'#7df3ff','#c08aff','#ffd6f6')}},
+  ukr:x=>{x.save();x.translate(0,-2);x.scale(.9,.9);for(const i of [4,5,6,7])armZ(x,kraA(1,i,1,0),i%2?-1:1);x.restore()},pkr:x=>bmW(x,'kroa',34,84,1.25),psn:x=>bmL(x,'snk',-8,62,.86),ppi:x=>bmL(x,'mutk',0,24,.86),sgu:x=>bmL(x,'gumk',0,10,.98,'M-90 42H90V130H-90Z'),slo:x=>bmL(x,'lolk',0,2,1.1,'M-90 50H90V130H-90Z'),sto:x=>bmL(x,'toru',0,20,.72),b1:[0,x=>bmK(x,0,'','M-48 40H48V130H-48Z','',[-60,40,120,96])]};
+/* Scheibe aus Licht um den Körper, v = vorderer Teil */
+function bmDisc(x,v){x.save();x.translate(0,12);x.rotate(-.13);x.scale(1,.3);x.beginPath();x.rect(-170,v?6:-170,340,v?170:176);x.clip();x.drawImage(discS('#ffb03d','#ff4f9a','#fff2c4'),-150,-150,300,300);x.restore()}
+/* ---------- Schwänze: c Farben, r dick am Anfang/Ende, L lang, g Start-Richtung, k Biegung, bu buschig, S Spitze (zeigt nach unten), D Schmuck je Stück ---------- */
+const bsP=(x,d,c,n)=>part(x,P(d),c,{lw:2.6,neon:n||c,x0:-20,x1:20,y0:-10,y1:40}),
+ BSW={drache:{c:a=>[a.c1,a.c3],r:[12,4],S:(x,a)=>bsP(x,'M-4-6L-17 8L0 32L17 8L4-6Z',a.c3),D:(x,a,i)=>i%2&&bsP(x,'M-5-3L0-15L5-3Z',a.c3)},
+ teufel:{c:a=>[a.c2,a.c1],r:[7,4],L:165,S:(x,a)=>bsP(x,'M-3-4L-15 4L0 26L15 4L3-4Z',a.c1)},
+ katze:{c:a=>[a.c1,a.c3],r:[9,8],L:160,D:(x,a,i,r)=>{if(i%3===1){x.fillStyle=cyb()?rgba(a.c3,.5):a.c2;x.fillRect(-4,-r,8,r*2)}}},
+ affe:{c:a=>[a.c1,a.c3],r:[8,6],L:215,k:-5.4},
+ dino:{c:a=>[a.c1,a.c3],r:[21,4],L:160,k:-1.5,D:(x,a,i,r)=>bsP(x,`M-8 ${-r+2}L0 ${-r-13}L8 ${-r+2}Z`,a.c3)},
+ fuchs:{c:a=>[a.c1,a.c3],r:[9,5],bu:20,L:150,S:(x,a)=>bsP(x,'M-15-14Q-12 14 0 26Q12 14 15-14L6-7L0-15L-6-7Z','#fff6e6',a.c3)},
+ hase:{c:a=>[a.c1,a.c3],r:[6,6],L:34,k:0,S:(x,a)=>{for(const [X,Y,R] of [[-12,4,13],[12,4,13],[0,16,14],[0,-5,13],[0,5,15]])bsP(x,`M${X-R} ${Y}A${R} ${R} 0 1 0 ${X+R} ${Y}A${R} ${R} 0 1 0 ${X-R} ${Y}Z`,cyb()?a.c1:'#ffffff',a.c3);x.fillStyle=cyb()?'#0d1117':'#ffffff';x.beginPath();x.arc(0,5,18,0,TAU);x.fill()}},
+ b_wsk:{b:'wsk',c:()=>['#d56a22','#ffb03d'],r:[17,10],L:225,g:-.1,k:-3.3,P:1,S:x=>{x.scale(.8,.8);x.drawImage(stiS(),-35,-38,70,100)}},
+ b_esd:{b:'esd',c:()=>['#3a7ad0','#9fe8ff'],r:[17,6],L:175,S:x=>{for(const w of [-.5,.5,0]){x.save();x.rotate(Math.PI+w);cry(x,30,13,w?'#9fe8ff':'#e8fbff',2.4);x.restore()}},D:(x,a,i,r)=>{if(i%2){x.save();x.translate(0,-r+2);cry(x,17,10,'#c8f4ff',2);x.restore()}}},
+ b_esw:{b:'esw',c:()=>['#6f8fce','#9fd0ff'],r:[9,6],bu:21,L:150,S:x=>bsP(x,'M-16-14Q-13 14 0 28Q13 14 16-14L6-7L0-16L-6-7Z','#eaf6ff','#9fd0ff')},
+ b_lsa:{b:'lsa',c:()=>['#f0562a','#ff7a2e'],r:[14,9],L:175,S:(x,a,t)=>{x.rotate(Math.PI);feuer(x,0,4,38,t)}},
+ b_tpa:{b:'tpa',c:()=>['#e8402e','#ffb03d'],r:[11,10],L:60,k:-.3,g:.9,S:x=>{for(const [w,c] of [[-.34,'#2f8ae8'],[.34,'#2f8ae8'],[0,'#ffc93a']]){x.save();x.rotate(w);bsP(x,'M-9-6Q-13 34 0 66Q13 34 9-6Z',c,'#ffb03d');x.restore()}}},
+ b_usf:{b:'usf',c:()=>['#2f7bd8','#7fd8ff'],r:[17,7],L:110,k:-1.1,S:x=>bsP(x,'M-5-6Q-30 6-38 34Q-10 22 0 20Q10 22 38 34Q30 6 5-6Z','#2f6ac0','#7fd8ff')},
+ b_dss:{b:'dss',c:()=>['#3dae5a','#7dff9a'],r:[14,6],L:190,S:x=>{for(const w of [-.7,.7,0])blatK(x,0,0,Math.PI+w,28,w?'#2f9e4a':'#8fe05a')},D:(x,a,i,r)=>{if(i%2)blatK(x,0,-r+3,i%4===1?-.4:.5,18,'#5cc95a')}},
+ b_sdo:{b:'sdo',c:()=>['#c98a4a','#ff8ac4'],r:[5,5],L:175,DD:(x,i)=>{if(i%2===0){const r=Math.max(13,21-i*.5);x.drawImage(donS(i/2%3|0),-r,-r,r*2,r*2)}}},
+ b_ukr:{b:'ukr',c:()=>['#d83a86','#ffb8dc'],r:[16,3],L:200,k:-3.6,Z:1},
+ b_ppi:{b:'ppi',c:()=>['#7a4ac0','#c8ff5a'],r:[15,3],L:190,k:-3.2,Z:typeof MUF!=='undefined'?MUF:1},
+ b_fas:{b:'fas',c:()=>['#3a1478','#c77dff'],r:[16,4],L:200,k:-3.4,D:(x,a,i,r)=>{x.fillStyle=i%2?'#ff7ad0':'#b98aff';x.beginPath();x.arc(0,r*.35,r*.28,0,TAU);x.fill()}}};
+/* Schwanz aus Punkten [x,y,dick]; sp = Spitze malen */
+function bauSZ(x,a,p,t,z=1,ab=0){if(ab)p=p.slice(Math.round(p.length*ab/2)*2);const s=BSW[a.sw],[c,n]=s.c(a),C=cyb(),N=p.length-1;x.lineCap=x.lineJoin='round';
+ if(s.Z&&!s.P)armZ(x,p,1,s.Z===1?undefined:s.Z);
+ else if(s.P)for(let i=0;i<=N;i+=2){const [X,Y,r]=p[i];x.fillStyle=C?'#1a1008':c;x.strokeStyle=C?n:'#120a36';x.lineWidth=3*z;x.beginPath();x.arc(X,Y,r,0,TAU);x.fill();x.stroke();x.fillStyle='rgba(255,210,150,.5)';x.beginPath();x.arc(X-r*.3,Y-r*.35,r*.3,0,TAU);x.fill()}
+ else{const q=(k,f,w,o)=>{x.strokeStyle=f;for(let i=0;i<N;i++){const A=p[i],B=p[i+1],r=(A[2]+B[2])*k+w;if(r<=0)continue;x.lineWidth=r;x.beginPath();x.moveTo(A[0]-o*A[2],A[1]-o*A[2]);x.lineTo(B[0]-o*B[2],B[1]-o*B[2]);x.stroke()}};
+  if(mdR()){const b=mrSat(c,.22);for(let j=0;j<5;j++){const v=j/4;q(1.02-v*.85,v<.5?mix(b,(.5-v)*1.5,'#0a0408'):mix(b,(v-.5)*.8),0,.34*v)}}
+  else{q(1,C?n:'#120a36',C?3:6*z,0);q(1,C?'#0d1117':c,C?-2:0,0);if(!C)q(.34,mix(c,.35),0,.3)}}
+ const w=i=>Math.atan2(p[Math.min(N,i+1)][1]-p[Math.max(0,i-1)][1],p[Math.min(N,i+1)][0]-p[Math.max(0,i-1)][0]);
+ if(s.D||s.DD)for(let i=s.DD?0:2,j=0;i<N-1;i+=s.DD?1:2,j++){x.save();x.translate(p[i][0],p[i][1]);if(s.DD){x.scale(z,z);s.DD(x,i)}else{const g=w(i);x.rotate(g);if(Math.cos(g)<-.2)x.scale(1,-1);x.scale(z,z);s.D(x,a,j,p[i][2]/z)}x.restore()}
+ if(s.S){x.save();x.translate(p[N][0],p[N][1]);x.rotate(w(N)-Math.PI/2);x.scale(z,z);s.S(x,a,t);x.restore()}}
+const bsR=(s,v)=>s.r[0]+(s.r[1]-s.r[0])*v+(s.bu?Math.sin(Math.min(1,v*1.25)*Math.PI*.8)*s.bu:0);
+/* Ketten-Schwänze (Kugeln, Donuts): Glieder gleich weit auseinander, auch wenn der Schwanz lang gestreckt ist */
+function bsP2(s,p){if(!s.P&&!s.DD)return p;const o=[p[0]],l=p[0][2]*(s.P?.8:1.45);let r=l,[X,Y]=p[0];for(let i=1;i<p.length;i++){let d=Math.hypot(p[i][0]-X,p[i][1]-Y);while(d>=r){const q=r/d;X+=(p[i][0]-X)*q;Y+=(p[i][1]-Y)*q;o.push([X,Y,p[i][2]]);d-=r;r=l}r-=d;X=p[i][0];Y=p[i][1]}if(o.length%2===0)o.push([p[p.length-1][0],p[p.length-1][1],p[p.length-1][2]]);else o[o.length-1]=p[p.length-1];return o}
+/* wedelt: wütend und beim Ausholen schneller */
+function bauSchw(x,a,st,Z){const s=BSW[a.sw];if(!s)return;const t=st.t,n=14,L=(s.L||185)*(s.L<70?1.15:1.12)/n,sp=st.rage?4.4:1.9,am=.3+(Z?Math.min(.35,Math.abs(Z.fl)+Z.mo*.2):0),p=[];let X=22,Y=58,g=s.g??.3;for(let i=0;i<=n;i++){const v=i/n;p.push([X,Y,bsR(s,v)]);g+=(s.k??-2.7)*(s.L<70?1:v<.36?.3:1.39)/n;const w=g+Math.sin(t*sp-v*3.2)*am*v;X+=Math.cos(w)*L;Y+=Math.sin(w)*L}bauSZ(x,a,p,t);if(st.hit>0&&!Z)return}
+/* Kachel in der Werkstatt: nur der Schwanz, groß */
+function swBild(c,a){const x=c.getContext('2d'),w=c.width,h=c.height,s=a.sw==='hase'?1.9:a.sw==='b_tpa'?1.35:a.sw==='b_wsk'?.84:1.08;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,w,h);x.translate(w/2,h*.44);x.scale(s,s);x.translate(a.sw==='hase'?-52:a.sw==='b_tpa'?-62:a.sw==='dino'||a.sw==='b_usf'?-88:-82,a.sw==='hase'?-66:a.sw==='b_tpa'?-92:a.sw==='dino'||a.sw==='b_usf'?-50:a.sw==='b_wsk'?2:-26);bauSchw(x,a,{t:1},null)}
+/* ---------- Gesicht der Boss-Köpfe: nur das Maul geht auf und die Augen glühen ---------- */
+function bmGes(x,a,st){const h=BMH[a.h.slice(2)];if(!h)return;const s=h[5],Y=-42-(h[4]-h[6])*s,g=st.rage?'#ff3b4e':a.c3;if(st.au>.05){x.save();x.globalCompositeOperation='lighter';glowAt(x,g,0,Y-24,30+30*st.au,st.au*.8);x.restore()}if(st.mo>.3&&h[0]!=='wsw'/* ist schon ganz Maul */){const m=Math.max(.7,h[7]*s*1.45);x.save();x.translate(0,Y-(20-2*st.mo)*m*.9);x.scale(m,m);bauMaul(x,a,st.mo,g);x.restore()}}
+/* ---------- in den Baukasten eintragen ---------- */
+{const nm=(b,n)=>{return n||BOSSES[b].n},A=(k,id,n,b)=>BTL[k].push(['b_'+id,nm(b,n),b]),fix=(id,v)=>Array.isArray(v)&&v[0]!=null&&typeof v[0]!=='string'?v[0]:{b1:0,b2:1,b3:2,bot:3,guard:4,uni:5,koe:7}[id]??id;
+ for(const id in BMH){const h=BMH[id],B=[-h[2],h[3],h[2]*(id==='fmx'?2.02:2),h[4]+8-h[3]];A('h',id,0,h[0]);BMO['b_'+id]=Math.min(0,-42-(h[4]-h[3])*h[5]+(/^(uni|lsa|ess|wsk|pkr|ukr|uqu|ukf|sdo)$/.test(id)?110:118));BKOPF['b_'+id]=q=>{const x=q.x;x.save();x.translate(0,-42);x.scale(h[5],h[5]);x.translate(0,-h[4]);bmK(x,h[0],h[1],h[8]||'',h[9]||'',B,q.R);x.restore()}}
+ for(const id in BMKO){const [b,f,u]=BMKO[id];A('k',id,0,b??id);BAK['b_'+id]=q=>f(q.x,q.un)}
+ for(const id in BMHA){const [n,X,Y,s,w]=BMHA[id];A('f',id,0,id);BHA['b_'+id]=q=>bmL(q.x,n,X,Y,s,'',w||0)}
+ BTL.f.push(['b_wsk',BOSSES.wsk.n,'wsk'],['b_slo2','Riesen-Lolli','slo'],['b_fan',BOSSES.fas.n,'fas']);BHA.b_wsk=q=>{const x=q.x;x.rotate(Math.PI/2);x.scale(.82,.82);x.drawImage(schS2(),-54,-55,120,110)};BHA.b_slo2=q=>{const x=q.x;part(x,P('M-4-30H4V26H-4Z'),'#fff6e6',{lw:2.6,x0:-4,x1:4,y0:-30,y1:26});x.drawImage(lolS(),-34,-4,68,68)};BHA.b_fan=q=>{const p=[];for(let i=0;i<=10;i++){const v=i/10;p.push([Math.sin(v*4)*13*v,-32+v*72,12-v*9])}bauSZ(q.x,{sw:'b_fas',c1:'#3a1478',c2:'#3a1478',c3:'#c77dff'},p,1)};
+ for(const id in BMR){const v=BMR[id],f=Array.isArray(v)?v[1]:v;A('r',id,0,fix(id,v));BAH['b_'+id]=q=>f(q.x)}
+ for(const id in BMU){const v=BMU[id],f=Array.isArray(v)?v[1]:v;A('u',id,0,fix(id,v));BAU['b_'+id]=q=>f(q.x)}
+ for(const id in BSW)if(id.startsWith('b_'))A('sw',id.slice(2),0,BSW[id].b)}
+/* Körper mit eigenen Beinen: ausgewählt ohne „Unten“, sonst am Gürtel abgeschnitten */
+const bmBein=k=>!!(BMKO[k.slice(2)]||[])[2];
+{const g=bauKoerp;bauKoerp=(x,a)=>{const o=BAK[a.k];if(!a.k.startsWith('b_')||a.u==='ohne')return g(x,a);BAK[a.k]=q=>{q.un=1;o(q)};try{g(x,a)}finally{BAK[a.k]=o}}}
+/* wer hat den Boss schon besiegt? Geheime Bosse tauchen erst nach dem Sieg auf */
+bmFrei=q=>{const b=q[2];if(b==null)return true;return BRL[b]?who().some(n=>reHat(n,b)):who().some(n=>beat(n,b)||starsOf(n,BOSSES[b].id+'of')>0)};
+const bmZeig=q=>bmFrei(q)||!(BRL[q[2]]&&(!reFrei()||BRL[q[2]][0]==='fi'));
 /* ===== Galaxy Man: Menü, Steuerung, Effekte, Ergebnis ===== */
 const me=i=>G.name(i||0),prog=()=>load('prog',{}),starsOf=(n,k)=>(prog()[n]||{})[k]||0;
 /* Sterne vom eigenen Agenten (Key …o) zählen als Sieg, aber nicht in der Summe, sonst gäbe es mehr als das Maximum */
