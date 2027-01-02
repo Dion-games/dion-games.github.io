@@ -66,12 +66,12 @@ function cnt(l,r,p){
 function setM(l,r,p){p=Array.isArray(p)?p:[];const P=new Set(p.map(canon)),Lc=new Set(l.map(canon)),R=new Set(r.map(canon));
   const del=new Set(p.map(canon).filter(x=>!Lc.has(x)));
   return r.filter(x=>!del.has(canon(x))).concat(l.filter(x=>!P.has(canon(x))&&!R.has(canon(x))))}
-function logM(l,r){const cl=new Map(),cr=new Map();for(const x of l){const s=canon(x);cl.set(s,(cl.get(s)||0)+1)}for(const x of r){const s=canon(x);cr.set(s,(cr.get(s)||0)+1)}
+function logM(l,r,cap){cap=cap||1500;const cl=new Map(),cr=new Map();for(const x of l){const s=canon(x);cl.set(s,(cl.get(s)||0)+1)}for(const x of r){const s=canon(x);cr.set(s,(cr.get(s)||0)+1)}
   let lin=true,rin=true;for(const[s,n]of cl)if(n>(cr.get(s)||0)){lin=false;break}for(const[s,n]of cr)if(n>(cl.get(s)||0)){rin=false;break}
   if(lin)return r;if(rin)return l;
   const seen=new Map(),out=l.slice();for(const x of r){const s=canon(x),n=(seen.get(s)||0)+1;seen.set(s,n);if(n>(cl.get(s)||0))out.push(x)}
   const d=x=>x&&typeof x.d==='string'?x.d:'';
-  return out.map((x,i)=>[x,i]).sort((a,b)=>d(a[0])<d(b[0])?-1:d(a[0])>d(b[0])?1:a[1]-b[1]).map(a=>a[0]).slice(-3000)}
+  return out.map((x,i)=>[x,i]).sort((a,b)=>d(a[0])<d(b[0])?-1:d(a[0])>d(b[0])?1:a[1]-b[1]).map(a=>a[0]).slice(-cap)}
 function lww(l,r,m,lt,rt){
   if(!m||!m.rh&&!m.lh)return join(l,r,FIRST);
   const lc=hc(l)!==m.lh,rc=hc(r)!==m.rh;
@@ -155,7 +155,7 @@ function merge(k,l,r,m,lt,rt){
     return lww(l,r,m,lt,rt)}
   if(l==null)return r;if(r==null)return l;
   let o;
-  if(c==='log')o=Array.isArray(l)&&Array.isArray(r)?logM(l,r):lww(l,r,m,lt,rt);
+  if(c==='log')o=Array.isArray(l)&&Array.isArray(r)?logM(l,r,pre(k)==='dm'?800:1500):lww(l,r,m,lt,rt);
   else if(c==='set')o=Array.isArray(l)&&Array.isArray(r)?setM(l,r,m&&m.lp):lww(l,r,m,lt,rt);
   else if(c==='cnt')o=cnt(l,r,m?m.lp:undefined);
   else if(c==='best')o=join(l,r,bestL(LB[pre(k)]==='low'));
@@ -238,18 +238,18 @@ function syncKey(k,known){   // je Key immer nur ein Abgleich gleichzeitig (sons
   IN.set(k,p);p.finally(()=>{if(IN.get(k)===p)IN.delete(k)}).catch(()=>{});return p}
 async function syncKey0(k,known){
   const Ls=ls.getItem(k),l=parse(Ls),lt=T[k]||0,m=meta.k[k];
-  let r;
-  if(l==null&&known!==undefined&&!(m&&m.lh)&&fold(k,known)===known){r=known}            // nur auf anderem Gerät vorhanden
+  let r,fremd=false;
+  if(l==null&&known!==undefined&&!(m&&m.lh)&&fold(k,known)===known){r=known;fremd=true}            // nur auf anderem Gerät vorhanden
   else{
     const res=await FB.runTransaction(KR(k),cur=>{
-      const rv=cur?parse(cur.v):undefined,rt=cur&&cur.t||0,o=merge(k,l,rv,m,lt,rt);
+      const rv=cur?parse(cur.v):undefined,rt=cur&&cur.t||0,o=merge(k,l,rv,m,lt,rt);fremd=!!cur&&cur.d!==dev&&hc(rv)!==(m&&m.rh||'');
       if(cur?canon(o)===canon(rv):o==null)return;                  // nichts zu schreiben (leerer Cache wird nie als „gelöscht“ gewertet)
       return{v:J(o==null?null:o),t:Math.max(lt,rt,1),d:dev}},{applyLocally:false});
     const c=res.snapshot.val();if(!c)return;r=parse(c.v)}
   err='';
   if(ls.getItem(k)!==Ls){setBase(k,l,r);saveMeta();queue(k,300);return}   // inzwischen lokal geändert → Basis merken, nochmal
   if(canon(r)===canon(l)){setBase(k,l,r);saveMeta();return}
-  if(own(k)){const P=rd(PENDK,{});P[k]={v:r==null?null:J(r),lh:hs(Ls)};wr(PENDK,P);setBase(k,l,r);saveMeta();pendOwn=true;reloadHint();return}
+  if(own(k)){const P=rd(PENDK,{});P[k]={v:r==null?null:J(r),lh:hs(Ls)};wr(PENDK,P);setBase(k,l,r);saveMeta();if(fremd){pendOwn=true;reloadHint()}return}
   try{if(r==null)rem0.call(ls,k);else set0.call(ls,k,J(r))}catch(e){return}
   setBase(k,r,r);saveMeta()}
 function scanAll(){for(let i=0;i<ls.length;i++){const k=ls.key(i);if(!eligible(k))continue;const m=meta.k[k];if(!m||hc(parse(ls.getItem(k)))!==m.lh)Q.add(k)}
@@ -413,15 +413,14 @@ async function act(a){
       view=fam?'on':'off';draw();vib(120)}
     return}}
 let toastEl=null;
-function reloadHint(){if(!pendOwn)return;let g=0;try{g=+sessionStorage.getItem('ng-sync-rl')||0}catch(e){}
-  if(view==='busy'||view==='done')return;
-  if(performance.now()<9000&&!touchedUI&&Date.now()-g>20000){try{sessionStorage.setItem('ng-sync-rl',Date.now())}catch(e){}addCss();
-    toast('🔄 Neue Stände vom anderen Gerät …',null);setTimeout(()=>location.reload(),650);return}
-  toast('🔄 Neuer Stand vom anderen Gerät','Laden')}
+/* Neuer Stand vom anderen Gerät für diese Seite: nie stören. Er wird still beim nächsten Öffnen übernommen.
+   Nur direkt nach dem Öffnen (noch nichts angetippt) lädt die Seite einmal unauffällig neu. (Seb 2027-01-02: Hinweis kam zu oft, auch im Spiel) */
+function reloadHint(){if(!pendOwn||view==='busy'||view==='done'||touchedUI||performance.now()>6000)return;let g=0;try{g=+sessionStorage.getItem('ng-sync-rl')||0}catch(e){}
+  if(Date.now()-g<60000)return;try{sessionStorage.setItem('ng-sync-rl',Date.now())}catch(e){}location.reload()}
 function toast(t,btn){addCss();if(toastEl)toastEl.remove();toastEl=document.createElement('div');toastEl.className='sy-toast';toastEl.setAttribute('role','status');
   toastEl.innerHTML=`<span>${esc(t)}</span>`+(btn?`<button data-t="r">${esc(btn)}</button><button class="sy-tx" data-t="x" aria-label="Später">✕</button>`:'');
   toastEl.onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;if(b.dataset.t==='r')location.reload();toastEl.remove();toastEl=null};document.body.appendChild(toastEl)}
-let touchedUI=false;addEventListener('pointerdown',()=>{touchedUI=true},{capture:true,once:true});
+let touchedUI=false;for(const e of ['pointerdown','keydown','touchstart'])addEventListener(e,()=>{touchedUI=true},{capture:true,once:true,passive:true});
 function ui(){for(const e of document.querySelectorAll('[data-sync-st]'))e.textContent=!fam?(e.dataset.syncOff||'Geräte verbinden'):err==='perm'||err==='cfg'?'⚠️ Abgleich':!conn?'Verbunden · offline':'✓ Verbunden';
   if(view==='on'&&dlg){const s=dlg.querySelector('.sy-box > div');if(s&&s.innerHTML!==badge())s.innerHTML=badge()}}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-sync-open]');if(!t)return;e.preventDefault();
