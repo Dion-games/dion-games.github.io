@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script defer src="count.js?v=b2ec7de1"></script>
-<script src="sync.js?v=f3863b20" data-k="ng"></script>
+<script src="sync.js?v=61d57e66" data-k="ng"></script>
 <script src="profil.js?v=8d345633" data-k="ng"></script>
 <script src="i18n.js"></script>
 <link rel="icon" href="icon.svg">
@@ -546,6 +546,9 @@ const GAMES=[
   {id:'slfo',name:'Stadt Land Fluss Online',url:'games/slfo/',
    text:'Mit Freunden auf ihren eigenen Handys: Raum aufmachen, Link schicken, gemeinsam spielen und auswerten.',
    tags:['🌐 Online','Bis 10 Spieler','Wörter'],color:'#ff4f8b',cyber:'#0b0d10',art:'slfo',added:'2026-12-15'},
+  {id:'cards',name:'Karten-Club',url:'games/cards/',
+   text:'Poker und Blackjack mit 19 Tieren am Tisch! Texas Hold’em, Fünf-Karten-Poker und Blackjack, dazu Tipps für Anfänger, eine Poker-Schule mit Quiz und die Rangliste der reichsten Spieler. Nur mit Spiel-Chips ohne Wert.',
+   tags:['Karten','19 Tiere','Poker-Schule','Zu zweit'],color:'#1f9d6b',cyber:'#0b0d10',art:'cards',added:'2027-01-02'},
   {id:'blocks',name:'Neon-Blöcke',url:'games/blocks/',
    text:'Der Klassiker mit fallenden Blöcken: drehen, Reihen füllen, vier auf einmal wegräumen! Endlos, Turbo, Duell und eine Reise mit 30 Leveln, 5 Bossen und 9 Block-Designs zum Freischalten.',
    tags:['🌐 Online-Duell','Klassiker','30 Level','5 Bosse','Zu zweit'],color:'#5a3df0',cyber:'#0b0d10',art:'blocks',added:'2027-01-01'},
@@ -692,6 +695,14 @@ function card(x,y,r,inner,cy){
 }
 const GRID='<path d="M0 40h320M0 80h320M0 120h320M0 160h320M40 0v200M80 0v200M120 0v200M160 0v200M200 0v200M240 0v200M280 0v200" stroke="#ffffff0d"/>';
 const ART={
+  cards(cy){
+    const k=cy?'#00f0ff':'#14204a',cd=(x,y,r,t,s,c)=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-25" y="-36" width="50" height="72" rx="8" fill="${cy?'#0d1117':'#fff'}" stroke="${cy?c:'#cfd6ea'}" stroke-width="2.5"/><text x="-18" y="-13" font-family="system-ui,sans-serif" font-weight="800" font-size="21" fill="${c}">${t}</text><text y="24" text-anchor="middle" font-size="36" fill="${c}">${s}</text></g>`,
+      chip=(x,y,c)=>`<g transform="translate(${x} ${y})"><ellipse cy="5" rx="17" ry="10" fill="#0006"/><ellipse rx="17" ry="10" fill="${cy?'#0d1117':c}" stroke="${cy?c:'#fff'}" stroke-width="3" stroke-dasharray="7 5"/><ellipse rx="8" ry="4.500" fill="${cy?c:'#fff'}" opacity=".8"/></g>`;
+    return `<svg viewBox="0 0 320 200" role="img" aria-label="Kartentisch mit Fuchs, Karten und Chips"><defs><radialGradient id="kcB" cx=".5" cy=".15" r=".9"><stop offset="0" stop-color="#8a5be0"/><stop offset="1" stop-color="#22145c"/></radialGradient><radialGradient id="kcT" cx=".5" cy=".2" r=".8"><stop offset="0" stop-color="#35c08a"/><stop offset="1" stop-color="#0f6e4b"/></radialGradient></defs>${cy?'<rect width="320" height="200" fill="#050607"/>'+GRID:'<rect width="320" height="200" fill="url(#kcB)"/>'}
+     <path d="M104 130V62Q104 18 160 18Q216 18 216 62V130Z" fill="${cy?'#0a1418':'#a5432f'}" stroke="${cy?k:'#6e2519'}" stroke-width="4"/>
+     <path d="M118 130Q118 96 160 94Q202 96 202 130Z" fill="${cy?'#08221c':'#1f8f6a'}"/><path d="M128 58L126 22L150 42ZM192 58L194 22L170 42Z" fill="${cy?'#3a1a08':'#f0762b'}" stroke="${cy?'#ff8a3d':'#3a2015'}" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="160" cy="66" rx="37" ry="33" fill="${cy?'#3a1a08':'#f0762b'}" ${cy?'stroke="#ff8a3d" stroke-width="2.5"':''}/><path d="M124 68Q146 66 160 99Q132 97 124 68ZM196 68Q174 66 160 99Q188 97 196 68Z" fill="${cy?'#ffd9c0':'#fff'}"/><circle cx="146" cy="62" r="5" fill="#14204a"/><path d="M168 62Q174 56 180 62" fill="none" stroke="#14204a" stroke-width="3.5" stroke-linecap="round"/><path d="M153 83H167L160 91Z" fill="#2a1a10"/>
+     <ellipse cx="160" cy="176" rx="176" ry="62" fill="${cy?'#00f0ff':'#6b3d1e'}"/><ellipse cx="160" cy="172" rx="172" ry="58" fill="${cy?'#07090b':'#a86a38'}"/><ellipse cx="160" cy="174" rx="158" ry="50" fill="${cy?'#071412':'url(#kcT)'}"/>
+     ${cd(106,150,-14,'A','♠',cy?'#00f0ff':'#14204a')}${cd(160,144,0,'K','♥',cy?'#ff2bd6':'#e5203f')}${cd(214,150,14,'D','♦',cy?'#ffcc1f':'#f07a00')}${chip(44,168,'#e5407e')}${chip(44,159,'#3f63f2')}${chip(276,168,'#ffb31f')}${chip(276,159,'#e5407e')}</svg>`},
   gman(cy){
     const c='#ff4fc8',a='#8f3dff',k=cy?c:'#120a36',met=cy?'#0d1117':'#c9d3ee',sc=`stroke="${cy?'#00f0ff':k}" stroke-width="2.4" stroke-linejoin="round"`,rim='stroke="'+c+'" stroke-linejoin="round" stroke-linecap="round"';
     const bg=(cy?'<rect width="320" height="200" fill="#050607"/>'+GRID:'<rect width="320" height="200" fill="url(#gmB)"/><ellipse cx="160" cy="336" rx="260" ry="160" fill="#8f3dff"/>')+'<defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c2bb0"/><stop offset="1" stop-color="#150b45"/></linearGradient><linearGradient id="gmN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a35e0"/><stop offset=".35" stop-color="#1c0a48"/><stop offset=".7" stop-color="#1c0a48"/><stop offset="1" stop-color="#8f3dff"/></linearGradient><radialGradient id="gmG"><stop offset="0" stop-color="#ff4fc8" stop-opacity=".75"/><stop offset="1" stop-color="#8f3dff" stop-opacity="0"/></radialGradient></defs>';
@@ -1173,6 +1184,11 @@ $('lookSeg').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;look=
    Je Spiel (id wie in GAMES): n = Anzahl Bilder (info/<id>-1.webp …), de/en = {t: Geschichte, b: [drei Besonderheiten], c: [Bild-Texte]}.
    Neues Spiel: hier einen Eintrag ergänzen und Bilder in src/_info/bilder ablegen. Ohne Eintrag zeigt das Fenster Titelbild + Kurztext. */
 const INFO={
+cards:{n:3,
+ de:{t:'Setz dich in deinen Sessel, die Karten werden gemischt! Am Tisch warten ein zwinkernder Fuchs, ein ängstlicher Hase und der König der Löwen. Wer hat wirklich gute Karten, und wer blufft nur? Lies ihre Gesichter und werde der reichste Spieler im Karten-Club. Dions eigene Idee!',
+  b:['🃏 Texas Hold’em, Fünf-Karten-Poker und Blackjack','🎓 Poker-Schule und Tipps für Anfänger','🦊 19 Tiere, jedes spielt anders'],c:['Die Karten in der Mitte zählen für alle','Schau dich zu den anderen um','Such dir deine Gegner aus']},
+ en:{t:'Take a seat in your armchair, the cards are being shuffled! A winking fox, a nervous rabbit and the king of the lions are waiting at the table. Who really has good cards, and who is just bluffing? Read their faces and become the richest player in the Card Club. Dion’s own idea!',
+  b:['🃏 Texas Hold’em, five-card poker and blackjack','🎓 Poker school and tips for beginners','🦊 19 animals, each plays differently'],c:['The cards in the middle count for everyone','Look around at the others','Choose your rivals']}},
 blocks:{n:2,
  de:{t:'Bunte Blöcke fallen vom Himmel, und du musst Ordnung schaffen! Dreh sie, schieb sie in die Lücken und mach volle Reihen. Auf der Reise kämpfst du dich durch 5 Welten bis in die Galaxie.',
   b:['🗺️ 30 Level und 5 Bosse','🤖 Duell gegen den Computer, vom Hamster bis zum GOAT','🎨 9 Block-Designs zum Freischalten'],c:['Volle Reihen verschwinden','Die Reise durch 5 Welten']},
@@ -1418,6 +1434,6 @@ addEventListener('error',e=>{if(shown||!e||!e.message||/^Script error|ResizeObse
 
 <script>(()=>{const w=document.getElementById('langSw');for(const b of w.children){b.classList.toggle('on',b.dataset.l===I18N.lang);b.setAttribute('aria-pressed',b.dataset.l===I18N.lang)}w.onclick=e=>{const b=e.target.closest('[data-l]');if(b&&b.dataset.l!==I18N.lang)I18N.set(b.dataset.l)}})()</script>
 <script type="module" src="likes.js?v=8ba6828d"></script>
-<script src="rangliste.js?v=12894d82"></script>
+<script src="rangliste.js?v=7d995e04"></script>
 </body>
 </html>

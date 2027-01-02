@@ -11,7 +11,7 @@ var QRLIB=(()=>{var F=Object.defineProperty;var V=Object.getOwnPropertyDescripto
    Offene Seite: eigene Keys werden NICHT live überschrieben (Spiel hält sie im Speicher), sondern beim nächsten Laden angewendet. */
 (()=>{
 const S=document.currentScript,ROOT=new URL('./',S&&S.src||location.href).href,PK=(S&&S.dataset.k)||'';
-const LB={"aim": "high", "blk": "high", "bowl": "high", "bridge": "high", "bs": "low", "chess": "count", "drift": "low", "flip": "high", "footy": "high", "fk": "high", "gflip": "high", "gman": "low", "golf": "low", "hg": "high", "hr": "low", "kar": "high", "lab": "high", "laser": "high", "orb": "high", "pen": "count", "pin": "high", "react": "low", "robo": "high", "run": "high", "sball": "high", "slf": "high", "spin": "high", "strike": "high", "tower": "high", "ttt": "count", "wire": "high", "slfo": "high"};
+const LB={"aim": "high", "blk": "high", "bowl": "high", "bridge": "high", "bs": "low", "card": "high", "chess": "count", "drift": "low", "flip": "high", "footy": "high", "fk": "high", "gflip": "high", "gman": "low", "golf": "low", "hg": "high", "hr": "low", "kar": "high", "lab": "high", "laser": "high", "orb": "high", "pen": "count", "pin": "high", "react": "low", "robo": "high", "run": "high", "sball": "high", "slf": "high", "spin": "high", "strike": "high", "tower": "high", "ttt": "count", "wire": "high", "slfo": "high"};
 const ls=window.localStorage;if(!ls)return;
 const SP=Storage.prototype,set0=SP.setItem,rem0=SP.removeItem;
 const FAMK='ng-sync-fam',METK='ng-sync-meta',PENDK='ng-sync-pend',TK='ng-sync-t',DEVK='ng-sync-dev';
@@ -39,7 +39,7 @@ function classOf(k){const p=pre(k),s=k.slice(p.length+1);
   if(s==='log')return'log';
   if(p==='zt'||s==='wins'||(p==='pin'&&s==='total')||(p==='strike'&&s==='goals')||(p==='footy'&&s==='goals')||(p==='sball'&&(s==='goals'||s==='siege'))||(p==='kar'&&s==='stats')||(p==='hg'&&s==='won')||(p==='gman'&&(s==='rp'||s==='krx')))return'cnt';
   if(s==='names'||s==='matelist')return'set';
-  if(/^(prog|belt|arc|own|sol|v)$/.test(s)||p==='gman'&&(s==='erf'||s==='crew'||s==='bx'||s==='sd'||s==='ra'||s==='rei'||s==='lag'))return'max';
+  if(/^(prog|belt|arc|own|sol|v)$/.test(s)||p==='gman'&&(s==='erf'||s==='crew'||s==='bx'||s==='sd'||s==='ra'||s==='rei'||s==='lag')||p==='card'&&(s==='st'||s==='alb'||s==='quiz'||s==='cnt'))return'max';
   if(k==='ng-eins')return'max';
   if(s==='troph'||(p==='hr'&&s==='cups'))return'min';
   return'lww'}
