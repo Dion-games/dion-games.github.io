@@ -52,6 +52,7 @@ th,td{text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}th:fi
 <header><h1>Zahlen</h1><button id="re" aria-label="Aktualisieren" title="Aktualisieren">↻</button><a class="home" href="./">Zur Startseite</a></header>
 <div id="msg" class="card" role="status">Zahlen werden geladen …</div>
 <div id="all" hidden>
+  <div class="card" id="live" hidden style="font-weight:650"></div>
   <div class="tiles" id="tiles"></div>
   <section class="card"><h2>Besuche pro Tag</h2><p class="sub">Letzte 30 Tage</p>
     <div class="plot"><div class="y" id="y"></div><div class="cols" id="cols"></div><div class="x" id="x"></div></div>
@@ -103,6 +104,10 @@ async function load(){
 }
 $('re').onclick=load;$('seg').onclick=e=>{const b=e.target.closest('[data-r]');if(b){range=+b.dataset.r;draw()}};
 load();
+async function live(){if(document.hidden)return;const L=$('live');try{const r=await fetch(DB.replace('/stats.json','/da.json'),{credentials:'omit',cache:'no-store'});if(!r.ok)throw 0;const o=Object.values(await r.json()||{}).filter(x=>x&&x.t),m=Math.max(Date.now(),...o.map(x=>x.t)),g={};let n=0;
+    for(const x of o)if(m-x.t<75000){n++;const k=NAMES[x.g]||'Startseite';g[k]=(g[k]||0)+1}
+    L.textContent='🟢 Gerade online: '+n+(n?' ('+Object.entries(g).sort((a,b)=>b[1]-a[1]).map(([k,v])=>v+'× '+k).join(', ')+')':'');L.hidden=false}catch(e){L.hidden=true}}
+live();setInterval(live,20000);
 </script>
 </body>
 </html>

@@ -490,3 +490,39 @@ function party(){if(document.querySelector('.pf-dlg,.dlg.show,.sy-dlg,.ts-z'))re
 R.erfolge={ERF,base,num,ok,open,news,konfetti};
 const od=H.onDraw,on=R.neu;R.neu=()=>{on();C=null};H.onDraw=()=>{od();bar()};bar();setTimeout(party,6000);
 })();
+/* ===== Box „Gerade online“ (Seb 2027-01-02), hängt hinter erfolge.js, nur Startseite =====
+   Zwei Quellen: da/<Zufalls-Id> {g,t} = alle Besucher, öffentlich und ohne Namen (count.js, per REST).
+   sync/<Familien-Code>/p/on/<Gerät> = Namen, nur für Geräte mit demselben Familien-Code (sync.js). Fremde Besucher heißen hier „Jemand“.
+   Die Website ist öffentlich und Kinder spielen mit: Namen NIE in den öffentlichen Teil schreiben. */
+(()=>{
+const H=window.HUB,esc=window.RANG._.esc,av=window.RANG._.av,ALT=75000;let pub=null,fam={},sig='';
+const CSS=`.da{width:100%;max-width:1100px;margin:0 auto 12px;box-sizing:border-box;border-radius:20px;background:#fff;color:#14204a;box-shadow:0 4px 0 rgba(0,0,0,.18);padding:10px 14px;font-weight:700;line-height:1.2}
+.da h2{display:flex;align-items:center;gap:9px;margin:0;font-size:18px;color:inherit;text-shadow:none}.da h2 i,.da-1 i{width:12px;height:12px;border-radius:50%;background:#1fbf6b;flex:none;animation:dap 2s infinite}@keyframes dap{0%{box-shadow:0 0 0 0 #1fbf6b88}70%,100%{box-shadow:0 0 0 9px #1fbf6b00}}
+.da ul{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px 12px}.da li{min-width:0}.da li>*{display:flex;align-items:center;gap:10px;min-height:48px;color:inherit;text-decoration:none}.da li .tx{flex:1;min-width:0}.da li b{display:block;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.da li small{display:block;font-size:14.500px;font-weight:600;color:inherit!important;opacity:.78!important}.da .av{width:40px;height:40px;font-size:18px;flex:none}.da .an{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;background:#e3e9fb;font-size:20px}.da .pf{opacity:.6;font-size:22px}
+.da-1{display:flex;align-items:center;gap:9px;width:max-content;max-width:100%;margin:0 auto 12px;font-weight:700;font-size:15px;color:#fff;line-height:1.2}
+html.cyber .da{border-radius:0;background:#0d0f12;color:#e8ecef;box-shadow:inset 0 0 0 2px #39ff88}html.cyber .da h2{color:#39ff88}html.cyber .da .an{border-radius:0;background:#1c2026}html.cyber .da-1{color:#39ff88}
+html.edel .da{background:var(--panel);color:var(--ink);border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);font-weight:600}html.edel .da h2{font-family:var(--serif);font-weight:400;font-size:20px}html.edel .da .an{background:var(--soft)}html.edel .da-1{color:var(--dim);font-weight:500}
+@media (prefers-reduced-motion:reduce){.da h2 i,.da-1 i{animation:none}}`;
+{const s=document.createElement('style');s.textContent=CSS;document.head.appendChild(s)}
+const gm=g=>H.games.find(x=>new RegExp('games/'+g+'/').test(x.url));
+/* Zeiten kommen vom Server. Vergleich mit dem neuesten Eintrag (meist dem eigenen), damit eine falsch gestellte Uhr nichts ausmacht */
+const frisch=o=>{const l=Object.entries(o||{}).filter(([,x])=>x&&typeof x.t==='number'),eig=l.find(([k])=>k===(window.NGDA&&NGDA.id)),now=eig?Math.max(...l.map(x=>x[1].t)):Math.max(Date.now(),...l.map(x=>x[1].t));return[l.filter(x=>now-x[1].t<ALT),l.filter(x=>now-x[1].t>600000).map(x=>x[0])]};
+function leute(){const ich=window.NGDA&&NGDA.id,P=frisch(pub)[0].filter(([k])=>k!==ich),L=[],weg=new Set(),T=Math.max(Date.now(),0),F=Object.values(fam).filter(x=>x&&x.n&&x.i!==ich),m=F.length?Math.max(...Object.values(fam).map(x=>x.t||0)):0,N=new Map();
+  for(const x of F){weg.add(x.i);if(m-x.t>=ALT||T-x.t>ALT*5||x.n===H.me)continue;const o=N.get(x.n);if(!o||(!o.g||o.g==='start')&&x.g!=='start'||x.t>o.t&&x.g!=='start')N.set(x.n,x)}
+  for(const x of N.values())L.push({n:x.n,g:x.g,z:1});
+  const G={};for(const[k,x]of P)if(!weg.has(k))G[x.g]=(G[x.g]||0)+1;
+  for(const g in G)L.push({g,z:G[g]});return L.sort((a,b)=>!!b.n-!!a.n||(a.g==='start')-(b.g==='start')||b.z-a.z)}
+function mal(){const bereit=pub||Object.keys(fam).length,m=document.querySelector('main');let b=document.getElementById('daBox');if(!bereit){if(b)b.remove();return}
+  const L=leute(),n=1+L.reduce((a,x)=>a+x.z,0);if(!b){b=document.createElement('div');b.id='daBox'}
+  const h=n===1?`<i></i><span>Gerade online: nur du</span>`:`<h2><i></i><span>Gerade online: ${n}</span></h2><ul>${L.slice(0,6).map(x=>{const g=gm(x.g),wo=g?`<span>spielt</span> <span>${esc(g.name)}</span>`:'<span>schaut sich um</span>',pl=g?`<span>spielen</span> <span>${esc(g.name)}</span>`:'<span>schauen sich um</span>',
+      c=`${x.n?av(x.n):'<span class="an" aria-hidden="true">👤</span>'}<span class="tx"><b>${x.n?`<span data-notr>${esc(x.n)}</span>`:x.z===1?'<span>Jemand</span>':`<span>${x.z} Leute</span>`}</b><small>${x.z>1?pl:wo}</small></span>`;
+      return`<li>${g?`<a href="${esc(g.url)}">${c}<span class="pf" aria-hidden="true">›</span></a>`:`<div>${c}</div>`}</li>`}).join('')}</ul>`;
+  const s=h+document.documentElement.className;if(s!==sig){sig=s;b.className=n===1?'da-1':'da';b.innerHTML=h}
+  if(m.firstElementChild!==b)m.prepend(b)}
+async function hol(){const D=window.NGDA;if(!D||document.hidden)return;try{const r=await fetch(D.url(''),{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'});if(!r.ok)throw 0;pub=await r.json()||{};
+    for(const k of frisch(pub)[1].slice(0,20))fetch(D.url('/'+k),{method:'DELETE',credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{})}catch(e){pub=null}mal()}
+if(window.NGSYNC&&NGSYNC.onAn)NGSYNC.onAn(o=>{fam=o||{};mal()});
+const od=H.onDraw;H.onDraw=()=>{od();mal()};
+addEventListener('load',()=>{setTimeout(hol,1200);setTimeout(hol,4000)});setInterval(()=>{hol()},25000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(hol,1500)});
+window.RANG.da={hol,leute};
+})();

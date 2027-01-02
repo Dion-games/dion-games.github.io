@@ -121,6 +121,22 @@
           }
         }
       }
+    },
+    "da": {
+      ".read": true,
+      "$id": {
+        ".validate": "$id.matches(/^[a-z0-9]{16}$/) && newData.hasChildren(['g','t'])",
+        ".write": true,
+        "g": {
+          ".validate": "newData.isString() && newData.val().matches(/^[a-z]{2,12}$/)"
+        },
+        "t": {
+          ".validate": "newData.val() === now"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
     }
   }
 }

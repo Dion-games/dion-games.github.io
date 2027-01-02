@@ -212,7 +212,15 @@ function einsZuerst(){return einsP||(einsP=(async()=>{const s=await FB.get(KR(EI
   if(isO(r))EINS=join(EINS,r,MAXL);if(isO(r)||ls.getItem(EINSK))await syncKey(EINSK,r===null?undefined:r)})().catch(e=>{einsP=null;fail(e)}))}
 const R=(p)=>FB.ref(db,'sync/'+fam+(p?'/'+p:''));
 const KR=k=>R('p/'+pre(k)+'/'+enc(k));
-function hello(){if(!FB||!fam)return;FB.update(R('dev/'+dev),{n:devName(),t:FB.serverTimestamp()}).catch(fail)}
+/* Wer ist gerade online? Nur für Geräte mit demselben Familien-Code: p/on/<Gerät>. Gerätenamen haben keinen Bindestrich, der Abgleich übersieht sie (eligible) */
+let onF=null,onU=null,onK='';
+const onR=()=>R('p/on/'+dev);
+function onSag(){if(!FB||!fam||!conn||!PK)return;try{if(document.hidden){FB.remove(onR()).catch(()=>{});return}
+    const n=rd('ng-me',''),D=window.NGDA||{};if(typeof n!=='string'||!n)return;if(window.PROFIL&&!PROFIL.isOpen(n)){FB.remove(onR()).catch(()=>{});return}
+    FB.onDisconnect(onR()).remove().catch(()=>{});FB.set(onR(),{v:J({n:n.slice(0,20),g:D.game||'start',i:D.id||''}),t:FB.serverTimestamp()}).catch(()=>{})}catch(e){}}
+function onHor(){if(!onF||!FB||!fam||onK===fam)return;if(onU)onU();onK=fam;onU=FB.onValue(R('p/on'),s=>{const v=s.val()||{},o={};for(const k in v){const x=parse(v[k]&&v[k].v);if(isO(x))o[k]={n:String(x.n||''),g:String(x.g||''),i:String(x.i||''),t:+v[k].t||0}}onF(o)},()=>{})}
+setInterval(onSag,30000);document.addEventListener('visibilitychange',()=>{onSag()});addEventListener('pagehide',()=>{if(FB&&fam&&conn)try{FB.remove(onR()).catch(()=>{})}catch(e){}});
+function hello(){if(!FB||!fam)return;setTimeout(onSag,800);onHor();FB.update(R('dev/'+dev),{n:devName(),t:FB.serverTimestamp()}).catch(fail)}
 function devName(){const u=navigator.userAgent||'';const app=matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone;
   const n=/iPad/.test(u)||/Macintosh/.test(u)&&navigator.maxTouchPoints>1?'iPad':/iPhone/.test(u)?'iPhone':/Android/.test(u)?(/Mobile/.test(u)?'Android-Handy':'Android-Tablet'):/Windows/.test(u)?'Windows-PC':/Mac/.test(u)?'Mac':/Linux/.test(u)?'Linux-PC':'Gerät';
   return n+(app?' (App)':'')}
@@ -304,7 +312,7 @@ async function pair(code,create){
   for(let i=0;i<list.length;i+=8)await Promise.all(list.slice(i,i+8).map(work));
   lastOk=Date.now();wr('ng-sync-last',lastOk);listen();
   if(conn)hello()}
-function unpair(){if(unsub){unsub();unsub=null}fam=null;try{rem0.call(ls,FAMK);rem0.call(ls,PENDK)}catch(e){}state='off';ui()}
+function unpair(){if(onU){onU();onU=null;onK=''}if(FB&&fam)try{FB.remove(onR()).catch(()=>{})}catch(e){}if(onF)onF({});if(unsub){unsub();unsub=null}fam=null;try{rem0.call(ls,FAMK);rem0.call(ls,PENDK)}catch(e){}state='off';ui()}
 
 /* ---------- Oberfläche ---------- */
 const CSS=`.sy-dlg{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:14px;background:rgba(10,15,40,.62);font-family:inherit;animation:syf .2s}
@@ -426,5 +434,5 @@ addEventListener('hashchange',()=>{if(/sync=/.test(location.hash))boot()});
 addEventListener('online',()=>{if(fam&&!FB)start()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&fam&&FB)scanAll()});
 if(fam)setTimeout(start,30);
-window.NGSYNC={open,pull,eins,ziel,einsW(){const o={};for(const f of Object.keys(EINS).sort((a,b)=>(EINS[a].t||0)-(EINS[b].t||0)))for(const k in EINS[f].W||{})if(!(k in o))o[k]=ziel(EINS[f].W[k]);return o},_fold:fold,get fam(){return fam},_merge:merge,_classOf:classOf};
+window.NGSYNC={onAn(f){onF=f;onHor()},open,pull,eins,ziel,einsW(){const o={};for(const f of Object.keys(EINS).sort((a,b)=>(EINS[a].t||0)-(EINS[b].t||0)))for(const k in EINS[f].W||{})if(!(k in o))o[k]=ziel(EINS[f].W[k]);return o},_fold:fold,get fam(){return fam},_merge:merge,_classOf:classOf};
 })();
