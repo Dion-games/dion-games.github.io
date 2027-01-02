@@ -456,6 +456,20 @@ html.cyber .feed h3{font-family:Orbitron,sans-serif;font-size:17px;color:var(--s
 html.cyber .fchips button{background:#1c2026;text-transform:none;letter-spacing:.02em}html.cyber .fchips button.on{background:var(--sun);color:#000}
 html.edel .feed h3{font-family:var(--serif);font-weight:400;font-size:21px}html.edel .ftit{font-weight:600;color:var(--dim)}
 html.edel .fchips button{background:transparent;box-shadow:inset 0 0 0 1px var(--line);border-radius:10px;font-weight:500}html.edel .fchips button.on{background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 2px var(--sun)}
+/* Startseite: neueste Kommentare */
+#komBar{max-width:1100px;margin:0 auto 14px;background:#fff;color:#14204a;border-radius:20px;box-shadow:0 4px 0 rgba(0,0,0,.18);overflow:hidden}.viewbar{position:relative}#komBar+.viewbar{margin-top:0}
+#komBar button{display:flex;align-items:center;gap:10px;width:100%;background:none;color:inherit;text-align:left;border-radius:0;box-shadow:none;clip-path:none;text-transform:none;letter-spacing:0;font-weight:600;line-height:1.25}
+#komBar .kb-h{min-height:52px;padding:6px 16px;font-size:18px}#komBar .kb-h b{font-weight:800}
+#komBar .kb-h i{width:11px;height:11px;margin:0 4px 0 auto;border:solid currentColor;border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg);opacity:.6;transition:transform .2s}#komBar .kb-h[aria-expanded=true] i{transform:translateY(3px) rotate(225deg)}
+#komBar em{font-style:normal;font-size:13px;font-weight:800;background:#d2246b;color:#fff;border-radius:10px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+#kbL{padding:0 8px 8px}@media (min-width:760px){#kbL{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8px}#komBar .kb-m{grid-column:1/-1}}
+#komBar .kb-k{min-height:64px;padding:7px 8px;border-radius:14px}#komBar .kb-k:active{background:var(--soft)}@media (hover:hover){#komBar .kb-k:hover{background:var(--soft)}}
+.kb-a{flex:none;width:72px;height:48px;border-radius:10px;overflow:hidden}.kb-a svg{display:block;width:100%;height:100%;object-fit:cover}
+.kb-t{min-width:0;flex:1}.kb-t>*{display:block}.kb-t strong{font-size:16px;font-weight:800}.kb-t>span{font-size:16px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.kb-t small{font-size:13.5px;opacity:.75}
+#komBar .kb-m{justify-content:center;min-height:46px;font-size:16px;text-decoration:underline;text-underline-offset:3px}
+html.cyber #komBar{background:#0d0f12;color:#e8ecef;border-radius:0;box-shadow:inset 0 0 0 2px var(--sun);clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}html.cyber #komBar .kb-h b{font-family:Orbitron,sans-serif;font-size:15px;text-transform:uppercase;color:var(--sun)}html.cyber #komBar .kb-k,html.cyber .kb-a,html.cyber #komBar em{border-radius:0}html.cyber #komBar em{background:#ff2bd6;color:#000}
+html.edel #komBar{background:var(--panel);color:var(--ink);border-radius:14px;box-shadow:inset 0 0 0 1px var(--line)}html.edel #komBar .kb-h b,html.edel .kb-t strong{font-weight:600}html.edel #komBar .kb-h b{font-family:var(--serif);font-weight:400;font-size:20px}html.edel #komBar em{background:var(--sun);color:var(--on);font-weight:600}html.edel .kb-a{border-radius:8px}
+@media (prefers-reduced-motion:reduce){#komBar .kb-h i{transition:none}}
 
 /* Neu laden (Dion 2026-12-20): Knopf in ⚙️ + Hilfe-Pille nach Absturz */
 #rldPill{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:90;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 16px;border-radius:999px;background:#14204a;color:#fff;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,1.4,.4,1);max-width:calc(100vw - 20px)}
@@ -478,7 +492,7 @@ a.ic.hlp{display:grid;place-items:center;text-decoration:none;border-radius:16px
 .syb{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;margin:4px 0;padding:8px 14px;border:0;border-radius:14px;background:var(--soft);color:var(--ink);font:inherit;font-weight:800;font-size:17px;text-decoration:none;cursor:pointer;box-sizing:border-box}
 html.cyber .syb{border-radius:0;background:#1c2026;color:var(--sun);box-shadow:inset 0 0 0 2px var(--line)}
 </style>
-<script>window.NGLIKES_ON=1;window.NGFEED_SRC="feedback.js?v=450b5c72"</script>
+<script>window.NGLIKES_ON=1;window.NGFEED_SRC="feedback.js?v=119040d2"</script>
 </head>
 <body>
 <header>
@@ -1363,6 +1377,7 @@ function iOpen(id,from){
   beep(740,.07);setTimeout(()=>beep(1110,.1),70);try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
 }
 function iClose(){if(!$('info').classList.contains('show'))return;iStop();if(window.NGFEED)NGFEED.close();$('info').classList.remove('show');document.documentElement.style.overflow='';const b=document.querySelector(`.ib[data-info="${iId}"]`);if(b&&iFrom)b.focus({preventScroll:true})}
+HUB.info=iOpen;
 HUB.infoOpen=()=>{if($('info').classList.contains('show'))NGFEED.open(iId,$('infB').querySelector('.itx'))};
 $('infX').onclick=iClose;$('infR').onclick=iSpeak;
 $('infP').onclick=()=>{const a=document.querySelector(`.game[data-id="${iId}"]`);iClose();if(a)a.click()};
