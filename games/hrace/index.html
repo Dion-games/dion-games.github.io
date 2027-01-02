@@ -109,6 +109,9 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 .win .big{font-size:72px;line-height:1;animation:bounce 1s infinite}
 @keyframes bounce{50%{transform:translateY(-10px) rotate(-6deg)}}
 small{opacity:.75}
+.one1{position:fixed;z-index:95;transform:translate(-50%,-50%);background:#14204a;color:#fff;font-weight:800;font-size:17px;padding:10px 16px;border-radius:999px;white-space:nowrap;pointer-events:none;box-shadow:0 4px 14px #0006;animation:one1 1.5s ease-out both}.one1.um{rotate:180deg}
+@keyframes one1{0%{opacity:0;scale:.7}12%{opacity:1;scale:1.06}20%{scale:1}80%{opacity:1}100%{opacity:0}}
+html.cyber .one1{background:#0b0d10;color:#00f0ff;border:2px solid #ff2bd6;border-radius:0;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
 .conf{position:fixed;top:-20px;width:10px;height:16px;z-index:60;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 .hand{position:fixed;inset:0;z-index:40;display:none;place-items:center;background:var(--bg);color:#fff;text-align:center;padding:20px}
@@ -268,7 +271,7 @@ main{justify-content:flex-start;padding-top:4px}
 .ob .big{font-size:22px;min-height:54px;padding:6px 28px;border-radius:18px;box-shadow:0 5px 0 #1a9c78}
 .pads{display:grid;gap:12px;flex:1;min-height:160px}
 .pads.two{grid-template-columns:1fr 1fr}
-.pad{display:grid;place-items:center;align-content:center;gap:4px;border-radius:28px;font-size:clamp(24px,7vw,40px);font-weight:900;background:var(--sun);color:#14204a;box-shadow:0 8px 0 #d99a00;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;min-height:150px}
+.pad{display:grid;place-items:center;align-content:center;gap:4px;border-radius:28px;font-size:clamp(24px,7vw,40px);font-weight:900;background:var(--sun);color:#14204a;box-shadow:0 8px 0 #d99a00;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;min-height:150px}
 .pad small{font-size:15px;font-weight:700;opacity:.75}
 .pad.p1{background:var(--pink);color:#fff;box-shadow:0 8px 0 #c2185b}
 .pads.two .pad{font-size:clamp(20px,6vw,32px)}
@@ -940,8 +943,8 @@ html.cyber #rldPill button.x{box-shadow:none;color:var(--ink)}
 </div></div>
 
 <div class="dlg" id="helpDlg"><div class="box help" role="dialog" aria-labelledby="helpT">
-  <div data-hl="de"><h2 id="helpT">❓ So geht's: Hamster-Rennen</h2><p class="hgoal">🎯 Mach deinen Hamster zum schnellsten Hamster!</p><h3>So geht's</h3><ul><li><b>Tipp, tipp, tipp!</b> Je schneller du tippst, desto schneller rennt dein Hamster.</li><li>Bei Hürden: im richtigen Moment tippen zum Springen.</li><li>Bei manchen Strecken gibt es Wasser, Klettern, Kart oder Fliegen.</li></ul><h3>Mehr</h3><ul><li><b>🏋️ Training</b> macht deinen Hamster stärker: Tempo, Sprung, Ausdauer.</li><li><b>🛍️ Shop</b>: Für Kerne 🌻 gibt es Hüte, Brillen, Fell und mehr.</li><li><b>Modi</b> (⚙️): Einzelrennen, Cups mit Pokalen, K.-o.-Tour, eigenes Rennen, Party.</li><li>👻 Dein Geist zeigt dein bestes Rennen.</li></ul></div>
-  <div data-hl="en" data-notr hidden><h2>❓ How to play: Hamster Race</h2><p class="hgoal">🎯 Make your hamster the fastest hamster!</p><h3>How to play</h3><ul><li><b>Tap, tap, tap!</b> The faster you tap, the faster your hamster runs.</li><li>At hurdles: tap at the right moment to jump.</li><li>Some tracks have water, climbing, karts or flying.</li></ul><h3>More</h3><ul><li><b>🏋️ Training</b> makes your hamster stronger: speed, jumping, stamina.</li><li><b>🛍️ Shop</b>: spend seeds 🌻 on hats, glasses, fur and more.</li><li><b>Modes</b> (⚙️): single race, cups with trophies, knockout tour, custom race, party.</li><li>👻 Your ghost shows your best race.</li></ul></div>
+  <div data-hl="de"><h2 id="helpT">❓ So geht's: Hamster-Rennen</h2><p class="hgoal">🎯 Mach deinen Hamster zum schnellsten Hamster!</p><h3>So geht's</h3><ul><li><b>Tipp, tipp, tipp!</b> Je schneller du tippst, desto schneller rennt dein Hamster. ☝️ Es zählt nur <b>ein Finger</b> pro Spieler.</li><li>Bei Hürden: im richtigen Moment tippen zum Springen.</li><li>Bei manchen Strecken gibt es Wasser, Klettern, Kart oder Fliegen.</li></ul><h3>Mehr</h3><ul><li><b>🏋️ Training</b> macht deinen Hamster stärker: Tempo, Sprung, Ausdauer.</li><li><b>🛍️ Shop</b>: Für Kerne 🌻 gibt es Hüte, Brillen, Fell und mehr.</li><li><b>Modi</b> (⚙️): Einzelrennen, Cups mit Pokalen, K.-o.-Tour, eigenes Rennen, Party.</li><li>👻 Dein Geist zeigt dein bestes Rennen.</li></ul></div>
+  <div data-hl="en" data-notr hidden><h2>❓ How to play: Hamster Race</h2><p class="hgoal">🎯 Make your hamster the fastest hamster!</p><h3>How to play</h3><ul><li><b>Tap, tap, tap!</b> The faster you tap, the faster your hamster runs. ☝️ Only <b>one finger</b> per player counts.</li><li>At hurdles: tap at the right moment to jump.</li><li>Some tracks have water, climbing, karts or flying.</li></ul><h3>More</h3><ul><li><b>🏋️ Training</b> makes your hamster stronger: speed, jumping, stamina.</li><li><b>🛍️ Shop</b>: spend seeds 🌻 on hats, glasses, fur and more.</li><li><b>Modes</b> (⚙️): single race, cups with trophies, knockout tour, custom race, party.</li><li>👻 Your ghost shows your best race.</li></ul></div>
   <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="go" data-hclose>Los geht's! 🚀</button></div>
 </div></div>
 
@@ -1059,6 +1062,18 @@ let actx;
 G.beep=function(f,d,type,vol){try{actx=actx||new AudioContext();const o=actx.createOscillator(),g=actx.createGain();o.type=type||'sine';o.frequency.value=f;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(vol||.12,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.start();o.stop(actx.currentTime+d)}catch(e){}};
 G.noise=function(d,vol){try{actx=actx||new AudioContext();const n=actx.sampleRate*d,b=actx.createBuffer(1,n,actx.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=(Math.random()*2-1)*(1-i/n)**2;const s=actx.createBufferSource(),g=actx.createGain();s.buffer=b;g.gain.value=vol||.3;s.connect(g);g.connect(actx.destination);s.start()}catch(e){}};
 G.vibe=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+/* Ein-Finger-Regel (Seb 2027-01-02): beim Schnell-Tippen zählt pro Spieler nur EIN Finger. G.one(wer,e) → true = Tipp zählt.
+   wer = eigener Schlüssel je Spieler/Tippfläche (zu zweit an einem Gerät tippt jeder unabhängig). Nicht gezählt wird ein Tipp, wenn
+   1. der zuletzt gezählte Finger gerade erst (<600 ms) aufgesetzt hat und noch liegt (länger liegende Finger, z. B. zum Lenken, stören nicht),
+   2. er schneller kommt, als ein Finger kann (<70 ms), 3. er sofort (<180 ms) an einer ganz anderen Stelle landet (>55 px = zweiter Finger). */
+{const ONE={},end=e=>{for(const k in ONE)ONE[k].d.delete(e.pointerId)};for(const v of ['pointerup','pointercancel'])addEventListener(v,end,true);let hT=0;
+G.one=(wer,e)=>{const t=performance.now(),s=ONE[wer]=ONE[wer]||{d:new Map(),t:-1e9,x:0,y:0,c:''},key=e&&e.type==='keydown',c=key?e.code:'',x=key||!e?0:e.clientX,y=key||!e?0:e.clientY;let ok=t-s.t>=70;
+  if(!key&&e)for(const [id,a] of s.d)if(id!==e.pointerId&&t-a<600)ok=false;
+  if(t-s.t<180&&(c!==s.c||Math.hypot(x-s.x,y-s.y)>55))ok=false;
+  if(ok){if(!key&&e&&e.pointerId!=null)s.d.set(e.pointerId,t);s.t=t;s.x=x;s.y=y;s.c=c;return true}
+  /* Hinweis erst beim zweiten Mal kurz hintereinander, damit ein Versehen nicht nervt */
+  s.m=t-(s.l||0)<900?(s.m||0)+1:1;s.l=t;if(s.m>=2&&t-hT>1600){hT=t;const o=document.createElement('div');o.className='one1';o.setAttribute('role','status');o.textContent='☝️ Nur ein Finger zählt!';if(!key&&e&&e.target.closest&&e.target.closest('.top'))o.classList.add('um');document.body.appendChild(o);const w=o.offsetWidth/2+8;o.style.left=Math.max(w,Math.min(innerWidth-w,key?innerWidth/2:x))+'px';o.style.top=Math.max(30,Math.min(innerHeight-30,key?innerHeight*.4:y+(o.classList.contains('um')?76:-76)))+'px';setTimeout(()=>o.remove(),1500)}
+  return false}}
 G.fanfare=()=>{[523,659,784,1047].forEach((f,i)=>setTimeout(()=>G.beep(f,.22,'triangle'),i*130))};
 G.sad=()=>{[392,330,262].forEach((f,i)=>setTimeout(()=>G.beep(f,.3,'triangle'),i*200))};
 G.confetti=function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=look==='cyber'?['#00f0ff','#ff2bd6','#39ff88','#fff']:look==='edel'?['#dfc08a','#f3eee3','#c8694e','#7d9777']:['#ffcc1f','#ff4f8b','#2fd6a3','#fff','#ff7a1a'];for(let i=0;i<80;i++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=c[i%c.length];d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3800)}};
@@ -1541,9 +1556,9 @@ function loop(t){
   raf=requestAnimationFrame(loop);
 }
 /* ---------- Eingabe ---------- */
-$('pads').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-p]');if(!b)return;e.preventDefault();const rc=b.getBoundingClientRect();tap(+b.dataset.p,e.clientX<rc.left+rc.width/2?0:1);b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit')});
+$('pads').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-p]');if(!b)return;e.preventDefault();const rc=b.getBoundingClientRect(),sd=e.clientX<rc.left+rc.width/2?0:1;if(!G.one('h'+b.dataset.p+(PT==='lr'?'-'+sd:''),e))return;tap(+b.dataset.p,sd);b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit')});
 $('pads').addEventListener('contextmenu',e=>e.preventDefault());
-addEventListener('keydown',e=>{if(e.repeat||document.querySelector('.dlg.show'))return;if(e.code==='Space'||e.code==='KeyA'){e.preventDefault();tap(0)}else if(e.code==='KeyL'||e.code==='Enter')tap(G.players===2?1:0)});
+addEventListener('keydown',e=>{if(e.repeat||document.querySelector('.dlg.show'))return;if(e.code==='Space'||e.code==='KeyA'){e.preventDefault();if(G.one('h0',e))tap(0)}else if(e.code==='KeyL'||e.code==='Enter'){const q=G.players===2?1:0;if(G.one('h'+q,e))tap(q)}});
 $('ov').addEventListener('click',e=>{if(e.target.closest('#goBtn')){G.beep(700,.06,'triangle');countdown();return}if(e.target.closest('#cupChg')){gen++;state='pick';cupPick();return}if(e.target.closest('#cuChg')){cuOpen();return}if(e.target.closest('#whOpen')){whOpen();return}if(e.target.closest('#ghT')){ghostOn=ghostOn?0:1;save('ghoston',ghostOn);G.beep(600,.06,'triangle');setupRace(1);return}const sh=e.target.closest('[data-shop]');if(sh){openShop(+sh.dataset.shop);return}const d=e.target.closest('[data-ed]');if(d){openEd(+d.dataset.ed);return}const t=e.target.closest('[data-tr]');if(t)openTr(+t.dataset.tr)});
 /* ---------- Hamster gestalten ---------- */
 let edP=0,edH=null;
@@ -1746,7 +1761,7 @@ function trStart(k){
       $('trScore').textContent=`⭐ ${trD.perf}  👍 ${trD.good}`;$('trBar').style.width=Math.max(0,100-(t-t0)/(beats[NB-1]+400-t0)*100)+'%';
       if(t>beats[NB-1]+400){trD.xp=Math.max(0,trD.perf*4+trD.good*2-trD.miss);trD.score=trD.perf+trD.good;fin();return}raf2=requestAnimationFrame(fr)};raf2=requestAnimationFrame(fr)}
 }
-$('trPad').addEventListener('pointerdown',e=>{e.preventDefault();if(trD&&trD.tap&&!$('trPlay').hidden)trD.tap();const b=$('trPad');b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit')});
+$('trPad').addEventListener('pointerdown',e=>{e.preventDefault();if(trK==='t'&&!G.one('tr',e))return;if(trD&&trD.tap&&!$('trPlay').hidden)trD.tap();const b=$('trPad');b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit')});
 function trEnd(){
   const k=trK,h={...trH()},st={t:0,j:0,a:0,...(h.st||{})},l0=lvlOf(st[k]);st[k]=Math.min(XPL[5],st[k]+trD.xp);h.st=st;hams[G.name(trP)]=h;save('hams',hams);
   const l1=lvlOf(st[k]),up=l1>l0;

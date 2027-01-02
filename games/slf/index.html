@@ -109,6 +109,9 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 .win .big{font-size:72px;line-height:1;animation:bounce 1s infinite}
 @keyframes bounce{50%{transform:translateY(-10px) rotate(-6deg)}}
 small{opacity:.75}
+.one1{position:fixed;z-index:95;transform:translate(-50%,-50%);background:#14204a;color:#fff;font-weight:800;font-size:17px;padding:10px 16px;border-radius:999px;white-space:nowrap;pointer-events:none;box-shadow:0 4px 14px #0006;animation:one1 1.5s ease-out both}.one1.um{rotate:180deg}
+@keyframes one1{0%{opacity:0;scale:.7}12%{opacity:1;scale:1.06}20%{scale:1}80%{opacity:1}100%{opacity:0}}
+html.cyber .one1{background:#0b0d10;color:#00f0ff;border:2px solid #ff2bd6;border-radius:0;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
 .conf{position:fixed;top:-20px;width:10px;height:16px;z-index:60;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 .hand{position:fixed;inset:0;z-index:40;display:none;place-items:center;background:var(--bg);color:#fff;text-align:center;padding:20px}
@@ -587,6 +590,18 @@ let actx;
 G.beep=function(f,d,type,vol){try{actx=actx||new AudioContext();const o=actx.createOscillator(),g=actx.createGain();o.type=type||'sine';o.frequency.value=f;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(vol||.12,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.start();o.stop(actx.currentTime+d)}catch(e){}};
 G.noise=function(d,vol){try{actx=actx||new AudioContext();const n=actx.sampleRate*d,b=actx.createBuffer(1,n,actx.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=(Math.random()*2-1)*(1-i/n)**2;const s=actx.createBufferSource(),g=actx.createGain();s.buffer=b;g.gain.value=vol||.3;s.connect(g);g.connect(actx.destination);s.start()}catch(e){}};
 G.vibe=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+/* Ein-Finger-Regel (Seb 2027-01-02): beim Schnell-Tippen zählt pro Spieler nur EIN Finger. G.one(wer,e) → true = Tipp zählt.
+   wer = eigener Schlüssel je Spieler/Tippfläche (zu zweit an einem Gerät tippt jeder unabhängig). Nicht gezählt wird ein Tipp, wenn
+   1. der zuletzt gezählte Finger gerade erst (<600 ms) aufgesetzt hat und noch liegt (länger liegende Finger, z. B. zum Lenken, stören nicht),
+   2. er schneller kommt, als ein Finger kann (<70 ms), 3. er sofort (<180 ms) an einer ganz anderen Stelle landet (>55 px = zweiter Finger). */
+{const ONE={},end=e=>{for(const k in ONE)ONE[k].d.delete(e.pointerId)};for(const v of ['pointerup','pointercancel'])addEventListener(v,end,true);let hT=0;
+G.one=(wer,e)=>{const t=performance.now(),s=ONE[wer]=ONE[wer]||{d:new Map(),t:-1e9,x:0,y:0,c:''},key=e&&e.type==='keydown',c=key?e.code:'',x=key||!e?0:e.clientX,y=key||!e?0:e.clientY;let ok=t-s.t>=70;
+  if(!key&&e)for(const [id,a] of s.d)if(id!==e.pointerId&&t-a<600)ok=false;
+  if(t-s.t<180&&(c!==s.c||Math.hypot(x-s.x,y-s.y)>55))ok=false;
+  if(ok){if(!key&&e&&e.pointerId!=null)s.d.set(e.pointerId,t);s.t=t;s.x=x;s.y=y;s.c=c;return true}
+  /* Hinweis erst beim zweiten Mal kurz hintereinander, damit ein Versehen nicht nervt */
+  s.m=t-(s.l||0)<900?(s.m||0)+1:1;s.l=t;if(s.m>=2&&t-hT>1600){hT=t;const o=document.createElement('div');o.className='one1';o.setAttribute('role','status');o.textContent='☝️ Nur ein Finger zählt!';if(!key&&e&&e.target.closest&&e.target.closest('.top'))o.classList.add('um');document.body.appendChild(o);const w=o.offsetWidth/2+8;o.style.left=Math.max(w,Math.min(innerWidth-w,key?innerWidth/2:x))+'px';o.style.top=Math.max(30,Math.min(innerHeight-30,key?innerHeight*.4:y+(o.classList.contains('um')?76:-76)))+'px';setTimeout(()=>o.remove(),1500)}
+  return false}}
 G.fanfare=()=>{[523,659,784,1047].forEach((f,i)=>setTimeout(()=>G.beep(f,.22,'triangle'),i*130))};
 G.sad=()=>{[392,330,262].forEach((f,i)=>setTimeout(()=>G.beep(f,.3,'triangle'),i*200))};
 G.confetti=function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=look==='cyber'?['#00f0ff','#ff2bd6','#39ff88','#fff']:look==='edel'?['#dfc08a','#f3eee3','#c8694e','#7d9777']:['#ffcc1f','#ff4f8b','#2fd6a3','#fff','#ff7a1a'];for(let i=0;i<80;i++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=c[i%c.length];d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3800)}};

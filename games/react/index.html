@@ -109,6 +109,9 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 .win .big{font-size:72px;line-height:1;animation:bounce 1s infinite}
 @keyframes bounce{50%{transform:translateY(-10px) rotate(-6deg)}}
 small{opacity:.75}
+.one1{position:fixed;z-index:95;transform:translate(-50%,-50%);background:#14204a;color:#fff;font-weight:800;font-size:17px;padding:10px 16px;border-radius:999px;white-space:nowrap;pointer-events:none;box-shadow:0 4px 14px #0006;animation:one1 1.5s ease-out both}.one1.um{rotate:180deg}
+@keyframes one1{0%{opacity:0;scale:.7}12%{opacity:1;scale:1.06}20%{scale:1}80%{opacity:1}100%{opacity:0}}
+html.cyber .one1{background:#0b0d10;color:#00f0ff;border:2px solid #ff2bd6;border-radius:0;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
 .conf{position:fixed;top:-20px;width:10px;height:16px;z-index:60;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 .hand{position:fixed;inset:0;z-index:40;display:none;place-items:center;background:var(--bg);color:#fff;text-align:center;padding:20px}
@@ -587,8 +590,8 @@ html.cyber #rldPill button.x{box-shadow:none;color:var(--ink)}
 </div>
 
 <div class="dlg" id="helpDlg"><div class="box help" role="dialog" aria-labelledby="helpT">
-  <div data-hl="de"><h2 id="helpT">❓ So geht's: Schnellster Finger</h2><p class="hgoal">🎯 Sei schneller als dein Gegner!</p><h3>So geht's</h3><ul><li>Legt das Handy flach zwischen euch. Jeder tippt nur auf <b>seine Hälfte</b>.</li><li>Gegen den Computer tippst du auf die untere Hälfte.</li></ul><h3>Die drei Spiele</h3><ul><li><b>🚦 Startsignal</b>: Erst bei grünem „JETZT!“ tippen. Gelbe Fake-Signale nicht antippen!</li><li><b>🎨 Farbfalle</b>: Nur tippen, wenn das Wort in seiner eigenen Farbe leuchtet (ROT in Rot).</li><li><b>🏃 Tipp-Sprint</b>: Wer zuerst 15-mal tippt, gewinnt.</li><li>Zu früh getippt = Punkt für den anderen!</li></ul><h3>🌐 Online (auf der Website)</h3><ul><li>Raum aufmachen, Link schicken: 2 bis 12 Spieler, jeder tippt auf seinem Handy.</li><li>Dazu kommt die <b>🎯 Punktejagd</b>. Zu zweit gibt es 1 Punkt für den Schnellsten, ab 3 Spielern 3, 2 und 1.</li></ul></div>
-  <div data-hl="en" data-notr hidden><h2>❓ How to play: Fastest Finger</h2><p class="hgoal">🎯 Be faster than your opponent!</p><h3>How to play</h3><ul><li>Lay the phone flat between you. Each of you only taps <b>your own half</b>.</li><li>Against the computer you tap the bottom half.</li></ul><h3>The three games</h3><ul><li><b>🚦 Start signal</b>: only tap on the green "NOW!". Don't tap the yellow fake signals!</li><li><b>🎨 Color trap</b>: only tap when the word glows in its own color (RED in red).</li><li><b>🏃 Tap sprint</b>: first to tap 15 times wins.</li><li>Tap too early = point for the other player!</li></ul><h3>🌐 Online (on the website)</h3><ul><li>Open a room, send the link: 2 to 12 players, everyone taps on their own phone.</li><li>There's also the <b>🎯 dot hunt</b>. With two players the fastest gets 1 point, with 3 or more it's 3, 2 and 1.</li></ul></div>
+  <div data-hl="de"><h2 id="helpT">❓ So geht's: Schnellster Finger</h2><p class="hgoal">🎯 Sei schneller als dein Gegner!</p><h3>So geht's</h3><ul><li>Legt das Handy flach zwischen euch. Jeder tippt nur auf <b>seine Hälfte</b>.</li><li>Gegen den Computer tippst du auf die untere Hälfte.</li></ul><h3>Die drei Spiele</h3><ul><li><b>🚦 Startsignal</b>: Erst bei grünem „JETZT!“ tippen. Gelbe Fake-Signale nicht antippen!</li><li><b>🎨 Farbfalle</b>: Nur tippen, wenn das Wort in seiner eigenen Farbe leuchtet (ROT in Rot).</li><li><b>🏃 Tipp-Sprint</b>: Wer zuerst 15-mal tippt, gewinnt. ☝️ Es zählt nur ein Finger.</li><li>Zu früh getippt = Punkt für den anderen!</li></ul><h3>🌐 Online (auf der Website)</h3><ul><li>Raum aufmachen, Link schicken: 2 bis 12 Spieler, jeder tippt auf seinem Handy.</li><li>Dazu kommt die <b>🎯 Punktejagd</b>. Zu zweit gibt es 1 Punkt für den Schnellsten, ab 3 Spielern 3, 2 und 1.</li></ul></div>
+  <div data-hl="en" data-notr hidden><h2>❓ How to play: Fastest Finger</h2><p class="hgoal">🎯 Be faster than your opponent!</p><h3>How to play</h3><ul><li>Lay the phone flat between you. Each of you only taps <b>your own half</b>.</li><li>Against the computer you tap the bottom half.</li></ul><h3>The three games</h3><ul><li><b>🚦 Start signal</b>: only tap on the green "NOW!". Don't tap the yellow fake signals!</li><li><b>🎨 Color trap</b>: only tap when the word glows in its own color (RED in red).</li><li><b>🏃 Tap sprint</b>: first to tap 15 times wins. ☝️ Only one finger counts.</li><li>Tap too early = point for the other player!</li></ul><h3>🌐 Online (on the website)</h3><ul><li>Open a room, send the link: 2 to 12 players, everyone taps on their own phone.</li><li>There's also the <b>🎯 dot hunt</b>. With two players the fastest gets 1 point, with 3 or more it's 3, 2 and 1.</li></ul></div>
   <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="go" data-hclose>Los geht's! 🚀</button></div>
 </div></div>
 
@@ -702,6 +705,18 @@ let actx;
 G.beep=function(f,d,type,vol){try{actx=actx||new AudioContext();const o=actx.createOscillator(),g=actx.createGain();o.type=type||'sine';o.frequency.value=f;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(vol||.12,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.start();o.stop(actx.currentTime+d)}catch(e){}};
 G.noise=function(d,vol){try{actx=actx||new AudioContext();const n=actx.sampleRate*d,b=actx.createBuffer(1,n,actx.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=(Math.random()*2-1)*(1-i/n)**2;const s=actx.createBufferSource(),g=actx.createGain();s.buffer=b;g.gain.value=vol||.3;s.connect(g);g.connect(actx.destination);s.start()}catch(e){}};
 G.vibe=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+/* Ein-Finger-Regel (Seb 2027-01-02): beim Schnell-Tippen zählt pro Spieler nur EIN Finger. G.one(wer,e) → true = Tipp zählt.
+   wer = eigener Schlüssel je Spieler/Tippfläche (zu zweit an einem Gerät tippt jeder unabhängig). Nicht gezählt wird ein Tipp, wenn
+   1. der zuletzt gezählte Finger gerade erst (<600 ms) aufgesetzt hat und noch liegt (länger liegende Finger, z. B. zum Lenken, stören nicht),
+   2. er schneller kommt, als ein Finger kann (<70 ms), 3. er sofort (<180 ms) an einer ganz anderen Stelle landet (>55 px = zweiter Finger). */
+{const ONE={},end=e=>{for(const k in ONE)ONE[k].d.delete(e.pointerId)};for(const v of ['pointerup','pointercancel'])addEventListener(v,end,true);let hT=0;
+G.one=(wer,e)=>{const t=performance.now(),s=ONE[wer]=ONE[wer]||{d:new Map(),t:-1e9,x:0,y:0,c:''},key=e&&e.type==='keydown',c=key?e.code:'',x=key||!e?0:e.clientX,y=key||!e?0:e.clientY;let ok=t-s.t>=70;
+  if(!key&&e)for(const [id,a] of s.d)if(id!==e.pointerId&&t-a<600)ok=false;
+  if(t-s.t<180&&(c!==s.c||Math.hypot(x-s.x,y-s.y)>55))ok=false;
+  if(ok){if(!key&&e&&e.pointerId!=null)s.d.set(e.pointerId,t);s.t=t;s.x=x;s.y=y;s.c=c;return true}
+  /* Hinweis erst beim zweiten Mal kurz hintereinander, damit ein Versehen nicht nervt */
+  s.m=t-(s.l||0)<900?(s.m||0)+1:1;s.l=t;if(s.m>=2&&t-hT>1600){hT=t;const o=document.createElement('div');o.className='one1';o.setAttribute('role','status');o.textContent='☝️ Nur ein Finger zählt!';if(!key&&e&&e.target.closest&&e.target.closest('.top'))o.classList.add('um');document.body.appendChild(o);const w=o.offsetWidth/2+8;o.style.left=Math.max(w,Math.min(innerWidth-w,key?innerWidth/2:x))+'px';o.style.top=Math.max(30,Math.min(innerHeight-30,key?innerHeight*.4:y+(o.classList.contains('um')?76:-76)))+'px';setTimeout(()=>o.remove(),1500)}
+  return false}}
 G.fanfare=()=>{[523,659,784,1047].forEach((f,i)=>setTimeout(()=>G.beep(f,.22,'triangle'),i*130))};
 G.sad=()=>{[392,330,262].forEach((f,i)=>setTimeout(()=>G.beep(f,.3,'triangle'),i*200))};
 G.confetti=function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=look==='cyber'?['#00f0ff','#ff2bd6','#39ff88','#fff']:look==='edel'?['#dfc08a','#f3eee3','#c8694e','#7d9777']:['#ffcc1f','#ff4f8b','#2fd6a3','#fff','#ff7a1a'];for(let i=0;i<80;i++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=c[i%c.length];d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3800)}};
@@ -842,7 +857,7 @@ function sprStart(){
 }
 function bars(){$('b0').style.width=(taps[0]/15*100)+'%';$('b1').style.width=(taps[1]/15*100)+'%'}
 function cpuReact(mult){if(!cpu())return;const lv=G.opt('lvl'),ms=([0,380,290,225][lv]+Math.random()*90)*mult;const g=gen,r=roundNo;cpuT=setTimeout(()=>{if(g===gen&&r===roundNo&&state==='go')tap(1,true)},ms)}
-function cpuSprint(){if(!cpu())return;const rate=[0,6.2,7.6,9.2][G.opt('lvl')];const f=()=>{if(state!=='spr')return;tap(1,true);later(1000/rate*(.8+Math.random()*.4),f)};later(300,f)}
+function cpuSprint(){if(!cpu())return;const rate=[0,4.8,6,7.2][G.opt('lvl')];const f=()=>{if(state!=='spr')return;tap(1,true);later(1000/rate*(.8+Math.random()*.4),f)};later(300,f)}
 /* ---------- Tippen ---------- */
 function tap(i,isCpu){
   if(!isCpu&&cpu()&&i===1)return;
@@ -858,8 +873,8 @@ function check(){
     G.finish(w,cpu()&&w===0&&bestMs!=null?bestMs:null,`${pts[0]} : ${pts[1]}${bestMs!=null&&cpu()?` · deine beste Reaktion: ${bestMs} ms`:''}`);return}
   nextRound();
 }
-for(const i of[0,1])H[i].addEventListener('pointerdown',e=>{e.preventDefault();if(!$('ov').classList.contains('show'))tap(i,false)});
-addEventListener('keydown',e=>{if(e.repeat)return;if(e.code==='Space'||e.key==='a')tap(0,false);else if(e.key==='l'&&!cpu())tap(1,false)});
+for(const i of[0,1])H[i].addEventListener('pointerdown',e=>{e.preventDefault();if(!$('ov').classList.contains('show')&&(state!=='spr'||G.one('r'+i,e)))tap(i,false)});
+addEventListener('keydown',e=>{if(e.repeat)return;const i=e.code==='Space'||e.key==='a'?0:e.key==='l'&&!cpu()?1:-1;if(i>=0&&(state!=='spr'||G.one('r'+i,e)))tap(i,false)});
 $('ov').addEventListener('click',e=>{if(e.target.closest('#goBtn')){overlay('');G.beep(880,.1,'triangle');nextRound()}});
 CFG.onLook=()=>{};
 const GAME={start(){
@@ -1169,7 +1184,7 @@ function hitPad(e){
   if(!RO||RO.sent)return;const st=RO.state,now=performance.now();
   if(st==='wait'){G.beep(160,.25,'sawtooth',.1);G.vibe([60,30,60]);send(-1);return}
   if(st==='go'){send(Math.round(now-RO.t0));return}
-  if(st==='spr'){RO.n++;const i=pad().querySelector('.pbar i');if(i)i.style.width=RO.n/NEED*100+'%';G.beep(500+RO.n*40,.03,'triangle',.04);if(RO.n>=NEED)send(Math.round(now-RO.t0));return}
+  if(st==='spr'){if(e&&!G.one('ro',e))return;RO.n++;const i=pad().querySelector('.pbar i');if(i)i.style.width=RO.n/NEED*100+'%';G.beep(500+RO.n*40,.03,'triangle',.04);if(RO.n>=NEED)send(Math.round(now-RO.t0));return}
   if(st==='dot'&&e){const d=pad().querySelector('.dot');if(!d)return;const r=d.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
     if(Math.hypot(dx,dy)>52){G.beep(220,.05,'square',.05);return}
     RO.n++;G.beep(600+RO.n*90,.05,'triangle',.07);G.vibe(10);if(RO.n>=DOTS)send(Math.round(now-RO.t0));else drawDot()}
