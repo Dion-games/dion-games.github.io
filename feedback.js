@@ -4,7 +4,7 @@
    Freigabe auf kommentare.html. KOMM: 'frei' = nach Freigabe öffentlich, 'post' = nur an Papa/Dion, '' = aus.
    Ohne die neuen Firebase-Regeln bleibt der ganze Teil unsichtbar. Buchstaben nie umbelegen. */
 (()=>{
-const KOMM='';
+const KOMM='frei';
 const EN=!!(window.I18N&&I18N.lang==='en'),T=(d,e)=>EN?e:d;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TAPS=[

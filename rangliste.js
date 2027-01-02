@@ -132,7 +132,7 @@ function draw(){window.RANG.neu();const W=winners(),S=stats(tab),act=S.rank.filt
     if(w)h+=`<p class="rl-last">${av(w)}<span><span>${mo?mname(W.lm):W.ly}:</span> ${nm(w)} 👑</span></p>`;
     h+=`<div class="rl-pr">${cup(mo?'m':'y',mo?ds(new Date()).slice(5,7)+'/'+ds(new Date()).slice(2,4):ds(new Date()).slice(0,4))}${window.PROFIL?PROFIL.fig(mo?'goldhamster':'diamantdrache'):''}<span><b>${mo?'🎁 Preis für den Spieler des Monats':'🎁 Preis für den Spieler des Jahres'}</b><small>${mo?'Die silberne Trophäe, der Gold-Hamster und eine Truhe mit 3 Stickern. Dazu einen Monat lang ein goldener Rahmen.':'Eine goldene Trophäe, die jedes Jahr anders aussieht. Der Diamant-Drache und der Champion-Saal für immer. Eine Riesen-Truhe mit 25 Stickern und 3 Joker. Dazu ein Jahr lang das Champion-Schild auf der Startseite und ein funkelnder Rahmen.'}</small><small>${left(mo)}</small></span></div>`}
   if(window.RANG.schrank)h=`<button class="pf-me alt ts-open" data-ts="${window.HUB.names.indexOf(window.HUB.me)}">🏆 Mein Trophäen-Schrank</button>${window.RANG.erfolge?`<button class="pf-me alt" data-er="${window.HUB.names.indexOf(window.HUB.me)}"><span>🏅 Erfolge</span> <span data-notr>${window.RANG.erfolge.num(window.HUB.me)} / ${window.RANG.erfolge.ERF.length}</span></button>`:''}`+h;
-  if(!act.length){$('rlB').innerHTML=h+`<div class="rl-em"><b>🎮</b>${tab==='day'?'Heute hat noch niemand gespielt.':'Hier ist noch nichts.'}<br>Spiel eine Runde, dann geht es los!</div>`;return}
+  if(!act.length){$('rlB').innerHTML=h+`<div class="rl-em"><b>🎮</b>${tab==='day'?'Heute hat noch niemand gespielt.':'Hier ist noch nichts.'}<br>Spiel eine Runde, dann geht es los!</div>${window.RANG.aus?window.RANG.aus.zurueck():''}`;return}
   const po=(p,i)=>p?`<div class="rl-p p${i}">${i===1?'<span class="kr">👑</span>':''}${av(p.n)}<b>${nm(p.n)}</b><div class="rl-s"><span>${p.pts}</span><small>Punkte</small></div></div>`:'<div></div>';
   h+=`<p class="rl-t">${act[1]&&act[1].r===1?'Gleichstand!':T}</p><div class="rl-pod">${po(act[1],2)}${po(act[0],1)}${po(act[2],3)}</div>`;
   h+=`<ul class="rl-l">${act.map(p=>{const g=Object.entries(p.g).sort((a,b)=>b[1].sec-a[1].sec||b[1].mal-a[1].mal),mx=g[0]?Math.max(1,g[0][1].sec):1;
@@ -150,6 +150,7 @@ function draw(){window.RANG.neu();const W=winners(),S=stats(tab),act=S.rank.filt
   if(S.games.length)h+=`<h3>🎮 Beliebteste Spiele</h3><div class="rl-gs">${S.games.slice(0,8).map(g=>`<div class="rl-g">${art(g.k)}<span><span>${esc(gname(g.k))}</span><small>${[g.sec?`<span>⏱️ ${dur(g.sec)}</span>`:'',g.mal?`<span>🔁 ${g.mal}-mal</span>`:''].filter(Boolean).join(' · ')}</small>${g.win?`<small><span>🥇 Bester:</span> ${nm(g.win)}</small>`:''}</span></div>`).join('')}</div>`;
   const Z=O(J('zt-zeit'));let f='';for(const n in Z)for(const d in O(Z[n]))if(!f||d<f)f=d;
   h+=`<h3>❓ So gibt es Punkte</h3><p class="rl-n" style="margin-top:0!important">1 Punkt für jede Minute (höchstens 60 am Tag). 5 Punkte für jedes verschiedene Spiel. 10 Punkte für jedes Spiel, in dem du der Beste bist.</p><p class="rl-n">${f?`<span>Die Spielzeit wird seit dem ${f.slice(8)}.${f.slice(5,7)}. gezählt.</span> `:''}<span>Hier stehen alle Spieler von diesem Gerät und von verbundenen Geräten.</span></p>`;
+  if(window.RANG.aus)h+=window.RANG.aus.zurueck();
   $('rlB').innerHTML=h;if(window.RANG.truhen)window.RANG.truhen.badgeBtn()}
 async function open(){let d=$('rlDlg');if(!d){d=document.createElement('div');d.className='dlg';d.id='rlDlg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','rlT');
     d.innerHTML=`<div class="box"><div class="rl-h"><h2 id="rlT">🏆 Rangliste</h2><button class="rl-x" aria-label="Schließen">✕</button><div class="seg" id="rlSeg" role="group" aria-label="Zeitraum"><button data-t="day">Heute</button><button data-t="week">Woche</button><button data-t="month">Monat</button><button data-t="year">Jahr</button><button data-t="all">Immer</button></div></div><div class="rl-b" id="rlB"></div></div>`;
@@ -163,6 +164,31 @@ const s=document.createElement('style');s.textContent=CSS;document.head.appendCh
 const b=document.createElement('button');b.className='rlb';b.id='rlBtn';b.setAttribute('aria-haspopup','dialog');b.textContent='🏆 Rangliste';b.onclick=open;$('whoBtn').after(b);
 window.RANG={win,_:{esc,ds,back,dur,nm,av,gname,GID,cup,mname},cup,shelf,stats,open,won,frame,winners,neu(){WC=null;if(window.RANG.evNeu)window.RANG.evNeu()}};
 window.HUB.redraw();setTimeout(party,900);
+})();
+/* ===== Sieger-Meldungen ausblenden (Seb 2027-01-02): ✕ am Champion-Schild und an den News, hängt hinter rangliste.js =====
+   Jeder Spieler für sich. „Nicht mehr anzeigen“ = ng-prof[Name].w {Meldung-Id:1, alle:1} (wird abgeglichen), „Nur für diesmal“ = sessionStorage ng-auf-weg.
+   Schild und News zum selben Jahr haben dieselbe Id (y2026). Zurückholen: Knopf unten in der Rangliste. Events und Challenges bleiben immer sichtbar. */
+(()=>{
+const R=window.RANG,H=window.HUB,S='ng-auf-weg',esc=R._.esc,O=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
+const im=n=>O(window.PROFIL&&PROFIL.look(n,undefined,'w')),ses=()=>{try{return O(JSON.parse(sessionStorage.getItem(S)))}catch(e){return{}}},jetzt=n=>O(ses()[n]);
+const weg=id=>{const a=im(H.me),b=jetzt(H.me);return!!(a.alle||a[id]||b[id])};
+const merk=(id,art)=>{if(art==='jetzt'){const o=ses();o[H.me]=Object.assign({},O(o[H.me]),{[id]:1});try{sessionStorage.setItem(S,JSON.stringify(o))}catch(e){}return}
+  const o=Object.assign({},im(H.me));if(art==='alle')o.alle=1;else{delete o[id];o[id]=1}const k=Object.keys(o).filter(x=>x!=='alle');for(const x of k.slice(0,-40))delete o[x];PROFIL.look(H.me,o,'w')};
+const CSS=`.mw-x{display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border:0;background:transparent;color:inherit;font-size:18px;font-weight:800;opacity:.7;cursor:pointer;box-shadow:none;clip-path:none;border-radius:50%}.mw-x:active{transform:scale(.88)}.mw-x:focus-visible{opacity:1}
+.ch-w{position:relative;width:100%;max-width:1100px;margin:0 auto 12px}.ch-w .ch-ban{margin:0;padding-right:48px}@media (max-width:420px){.ch-w .ch-ban{padding-left:10px;gap:9px}.ch-w .ch-ban small{white-space:nowrap}}.ch-w .mw-x{position:absolute;right:2px;top:50%;margin-top:-22px;color:#3a2203;z-index:1}html.cyber .ch-w .mw-x{color:#ffd03a}
+.nw.nw{grid-template-columns:auto minmax(0,1fr) auto 36px;gap:8px;padding-right:4px}.nw .nw-k{min-width:70px;padding:4px}.nw .mw-x{width:40px;margin-left:-5px}
+#mwDlg{z-index:60}#mwDlg .box{width:100%;max-width:380px;text-align:center}#mwDlg h2{margin:2px 0 6px;font-size:24px}#mwDlg p{margin:0 0 12px;line-height:1.35}#mwDlg button{display:block;width:100%;min-height:52px;margin:8px 0 0;padding:8px 14px;border-radius:16px;background:var(--soft);color:var(--ink);font-weight:800;font-size:17px;line-height:1.2}#mwDlg button.go{background:var(--mint,#2fd6a3);color:#08372a}#mwDlg button small{display:block;font-size:14px;font-weight:600;opacity:.85!important;color:inherit!important}#mwDlg button.zu{background:none;text-decoration:underline;box-shadow:none;min-height:44px;font-size:16px;clip-path:none}
+html.cyber #mwDlg button{border-radius:0}html.cyber #mwDlg button.go{background:#00f0ff;color:#050607}html.edel #mwDlg button{border-radius:10px;font-weight:600}html.edel #mwDlg button.go{background:var(--sun);color:var(--on)}html.edel #mwDlg h2{font-family:var(--serif);font-weight:400}`;
+{const s=document.createElement('style');s.textContent=CSS;document.head.appendChild(s)}
+function frag(id){let d=document.getElementById('mwDlg');if(!d){d=document.createElement('div');d.id='mwDlg';d.className='dlg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','mwT');document.body.appendChild(d);
+    d.addEventListener('click',e=>{const b=e.target.closest('button');if(e.target!==d&&!b)return;d.classList.remove('show');const a=b&&b.dataset.w;if(!a)return;merk(d.dataset.id,a);H.beep(392,.09);H.redraw()});
+    addEventListener('keydown',e=>{if(e.key==='Escape')d.classList.remove('show')})}
+  d.dataset.id=id;d.innerHTML=`<div class="box"><h2 id="mwT">Meldung ausblenden?</h2><p>Gilt nur für <b data-notr>${esc(H.me)}</b>. Die Rangliste und alle Trophäen bleiben da.</p><button class="go" data-w="immer"><span>Nicht mehr anzeigen</span><small>Neue Sieger siehst du wieder.</small></button><button data-w="jetzt"><span>Nur für diesmal ausblenden</span></button><button data-w="alle"><span>Gar keine Sieger-Meldungen mehr</span></button><button class="zu">Abbrechen</button></div>`;
+  d.classList.add('show');d.querySelector('.go').focus({preventScroll:true});H.beep(660,.06)}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.mw-x');if(b){e.preventDefault();frag(b.dataset.mw);return}
+  if(e.target.closest&&e.target.closest('[data-mwz]')){PROFIL.look(H.me,null,'w');const o=ses();delete o[H.me];try{sessionStorage.setItem(S,JSON.stringify(o))}catch(x){}H.beep(880,.09);H.redraw();e.target.closest('[data-mwz]').outerHTML='<p class="rl-n" role="status">✓ Die Sieger-Meldungen sind wieder da.</p>'}});
+R.aus={weg,x:id=>window.PROFIL?`<button class="mw-x" data-mw="${esc(id)}" aria-label="Meldung ausblenden">✕</button>`:'',
+  zurueck:()=>Object.keys(im(H.me)).length||Object.keys(jetzt(H.me)).length?'<button class="pf-me alt" data-mwz>👁️ Sieger-Meldungen wieder anzeigen</button>':''};
 })();
 /* ===== Events und Wochen-Challenges (Dion 2026-12-30), hängt hinter rangliste.js =====
    Event: ein Tag, erster Samstag im Januar, März, Mai, Juli, September, November (Dion: „nur so einen Event für einen Tag“), ab 2027-01.
@@ -231,8 +257,8 @@ const url=k=>{const g=H.games.find(x=>x.id===GID[k]);return g?g.url:'#'};
 const fd=x=>`${+x.slice(8)}.${+x.slice(5,7)}.`,wleft=ev=>{const n=days(ds(new Date()),ev.b)+1;return n===1?'Letzter Tag!':`Noch ${n} Tage`},soon=n=>n===1?'Morgen!':`in ${n} Tagen`;
 /* Eine Leiste auf der Startseite: am Event-Tag das Event, sonst die Wochen-Challenges */
 /* Champion-Schild: Spieler des letzten Jahres, das ganze Jahr oben auf der Startseite (Dion: der Jahres-Preis soll sich lohnen) */
-function champ(){let c=document.getElementById('chBan');if(c)c.remove();const w=R.winners();if(!w.lyW)return;c=document.createElement('button');c.id='chBan';c.className='ch-ban';c.onclick=()=>R.schrank(w.lyW);
-  c.innerHTML=`<span class="ch-c">${cup('y',w.ly)}</span>${av(w.lyW)}<span><small><span>👑 Champion</span> <span data-notr>${w.ly}</span></small><b>${nm(w.lyW)}</b></span>`;document.querySelector('main').prepend(c)}
+function champ(){let c=document.getElementById('chBan');if(c)c.remove();const w=R.winners();if(!w.lyW||R.aus.weg('y'+w.ly))return;c=document.createElement('div');c.id='chBan';c.className='ch-w';
+  c.innerHTML=`<button class="ch-ban"><span class="ch-c">${cup('y',w.ly)}</span>${av(w.lyW)}<span><small><span>👑 Champion</span> <span data-notr>${w.ly}</span></small><b>${nm(w.lyW)}</b></span></button>${R.aus.x('y'+w.ly)}`;c.firstElementChild.onclick=()=>R.schrank(w.lyW);document.querySelector('main').prepend(c)}
 function banner(){let b=document.getElementById('evBan');if(b)b.remove();const X=around(),ev=X.now||X.week,n=days(ds(new Date()),X.next.a);
   b=document.createElement('button');b.id='evBan';b.className='ev-ban';b.style.cssText=col(ev);b.setAttribute('aria-haspopup','dialog');b.onclick=()=>open();
   b.innerHTML=`${flakes(ev,X.now?8:4)}${fig((X.now||X.next).E.f)}<span><b>${X.now?`${ev.E.i} <span>${ev.E.n}</span>`:'🎯 Challenges'}</b><small><span data-notr>⭐ ${result(ev).stars(H.me)}/3</span> · ${X.now?'<span>Nur heute!</span>':`<span>${wleft(ev)}</span>`}</small>${!X.now&&n<=7?`<small style="display:block">${X.next.E.i} <span>${X.next.E.n}</span> <span>${soon(n)}</span></small>`:''}</span><span class="go">Los!</span>`;
@@ -430,9 +456,9 @@ function news(){const w=R.winners(),n=new Date(),t=ds(n),l=[],mo=back(n,(n.getDa
   return l}
 const claps=x=>+O(O(J('zt-klat'))[x.n])[x.id]||0;
 let ni=0,NL=[];
-function bar(){let b=document.getElementById('nwBar');NL=news();if(!NL.length){if(b)b.remove();return}if(!b){b=document.createElement('div');b.id='nwBar';b.className='nw';b.addEventListener('click',e=>{if(!e.target.closest('.nw-k'))return;clap(e.target.closest('.nw-k'))})}
+function bar(){let b=document.getElementById('nwBar');NL=news().filter(x=>!R.aus.weg(x.id));if(!NL.length){if(b)b.remove();return}if(!b){b=document.createElement('div');b.id='nwBar';b.className='nw';b.addEventListener('click',e=>{if(!e.target.closest('.nw-k'))return;clap(e.target.closest('.nw-k'))})}
   const m=document.querySelector('main'),ch=document.getElementById('chBan');if(ch)ch.after(b);else m.prepend(b);show()}
-function show(){const b=document.getElementById('nwBar');if(!b||!NL.length)return;const x=NL[ni%NL.length],c=claps(x);b.innerHTML=`${av(x.n)}<span><small>📰 News</small>${nm(x.n)} <span>${x.v}</span> <span>${esc(x.t)}</span> ${x.i}</span><button class="nw-k" aria-label="Applaus"><b>👏</b><span>${c?`<span data-notr>${c}</span>`:'Applaus'}</span></button>`}
+function show(){const b=document.getElementById('nwBar');if(!b||!NL.length)return;const x=NL[ni%NL.length],c=claps(x);b.innerHTML=`${av(x.n)}<span><small>📰 News</small>${nm(x.n)} <span>${x.v}</span> <span>${esc(x.t)}</span> ${x.i}</span><button class="nw-k" aria-label="Applaus"><b>👏</b><span>${c?`<span data-notr>${c}</span>`:'Applaus'}</span></button>${R.aus.x(x.id)}`}
 function clap(btn){const x=NL[ni%NL.length];hold=Date.now();const o=O(J('zt-klat')),p=O(o[x.n]);p[x.id]=(+p[x.id]||0)+1;o[x.n]=p;try{localStorage.setItem('zt-klat',JSON.stringify(o))}catch(e){}
   btn.lastElementChild.innerHTML=`<span data-notr>${p[x.id]}</span>`;klatsch();konfetti(60);try{navigator.vibrate&&navigator.vibrate([15,30,15,30,15])}catch(e){}
   if(!calm()){const r=btn.getBoundingClientRect();for(let i=0;i<7;i++){const h=document.createElement('span');h.className='nw-h';h.textContent='👏';h.style.cssText=`left:${Math.max(4,r.left-120+Math.random()*(r.width+110))}px;top:${r.top}px;animation-delay:${i*.09}s`;document.body.appendChild(h);setTimeout(()=>h.remove(),2400)}}}

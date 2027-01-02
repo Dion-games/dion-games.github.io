@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Kommentare freigeben</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#2f6df6;color:#14204a;font:17px/1.4 "Baloo 2",system-ui,sans-serif;padding:16px}main{max-width:620px;margin:auto}h1{color:#fff;font-size:30px;margin:4px 0 12px}h2{color:#fff;font-size:21px;margin:22px 0 8px}.k{background:#fff;border-radius:20px;padding:14px 16px;margin:0 0 10px}.k small{opacity:.7}.k p{margin:4px 0 10px;overflow-wrap:anywhere;font-size:18px}button{font:inherit;font-weight:700;border:0;border-radius:14px;min-height:46px;padding:6px 18px;cursor:pointer;background:#eef2ff;color:#14204a;margin-right:8px}.ok{background:#2fd6a3;color:#08372a}input{font:inherit;width:100%;padding:10px 14px;border-radius:14px;border:2px solid #c9d4f5;margin:6px 0 12px}a{color:#fff}.e{color:#fff;opacity:.9}</style></head><body><main>
+<a href="./">← Startseite</a><h1>Kommentare freigeben</h1><div id="app" class="e">Wird geladen …</div></main>
+<script type="module">
+const A=document.getElementById('app'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+try{
+const cfg=(await import('./online/config.js')).default,m=await import('./online/fb.js?v=13.5.1');
+const app=m.initializeApp(cfg,'likes'),auth=m.initializeAuth(app,{persistence:[m.browserLocalPersistence,m.inMemoryPersistence]});
+if(cfg.emulator)m.connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});
+const db=m.getDatabase(app);if(cfg.emulator)m.connectDatabaseEmulator(db,'127.0.0.1',9000);
+await new Promise(r=>{const u=m.onAuthStateChanged(auth,()=>{u();r()})});if(!auth.currentUser)await m.signInAnonymously(auth);
+const uid=auth.currentUser.uid,R=p=>m.ref(db,p);let ein={},ok={};
+const card=(w,g,u,c)=>`<div class="k"><small>${esc(g)} · ${new Date(c.z).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'})}</small><br><b>${esc(c.n)}</b><p>${esc(c.t)}</p>${w==='ein'?`<button class="ok" data-a="ok" data-g="${esc(g)}" data-u="${esc(u)}">✓ Freigeben</button>`:''}<button data-a="weg" data-w="${w}" data-g="${esc(g)}" data-u="${esc(u)}">🗑 Löschen</button></div>`;
+const liste=(w,o)=>Object.entries(o).flatMap(([g,x])=>Object.entries(x).map(([u,c])=>[g,u,c])).sort((a,b)=>b[2].z-a[2].z).map(x=>card(w,...x)).join('');
+const draw=()=>{A.className='';A.innerHTML=`<h2>Wartet auf dich</h2>${liste('ein',ein)||'<p class="e">Nichts Neues.</p>'}<h2>Schon sichtbar</h2>${liste('ok',ok)||'<p class="e">Noch keine.</p>'}`};
+const login=f=>{A.className='k';A.innerHTML=`<b>Papa-Code eingeben</b><p>${f?'Der Code stimmt nicht.':'Nur einmal nötig, dann merkt sich dieses Gerät den Zugang.'}</p><input id="c" type="password" autocomplete="off" aria-label="Papa-Code"><button class="ok" id="l">Öffnen</button>`;
+ document.getElementById('l').onclick=()=>m.set(R('mods/'+uid),document.getElementById('c').value.trim()).then(start).catch(()=>login(1))};
+const start=()=>{m.onValue(R('kom/ein'),s=>{ein=s.val()||{};draw()},()=>login());m.onValue(R('kom/ok'),s=>{ok=s.val()||{};draw()},()=>{})};
+A.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const {a,g,u,w}=b.dataset;
+ if(a==='weg'&&!b.dataset.s){b.dataset.s=1;b.textContent='Wirklich löschen?';return}
+ b.disabled=true;try{if(a==='ok'){await m.set(R(`kom/ok/${g}/${u}`),ein[g][u]);await m.set(R(`kom/ein/${g}/${u}`),null)}else await m.set(R(`kom/${w}/${g}/${u}`),null)}catch(x){b.disabled=false;b.textContent='Ging nicht, nochmal'}});
+(await m.get(R('mods/'+uid))).exists()?start():login();
+}catch(e){A.textContent='Gerade nicht erreichbar.'}
+</script></body></html>
